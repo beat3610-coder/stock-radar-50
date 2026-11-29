@@ -20,7 +20,8 @@ from expanded_direction_audit import (
     _trade_perf, direction_label, _freeze_volatility_labels,
     _fit_temperature, _band_z, _band_pct, _model, _training_rows_for, _selection_rows_for,
     _refit_anchor, _causal_prior_baseline, _probability_skill, BandRegressionModel,
-    _fit_regime_gate, _regime_off,
+    _fit_regime_gate, _regime_off, _band_probabilities, _fit_prediction_scale,
+    PREDICTION_SCALE_GRID, PREDICTION_SCALE_MIN_BRIER_GAIN,
 )
 from providers import get_historical_investor_flows
 from universe import MANDATORY_KR, MANDATORY_US, AUDIT_63_BENCHMARK
@@ -588,6 +589,110 @@ class CalibrationDecisionFixTests(unittest.TestCase):
             self.assertEqual(holdout["temperature"],dev["temperature"])
             out[cohort]=dev["n"]
         self.assertTrue(all(n>0 for n in out.values()))
+
+
+class ForecastScaleCalibrationTests(unittest.TestCase):
+    """The band forecast is calibrated on development OOF rows only."""
+
+    def test_band_probabilities_are_the_model_probability_map(self):
+        rng = np.random.default_rng(7)
+        X = rng.normal(size=(400, 2))
+        y = 1.4 * X[:, 0] - 0.8 * X[:, 1] + rng.normal(scale=1.2, size=400)
+        model = _model("band_regression").fit(X, y)
+        band = np.asarray([1., 2., 3., 4., 5.])
+        mu = model.routine.predict(X[:5])
+        np.testing.assert_allclose(_band_probabilities(mu, model.sigma, band),
+                                   model.predict_proba(X[:5], band))
+        np.testing.assert_allclose(_band_probabilities(mu, model.sigma, band).sum(axis=1), 1.0)
+
+    def test_scale_is_shrunk_when_the_forecast_is_overstated(self):
+        rng = np.random.default_rng(5)
+        latent = rng.normal(0., 4., 900)
+        rows = []
+        for value in latent:
+            label = "UP" if value > 2. else "DOWN" if value < -2. else "SIDEWAYS"
+            rows.append({"label_vol": label})
+        mus = latent * 3.  # the forecast is three times its informative size
+        scale, report = _fit_prediction_scale(rows, mus, np.full(len(rows), 4.),
+                                              np.full(len(rows), 2.))
+        self.assertLess(scale, .6)
+        self.assertGreater(scale, .05)
+        self.assertEqual(report["fit_n"], len(rows))
+        self.assertTrue(report["adopted"])
+        self.assertIn("1.00", report["candidates"])
+        self.assertGreaterEqual(report["development_brier_gain"], PREDICTION_SCALE_MIN_BRIER_GAIN)
+        self.assertIn(scale, PREDICTION_SCALE_GRID)
+
+    def test_scale_stays_one_when_the_forecast_is_already_calibrated(self):
+        rng = np.random.default_rng(6)
+        count = 3000
+        mu = rng.normal(0., 3., count)
+        sigma = np.full(count, 3.)
+        band = np.full(count, 2.)
+        probs = _band_probabilities(mu, sigma, band)
+        draws = rng.random(count)
+        labels = np.where(draws < probs[:, 0], 0,
+                          np.where(draws < probs[:, 0] + probs[:, 1], 1, 2))
+        rows = [{"label_vol": ("DOWN", "SIDEWAYS", "UP")[int(k)]} for k in labels]
+        scale, report = _fit_prediction_scale(rows, mu, sigma, band)
+        # A map whose labels were drawn from its own probabilities must not be
+        # shrunk: the development Brier gain over 1.0 is noise, so it stays put.
+        self.assertGreaterEqual(scale, .8)
+        self.assertLess(abs(report["development_brier_gain"]), 5e-3)
+
+    def test_scale_is_rejected_when_it_would_lose_development_accuracy(self):
+        rows = []
+        for i in range(300):
+            label = ("DOWN", "SIDEWAYS", "UP")[i % 3]
+            rows.append({"label_vol": label})
+        probs = np.tile(np.asarray([1 / 3, 1 / 3, 1 / 3]), (len(rows), 1))
+        priors = np.tile(np.asarray([1 / 3, 1 / 3, 1 / 3]), (len(rows), 1))
+        mus = np.asarray([-3. if r["label_vol"] == "DOWN" else 3. if r["label_vol"] == "UP" else 0.
+                          for r in rows])
+        with patch("expanded_direction_audit._fit_prediction_scale",
+                   lambda *a, **k: (.2, {"status": "STUB", "adopted": True})):
+            report = _fit_calibration(rows, probs, priors, mus=mus,
+                                      sigma=np.full(len(rows), 1.), band=np.full(len(rows), 2.))
+        self.assertEqual(report["prediction_scale"], 1.)
+        self.assertEqual(report["prediction_scale_selection"]["development_accuracy_guard"], "REJECTED")
+        self.assertIn("unscaled_development_accuracy_pct", report["prediction_scale_selection"])
+
+    def test_fitted_scale_never_sees_rows_that_mature_after_the_holdout(self):
+        import warnings
+        warnings.simplefilter("ignore")
+        from expanded_direction_audit import _backtest_model
+        days = pd.bdate_range("2020-01-02", periods=1250)
+        def build(future=False):
+            rng = np.random.default_rng(31); out = []
+            span = list(days) + ([pd.Timestamp("2026-02-02") + pd.Timedelta(days=3 * i) for i in range(60)] if future else [])
+            for i, day in enumerate(span):
+                for ticker in ("A", "B"):
+                    entry = pd.Timestamp(day) + pd.Timedelta(days=1)
+                    exit_ = pd.Timestamp(day) + pd.Timedelta(days=30)
+                    ret = float(rng.normal(0, 4)) + (2.0 if ticker == "A" else -2.0) * float(np.sin(i / 9))
+                    label = "UP" if ret > .5 else "DOWN" if ret < -.5 else "SIDEWAYS"
+                    out.append({"cohort": "KOSPI", "ticker": ticker, "market": "KR",
+                        "signal_date": str(day.date()), "entry_date": str(entry.date()),
+                        "exit_date": str(exit_.date()), "label_available_date": str(exit_.date()),
+                        "horizon": 20, "net_pct": ret, "label_vol": label,
+                        "label_0.3": label, "label_0.5": label, "label_1.0": label,
+                        "label_vol_band_pct": 1.5, "volatility_unit_pct": 1.0,
+                        "target_touch_theta_0.5": "TARGET_FIRST" if ret > 0 else "STOP_FIRST",
+                        "ret20": float(np.sin(i / 7)) * 3, "rsi": 50 + float(np.cos(i / 5)) * 10})
+            if future:
+                for row in out:
+                    if row["signal_date"] >= "2026-01-02":
+                        row["net_pct"] = 40.
+                        row["label_vol"] = "UP"
+            return out
+        rows = build()
+        dev = _backtest_model(rows, rows, "band_regression", 20, "development")
+        other = _backtest_model(build(future=True), build(future=True), "band_regression", 20, "development")
+        self.assertEqual(dev["temperature"]["prediction_scale"], other["temperature"]["prediction_scale"])
+        self.assertIn("prediction_scale_selection", dev["temperature"])
+        holdout = _backtest_model(rows, rows, "band_regression", 20, "diagnostic",
+                                  temperature_info=dev["temperature"])
+        self.assertEqual(holdout["temperature"]["prediction_scale"], dev["temperature"]["prediction_scale"])
 
 
 class RegimeTrendGateTests(unittest.TestCase):
