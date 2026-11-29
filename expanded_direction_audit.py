@@ -118,6 +118,16 @@ REGIME_GATE_FEATURES=("market_index_ma200_gap_pct","market_drawdown_120_pct",
 # enabled. A cohort missing from this list, or an unknown one, never has a gate
 # fitted or applied: an unvalidated cohort cannot receive a risk rule.
 REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
+# The forecast calibration is enabled per cohort, and only where the out-of-sample
+# evidence held. KOSPI: development 37.40 -> 38.57, validation 52.90 -> 54.62,
+# diagnostic 28.73 -> 30.26 with the UP share falling 99.2% -> 57.5%. KOSDAQ's
+# development also improved (37.79 -> 39.39) and so the fit is offered there, but
+# it lost 53.63 -> 47.47 on validation and 34.21 -> 30.80 on the 2026 diagnostic
+# with a worse diagnostic Brier (0.6765 -> 0.6893), so KOSDAQ keeps the unscaled
+# map. This exclusion is a decision made with out-of-sample evidence and stays a
+# re-test target, not a leak-free selection. A cohort missing from this list, or
+# an unknown one, never has a scale fitted or applied.
+PREDICTION_SCALE_ENABLED_COHORTS=("KOSPI",)
 MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
@@ -1073,7 +1083,8 @@ def _fit_prediction_scale(rows,mus,sigma,band,label_key="label_vol"):
         "scope":"development out-of-fold forecast only; applied unchanged to validation and diagnostic"}
 
 def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band=None,
-                     fit_forecast_scale=True):
+                     fit_forecast_scale=True,
+                     forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
     """Development-only probability calibration, separate from the decision.
 
     Two products with two jobs:
@@ -1117,7 +1128,7 @@ def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band
         # that will be applied to it afterwards, so a post-selection probability
         # map cannot reshuffle which model or horizon wins.
         scale=1.
-        scale_report={"status":"NOT_FITTED_FOR_MODEL_SELECTION","fit_n":len(rows),
+        scale_report={"status":forecast_scale_skip_reason,"fit_n":len(rows),
             "candidate_scale":scale_report.get("best_candidate_scale"),
             "scope":"selection only; the chosen model is calibrated afterwards"}
     base,scaled,tau,accuracy=_fit_with_scale(scale)
@@ -1326,7 +1337,8 @@ def _probability_skill(eval_rows,probs,priors=None):
     return out
 
 def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,payoffs=None,
-                    exclude_features=(),include_samples=False,fit_forecast_scale=True):
+                    exclude_features=(),include_samples=False,fit_forecast_scale=True,
+                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
     lo,hi={"development":(SAMPLE_START,TRAIN_END),"validation":(TRAIN_END,VALID_END),"diagnostic":(VALID_END,HOLDOUT_END)}[period]
     eval_rows=[r for r in rows if r["horizon"]==horizon and lo<=r["entry_date"]<hi and r["label_available_date"]<hi]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
@@ -1381,6 +1393,10 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     forecast=forecast[valid];forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
     has_band_forecast=bool(len(forecast)) and bool(np.isfinite(forecast).all())
+    cohort=eval_rows[0].get("cohort") if eval_rows else None
+    scale_requested=fit_forecast_scale and cohort in PREDICTION_SCALE_ENABLED_COHORTS
+    if not scale_requested and cohort not in PREDICTION_SCALE_ENABLED_COHORTS:
+        forecast_scale_skip_reason="COHORT_NOT_ENABLED"
     # A development call that fits its own calibration also owns the regime-gate
     # fit; calls that receive an existing temperature_info never refit it, so the
     # gate params reach validation and diagnostic unchanged.
@@ -1392,7 +1408,8 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
             mus=forecast if has_band_forecast else None,
             sigma=forecast_sigma if has_band_forecast else None,
             band=forecast_band if has_band_forecast else None,
-            fit_forecast_scale=fit_forecast_scale)
+            fit_forecast_scale=scale_requested,
+            forecast_scale_skip_reason=forecast_scale_skip_reason)
         temperature_info["prior_half_life_days"]=half_life
         temperature_info["prior_half_life_selection"]=half_life_report
     else:

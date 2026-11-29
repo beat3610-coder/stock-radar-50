@@ -10,6 +10,7 @@ import pandas as pd
 from expanded_direction_audit import (
     DECISION_TAU_GRID, FEATURES, FLOW_FEATURES, MAX_REFERENCE_PRIOR_MIX, MIN_DEVELOPMENT_IC, MODEL_KINDS,
     PRIOR_HALF_LIFE_GRID, PRIOR_SHRINKAGE_WINDOW_DAYS, REFIT_MONTH, TEMPERATURE_LOG_BOUNDS,
+    PREDICTION_SCALE_ENABLED_COHORTS,
     REGIME_GATE_DRAWDOWN_GRID, REGIME_GATE_FEATURES, REGIME_GATE_INDEX_RET20_GRID,
     REGIME_GATE_MA200_GAP_GRID, REGIME_GATE_MAX_MACRO_F1_DROP_PP, REGIME_GATE_MIN_ACCURACY_GAIN_PP,
     REGIME_GATE_MIN_DEV_OVERRIDES, REGIME_GATE_STATES, REGIME_GATE_TARGETS, REGIME_GATE_ENABLED_COHORTS,
@@ -656,6 +657,32 @@ class ForecastScaleCalibrationTests(unittest.TestCase):
         self.assertEqual(report["prediction_scale"], 1.)
         self.assertEqual(report["prediction_scale_selection"]["development_accuracy_guard"], "REJECTED")
         self.assertIn("unscaled_development_accuracy_pct", report["prediction_scale_selection"])
+
+    def test_cohort_outside_the_enabled_list_keeps_the_unscaled_map(self):
+        import warnings
+        warnings.simplefilter("ignore")
+        from expanded_direction_audit import _backtest_model
+        days = pd.bdate_range("2020-01-02", periods=900)
+        rng = np.random.default_rng(51)
+        rows = []
+        for i, day in enumerate(days):
+            for ticker in ("A", "B"):
+                entry = pd.Timestamp(day) + pd.Timedelta(days=1)
+                exit_ = pd.Timestamp(day) + pd.Timedelta(days=30)
+                ret = float(rng.normal(0, 4))
+                label = "UP" if ret > .5 else "DOWN" if ret < -.5 else "SIDEWAYS"
+                rows.append({"cohort": "KOSDAQ", "ticker": ticker, "market": "KQ",
+                    "signal_date": str(day.date()), "entry_date": str(entry.date()),
+                    "exit_date": str(exit_.date()), "label_available_date": str(exit_.date()),
+                    "horizon": 20, "net_pct": ret, "label_vol": label,
+                    "label_0.3": label, "label_0.5": label, "label_1.0": label,
+                    "label_vol_band_pct": 1.5, "volatility_unit_pct": 1.0,
+                    "target_touch_theta_0.5": "TARGET_FIRST" if ret > 0 else "STOP_FIRST",
+                    "ret20": float(np.sin(i / 7)) * 3, "rsi": 50 + float(np.cos(i / 5)) * 10})
+        self.assertNotIn("KOSDAQ", PREDICTION_SCALE_ENABLED_COHORTS)
+        dev = _backtest_model(rows, rows, "band_regression", 20, "development")
+        self.assertEqual(dev["temperature"]["prediction_scale"], 1.)
+        self.assertEqual(dev["temperature"]["prediction_scale_selection"]["status"], "COHORT_NOT_ENABLED")
 
     def test_model_selection_never_sees_the_forecast_calibration(self):
         import warnings
