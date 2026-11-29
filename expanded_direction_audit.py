@@ -2071,7 +2071,13 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
         f"{PRIOR_SHRINKAGE_WINDOW_DAYS} days) and one label-shift decision exponent, each chosen on development data and applied unchanged to validation and diagnostic. "
         "The probability-level prior mixture is reported as a reference only and does not feed the decision. "
         "The regime/trend gate is fitted on development OOF decisions only (state plus thresholds on the signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, and the conservative target class) and is applied unchanged out of sample; it never changes a probability. It is cohort-scoped: enabled only for "
-        f"{list(REGIME_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort.")
+        f"{list(REGIME_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort. "
+        "The base-rate rank gate is fitted on development OOF decisions only (reference half-life and DOWN "
+        "share cap chosen on development accuracy under a no-loss guard, with the causal prior memory fixed at "
+        f"{DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE} days and the activation floor at {DOWN_TIMING_GATE_MIN_BASE_RATE}) "
+        "and applied unchanged out of sample; it reads only labels that matured before each signal date and "
+        "earlier rows, and like the trend gate it never changes a probability. It is cohort-scoped: enabled only for "
+        f"{list(DOWN_TIMING_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort.")
     out["direction3"]["probability_calibration"]={cohort:value.get("calibration_by_universe",{})
         for cohort,value in out["direction3"].items() if isinstance(value,dict) and "universe_comparison" in value}
     out["direction3"]["policy_results"]={cohort:{universe_name:periods for universe_name,periods in value.get("universe_comparison",{}).items()}
