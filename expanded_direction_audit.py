@@ -993,21 +993,20 @@ def _apply_down_timing_gate(rows,probs,predictions,prior_fast,params=None,enable
     min_history=int(params.get("min_history",DOWN_TIMING_GATE_MIN_HISTORY))
     stance=_stance(probs)
     base_down=np.asarray(prior_fast,dtype=float)[:,0]
-    dates=np.asarray([str(r.get("signal_date","")) for r in rows])
+    # Rows are ordered by signal date, so every row up to (and including) the
+    # last row of the same date is known at this close. Ordinals keep the
+    # reference update O(n log n) per period instead of parsing dates per row.
+    ordinals=np.asarray([date.fromisoformat(str(r.get("signal_date","1900-01-01"))).toordinal()
+                         for r in rows],dtype=float)
     fired=np.zeros(n,dtype=bool)
     targets=[]
     for i in range(n):
         base=float(base_down[i])
         if not math.isfinite(base) or base<floor:continue
-        # Rows of the same signal date are known at the same close, so they are
-        # part of the reference distribution too; the current row is excluded
-        # from its own threshold only by the strict quantile below.
-        past=np.arange(i+1)
+        if i+1<min_history:continue
+        past=np.arange(int(np.searchsorted(ordinals,ordinals[i],side="right")))
         if len(past)<min_history:continue
-        past=past[np.asarray([dates[j]<=dates[i] for j in past],dtype=bool)]
-        if len(past)<min_history:continue
-        ages=np.asarray([(date.fromisoformat(dates[i])-date.fromisoformat(dates[j])).days
-                         for j in past],dtype=float)
+        ages=ordinals[i]-ordinals[past]
         target=min(base,cap)
         # stance is UP-minus-DOWN, so the DOWN share is the bottom of the
         # distribution: a row is DOWN when its stance is at or below the
