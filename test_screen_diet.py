@@ -78,6 +78,15 @@ assert str(shown[0]["통합 목표가"].dtype).startswith("float"), shown[0]["�
 assert str(shown[0]["전일대비 %"].dtype).startswith("float"), shown[0]["전일대비 %"].dtype
 assert shown[0]["매매 판단"].dtype == object, shown[0]["매매 판단"].dtype
 
+# 1-1) 매매 판단은 4단계 컬러 배지로만 그리고, 원문 신호는 상세 열에 그대로 남긴다.
+import signal_badge
+badges = set(signal_badge.STAGES)
+assert set(shown[0]["매매 판단"]).issubset(badges), set(shown[0]["매매 판단"])
+assert set(shown[1]["매매 판단"]).issubset(badges), set(shown[1]["매매 판단"])
+stage_filters = [s for s in at.selectbox if s.label == "신호 단계 필터"]
+assert len(stage_filters) == 1, [s.label for s in at.selectbox]
+assert len(stage_filters[0].options) == 5, stage_filters[0].options
+
 # 2) 상세 열은 기본으로 숨고, 체크박스로 펼친다.
 detail_boxes = [c for c in at.checkbox if c.label.startswith("🔧 상세 진단 열")]
 assert len(detail_boxes) == 1, [c.label for c in at.checkbox]
@@ -89,6 +98,10 @@ expanded = [d.value for d in at.dataframe
 assert len(expanded) >= 1, "상세 체크 후에도 상세 열이 보이지 않음"
 assert list(expanded[0].columns)[:len(CORE)] == CORE, list(expanded[0].columns)[:12]
 assert len(expanded[0].columns) > 50, len(expanded[0].columns)
+# 원문 신호는 배지 옆 상세 열에 유지되고, 표 값은 배지와 다르다.
+assert signal_badge.DETAIL_COLUMN in expanded[0].columns, list(expanded[0].columns)[:12]
+raw = set(expanded[0][signal_badge.DETAIL_COLUMN])
+assert raw and not (raw & badges), raw
 
 cand_boxes = [c for c in at.checkbox if c.label.startswith("🔧 후보 상세 열")]
 assert len(cand_boxes) == 1, [c.label for c in at.checkbox]

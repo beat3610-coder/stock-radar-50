@@ -13,6 +13,7 @@ from universe import get_universe
 from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
+import signal_badge
 
 import audit_runtime
 audit_runtime.ensure_started()
@@ -21,6 +22,13 @@ audit_runtime.ensure_started()
 # 나머지 진단·산정 근거 열은 계산·CSV·세션 상태에 그대로 남기고 화면에서만 접는다.
 CORE_DISPLAY_COLUMNS=("구분","종목","매매 판단","종가","전일대비 %",
                       "통합 목표가","손절 참고","기대손익비(R)","점수")
+
+def dark_theme():
+    """지금 화면 테마가 다크인지. 배지 배경·글자색 대비를 여기에 맞춘다."""
+    try:
+        return str(st.context.theme.type).lower()=="dark"
+    except Exception:
+        return False
 
 def core_detail_columns(columns):
     """표시 대상 열 목록을 (핵심 열, 상세 열)로 나눈다. 순서는 원래 열 순서를 따른다."""
@@ -797,7 +805,14 @@ def ranking_page(mkt):
             st.info(f"현재 묶음 {missing_targets}개 종목은 과거 경로 부족 또는 상승 목표가 미성립으로 목표가를 산정하지 않았습니다. 저항선은 별도 참고치입니다.")
         # 화면 다이어트: 기본 표는 핵심 9개 열만 보여 가로 스크롤 없이 한눈에 보이게 한다.
         # 계산·CSV 저장은 아래 전체 열(df)을 그대로 유지한다.
-        core_cols,detail_cols=core_detail_columns(list(shown.columns))
+        # 매매 판단은 4단계 컬러 배지로 보여 주고, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
+        stage_counts=signal_badge.stage_counts(shown["매매 판단"])
+        stage_pick=st.selectbox(
+            "신호 단계 필터",list(signal_badge.FILTER_OPTIONS),
+            key="stage_filter_"+mkt+("_flow" if with_flow else "_tech"),
+            format_func=lambda s:s if s=="전체" else f"{s} ({stage_counts.get(s,0)}개)")
+        badge_view=signal_badge.filter_stage(signal_badge.badge_frame(shown),stage_pick)
+        core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
         show_details=st.checkbox(
             f"🔧 상세 진단 열 {len(detail_cols)}개 펼쳐 보기 (20~200일선·RSI·매물대·표본 수·산정 근거 등)",
             value=False,key="detail_cols_"+mkt+("_flow" if with_flow else "_tech"))
@@ -806,14 +821,20 @@ def ranking_page(mkt):
                    (f"핵심 {len(core_cols)}개 + 상세 {len(detail_cols)}개(가로 스크롤 필요)" if show_details else
                     f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘")+
                    " · CSV 저장은 전체 열")
+        st.caption("매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
+                   "원문 판단과 유보 사유는 '매매 판단 상세' 열(상세 펼침)과 CSV에 그대로 남습니다.")
+        if badge_view.empty:
+            st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
         shown_fmt={col:f for col,f in number_formats.items() if col in display_cols}
-        view,finished=display_frame(shown[display_cols],shown_fmt)
+        view,finished=display_frame(badge_view[display_cols],shown_fmt)
         styled=view.style.format({c:f for c,f in shown_fmt.items() if c not in finished},na_rep="—")
         right_cols=[c for c in finished if c in view.columns]
         if right_cols:
             styled=styled.set_properties(subset=right_cols,**{"text-align":"right"})
-        st.dataframe(styled,hide_index=True,use_container_width=True,
-                     height=max(260,min(510,60+len(shown)*26)) if show_details else max(220,min(420,60+len(shown)*22)))
+        styled=signal_badge.style_badges(styled,view,dark=dark_theme())
+        if not badge_view.empty:
+            st.dataframe(styled,hide_index=True,use_container_width=True,
+                         height=max(260,min(510,60+len(badge_view)*26)) if show_details else max(220,min(420,60+len(badge_view)*22)))
         st.download_button("📥 분석 결과 CSV 저장",df.fillna("—").to_csv(index=False).encode("utf-8-sig"),f"STOCK_RADAR200_{mkt}.csv","text/csv",key="csv"+mkt)
     else:
         st.info("위 버튼을 눌러 종목별 시세 분석을 시작하세요. 항목을 추측해서 채우지 않습니다.")
@@ -872,18 +893,21 @@ with candidate_tab:
             fmt_cols={col:("{:,.2f}" if active=="US" and col!="점수" else "{:,.0f}") for col in ("종가","통합 목표가","손절 참고","점수") if col in columns}
             fmt_cols.update({col:"{:.2f}" for col in ("전일대비 %","목표 상승여력 %","손절폭 %","기대손익비(R)","과거 1차 익절 우선 %","과거 비용 반영 손익 %","전략 연구 목표상승 %","전략 연구 손절폭 %") if col in columns})
             # 결과표와 같은 원칙: 핵심 열만 보이고, 진단 열은 필요할 때만 펼친다.
-            core_cols,detail_cols=core_detail_columns(columns)
+            # 매매 판단은 4단계 배지로, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
+            badge_view=signal_badge.badge_frame(candidates[columns])
+            core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
             show_details=st.checkbox(
                 f"🔧 후보 상세 열 {len(detail_cols)}개 펼쳐 보기 "
                 "(전략 진입 조건·시장 위험국면·표본 수·판단 근거 등)",
                 value=False,key="candidate_detail_cols_"+active)
             display_cols=core_cols+detail_cols if show_details else core_cols
-            view,finished=display_frame(candidates[display_cols],fmt_cols)
+            view,finished=display_frame(badge_view[display_cols],fmt_cols)
             styled=view.style.format({c:f for c,f in fmt_cols.items()
                                       if c in display_cols and c not in finished},na_rep="—")
             right_cols=[c for c in finished if c in view.columns]
             if right_cols:
                 styled=styled.set_properties(subset=right_cols,**{"text-align":"right"})
+            styled=signal_badge.style_badges(styled,view,dark=dark_theme())
             st.dataframe(styled,
                          hide_index=True,use_container_width=True,
                          height=max(260,min(520,80+len(candidates)*26)) if show_details else max(220,min(420,80+len(candidates)*22)))
