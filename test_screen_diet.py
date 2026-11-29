@@ -100,6 +100,7 @@ assert list(expanded[0].columns)[:len(CORE)] == CORE, list(expanded[0].columns)[
 assert len(expanded[0].columns) > 50, len(expanded[0].columns)
 # 원문 신호는 배지 옆 상세 열에 유지되고, 표 값은 배지와 다르다.
 assert signal_badge.DETAIL_COLUMN in expanded[0].columns, list(expanded[0].columns)[:12]
+assert list(expanded[0].columns)[len(CORE)] == signal_badge.DETAIL_COLUMN, list(expanded[0].columns)[:12]
 raw = set(expanded[0][signal_badge.DETAIL_COLUMN])
 assert raw and not (raw & badges), raw
 

@@ -813,6 +813,7 @@ def ranking_page(mkt):
             format_func=lambda s:s if s=="전체" else f"{s} ({stage_counts.get(s,0)}개)")
         badge_view=signal_badge.filter_stage(signal_badge.badge_frame(shown),stage_pick)
         core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
+        detail_cols=signal_badge.detail_first(detail_cols)
         show_details=st.checkbox(
             f"🔧 상세 진단 열 {len(detail_cols)}개 펼쳐 보기 (20~200일선·RSI·매물대·표본 수·산정 근거 등)",
             value=False,key="detail_cols_"+mkt+("_flow" if with_flow else "_tech"))
@@ -896,6 +897,7 @@ with candidate_tab:
             # 매매 판단은 4단계 배지로, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
             badge_view=signal_badge.badge_frame(candidates[columns])
             core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
+            detail_cols=signal_badge.detail_first(detail_cols)
             show_details=st.checkbox(
                 f"🔧 후보 상세 열 {len(detail_cols)}개 펼쳐 보기 "
                 "(전략 진입 조건·시장 위험국면·표본 수·판단 근거 등)",
