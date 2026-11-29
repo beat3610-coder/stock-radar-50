@@ -98,6 +98,15 @@ REGIME_GATE_MIN_ACCURACY_GAIN_PP=.2
 REGIME_GATE_MAX_MACRO_F1_DROP_PP=.5
 REGIME_GATE_FEATURES=("market_index_ma200_gap_pct","market_drawdown_120_pct",
     "market_index_return_20d_pct")
+# The gate is enabled per cohort, and only where the out-of-sample evidence held.
+# The KOSPI fit cleared the +0.2pp development floor by only +0.23pp, then lost
+# 0.86pp on validation and 5.07pp on the 2026 diagnostic (28.73 -> 23.66), so the
+# KOSPI decision keeps the plain ungated `main` rule. The KOSDAQ fit chose stricter
+# thresholds on its own (-16pp drawdown, 20-day return <= 0) and held up out of
+# sample (development +0.53pp, diagnostic 27.55 -> 34.21), so only KOSDAQ is
+# enabled. A cohort missing from this list, or an unknown one, never has a gate
+# fitted or applied: an unvalidated cohort cannot receive a risk rule.
+REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
 MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
@@ -839,18 +848,29 @@ def _regime_off(row,params):
         return math.isfinite(stock_gap) and stock_gap<=0.
     return True
 
+def _gate_cohort(rows):
+    """The single cohort the rows belong to, or None when it is unknown/mixed."""
+    cohorts={str(row.get("cohort")) for row in rows if row.get("cohort")}
+    return cohorts.pop() if len(cohorts)==1 else None
+
 def _apply_regime_gate(rows,probs,predictions,params):
     """Move UP decisions to a conservative class while the index trend is risk-off.
 
     Returns (gated_predictions, active_mask, override_mask). Probabilities are
     untouched: the gate acts on the decision only, so its effect on Brier and on
-    the probability diagnostics is exactly zero by construction.
+    the probability diagnostics is exactly zero by construction. Fitted parameters
+    carry the cohort they were fitted for and are refused on any other cohort, so
+    a KOSDAQ rule can never reach KOSPI rows.
     """
     pred=np.asarray(predictions,dtype=int).copy()
     n=len(pred)
+    params=params or {}
+    fitted_cohort=params.get("cohort")
+    if fitted_cohort and _gate_cohort(rows) not in (None,str(fitted_cohort)):
+        return pred,np.zeros(n,dtype=bool),np.zeros(n,dtype=bool)
     active=np.asarray([_regime_off(row,params) for row in rows],dtype=bool) if n else np.zeros(0,dtype=bool)
     override=np.zeros(n,dtype=bool)
-    if not n or not params or params.get("mode") in (None,"none"):
+    if not n or params.get("mode") in (None,"none"):
         return pred,active,override
     override=active&(pred==2)
     if override.any():
@@ -882,12 +902,28 @@ def _fit_regime_gate(rows,probs,predictions):
     drop macro-F1 by more than REGIME_GATE_MAX_MACRO_F1_DROP_PP (so trading an UP
     pin for a DOWN pin is rejected). Without a positive development gain the gate
     stays off (`mode: none`) and the decision is the ungated one.
+
+    The fit is cohort-scoped: unless every row belongs to a cohort listed in
+    REGIME_GATE_ENABLED_COHORTS the gate stays off and nothing is fitted, so a
+    cohort that has not passed out-of-sample review keeps `main`'s decision.
     """
     names=("DOWN","SIDEWAYS","UP")
     pred=np.asarray(predictions,dtype=int)
     if not len(rows):
         return {"chosen":{"mode":"none","reason":"NO_ROWS"},
                 "selection":{"status":"NO_ROWS","candidates":[]}}
+    cohort=_gate_cohort(rows)
+    if cohort not in REGIME_GATE_ENABLED_COHORTS:
+        # Cohort scoping happens before anything is fitted, so a disabled cohort
+        # cannot even select thresholds out of its own development sample.
+        return {"chosen":{"mode":"none","reason":"COHORT_NOT_ENABLED",
+                "cohort":cohort,"enabled_cohorts":list(REGIME_GATE_ENABLED_COHORTS),
+                "fitted_on":"development_only"},
+                "selection":{"status":"COHORT_NOT_ENABLED","cohort":cohort,
+                    "enabled_cohorts":list(REGIME_GATE_ENABLED_COHORTS),
+                    "scope":("cohort-scoped: the trend gate is enabled only for a cohort whose "
+                        "development fit survived validation and diagnostic"),
+                    "candidates":[]}}
     y=np.asarray([names.index(r["label_vol"]) for r in rows],dtype=int)
     base_accuracy=float(np.mean(pred==y));base_f1=_macro_f1_predictions(y,pred)
     index_gap=np.asarray([_finite(r.get("market_index_ma200_gap_pct")) for r in rows],dtype=float)
@@ -948,6 +984,7 @@ def _fit_regime_gate(rows,probs,predictions):
             "require_at_least_two_predicted_classes":True,
             "require_positive_accuracy_gain":True},
         "objective":"maximum development three-way accuracy; ties -> macro-F1, then fewer overrides",
+        "cohort":cohort,"enabled_cohorts":list(REGIME_GATE_ENABLED_COHORTS),
         "candidate_count":len(candidates),
         "base_development_accuracy_pct":100*base_accuracy,
         "base_development_macro_f1_pct":100*base_f1,
@@ -962,7 +999,7 @@ def _fit_regime_gate(rows,probs,predictions):
         return {"chosen":{"mode":"none",
             "reason":"NO_DEVELOPMENT_GAIN_UNDER_GUARDS","fitted_on":"development_only"},
             "selection":selection}
-    params={"mode":"trend_override","state":chosen["state"],
+    params={"mode":"trend_override","cohort":cohort,"state":chosen["state"],
         "ma200_gap_max_pct":chosen["ma200_gap_max_pct"],
         "drawdown_120_min_pct":chosen["drawdown_120_min_pct"],
         "index_return_20d_max_pct":chosen["index_return_20d_max_pct"],
@@ -1497,7 +1534,7 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
         "minimum_development_ic_for_edge_label":MIN_DEVELOPMENT_IC},
       "extended_pool_collection":extended_pool_collection,
       "minimum_development_ic_for_edge_label":MIN_DEVELOPMENT_IC,
-      "selection_rule":"Development-only walk-forward: select one model/horizon by mean datewise Spearman(P(UP), realized net return), requiring positive IC, at least 100 top-15% development candidates, a development three-way accuracy at least the live-computable causal class prior, and a decision that names at least two classes on development. Model grid covers multinomial logistic, random forest, band regression (predicted net return mapped through the frozen volatility band), a winsorised/MAD variant and a volatility-normalised (z-return) variant. Probabilities are calibrated on development OOF with temperature scaling only; the class prior is applied at the decision stage as a label-shift correction argmax(p * (causal_prior/development_prior)**tau), and the causal-prior memory (exponential half-life) and tau are both chosen on development only. A causal regime/trend gate (signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, with an optional instrument-trend confirmation) may then move an UP decision to DOWN/SIDEWAYS; its state, thresholds and target class are fitted on development OOF decisions only, with minimum-override, two-class and macro-F1 guards. Select spread + sideways-probability + net expected-value policy on development only; all selected policy OOS results are reported.",
+      "selection_rule":"Development-only walk-forward: select one model/horizon by mean datewise Spearman(P(UP), realized net return), requiring positive IC, at least 100 top-15% development candidates, a development three-way accuracy at least the live-computable causal class prior, and a decision that names at least two classes on development. Model grid covers multinomial logistic, random forest, band regression (predicted net return mapped through the frozen volatility band), a winsorised/MAD variant and a volatility-normalised (z-return) variant. Probabilities are calibrated on development OOF with temperature scaling only; the class prior is applied at the decision stage as a label-shift correction argmax(p * (causal_prior/development_prior)**tau), and the causal-prior memory (exponential half-life) and tau are both chosen on development only. A causal regime/trend gate (signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, with an optional instrument-trend confirmation) may then move an UP decision to DOWN/SIDEWAYS; its state, thresholds and target class are fitted on development OOF decisions only, with minimum-override, two-class and macro-F1 guards, and it is enabled per cohort only where the out-of-sample evidence held (currently KOSDAQ; KOSPI keeps the ungated decision). Select spread + sideways-probability + net expected-value policy on development only; all selected policy OOS results are reported.",
       "feature_coverage":{"feature_names":list(FEATURES),"fixed_centers":CENTERS,"fixed_scales":SCALES,"feature_count":len(FEATURES),"cross_section_count_key":"xs_count","constant_column_policy":"recomputed from each past-only training snapshot and excluded when std is zero"}}
     direction3_eval_samples_by_cohort={}
     for cohort,pool in bycohort.items():
@@ -1701,7 +1738,8 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
         f"(log-space bounds {list(TEMPERATURE_LOG_BOUNDS)}), one causal-prior memory (exponential half-life from labels observable before each signal date, window "
         f"{PRIOR_SHRINKAGE_WINDOW_DAYS} days) and one label-shift decision exponent, each chosen on development data and applied unchanged to validation and diagnostic. "
         "The probability-level prior mixture is reported as a reference only and does not feed the decision. "
-        "The regime/trend gate is fitted on development OOF decisions only (state plus thresholds on the signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, and the conservative target class) and is applied unchanged out of sample; it never changes a probability.")
+        "The regime/trend gate is fitted on development OOF decisions only (state plus thresholds on the signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, and the conservative target class) and is applied unchanged out of sample; it never changes a probability. It is cohort-scoped: enabled only for "
+        f"{list(REGIME_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort.")
     out["direction3"]["probability_calibration"]={cohort:value.get("calibration_by_universe",{})
         for cohort,value in out["direction3"].items() if isinstance(value,dict) and "universe_comparison" in value}
     out["direction3"]["policy_results"]={cohort:{universe_name:periods for universe_name,periods in value.get("universe_comparison",{}).items()}

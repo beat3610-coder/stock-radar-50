@@ -12,7 +12,7 @@ from expanded_direction_audit import (
     PRIOR_HALF_LIFE_GRID, PRIOR_SHRINKAGE_WINDOW_DAYS, REFIT_MONTH, TEMPERATURE_LOG_BOUNDS,
     REGIME_GATE_DRAWDOWN_GRID, REGIME_GATE_FEATURES, REGIME_GATE_INDEX_RET20_GRID,
     REGIME_GATE_MA200_GAP_GRID, REGIME_GATE_MAX_MACRO_F1_DROP_PP, REGIME_GATE_MIN_ACCURACY_GAIN_PP,
-    REGIME_GATE_MIN_DEV_OVERRIDES, REGIME_GATE_STATES, REGIME_GATE_TARGETS,
+    REGIME_GATE_MIN_DEV_OVERRIDES, REGIME_GATE_STATES, REGIME_GATE_TARGETS, REGIME_GATE_ENABLED_COHORTS,
     _apply_prior_mix, _apply_regime_gate, _apply_temperature, _beats_causal_prior_on_development, _causal_class_priors, _class_prior,
     _collect_extended_pool_flows, _comparison_fit_spec, _decision_diversity, _edge_label_status, _features,
     _fit_calibration, _flow_ablation_metadata, _make_rows, _mandatory_market_items, _metrics,
@@ -692,7 +692,7 @@ class RegimeTrendGateTests(unittest.TestCase):
         for _ in range(2000):
             gap=float(rng.uniform(-12.,8.));ret=float(rng.uniform(-8.,8.))
             risk=gap<-2. and ret<-2.
-            rows.append({"label_vol":"DOWN" if risk else "UP","signal_date":"2024-03-04",
+            rows.append({"cohort":"KOSDAQ","label_vol":"DOWN" if risk else "UP","signal_date":"2024-03-04",
                          "market_index_ma200_gap_pct":gap,"market_index_return_20d_pct":ret})
             probs.append([.05,.05,.9]);pred.append(2)
         fit=_fit_regime_gate(rows,np.asarray(probs),np.asarray(pred))
@@ -717,9 +717,9 @@ class RegimeTrendGateTests(unittest.TestCase):
     def test_no_development_benefit_keeps_the_gate_off(self):
         # A perfect development decision cannot be improved by overriding it, so
         # no candidate can pass the gain guard and the gate must stay off.
-        rows=[{"label_vol":"UP","signal_date":"2024-03-04",
+        rows=[{"cohort":"KOSDAQ","label_vol":"UP","signal_date":"2024-03-04",
                "market_index_ma200_gap_pct":-9.,"market_index_return_20d_pct":-6.}]*600
-        rows+=[{"label_vol":"DOWN","signal_date":"2024-03-04",
+        rows+=[{"cohort":"KOSDAQ","label_vol":"DOWN","signal_date":"2024-03-04",
                 "market_index_ma200_gap_pct":6.,"market_index_return_20d_pct":4.}]*600
         probs=np.asarray([[.05,.05,.9]]*600+[[.9,.05,.05]]*600)
         pred=np.asarray([2]*600+[0]*600)
@@ -737,7 +737,7 @@ class RegimeTrendGateTests(unittest.TestCase):
         for i in range(1000):
             risk=i%10<5
             label="UP" if i%20<11 else "DOWN"
-            rows.append({"label_vol":label,"signal_date":"2024-03-04",
+            rows.append({"cohort":"KOSDAQ","label_vol":label,"signal_date":"2024-03-04",
                          "market_index_ma200_gap_pct":(-9. if risk else 6.),
                          "market_index_return_20d_pct":(-6. if risk else 4.)})
             probs.append([.3,.2,.5]);pred.append(2)
@@ -746,6 +746,52 @@ class RegimeTrendGateTests(unittest.TestCase):
             if candidate["distinct_classes"]<2:
                 self.assertNotEqual(fit["chosen"].get("target"),candidate["target"])
         self.assertLessEqual(REGIME_GATE_MAX_MACRO_F1_DROP_PP,.5)
+
+    def test_gate_is_enabled_only_for_the_kosdaq_cohort(self):
+        # The same development sample that fits a profitable gate on KOSDAQ must
+        # leave KOSPI (and an unknown cohort) with no gate at all: KOSPI keeps the
+        # plain `main` decision, because its thin development gain did not survive
+        # validation (-0.86pp) or the 2026 diagnostic (-5.07pp).
+        self.assertEqual(REGIME_GATE_ENABLED_COHORTS,("KOSDAQ",))
+        rng=np.random.default_rng(11);rows=[];probs=[];pred=[]
+        for _ in range(2000):
+            gap=float(rng.uniform(-12.,8.));ret=float(rng.uniform(-8.,8.))
+            risk=gap<-2. and ret<-2.
+            rows.append({"label_vol":"DOWN" if risk else "UP","signal_date":"2024-03-04",
+                         "market_index_ma200_gap_pct":gap,"market_index_return_20d_pct":ret})
+            probs.append([.05,.05,.9]);pred.append(2)
+        enabled=[{**row,"cohort":"KOSDAQ"} for row in rows]
+        self.assertEqual(_fit_regime_gate(enabled,np.asarray(probs),np.asarray(pred))["chosen"]["mode"],
+            "trend_override")
+        for cohort_rows,reason in ((({"cohort":"KOSPI",**row} for row in rows),"COHORT_NOT_ENABLED"),
+                                   (({"cohort":"US",**row} for row in rows),"COHORT_NOT_ENABLED"),
+                                   (iter(rows),"COHORT_NOT_ENABLED")):
+            fit=_fit_regime_gate(list(cohort_rows),np.asarray(probs),np.asarray(pred))
+            self.assertEqual(fit["chosen"]["mode"],"none")
+            self.assertEqual(fit["chosen"]["reason"],reason)
+            self.assertEqual(fit["selection"]["status"],reason)
+            self.assertEqual(fit["selection"]["candidates"],[])
+        kospi=_fit_regime_gate([{"cohort":"KOSPI",**row} for row in rows],np.asarray(probs),np.asarray(pred))
+        self.assertEqual(kospi["chosen"]["cohort"],"KOSPI")
+        self.assertEqual(kospi["selection"]["enabled_cohorts"],["KOSDAQ"])
+        gated,active,override=_apply_regime_gate(
+            [{"cohort":"KOSPI",**row} for row in rows],np.asarray(probs),np.asarray(pred),kospi["chosen"])
+        self.assertTrue(np.array_equal(gated,np.asarray(pred)))
+        self.assertFalse(active.any())
+        self.assertFalse(override.any())
+
+    def test_a_kosdaq_gate_never_reaches_kospi_rows(self):
+        # Defence in depth: even if a fitted KOSDAQ parameter set were handed to a
+        # KOSPI evaluation, the cohort tag on the parameters refuses it.
+        params={**self._params(),"cohort":"KOSDAQ"}
+        rows=[{"cohort":"KOSPI",**self._row("DOWN",-8.,-5.)}]
+        probs=np.asarray([[.1,.2,.7]]);pred=np.asarray([2])
+        gated,active,override=_apply_regime_gate(rows,probs,pred,params)
+        self.assertEqual(int(gated[0]),2)
+        self.assertFalse(active.any())
+        self.assertFalse(override.any())
+        self.assertEqual(int(_apply_regime_gate([{**rows[0],"cohort":"KOSDAQ"}],probs,pred,params)[0][0]),0)
+        self.assertEqual(int(_apply_regime_gate(rows,probs,pred,self._params())[0][0]),0)
 
     def test_development_gate_is_reused_unchanged_for_validation(self):
         import warnings
@@ -764,7 +810,7 @@ class RegimeTrendGateTests(unittest.TestCase):
                     exit_=pd.Timestamp(day)+pd.Timedelta(days=30)
                     ret=float(rng.normal(0,2.0))+(-3.2 if risk else .7)
                     label="UP" if ret>.8 else "DOWN" if ret< -.8 else "SIDEWAYS"
-                    rows.append({"cohort":"KOSPI","ticker":ticker,"market":"KR",
+                    rows.append({"cohort":"KOSDAQ","ticker":ticker,"market":"KQ",
                         "signal_date":str(day.date()),"entry_date":str(entry.date()),
                         "exit_date":str(exit_.date()),"label_available_date":str(exit_.date()),
                         "horizon":20,"net_pct":ret,"label_vol":label,"label_0.3":label,
