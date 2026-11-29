@@ -107,6 +107,12 @@ def badge_frame(frame, column=BADGE_COLUMN, detail_column=DETAIL_COLUMN):
     return view
 
 
+def detail_first(columns):
+    """원문 상세 열을 상세 열 맨 앞으로 보낸다(배지 바로 뒤에서 이어지게)."""
+    return ([DETAIL_COLUMN] if DETAIL_COLUMN in columns else [])+[
+        col for col in columns if col != DETAIL_COLUMN]
+
+
 def stage_counts(signals):
     """단계별 개수(항상 4단계 모두 포함)."""
     counts = {stage: 0 for stage in STAGES}

@@ -92,6 +92,12 @@ def test_badge_frame_keeps_non_default_index():
     assert view.loc["B", sb.DETAIL_COLUMN] == "강한 매수 검토"
 
 
+def test_detail_first_moves_raw_column_to_front():
+    columns = ["구분", "매매 판단", "매매 판단 상세", "코드", "업종"]
+    assert sb.detail_first(columns) == ["매매 판단 상세", "구분", "매매 판단", "코드", "업종"]
+    assert sb.detail_first(["구분", "코드"]) == ["구분", "코드"]
+
+
 def test_stage_counts_and_filter():
     signals = pd.Series(["매수 검토", "관찰", "하락 추세·매수 보류", "상승 신호·매수 유보", None])
     counts = sb.stage_counts(signals)
