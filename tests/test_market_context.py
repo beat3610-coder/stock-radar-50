@@ -69,34 +69,6 @@ class MarketContextTests(unittest.TestCase):
             self.assertIn(key,row)
             self.assertTrue(np.isfinite(row[key]))
 
-    def test_cohort_breadth_counts_the_share_above_their_own_means(self):
-        dates=pd.bdate_range("2020-01-01",periods=260)
-        rising=pd.DataFrame({"Close":np.linspace(100.,300.,260)},index=dates)
-        falling=pd.DataFrame({"Close":np.linspace(300.,100.,260)},index=dates)
-        context=build_market_context({"UP":rising,"DOWN":falling},{},"KOSPI")
-        last=context["features"]["UP"][str(dates[-1].date())]
-        self.assertAlmostEqual(last["cohort_breadth_ma200_pct"],50.)
-        self.assertAlmostEqual(last["cohort_breadth_ma60_pct"],50.)
-        # Early dates have no 200-day window yet: breadth is absent, not 0 or 100.
-        early=context["features"]["UP"][str(dates[10].date())]
-        self.assertTrue(np.isnan(early["cohort_breadth_ma200_pct"]))
-        self.assertTrue(np.isnan(early["cohort_breadth_ma200_change_20d_pp"]))
-
-    def test_cohort_breadth_never_reads_a_later_close(self):
-        dates=pd.bdate_range("2020-01-01",periods=300)
-        base={"A":pd.DataFrame({"Close":np.linspace(100.,200.,300)},index=dates),
-              "B":pd.DataFrame({"Close":np.linspace(200.,100.,300)},index=dates)}
-        after={ticker:frame.copy() for ticker,frame in base.items()}
-        cutoff=250
-        for frame in after.values():
-            frame.loc[dates[cutoff]:,"Close"]=frame.loc[dates[cutoff]:,"Close"]*10
-        seen=build_market_context(base,{},"KOSPI")["features"]["A"]
-        changed=build_market_context(after,{},"KOSPI")["features"]["A"]
-        stamp=str(dates[cutoff-1].date())
-        for key in ("cohort_breadth_ma200_pct","cohort_breadth_ma60_pct",
-                    "cohort_breadth_ma200_change_20d_pp"):
-            self.assertAlmostEqual(seen[stamp][key],changed[stamp][key])
-
     def test_fixed_risk_rule_distinguishes_off_and_unknown(self):
         dates=pd.bdate_range("2020-01-01",periods=270)
         down=np.linspace(200,100,len(dates))

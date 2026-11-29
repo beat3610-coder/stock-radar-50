@@ -181,35 +181,6 @@ def _flow_features(price_frame,flow_frame):
     out["flow_data_available"]=observed.rolling(20,min_periods=1).mean().fillna(0.0)
     return pd.DataFrame(out,index=price_frame.index)
 
-def _breadth_series(frames):
-    """Share of the cohort's own instruments above their 60/200-day mean.
-
-    Breadth is the model's cross-sectional health input: an index can sit near its
-    own 200-day mean while most of its constituents are already below theirs, and
-    the direction model otherwise cannot see that. Each value for date t uses only
-    closes up to t (a trailing mean), and an instrument without a full window is
-    left out of that day's denominator instead of being counted as below trend.
-    """
-    above={200:{},60:{}}
-    for ticker,frame in frames.items():
-        if frame is None or not hasattr(frame,"get") or "Close" not in frame:continue
-        close=pd.to_numeric(frame.get("Close"),errors="coerce")
-        if close is None or close.empty:continue
-        for window in above:
-            mean=close.rolling(window,min_periods=window).mean()
-            mask=((close>mean)&close.notna()&mean.notna()).astype(float)
-            above[window][ticker]=mask.where(mean.notna())
-    if not above[200]:return {}
-    share={window:100*pd.DataFrame(by_ticker).mean(axis=1,skipna=True) for window,by_ticker in above.items()}
-    change=share[200]-share[200].shift(20)
-    out={}
-    for day in share[200].index:
-        out[str(pd.Timestamp(day).date())]={
-            "cohort_breadth_ma200_pct":float(share[200].loc[day]),
-            "cohort_breadth_ma60_pct":float(share[60].get(day,np.nan)),
-            "cohort_breadth_ma200_change_20d_pp":float(change.loc[day]) if pd.notna(change.loc[day]) else np.nan}
-    return out
-
 def build_market_context(frames,macro_frames,cohort,flow_frames=None):
     """Return per-ticker/date features, regime dates, and rank sample diagnostics."""
     flow_frames=flow_frames or {}
@@ -224,7 +195,6 @@ def build_market_context(frames,macro_frames,cohort,flow_frames=None):
             flows["flow_data_available"]=0.0
         flow_data[ticker]=flows
     union=sorted(set(pd.Timestamp(d).normalize() for frame in frames.values() for d in frame.index))
-    breadth=_breadth_series(frames)
     market_rows={str(day.date()):_macro_feature_row(day,cohort,macro_frames,macro_indicators) for day in union}
     # Same-date cross-sectional ranks use only constituents with an observed value
     # on that date; later listings and missing fields are not backfilled.
@@ -273,7 +243,6 @@ def build_market_context(frames,macro_frames,cohort,flow_frames=None):
             for source_name,model_name in feature_names.items():
                 row[model_name]=float(pf.at[day,source_name]) if day in pf.index and pd.notna(pf.at[day,source_name]) else np.nan
             row.update(flow_values);row["market_regime"]=macro["market_regime"]
-            row.update(breadth.get(stamp,{}))
             features[ticker][stamp]=row
     rank_report={name:{"mean_available_n":round(float(np.mean(values)),2) if values else 0,
                        "min_available_n":int(min(values)) if values else 0,

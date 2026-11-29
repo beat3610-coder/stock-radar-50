@@ -141,17 +141,10 @@ MACRO_FEATURES=("vix_level","vix_change_5d_pct","vix_expanding_percentile","usdk
  "market_index_return_60d_pct","market_index_volatility_20d_pct","market_volatility_ratio",
  "market_drawdown_120_pct","market_risk_off","market_risk_on")
 RELATIVE_FEATURES=("excess_return_20d_pct","excess_return_60d_pct","excess_return_120d_pct")
-# Cohort breadth/health: the share of the cohort's own instruments above their
-# 60/200-day mean, and how that share moved over 20 sessions. The 2026 diagnostic
-# is exactly the case where the index-based state missed the deterioration
-# underneath (an index near its 200-day mean while most constituents are below
-# theirs), so the raw direction model gets the cross-section as an input.
-BREADTH_FEATURES=("cohort_breadth_ma200_pct","cohort_breadth_ma60_pct",
-    "cohort_breadth_ma200_change_20d_pp")
 FLOW_FEATURES=("foreign_flow_5d_to_turnover","foreign_flow_20d_to_turnover",
  "institution_flow_5d_to_turnover","institution_flow_20d_to_turnover","foreign_buy_streak",
  "institution_buy_streak","flow_direction_agreement","flow_data_available")
-FEATURES=BASE_FEATURES+MACRO_FEATURES+BREADTH_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
+FEATURES=BASE_FEATURES+MACRO_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
 CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "rsi":50,"ma20_gap":0,"ma60_gap":0,"ma200_gap":0,"turnover_ratio":1,
  "volume_flow5":0,"gap_pct":0,"intraday_strength20":.5,"xs_ret20":.5,
@@ -162,7 +155,6 @@ CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "market_index_return_60d_pct":0,"market_index_volatility_20d_pct":25,"market_volatility_ratio":1,
  "market_drawdown_120_pct":0,"market_risk_off":0,"market_risk_on":0,
  "excess_return_20d_pct":0,"excess_return_60d_pct":0,"excess_return_120d_pct":0,
- "cohort_breadth_ma200_pct":50,"cohort_breadth_ma60_pct":50,"cohort_breadth_ma200_change_20d_pp":0,
  "foreign_flow_5d_to_turnover":0,"foreign_flow_20d_to_turnover":0,
  "institution_flow_5d_to_turnover":0,"institution_flow_20d_to_turnover":0,
  "foreign_buy_streak":0,"institution_buy_streak":0,"flow_direction_agreement":0,"flow_data_available":0}
@@ -176,7 +168,6 @@ SCALES={"ret5":10,"ret20":20,"ret60":35,"ret120":55,"atr_pct":3,"vol20_pct":5,
  "market_index_return_60d_pct":25,"market_index_volatility_20d_pct":30,"market_volatility_ratio":1,
  "market_drawdown_120_pct":30,"market_risk_off":1,"market_risk_on":1,
  "excess_return_20d_pct":20,"excess_return_60d_pct":35,"excess_return_120d_pct":55,
- "cohort_breadth_ma200_pct":25,"cohort_breadth_ma60_pct":25,"cohort_breadth_ma200_change_20d_pp":20,
  "foreign_flow_5d_to_turnover":2,"foreign_flow_20d_to_turnover":4,
  "institution_flow_5d_to_turnover":2,"institution_flow_20d_to_turnover":4,
  "foreign_buy_streak":10,"institution_buy_streak":10,"flow_direction_agreement":1,"flow_data_available":1}
@@ -436,7 +427,7 @@ def _rank_features(rows):
 
 def _attach_context_features(rows,frames_by_cohort,macro_frames,flow_frames):
     """Attach close-timestamped macro, relative-strength and observed flow data."""
-    direct=MACRO_FEATURES+BREADTH_FEATURES+FLOW_FEATURES
+    direct=MACRO_FEATURES+FLOW_FEATURES
     excess_map={"stock_excess_return_20d_pct":"excess_return_20d_pct",
                 "stock_excess_return_60d_pct":"excess_return_60d_pct",
                 "stock_excess_return_120d_pct":"excess_return_120d_pct"}
