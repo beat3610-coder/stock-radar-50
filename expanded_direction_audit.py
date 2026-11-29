@@ -1061,16 +1061,19 @@ def _fit_prediction_scale(rows,mus,sigma,band,label_key="label_vol"):
         table[f"{scale:.2f}"]={"brier":brier,"temperature":temperature}
         if best[0] is None or brier<best[0]-1e-12:best=(brier,float(scale))
     reference=table["1.00"]["brier"]
-    scale=best[1] if reference-best[0]>=PREDICTION_SCALE_MIN_BRIER_GAIN else 1.
+    adopted=bool(reference-best[0]>=PREDICTION_SCALE_MIN_BRIER_GAIN)
+    scale=best[1] if adopted else 1.
     return scale,{"status":"DEVELOPMENT_OOF_BRIER_SCALE","fit_n":len(rows),
         "selected_scale":float(scale),"brier_at_unscaled":reference,
         "brier_at_best_candidate":float(best[0]),"best_candidate_scale":float(best[1]),
         "development_brier_gain":float(reference-best[0]),
         "min_gain_to_adopt":PREDICTION_SCALE_MIN_BRIER_GAIN,
+        "at_grid_boundary":bool(adopted and float(best[1])==min(PREDICTION_SCALE_GRID)),
         "adopted":bool(scale!=1.),"candidates":table,
         "scope":"development out-of-fold forecast only; applied unchanged to validation and diagnostic"}
 
-def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band=None):
+def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band=None,
+                     fit_forecast_scale=True):
     """Development-only probability calibration, separate from the decision.
 
     Two products with two jobs:
@@ -1109,6 +1112,14 @@ def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band
         tau,accuracy=_fit_decision_tau(rows,calibrated,priors,train_prior)
         return info,calibrated,tau,accuracy
     scale,scale_report=_fit_prediction_scale(rows,mus,sigma,band)
+    if not fit_forecast_scale:
+        # Model selection sees the model as it was fitted, never the calibration
+        # that will be applied to it afterwards, so a post-selection probability
+        # map cannot reshuffle which model or horizon wins.
+        scale=1.
+        scale_report={"status":"NOT_FITTED_FOR_MODEL_SELECTION","fit_n":len(rows),
+            "candidate_scale":scale_report.get("best_candidate_scale"),
+            "scope":"selection only; the chosen model is calibrated afterwards"}
     base,scaled,tau,accuracy=_fit_with_scale(scale)
     if scale!=1.:
         plain,plain_scaled,plain_tau,plain_accuracy=_fit_with_scale(1.)
@@ -1315,7 +1326,7 @@ def _probability_skill(eval_rows,probs,priors=None):
     return out
 
 def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,payoffs=None,
-                    exclude_features=(),include_samples=False):
+                    exclude_features=(),include_samples=False,fit_forecast_scale=True):
     lo,hi={"development":(SAMPLE_START,TRAIN_END),"validation":(TRAIN_END,VALID_END),"diagnostic":(VALID_END,HOLDOUT_END)}[period]
     eval_rows=[r for r in rows if r["horizon"]==horizon and lo<=r["entry_date"]<hi and r["label_available_date"]<hi]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
@@ -1380,7 +1391,8 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
         temperature_info=_fit_calibration(eval_rows,probs,priors,_class_prior(eval_rows),
             mus=forecast if has_band_forecast else None,
             sigma=forecast_sigma if has_band_forecast else None,
-            band=forecast_band if has_band_forecast else None)
+            band=forecast_band if has_band_forecast else None,
+            fit_forecast_scale=fit_forecast_scale)
         temperature_info["prior_half_life_days"]=half_life
         temperature_info["prior_half_life_selection"]=half_life_report
     else:
@@ -1667,7 +1679,8 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
             # Select the US model/horizon on walk-forward development forecasts
             # across the same-cohort ordinary-stock pool. SOXL is then a truly
             # separate one-symbol evaluation set, not the model-selection set.
-            dev=_backtest_model(selection_rows,selection_training,model,horizon,"development")
+            dev=_backtest_model(selection_rows,selection_training,model,horizon,"development",
+                fit_forecast_scale=False)
             development_cache[(model,horizon)]=dev
             met=dev.get("metrics") or {}; ic=met.get("datewise_spearman_mean"); top=met.get("top15_mean_net_pct")
             score=(float(ic)+.01*float(top)) if ic is not None and top is not None and met.get("top15_n",0)>=100 else -1e9
@@ -1727,7 +1740,12 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
           audit_eval_samples={period:[] for period in ("development","validation","diagnostic")}
           if chosen[1] is not None:
             h=chosen[2]
-            if fit_name=="63_audit_symbols" or cohort=="US":
+            if fit_name=="63_audit_symbols" and cohort!="US":
+                # Model selection deliberately ignores the forecast calibration;
+                # the audit block therefore refits development once with it, so
+                # its reported numbers are the calibrated pipeline.
+                fit_dev=_backtest_model(fixed_eval_rows,training,chosen[1],h,"development")
+            elif fit_name=="63_audit_symbols" or cohort=="US":
                 fit_dev=selection_dev
             else:
                 fit_dev=_backtest_model(fixed_eval_rows,training,chosen[1],h,"development")

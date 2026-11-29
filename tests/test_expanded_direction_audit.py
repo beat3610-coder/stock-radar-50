@@ -657,6 +657,35 @@ class ForecastScaleCalibrationTests(unittest.TestCase):
         self.assertEqual(report["prediction_scale_selection"]["development_accuracy_guard"], "REJECTED")
         self.assertIn("unscaled_development_accuracy_pct", report["prediction_scale_selection"])
 
+    def test_model_selection_never_sees_the_forecast_calibration(self):
+        import warnings
+        warnings.simplefilter("ignore")
+        from expanded_direction_audit import _backtest_model
+        days = pd.bdate_range("2020-01-02", periods=1250)
+        rng = np.random.default_rng(41)
+        rows = []
+        for i, day in enumerate(days):
+            for ticker in ("A", "B"):
+                entry = pd.Timestamp(day) + pd.Timedelta(days=1)
+                exit_ = pd.Timestamp(day) + pd.Timedelta(days=30)
+                ret = float(rng.normal(0, 4)) + (2.0 if ticker == "A" else -2.0) * float(np.sin(i / 9))
+                label = "UP" if ret > .5 else "DOWN" if ret < -.5 else "SIDEWAYS"
+                rows.append({"cohort": "KOSPI", "ticker": ticker, "market": "KR",
+                    "signal_date": str(day.date()), "entry_date": str(entry.date()),
+                    "exit_date": str(exit_.date()), "label_available_date": str(exit_.date()),
+                    "horizon": 20, "net_pct": ret, "label_vol": label,
+                    "label_0.3": label, "label_0.5": label, "label_1.0": label,
+                    "label_vol_band_pct": 1.5, "volatility_unit_pct": 1.0,
+                    "target_touch_theta_0.5": "TARGET_FIRST" if ret > 0 else "STOP_FIRST",
+                    "ret20": float(np.sin(i / 7)) * 3, "rsi": 50 + float(np.cos(i / 5)) * 10})
+        selection = _backtest_model(rows, rows, "band_regression", 20, "development",
+                                    fit_forecast_scale=False)
+        fitted = _backtest_model(rows, rows, "band_regression", 20, "development")
+        self.assertEqual(selection["temperature"]["prediction_scale"], 1.)
+        self.assertEqual(selection["temperature"]["prediction_scale_selection"]["status"],
+                         "NOT_FITTED_FOR_MODEL_SELECTION")
+        self.assertIn("candidates", fitted["temperature"]["prediction_scale_selection"])
+
     def test_fitted_scale_never_sees_rows_that_mature_after_the_holdout(self):
         import warnings
         warnings.simplefilter("ignore")
