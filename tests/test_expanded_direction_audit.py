@@ -9,11 +9,11 @@ import pandas as pd
 
 from expanded_direction_audit import (
     DECISION_TAU_GRID, FEATURES, FLOW_FEATURES, MAX_REFERENCE_PRIOR_MIX, MIN_DEVELOPMENT_IC, MODEL_KINDS,
-    PRIOR_HALF_LIFE_GRID, PRIOR_SHRINKAGE_WINDOW_DAYS, REFIT_MONTH, TEMPERATURE_LOG_BOUNDS,
+    PRIOR_HALF_LIFE_GRID, PRIOR_SHRINKAGE_WINDOW_DAYS, REFIT_MONTH, TEMPERATURE_LOG_BOUNDS, CENTERS, SCALES,
     REGIME_GATE_DRAWDOWN_GRID, REGIME_GATE_FEATURES, REGIME_GATE_INDEX_RET20_GRID,
     REGIME_GATE_MA200_GAP_GRID, REGIME_GATE_MAX_MACRO_F1_DROP_PP, REGIME_GATE_MIN_ACCURACY_GAIN_PP,
     REGIME_GATE_MIN_DEV_OVERRIDES, REGIME_GATE_STATES, REGIME_GATE_TARGETS, REGIME_GATE_ENABLED_COHORTS,
-    REGIME_GATE_MIN_POSITIVE_FOLD_SHARE, REGIME_GATE_MAX_SIGN_TEST_P,
+    REGIME_GATE_MIN_POSITIVE_FOLD_SHARE, REGIME_GATE_MAX_SIGN_TEST_P, BREADTH_FEATURES,
     _apply_prior_mix, _apply_regime_gate, _apply_temperature, _beats_causal_prior_on_development, _causal_class_priors, _class_prior,
     _collect_extended_pool_flows, _comparison_fit_spec, _decision_diversity, _edge_label_status, _features,
     _fit_calibration, _flow_ablation_metadata, _make_rows, _mandatory_market_items, _metrics,
@@ -747,6 +747,15 @@ class RegimeTrendGateTests(unittest.TestCase):
             if candidate["distinct_classes"]<2:
                 self.assertNotEqual(fit["chosen"].get("target"),candidate["target"])
         self.assertLessEqual(REGIME_GATE_MAX_MACRO_F1_DROP_PP,.5)
+
+    def test_cohort_breadth_features_are_model_inputs(self):
+        # The raw direction model now sees the cohort's own health, not only the
+        # index level: breadth enters FEATURES with a declared center and scale so
+        # a missing value is a centered NaN instead of an accidental zero.
+        self.assertTrue(set(BREADTH_FEATURES).issubset(FEATURES))
+        for key in BREADTH_FEATURES:
+            self.assertIn(key,CENTERS)
+            self.assertIn(key,SCALES)
 
     def test_gate_is_enabled_only_for_the_kosdaq_cohort(self):
         # The same development sample that fits a profitable gate on KOSDAQ must
