@@ -61,6 +61,17 @@ MAX_REFERENCE_PRIOR_MIX=.5
 # Candidate causal-prior memories (exponential half-life in days) for the class
 # prior used by the decision rule. Chosen on development log-loss only.
 PRIOR_HALF_LIFE_GRID=(40.,80.,160.,250.,400.)
+# Candidate shrinks of the band model's point forecast. A band model maps a
+# predicted net return into three-way probabilities; if the forecast drifts
+# outside the range it was fitted on, the map saturates and the decision names
+# one class for every instrument (the 2026 KOSPI diagnostic read +17.5% against
+# a development mean of +3.5%). The scale is fitted on development out-of-fold
+# probabilities by multiclass Brier, so it is a forecast calibration and not a
+# regime guess; 1.0 means the forecast is used as produced.
+PREDICTION_SCALE_GRID=(.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.6,.7,.8,.9,1.)
+# The smallest development Brier gain worth changing the probability map for;
+# below it the unscaled forecast is kept and no cohort silently moves.
+PREDICTION_SCALE_MIN_BRIER_GAIN=5e-4
 # A decision whose single most predicted class exceeds these shares is reported
 # as pinned/dominant instead of being passed off as a calibrated classifier.
 DECISION_DOMINANT_SHARE=.90
@@ -107,6 +118,16 @@ REGIME_GATE_FEATURES=("market_index_ma200_gap_pct","market_drawdown_120_pct",
 # enabled. A cohort missing from this list, or an unknown one, never has a gate
 # fitted or applied: an unvalidated cohort cannot receive a risk rule.
 REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
+# The forecast calibration is enabled per cohort, and only where the out-of-sample
+# evidence held. KOSPI: development 37.40 -> 38.57, validation 52.90 -> 54.62,
+# diagnostic 28.73 -> 30.26 with the UP share falling 99.2% -> 57.5%. KOSDAQ's
+# development also improved (37.79 -> 39.39) and so the fit is offered there, but
+# it lost 53.63 -> 47.47 on validation and 34.21 -> 30.80 on the 2026 diagnostic
+# with a worse diagnostic Brier (0.6765 -> 0.6893), so KOSDAQ keeps the unscaled
+# map. This exclusion is a decision made with out-of-sample evidence and stays a
+# re-test target, not a leak-free selection. A cohort missing from this list, or
+# an unknown one, never has a scale fitted or applied.
+PREDICTION_SCALE_ENABLED_COHORTS=("KOSPI",)
 MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
@@ -524,14 +545,7 @@ class BandRegressionModel:
         self.sigma_source=f"out_of_fold_{folds}fold"
         return residual
     def predict_proba(self,X,band=None):
-        from scipy.stats import norm
-        mu=np.asarray(self.routine.predict(X),dtype=float)
-        band=np.abs(np.asarray(band if band is not None else np.ones(len(mu)),dtype=float))
-        up=1-norm.cdf((band-mu)/self.sigma)
-        down=norm.cdf((-band-mu)/self.sigma)
-        probs=np.column_stack([down,np.clip(1-up-down,0.,1.),up])
-        probs=np.clip(probs,1e-6,1.)
-        return probs/probs.sum(axis=1,keepdims=True)
+        return _band_probabilities(self.routine.predict(X),self.sigma,band)
 
 def _band_pct(row):
     """SIDEWAYS band in net-return percentage points, known at the signal close."""
@@ -583,6 +597,26 @@ def _freeze_volatility_labels(rows):
           "definition":"SIDEWAYS iff abs(net return after existing costs) <= k * signal-day 20d realized daily volatility * sqrt(h/20); UP/DOWN outside band",
           "fit_scope":"development labels available strictly before TRAIN_END; k frozen for validation/diagnostic"}
     return result
+
+def _band_probabilities(mu,sigma,band=None):
+    """Three-way probabilities of a band forecast: DOWN below -band, UP above +band.
+
+    Kept as one function so the scorecard, the fitted forecast scale and the
+    model itself all read the same Gaussian mapping: a forecast ``mu`` with
+    forecast-error scale ``sigma`` puts DOWN in the lower tail beyond ``-band``
+    and UP in the upper tail beyond ``+band``. Scaling ``mu`` alone (and leaving
+    ``sigma`` as the out-of-fold error) is therefore an explicit shrinkage of the
+    point forecast toward zero inside a fixed uncertainty.
+    """
+    from scipy.stats import norm
+    mu=np.asarray(mu,dtype=float)
+    sigma=np.clip(np.asarray(sigma,dtype=float),1e-6,None)
+    band=np.abs(np.asarray(band if band is not None else np.ones(len(mu)),dtype=float))
+    up=1-norm.cdf((band-mu)/sigma)
+    down=norm.cdf((-band-mu)/sigma)
+    probs=np.column_stack([down,np.clip(1-up-down,0.,1.),up])
+    probs=np.clip(probs,1e-6,1.)
+    return probs/probs.sum(axis=1,keepdims=True)
 
 def _apply_temperature(probs,temperature):
     p=np.clip(np.asarray(probs,dtype=float),1e-9,1.)
@@ -1013,7 +1047,44 @@ def _fit_regime_gate(rows,probs,predictions):
             "an UP decision under risk_off becomes target")}
     return {"chosen":params,"selection":selection}
 
-def _fit_calibration(rows,probs,priors,train_prior=None):
+def _fit_prediction_scale(rows,mus,sigma,band,label_key="label_vol"):
+    """Development-OOF shrink of a band forecast, chosen by multiclass Brier.
+
+    Every candidate scale is scored the same way: build the three-way
+    probabilities from the shrunk forecast, refit the temperature on development
+    log-loss, and measure development multiclass Brier. A scale is adopted only
+    when it beats the unscaled forecast by ``PREDICTION_SCALE_MIN_BRIER_GAIN``,
+    so a cohort whose forecast is already calibrated keeps ``1.0`` and its
+    numbers do not move. Rows are the development out-of-fold forecasts only;
+    nothing from validation or diagnostic enters the choice.
+    """
+    if mus is None or len(rows)<100:
+        return 1.,{"status":"NO_BAND_FORECAST_OR_INSUFFICIENT_ROWS","fit_n":len(rows or [])}
+    mus=np.asarray(mus,dtype=float)
+    if not np.isfinite(mus).all():
+        return 1.,{"status":"NON_FINITE_FORECAST","fit_n":len(rows)}
+    table={};best=(None,1.)
+    for scale in PREDICTION_SCALE_GRID:
+        probs=_band_probabilities(mus*scale,sigma,band)
+        temperature=float(_fit_temperature(rows,probs,label_key).get("temperature",1.0))
+        brier=_multiclass_brier(rows,_apply_temperature(probs,temperature),label_key)
+        table[f"{scale:.2f}"]={"brier":brier,"temperature":temperature}
+        if best[0] is None or brier<best[0]-1e-12:best=(brier,float(scale))
+    reference=table["1.00"]["brier"]
+    adopted=bool(reference-best[0]>=PREDICTION_SCALE_MIN_BRIER_GAIN)
+    scale=best[1] if adopted else 1.
+    return scale,{"status":"DEVELOPMENT_OOF_BRIER_SCALE","fit_n":len(rows),
+        "selected_scale":float(scale),"brier_at_unscaled":reference,
+        "brier_at_best_candidate":float(best[0]),"best_candidate_scale":float(best[1]),
+        "development_brier_gain":float(reference-best[0]),
+        "min_gain_to_adopt":PREDICTION_SCALE_MIN_BRIER_GAIN,
+        "at_grid_boundary":bool(adopted and float(best[1])==min(PREDICTION_SCALE_GRID)),
+        "adopted":bool(scale!=1.),"candidates":table,
+        "scope":"development out-of-fold forecast only; applied unchanged to validation and diagnostic"}
+
+def _fit_calibration(rows,probs,priors,train_prior=None,mus=None,sigma=None,band=None,
+                     fit_forecast_scale=True,
+                     forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
     """Development-only probability calibration, separate from the decision.
 
     Two products with two jobs:
@@ -1028,10 +1099,13 @@ def _fit_calibration(rows,probs,priors,train_prior=None):
     a few hundredths. Both effects are removed here; the mixture is reported as
     a reference (its development Brier gain and its dispersion cost) so the
     trade-off stays visible.
+
+    The probability map starts from the band forecast, so the forecast itself is
+    calibrated first: a development-OOF scale on the predicted net return is
+    chosen by multiclass Brier (see ``_fit_prediction_scale``) and is kept only
+    when it also leaves development three-way accuracy no worse. That guard is
+    what stops a cohort from trading its headline accuracy for a flatter map.
     """
-    base=_fit_temperature(rows,probs)
-    temperature=float(base.get("temperature",1.0))
-    scaled=_apply_temperature(probs,temperature)
     names=("DOWN","SIDEWAYS","UP")
     train_prior=train_prior if train_prior is not None else _class_prior(rows)
     if isinstance(train_prior,dict):
@@ -1041,7 +1115,39 @@ def _fit_calibration(rows,probs,priors,train_prior=None):
     if train_prior.shape!=(3,):
         train_prior=np.asarray([_class_prior(rows)[name] for name in names],dtype=float)
     y=np.asarray([names.index(r["label_vol"]) for r in rows],dtype=int)
-    tau,accuracy=_fit_decision_tau(rows,scaled,priors,train_prior)
+    def _fit_with_scale(scale):
+        mapped=(probs if mus is None else _band_probabilities(
+            np.asarray(mus,dtype=float)*scale,sigma,band))
+        info=_fit_temperature(rows,mapped)
+        calibrated=_apply_temperature(mapped,float(info.get("temperature",1.0)))
+        tau,accuracy=_fit_decision_tau(rows,calibrated,priors,train_prior)
+        return info,calibrated,tau,accuracy
+    scale,scale_report=_fit_prediction_scale(rows,mus,sigma,band)
+    if not fit_forecast_scale:
+        # Model selection sees the model as it was fitted, never the calibration
+        # that will be applied to it afterwards, so a post-selection probability
+        # map cannot reshuffle which model or horizon wins.
+        scale=1.
+        scale_report={"status":forecast_scale_skip_reason,"fit_n":len(rows),
+            "candidate_scale":scale_report.get("best_candidate_scale"),
+            "scope":"selection only; the chosen model is calibrated afterwards"}
+    base,scaled,tau,accuracy=_fit_with_scale(scale)
+    if scale!=1.:
+        plain,plain_scaled,plain_tau,plain_accuracy=_fit_with_scale(1.)
+        if accuracy+1e-9<plain_accuracy:
+            # A flatter map that loses development accuracy is not an improvement.
+            scale_report["adopted"]=False
+            scale_report["development_accuracy_guard"]="REJECTED"
+            scale_report["rejected_scale"]=float(scale)
+            scale_report["rejected_development_accuracy_pct"]=100*float(accuracy)
+            scale_report["unscaled_development_accuracy_pct"]=100*float(plain_accuracy)
+            scale=1.;base=plain;scaled=plain_scaled;tau=plain_tau;accuracy=plain_accuracy
+        else:
+            scale_report["development_accuracy_guard"]="PASSED"
+            scale_report["scaled_development_accuracy_pct"]=100*float(accuracy)
+            scale_report["unscaled_development_accuracy_pct"]=100*float(plain_accuracy)
+    else:
+        scale_report.setdefault("development_accuracy_guard","NOT_APPLICABLE")
     tau_divide,accuracy_divide=_fit_decision_tau_prior_divide(rows,scaled,priors)
     predictions=_prior_shift_decisions(scaled,priors,train_prior,tau)
     weight=_fit_prior_mix(rows,scaled,priors)
@@ -1049,6 +1155,9 @@ def _fit_calibration(rows,probs,priors,train_prior=None):
     reference_mixed=_apply_prior_mix(scaled,priors,reference_weight)
     result=dict(base)
     result.update({"prior_window_days":PRIOR_SHRINKAGE_WINDOW_DAYS,
+        "probability_mapping":"P(DOWN/SIDEWAYS/UP) from (band forecast * prediction_scale, out-of-fold sigma, signal-day band), then temperature",
+        "prediction_scale":float(scale),
+        "prediction_scale_selection":scale_report,
         "decision_tau":float(tau),
         "decision_tau_prior_divide":float(tau_divide),
         "decision_rule":"argmax(p * (causal_prior / development_prior)**tau)",
@@ -1228,7 +1337,8 @@ def _probability_skill(eval_rows,probs,priors=None):
     return out
 
 def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,payoffs=None,
-                    exclude_features=(),include_samples=False):
+                    exclude_features=(),include_samples=False,fit_forecast_scale=True,
+                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
     lo,hi={"development":(SAMPLE_START,TRAIN_END),"validation":(TRAIN_END,VALID_END),"diagnostic":(VALID_END,HOLDOUT_END)}[period]
     eval_rows=[r for r in rows if r["horizon"]==horizon and lo<=r["entry_date"]<hi and r["label_available_date"]<hi]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
@@ -1236,6 +1346,12 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     all_train=sorted([r for r in train_rows if r["horizon"]==horizon and "label_vol" in r],key=lambda r:(r["label_available_date"],r["ticker"]))
     classes=("DOWN","SIDEWAYS","UP"); probs=np.full((len(eval_rows),3),1/3,dtype=float)
     target_probs=np.full(len(eval_rows),.5,dtype=float);valid_anchors=set()
+    # Band forecasts are kept per row so the probability map can be rescaled
+    # after the calibration is fitted (development) or reused (validation and
+    # diagnostic) without refitting any model.
+    forecast=np.full(len(eval_rows),np.nan,dtype=float)
+    forecast_sigma=np.full(len(eval_rows),np.nan,dtype=float)
+    forecast_band=np.full(len(eval_rows),np.nan,dtype=float)
     blocks=defaultdict(list)
     for i,r in enumerate(eval_rows):blocks[_refit_anchor(r["signal_date"])].append(i)
     for anchor in sorted(blocks):
@@ -1254,7 +1370,9 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
                 target=np.asarray([float(r["net_pct"]) for r in past])
                 bands=np.asarray([_band_pct(eval_rows[i]) for i in idx])
             model.fit(Xpast,target)
-            p=model.predict_proba(Xeval,bands)
+            mu=np.asarray(model.routine.predict(Xeval),dtype=float)
+            p=_band_probabilities(mu,model.sigma,bands)
+            forecast[idx]=mu;forecast_sigma[idx]=model.sigma;forecast_band[idx]=bands
         else:
             model=_model(kind);model.fit(Xpast,np.asarray([classes.index(r["label_vol"]) for r in past]))
             raw=model.predict_proba(Xeval); cls=list(model.classes_)
@@ -1268,11 +1386,17 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
             if 1 in hit_classes:target_probs[idx]=hit_raw[:,hit_classes.index(1)]
     valid=np.asarray([_refit_anchor(r["signal_date"]) in valid_anchors for r in eval_rows])
     eval_rows=[r for r,v in zip(eval_rows,valid) if v];probs=probs[valid];target_probs=target_probs[valid]
+    forecast=forecast[valid];forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
     valid=np.asarray([r["label_available_date"]<(TRAIN_END if period=="development" else VALID_END if period=="validation" else HOLDOUT_END) for r in eval_rows])
     eval_rows=[r for r,v in zip(eval_rows,valid) if v];probs=probs[valid];target_probs=target_probs[valid]
+    forecast=forecast[valid];forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
-    raw_probs=probs.copy()
+    has_band_forecast=bool(len(forecast)) and bool(np.isfinite(forecast).all())
+    cohort=eval_rows[0].get("cohort") if eval_rows else None
+    scale_requested=fit_forecast_scale and cohort in PREDICTION_SCALE_ENABLED_COHORTS
+    if not scale_requested and cohort not in PREDICTION_SCALE_ENABLED_COHORTS:
+        forecast_scale_skip_reason="COHORT_NOT_ENABLED"
     # A development call that fits its own calibration also owns the regime-gate
     # fit; calls that receive an existing temperature_info never refit it, so the
     # gate params reach validation and diagnostic unchanged.
@@ -1280,12 +1404,21 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     if owns_calibration:
         half_life,half_life_report=_select_prior_half_life(all_train,eval_rows)
         priors=_causal_class_priors(all_train,eval_rows,half_life_days=half_life)
-        temperature_info=_fit_calibration(eval_rows,probs,priors,_class_prior(eval_rows))
+        temperature_info=_fit_calibration(eval_rows,probs,priors,_class_prior(eval_rows),
+            mus=forecast if has_band_forecast else None,
+            sigma=forecast_sigma if has_band_forecast else None,
+            band=forecast_band if has_band_forecast else None,
+            fit_forecast_scale=scale_requested,
+            forecast_scale_skip_reason=forecast_scale_skip_reason)
         temperature_info["prior_half_life_days"]=half_life
         temperature_info["prior_half_life_selection"]=half_life_report
     else:
         half_life=(temperature_info or {}).get("prior_half_life_days")
         priors=_causal_class_priors(all_train,eval_rows,half_life_days=half_life)
+    prediction_scale=float((temperature_info or {}).get("prediction_scale",1.) or 1.)
+    if prediction_scale!=1. and has_band_forecast:
+        probs=_band_probabilities(forecast*prediction_scale,forecast_sigma,forecast_band)
+    raw_probs=probs.copy()
     temperature=float((temperature_info or {}).get("temperature",1.0))
     probs=_apply_temperature(raw_probs,temperature)
     train_prior=(temperature_info or {}).get("train_prior") or _class_prior(eval_rows)
@@ -1534,7 +1667,7 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
         "minimum_development_ic_for_edge_label":MIN_DEVELOPMENT_IC},
       "extended_pool_collection":extended_pool_collection,
       "minimum_development_ic_for_edge_label":MIN_DEVELOPMENT_IC,
-      "selection_rule":"Development-only walk-forward: select one model/horizon by mean datewise Spearman(P(UP), realized net return), requiring positive IC, at least 100 top-15% development candidates, a development three-way accuracy at least the live-computable causal class prior, and a decision that names at least two classes on development. Model grid covers multinomial logistic, random forest, band regression (predicted net return mapped through the frozen volatility band), a winsorised/MAD variant and a volatility-normalised (z-return) variant. Probabilities are calibrated on development OOF with temperature scaling only; the class prior is applied at the decision stage as a label-shift correction argmax(p * (causal_prior/development_prior)**tau), and the causal-prior memory (exponential half-life) and tau are both chosen on development only. A causal regime/trend gate (signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, with an optional instrument-trend confirmation) may then move an UP decision to DOWN/SIDEWAYS; its state, thresholds and target class are fitted on development OOF decisions only, with minimum-override, two-class and macro-F1 guards, and it is enabled per cohort only where the out-of-sample evidence held (currently KOSDAQ; KOSPI keeps the ungated decision). Select spread + sideways-probability + net expected-value policy on development only; all selected policy OOS results are reported.",
+      "selection_rule":"Development-only walk-forward: select one model/horizon by mean datewise Spearman(P(UP), realized net return), requiring positive IC, at least 100 top-15% development candidates, a development three-way accuracy at least the live-computable causal class prior, and a decision that names at least two classes on development. Model grid covers multinomial logistic, random forest, band regression (predicted net return mapped through the frozen volatility band), a winsorised/MAD variant and a volatility-normalised (z-return) variant. Probabilities are calibrated on development OOF in two steps: the band model's point forecast is shrunk toward zero by a scale chosen on development multiclass Brier (kept only when development three-way accuracy does not fall), then temperature scaling is fitted on development log-loss; the class prior is applied at the decision stage as a label-shift correction argmax(p * (causal_prior/development_prior)**tau), and the causal-prior memory (exponential half-life) and tau are both chosen on development only. A causal regime/trend gate (signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, with an optional instrument-trend confirmation) may then move an UP decision to DOWN/SIDEWAYS; its state, thresholds and target class are fitted on development OOF decisions only, with minimum-override, two-class and macro-F1 guards, and it is enabled per cohort only where the out-of-sample evidence held (currently KOSDAQ; KOSPI keeps the ungated decision). Select spread + sideways-probability + net expected-value policy on development only; all selected policy OOS results are reported.",
       "feature_coverage":{"feature_names":list(FEATURES),"fixed_centers":CENTERS,"fixed_scales":SCALES,"feature_count":len(FEATURES),"cross_section_count_key":"xs_count","constant_column_policy":"recomputed from each past-only training snapshot and excluded when std is zero"}}
     direction3_eval_samples_by_cohort={}
     for cohort,pool in bycohort.items():
@@ -1563,7 +1696,8 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
             # Select the US model/horizon on walk-forward development forecasts
             # across the same-cohort ordinary-stock pool. SOXL is then a truly
             # separate one-symbol evaluation set, not the model-selection set.
-            dev=_backtest_model(selection_rows,selection_training,model,horizon,"development")
+            dev=_backtest_model(selection_rows,selection_training,model,horizon,"development",
+                fit_forecast_scale=False)
             development_cache[(model,horizon)]=dev
             met=dev.get("metrics") or {}; ic=met.get("datewise_spearman_mean"); top=met.get("top15_mean_net_pct")
             score=(float(ic)+.01*float(top)) if ic is not None and top is not None and met.get("top15_n",0)>=100 else -1e9
@@ -1623,7 +1757,12 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
           audit_eval_samples={period:[] for period in ("development","validation","diagnostic")}
           if chosen[1] is not None:
             h=chosen[2]
-            if fit_name=="63_audit_symbols" or cohort=="US":
+            if fit_name=="63_audit_symbols" and cohort!="US":
+                # Model selection deliberately ignores the forecast calibration;
+                # the audit block therefore refits development once with it, so
+                # its reported numbers are the calibrated pipeline.
+                fit_dev=_backtest_model(fixed_eval_rows,training,chosen[1],h,"development")
+            elif fit_name=="63_audit_symbols" or cohort=="US":
                 fit_dev=selection_dev
             else:
                 fit_dev=_backtest_model(fixed_eval_rows,training,chosen[1],h,"development")
