@@ -335,8 +335,10 @@ def _three_way_report(samples):
         if raw_values is not None and (raw_values.shape!=(3,) or not np.isfinite(raw_values).all()):raw_values=None
         argmax=row.get("argmax_prediction")
         gated=row.get("gated_prediction")
+        down_timed=row.get("down_timed_prediction")
         usable.append((truth,pred,values,prior_values,argmax if argmax in names else None,raw_values,
-                       gated if gated in names else None))
+                       gated if gated in names else None,
+                       down_timed if down_timed in names else None))
     n=len(usable);counts={name:sum(row[0]==name for row in usable) for name in names}
     predicted={name:sum(row[1]==name for row in usable) for name in names}
     confusion={truth:{pred:sum(row[0]==truth and row[1]==pred for row in usable) for pred in names} for truth in names}
@@ -401,6 +403,27 @@ def _three_way_report(samples):
             "regime_gate_overrides_n":int(sum(1 for row in samples or [] if row.get("regime_gate_override"))),
             "regime_gate_activated_n":int(sum(1 for row in samples or [] if row.get("regime_gate_active"))),
             "accuracy_gate_minus_ungated_pp":gated_block["accuracy_pct"]-ungated_block["accuracy_pct"]})
+    # The causal base-rate rank gate acts after the trend gate and also only on
+    # the decision, so the headline becomes its output while every intermediate
+    # block stays beside it (Brier and the probabilities are unchanged).
+    down_rows=[row[7] for row in usable]
+    if all(value is not None for value in down_rows):
+        down_block=_three_way_decision_block(truth_all,np.asarray(down_rows),names)
+        base_for_diff=report.get("regime_gate_decision") or _three_way_decision_block(
+            truth_all,np.asarray([row[1] for row in usable]),names)
+        report["down_timing_decision"]=down_block
+        report["decision_rule"]=("regime trend gate, then the causal base-rate rank gate, "
+            "on the label-shift decision (both fitted on development only)")
+        report.update({"accuracy_pct":down_block["accuracy_pct"],
+            "accuracy_delta_vs_majority_pp":down_block["accuracy_delta_vs_majority_pp"],
+            "accuracy_standard_error_pp":down_block["accuracy_standard_error_pp"],
+            "class_metrics":down_block["class_metrics"],
+            "predicted_share_pct":down_block["predicted_share_pct"],
+            "largest_class_share_pct":down_block["largest_class_share_pct"],
+            "decision_collapse_status":down_block["collapse_status"],
+            "confusion_matrix":down_block["confusion_matrix"],
+            "accuracy_down_timing_minus_prior_stage_pp":
+                down_block["accuracy_pct"]-base_for_diff["accuracy_pct"]})
     stance=probs[:,0]-probs[:,1]
     dispersion={"p_up_minus_p_down_p10_p50_p90":[float(np.percentile(stance,q)) for q in (10,50,90)],
         "stance_std":float(np.std(stance))}
