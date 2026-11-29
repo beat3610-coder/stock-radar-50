@@ -8,7 +8,8 @@ from sklearn.metrics import log_loss
 import pandas as pd
 
 from expanded_direction_audit import (
-    DECISION_TAU_GRID, FEATURES, FLOW_FEATURES, MAX_REFERENCE_PRIOR_MIX, MIN_DEVELOPMENT_IC, MODEL_KINDS,
+    COHORT_FLOW_FEATURES, DECISION_TAU_GRID, FEATURES, FLOW_FEATURES, MACRO_REGIME_FEATURES,
+    UNUSED_REGIME_FEATURES, VOLATILITY_REGIME_FEATURES, MAX_REFERENCE_PRIOR_MIX, MIN_DEVELOPMENT_IC, MODEL_KINDS,
     PRIOR_HALF_LIFE_GRID, PRIOR_SHRINKAGE_WINDOW_DAYS, REFIT_MONTH, TEMPERATURE_LOG_BOUNDS,
     REGIME_GATE_DRAWDOWN_GRID, REGIME_GATE_FEATURES, REGIME_GATE_INDEX_RET20_GRID,
     REGIME_GATE_MA200_GAP_GRID, REGIME_GATE_MAX_MACRO_F1_DROP_PP, REGIME_GATE_MIN_ACCURACY_GAIN_PP,
@@ -319,6 +320,42 @@ class ExpandedDirectionAuditTests(unittest.TestCase):
         self.assertEqual(result["rejected_down_n"],1)
         self.assertEqual(result["rejected_down_loss_avoided_pct"],2)
         self.assertIsNotNone(result["max_drawdown_5slot_pct"])
+
+    def test_regime_round_adopts_only_the_cohort_flow_group(self):
+        self.assertTrue(set(COHORT_FLOW_FEATURES).issubset(FEATURES))
+        # Volatility-regime and new-macro inputs are produced and measured but
+        # were rejected on development accuracy, so they stay out of the schema.
+        self.assertFalse(set(VOLATILITY_REGIME_FEATURES)&set(FEATURES))
+        self.assertFalse(set(MACRO_REGIME_FEATURES)&set(FEATURES))
+        self.assertEqual(set(UNUSED_REGIME_FEATURES),
+                         set(VOLATILITY_REGIME_FEATURES)|set(MACRO_REGIME_FEATURES))
+
+    def test_instrument_volatility_regime_features_ignore_future_closes(self):
+        dates=pd.bdate_range("2016-01-01",periods=420)
+        rng=np.random.default_rng(3610)
+        close=100*np.cumprod(1+rng.normal(0,.012,len(dates)))
+        frame=pd.DataFrame({"Open":close*.999,"High":close*1.012,"Low":close*.988,
+                            "Close":close,"Volume":np.full(len(close),50000.)},index=dates)
+        cut=dates[360]
+        future=frame.copy()
+        for column,factor in (("Open",3.),("High",3.),("Low",3.),("Close",3.),("Volume",7.)):
+            future.loc[future.index>cut,column]=future.loc[future.index>cut,column]*factor
+        before=_make_rows(frame,"TEST","KR","KOSPI")
+        after=_make_rows(future,"TEST","KR","KOSPI")
+        keys=("vol_shock_5_60","volatility_percentile_250","downside_vol_share20",
+              "vol20_pct","atr_pct","rsi","ma200_gap")
+        # Compare the same signal date and horizon; the altered next-open gap
+        # legitimately drops or keeps whole rows, so rows are matched by key.
+        indexed={(row["signal_date"],row["horizon"]):row for row in after}
+        checked=0
+        for early in before:
+            if early["signal_date"]>=str(cut.date()):continue
+            late=indexed.get((early["signal_date"],early["horizon"]))
+            self.assertIsNotNone(late,early["signal_date"])
+            for key in keys:
+                self.assertAlmostEqual(early[key],late[key],places=9,msg=key)
+            checked+=1
+        self.assertGreater(checked,50)
 
     def test_labels_enter_next_open_and_mature_at_horizon_close(self):
         dates=pd.bdate_range("2016-01-01",periods=400)

@@ -24,6 +24,7 @@ def _indicators(frame):
     close=_clean_series(frame)
     if close.empty:return {}
     ret=close.pct_change()
+    vol5=ret.rolling(5,min_periods=5).std(ddof=0)*np.sqrt(252)*100
     vol20=ret.rolling(20,min_periods=20).std(ddof=0)*np.sqrt(252)*100
     vol60=ret.rolling(60,min_periods=60).std(ddof=0)*np.sqrt(252)*100
     ind={
@@ -37,6 +38,12 @@ def _indicators(frame):
         "vol20":vol20,
         "vol_ratio":vol20/vol60.replace(0,np.nan),
         "dd120":100*(close/close.rolling(120,min_periods=120).max()-1),
+        # Volatility-regime readings: a short shock against the long baseline,
+        # the level's own trailing percentile, and the five-day change of the
+        # level. Each is computed from closes up to and including the signal day.
+        "vol_shock":vol5/vol60.replace(0,np.nan),
+        "vol_pct250":vol20.rolling(250,min_periods=120).rank(pct=True),
+        "vol_chg5":vol20-vol20.shift(5),
     }
     return ind
 
@@ -49,7 +56,18 @@ def _macro_indicators(macro_frames):
     fx=_clean_series(macro_frames.get("USDKRW"))
     out["USDKRW"]={"change5":100*fx.pct_change(5) if len(fx) else pd.Series(dtype=float),
         "change20":100*fx.pct_change(20) if len(fx) else pd.Series(dtype=float),
-        "z60":(fx-fx.rolling(60,min_periods=60).mean())/fx.rolling(60,min_periods=60).std(ddof=0).replace(0,np.nan) if len(fx) else pd.Series(dtype=float)}
+        "z60":(fx-fx.rolling(60,min_periods=60).mean())/fx.rolling(60,min_periods=60).std(ddof=0).replace(0,np.nan) if len(fx) else pd.Series(dtype=float),
+        "vol20":fx.pct_change().rolling(20,min_periods=20).std(ddof=0)*np.sqrt(252)*100 if len(fx) else pd.Series(dtype=float),
+        "ma20_gap":100*(fx/fx.rolling(20,min_periods=20).mean()-1) if len(fx) else pd.Series(dtype=float)}
+    out["VIX"]["change20"]=100*vix.pct_change(20) if len(vix) else pd.Series(dtype=float)
+    vix3m=_clean_series(macro_frames.get("VIX3M"))
+    out["VIX3M"]={"level":vix3m}
+    # US 10-year yield (CBOE ^TNX quotes the yield in percent, e.g. 4.936).
+    # Changes are reported in percentage points, not in percent of the level.
+    ust=_clean_series(macro_frames.get("US10Y"))
+    out["US10Y"]={"level":ust,
+        "change20":ust-ust.shift(20) if len(ust) else pd.Series(dtype=float),
+        "z60":(ust-ust.rolling(60,min_periods=60).mean())/ust.rolling(60,min_periods=60).std(ddof=0).replace(0,np.nan) if len(ust) else pd.Series(dtype=float)}
     return out
 
 def _at(series,day,strict_prior):
@@ -81,18 +99,36 @@ def _macro_feature_row(day,cohort,macro_frames,indicators=None,strict_prior_over
                       ("vol20","market_index_volatility_20d_pct"),("vol_ratio","market_volatility_ratio"),
                       ("dd120","market_drawdown_120_pct")):
         vals[label]=_at(index_ind.get(key),day,strict_prior_index)
+    vals.update({
+        "market_volatility_percentile_250":_at(index_ind.get("vol_pct250"),day,strict_prior_index),
+        "market_volatility_shock_5d_pct":_at(index_ind.get("vol_chg5"),day,strict_prior_index),
+        "market_volatility_shock_5_60":_at(index_ind.get("vol_shock"),day,strict_prior_index),
+    })
     vix=indicators.get("VIX",{})
     fx=indicators.get("USDKRW",{})
     vals.update({
         "vix_level":_at(vix.get("level"),day,strict_prior),
         "vix_change_5d_pct":_at(vix.get("change5"),day,strict_prior),
+        "vix_change_20d_pct":_at(vix.get("change20"),day,strict_prior),
         "vix_expanding_percentile":_at(vix.get("expanding_pct"),day,strict_prior),
         "usdkrw_change_5d_pct":_at(fx.get("change5"),day,False),
         "usdkrw_change_20d_pct":_at(fx.get("change20"),day,False),
         "usdkrw_z60":_at(fx.get("z60"),day,False),
+        "usdkrw_volatility_20d_pct":_at(fx.get("vol20"),day,False),
+        "usdkrw_ma20_gap_pct":_at(fx.get("ma20_gap"),day,False),
     })
+    vix3m=indicators.get("VIX3M",{})
+    vix_level=vals.get("vix_level",np.nan);vix3m_level=_at(vix3m.get("level"),day,strict_prior)
+    vals["vix_term_slope_pct"]=(100*(vix_level/vix3m_level-1)
+        if np.isfinite(vix_level) and np.isfinite(vix3m_level) and vix3m_level>0 else np.nan)
+    ust=indicators.get("US10Y",{})
+    vals["us10y_change_20d_pp"]=_at(ust.get("change20"),day,strict_prior)
+    vals["us10y_z60"]=_at(ust.get("z60"),day,strict_prior)
     for key,macro_key in (("sp500_return_20d_pct","SP500"),("sox_return_20d_pct","SOX")):
         vals[key]=_at(indicators.get(macro_key,{}).get("ret20"),day,strict_prior)
+    sp20=vals.get("sp500_return_20d_pct",np.nan);sox20=vals.get("sox_return_20d_pct",np.nan)
+    vals["sox_minus_sp500_return_20d_pct"]=(sox20-sp20
+        if np.isfinite(sp20) and np.isfinite(sox20) else np.nan)
     vals["_benchmark_return_120d_pct"]=_at(indicators.get(index_key,{}).get("ret120"),day,strict_prior_index)
     idx_ma=vals.get("market_index_ma200_gap_pct")
     vol_ratio=vals.get("market_volatility_ratio")
@@ -124,15 +160,24 @@ def _price_features(frame):
     open_=pd.to_numeric(frame.get("Open",close),errors="coerce")
     price_volume=ret.rolling(20,min_periods=15).corr(vol.pct_change())
     intraday=((close-low)/(high-low).replace(0,np.nan)).rolling(20,min_periods=15).mean()
+    vol20=ret.rolling(20,min_periods=15).std(ddof=0)*np.sqrt(252)*100
+    vol5=ret.rolling(5,min_periods=5).std(ddof=0)*np.sqrt(252)*100
+    vol60=ret.rolling(60,min_periods=40).std(ddof=0)*np.sqrt(252)*100
+    # Down-day share of realised risk: only negative sessions contribute, so a
+    # falling tape with the same total volatility reads higher than a rising one.
+    downside=ret.where(ret<0,0.0).rolling(20,min_periods=15).std(ddof=0)*np.sqrt(252)*100
     return pd.DataFrame({
         "ret20":100*close.pct_change(20),"ret60":100*close.pct_change(60),"ret120":100*close.pct_change(120),
-        "vol20":ret.rolling(20,min_periods=15).std(ddof=0)*np.sqrt(252)*100,
+        "vol20":vol20,
         "turnover20":dollar.rolling(20,min_periods=15).mean(),
         "high52_dist":100*(close/close.rolling(252,min_periods=60).max()-1),
         "pv_corr20":price_volume,"intraday_strength20":intraday,
         "gap_pct":100*(open_/close.shift(1)-1),
         "turnover_ratio20":dollar/dollar.rolling(20,min_periods=15).mean().replace(0,np.nan),
         "signed_volume_flow5":(np.sign(ret)*dollar).rolling(5,min_periods=4).sum()/dollar.rolling(20,min_periods=15).mean().replace(0,np.nan)/5,
+        "vol_shock_5_60":vol5/vol60.replace(0,np.nan),
+        "volatility_percentile_250":vol20.rolling(250,min_periods=120).rank(pct=True),
+        "downside_vol_share20":downside/vol20.replace(0,np.nan),
     },index=frame.index)
 
 def _flow_features(price_frame,flow_frame):
@@ -181,6 +226,57 @@ def _flow_features(price_frame,flow_frame):
     out["flow_data_available"]=observed.rolling(20,min_periods=1).mean().fillna(0.0)
     return pd.DataFrame(out,index=price_frame.index)
 
+def _cohort_flow_features(frames,flow_frames,dates):
+    """Cohort-wide investor-flow breadth and persistence, observed per session.
+
+    A date contributes only instruments that actually reported a flow for that
+    exact session, so a missing name is never filled forward, and a date with no
+    reported flow stays NaN rather than being treated as balanced buying.
+    """
+    foreign={};institution={}
+    for ticker,flow in (flow_frames or {}).items():
+        if flow is None or getattr(flow,"empty",True) or ticker not in frames:continue
+        frame=flow.copy()
+        idx=pd.DatetimeIndex(pd.to_datetime(frame.index))
+        if idx.tz is not None:idx=idx.tz_localize(None)
+        frame.index=idx.normalize()
+        frame=frame[~frame.index.duplicated(keep="last")]
+        close=_clean_series(frames[ticker])
+        for key,store in (("foreign_net_shares",foreign),("institution_net_shares",institution)):
+            if key not in frame:continue
+            shares=pd.to_numeric(frame[key],errors="coerce").dropna()
+            if shares.empty:continue
+            value=shares*close.reindex(shares.index) if len(close) else shares
+            store[ticker]=value.replace([np.inf,-np.inf],np.nan).dropna()
+    out={}
+    for key,store in (("cohort_foreign",foreign),("cohort_institution",institution)):
+        if not store:
+            for name in (f"{key}_buy_breadth_5",f"{key}_buy_breadth_20",f"{key}_net_buy_streak",f"{key}_net_to_turnover_20"):
+                out[name]=pd.Series(np.nan,index=dates,dtype=float)
+            continue
+        frame=pd.DataFrame({ticker:series.reindex(dates) for ticker,series in store.items()},
+                           index=dates).replace([np.inf,-np.inf],np.nan)
+        observed=frame.notna().sum(axis=1)
+        buying=(frame>0).sum(axis=1).where(observed>0,np.nan)/observed.replace(0,np.nan)
+        net=frame.sum(axis=1,min_count=1).where(observed>0,np.nan)
+        turnover=pd.DataFrame({ticker:(pd.to_numeric(frames[ticker].Close,errors="coerce")*
+            pd.to_numeric(frames[ticker].get("Volume",0),errors="coerce").fillna(0)).reindex(dates)
+            for ticker in store},index=dates)
+        gross=turnover.abs().sum(axis=1,min_count=1)
+        out[f"{key}_buy_breadth_5"]=buying.rolling(5,min_periods=3).mean()
+        out[f"{key}_buy_breadth_20"]=buying.rolling(20,min_periods=10).mean()
+        streak=[];run=0
+        for value in net.to_numpy():
+            if not np.isfinite(value):
+                run=0;streak.append(np.nan)
+            else:
+                run=run+1 if value>0 else 0
+                streak.append(float(run))
+        out[f"{key}_net_buy_streak"]=pd.Series(streak,index=dates,dtype=float)
+        out[f"{key}_net_to_turnover_20"]=(net.rolling(20,min_periods=10).sum()/
+            gross.rolling(20,min_periods=10).sum().replace(0,np.nan))
+    return out
+
 def build_market_context(frames,macro_frames,cohort,flow_frames=None):
     """Return per-ticker/date features, regime dates, and rank sample diagnostics."""
     flow_frames=flow_frames or {}
@@ -195,6 +291,7 @@ def build_market_context(frames,macro_frames,cohort,flow_frames=None):
             flows["flow_data_available"]=0.0
         flow_data[ticker]=flows
     union=sorted(set(pd.Timestamp(d).normalize() for frame in frames.values() for d in frame.index))
+    cohort_flows=_cohort_flow_features(frames,flow_frames,pd.DatetimeIndex(union))
     market_rows={str(day.date()):_macro_feature_row(day,cohort,macro_frames,macro_indicators) for day in union}
     # Same-date cross-sectional ranks use only constituents with an observed value
     # on that date; later listings and missing fields are not backfilled.
@@ -221,6 +318,9 @@ def build_market_context(frames,macro_frames,cohort,flow_frames=None):
             pf=price_data[ticker];flow=flow_data[ticker]
             flow_values={k:float(flow.at[day,k]) if day in flow.index and pd.notna(flow.at[day,k]) else np.nan for k in flow.columns}
             row={k:float(v) if np.isscalar(v) and not isinstance(v,str) and pd.notna(v) else np.nan for k,v in macro.items() if k not in ("market_regime","_benchmark_return_120d_pct")}
+            for name,series in cohort_flows.items():
+                value=series.at[day] if day in series.index else np.nan
+                row[name]=float(value) if pd.notna(value) else np.nan
             for rank_name,metric in rank_fields.items():
                 row[rank_name]=cross[rank_name].get(ticker,np.nan)
                 row[rank_name+"_sample_n"]=counts_at[rank_name]

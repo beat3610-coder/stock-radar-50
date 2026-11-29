@@ -118,11 +118,35 @@ MACRO_FEATURES=("vix_level","vix_change_5d_pct","vix_expanding_percentile","usdk
  "market_index_ma200_gap_pct","market_index_return_5d_pct","market_index_return_20d_pct",
  "market_index_return_60d_pct","market_index_volatility_20d_pct","market_volatility_ratio",
  "market_drawdown_120_pct","market_risk_off","market_risk_on")
+# Round "macro / flow / volatility regime": free macro series beyond VIX and
+# USD/KRW (VIX term slope, 10-year Treasury change, FX volatility), volatility
+# regime readings at both the instrument and index level, and cohort-wide
+# foreign/institution flow breadth. All are point-in-time: Korean signals read
+# prior-session US closes, and flow breadth only counts sessions that actually
+# reported a flow.
+VOLATILITY_REGIME_FEATURES=("vol_shock_5_60","volatility_percentile_250","downside_vol_share20",
+ "market_volatility_percentile_250","market_volatility_shock_5d_pct","market_volatility_shock_5_60")
+MACRO_REGIME_FEATURES=("vix_term_slope_pct","vix_change_20d_pct","us10y_change_20d_pp","us10y_z60",
+ "usdkrw_volatility_20d_pct","usdkrw_ma20_gap_pct","sox_minus_sp500_return_20d_pct")
+COHORT_FLOW_FEATURES=("cohort_foreign_buy_breadth_5","cohort_foreign_buy_breadth_20",
+ "cohort_foreign_net_buy_streak","cohort_foreign_net_to_turnover_20",
+ "cohort_institution_buy_breadth_5","cohort_institution_buy_breadth_20",
+ "cohort_institution_net_buy_streak","cohort_institution_net_to_turnover_20")
 RELATIVE_FEATURES=("excess_return_20d_pct","excess_return_60d_pct","excess_return_120d_pct")
 FLOW_FEATURES=("foreign_flow_5d_to_turnover","foreign_flow_20d_to_turnover",
  "institution_flow_5d_to_turnover","institution_flow_20d_to_turnover","foreign_buy_streak",
  "institution_buy_streak","flow_direction_agreement","flow_data_available")
-FEATURES=BASE_FEATURES+MACRO_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
+# Measured, not adopted: the volatility-regime and new-macro groups above were
+# evaluated on the 30 frozen KOSPI audit symbols with the selected model/horizon
+# (band_regression h=20) and the development window only chose between them and
+# the existing schema. Adding them lowered development accuracy (volatility
+# regime 38.53 -> 38.01, new macro 38.53 -> 36.89, market-level volatility alone
+# 38.53 -> 38.02) with no out-of-sample gain, so they stay produced-but-unused.
+# The cohort-wide flow breadth is the one group that did not lose development
+# accuracy (38.53 -> 38.54) and is included below.
+ADOPTED_REGIME_FEATURES=COHORT_FLOW_FEATURES
+UNUSED_REGIME_FEATURES=VOLATILITY_REGIME_FEATURES+MACRO_REGIME_FEATURES
+FEATURES=BASE_FEATURES+MACRO_FEATURES+ADOPTED_REGIME_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
 CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "rsi":50,"ma20_gap":0,"ma60_gap":0,"ma200_gap":0,"turnover_ratio":1,
  "volume_flow5":0,"gap_pct":0,"intraday_strength20":.5,"xs_ret20":.5,
@@ -132,6 +156,14 @@ CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "market_index_ma200_gap_pct":0,"market_index_return_5d_pct":0,"market_index_return_20d_pct":0,
  "market_index_return_60d_pct":0,"market_index_volatility_20d_pct":25,"market_volatility_ratio":1,
  "market_drawdown_120_pct":0,"market_risk_off":0,"market_risk_on":0,
+ "vol_shock_5_60":1,"volatility_percentile_250":.5,"downside_vol_share20":.6,
+ "market_volatility_percentile_250":.5,"market_volatility_shock_5d_pct":0,"market_volatility_shock_5_60":1,
+ "vix_term_slope_pct":-10,"vix_change_20d_pct":0,"us10y_change_20d_pp":0,"us10y_z60":0,
+ "usdkrw_volatility_20d_pct":7,"usdkrw_ma20_gap_pct":0,"sox_minus_sp500_return_20d_pct":0,
+ "cohort_foreign_buy_breadth_5":.5,"cohort_foreign_buy_breadth_20":.5,
+ "cohort_foreign_net_buy_streak":1,"cohort_foreign_net_to_turnover_20":0,
+ "cohort_institution_buy_breadth_5":.5,"cohort_institution_buy_breadth_20":.5,
+ "cohort_institution_net_buy_streak":1,"cohort_institution_net_to_turnover_20":0,
  "excess_return_20d_pct":0,"excess_return_60d_pct":0,"excess_return_120d_pct":0,
  "foreign_flow_5d_to_turnover":0,"foreign_flow_20d_to_turnover":0,
  "institution_flow_5d_to_turnover":0,"institution_flow_20d_to_turnover":0,
@@ -145,6 +177,14 @@ SCALES={"ret5":10,"ret20":20,"ret60":35,"ret120":55,"atr_pct":3,"vol20_pct":5,
  "market_index_ma200_gap_pct":30,"market_index_return_5d_pct":8,"market_index_return_20d_pct":15,
  "market_index_return_60d_pct":25,"market_index_volatility_20d_pct":30,"market_volatility_ratio":1,
  "market_drawdown_120_pct":30,"market_risk_off":1,"market_risk_on":1,
+ "vol_shock_5_60":.5,"volatility_percentile_250":.3,"downside_vol_share20":.2,
+ "market_volatility_percentile_250":.3,"market_volatility_shock_5d_pct":10,"market_volatility_shock_5_60":.4,
+ "vix_term_slope_pct":8,"vix_change_20d_pct":30,"us10y_change_20d_pp":.35,"us10y_z60":1.5,
+ "usdkrw_volatility_20d_pct":4,"usdkrw_ma20_gap_pct":2,"sox_minus_sp500_return_20d_pct":10,
+ "cohort_foreign_buy_breadth_5":.25,"cohort_foreign_buy_breadth_20":.2,
+ "cohort_foreign_net_buy_streak":5,"cohort_foreign_net_to_turnover_20":.04,
+ "cohort_institution_buy_breadth_5":.25,"cohort_institution_buy_breadth_20":.2,
+ "cohort_institution_net_buy_streak":5,"cohort_institution_net_to_turnover_20":.04,
  "excess_return_20d_pct":20,"excess_return_60d_pct":35,"excess_return_120d_pct":55,
  "foreign_flow_5d_to_turnover":2,"foreign_flow_20d_to_turnover":4,
  "institution_flow_5d_to_turnover":2,"institution_flow_20d_to_turnover":4,
@@ -348,6 +388,10 @@ def _make_rows(frame,ticker,market,cohort):
     x=compute(frame); rows=[]; close=x.Close.astype(float); volume=x.Volume.astype(float)
     turnover=close*volume; high=x.High.astype(float); low=x.Low.astype(float); op=x.Open.astype(float)
     rets=close.pct_change(); atr=x.ATR.astype(float); vol20=rets.rolling(20,min_periods=20).std(ddof=0)*100
+    vol5=rets.rolling(5,min_periods=5).std(ddof=0)*100
+    vol60=rets.rolling(60,min_periods=40).std(ddof=0)*100
+    downside=rets.where(rets<0,0.0).rolling(20,min_periods=15).std(ddof=0)*100
+    vol_rank=vol20.rolling(250,min_periods=120).rank(pct=True)
     tv20=turnover.rolling(20,min_periods=20).mean()
     for i in range(200,len(x)-20,SIGNAL_STEP):
         day=pd.Timestamp(x.index[i]).date().isoformat()
@@ -363,7 +407,15 @@ def _make_rows(frame,ticker,market,cohort):
           "turnover_ratio":float(turnover.iloc[i]/tv20.iloc[i]) if tv20.iloc[i]>0 else 1.,
           "volume_flow5":float(np.sign(rets.iloc[max(0,i-4):i+1]).dot(volume.iloc[max(0,i-4):i+1]))/max(1,float(volume.iloc[max(0,i-4):i+1].sum())),
           "gap_pct":100*(float(op.iloc[i])/float(close.iloc[i-1])-1),
-          "intraday_strength20":float(((close-low)/(high-low).replace(0,np.nan)).iloc[max(0,i-19):i+1].mean())}
+          "intraday_strength20":float(((close-low)/(high-low).replace(0,np.nan)).iloc[max(0,i-19):i+1].mean()),
+          # Instrument-level volatility regime, computed from closes up to the
+          # signal session only. A short shock against the long baseline, the
+          # level's own trailing percentile, and the down-day share of risk.
+          "vol_shock_5_60":(float(vol5.iloc[i])/float(vol60.iloc[i])
+                            if np.isfinite(vol5.iloc[i]) and np.isfinite(vol60.iloc[i]) and float(vol60.iloc[i])>1e-9 else np.nan),
+          "volatility_percentile_250":float(vol_rank.iloc[i]) if np.isfinite(vol_rank.iloc[i]) else np.nan,
+          "downside_vol_share20":(float(downside.iloc[i])/float(vol20.iloc[i])
+                            if np.isfinite(downside.iloc[i]) and np.isfinite(vol20.iloc[i]) and float(vol20.iloc[i])>1e-9 else np.nan)}
         if not all(np.isfinite(vals[k]) for k in FEATURES[:14]):continue
         for h in HORIZONS:
             exit_index=i+h
@@ -405,7 +457,10 @@ def _rank_features(rows):
 
 def _attach_context_features(rows,frames_by_cohort,macro_frames,flow_frames):
     """Attach close-timestamped macro, relative-strength and observed flow data."""
-    direct=MACRO_FEATURES+FLOW_FEATURES
+    direct=(MACRO_FEATURES+MACRO_REGIME_FEATURES+COHORT_FLOW_FEATURES
+            +tuple(k for k in VOLATILITY_REGIME_FEATURES if not k.startswith("vol_shock")
+                   and k!="volatility_percentile_250" and k!="downside_vol_share20")
+            +FLOW_FEATURES)
     excess_map={"stock_excess_return_20d_pct":"excess_return_20d_pct",
                 "stock_excess_return_60d_pct":"excess_return_60d_pct",
                 "stock_excess_return_120d_pct":"excess_return_120d_pct"}

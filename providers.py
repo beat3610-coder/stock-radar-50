@@ -118,6 +118,10 @@ MARKET_SERIES={
     "SOX":{"fdr":"^SOX","yahoo":"^SOX"},
     "VIX":{"fdr":"^VIX","yahoo":"^VIX"},
     "USDKRW":{"fdr":"USD/KRW","yahoo":"KRW=X"},
+    # Free CBOE/Yahoo series: 3-month VIX for the term slope and the 10-year
+    # Treasury yield (^TNX quotes the yield itself, e.g. 4.936 percent).
+    "VIX3M":{"fdr":"^VIX3M","yahoo":"^VIX3M"},
+    "US10Y":{"fdr":"^TNX","yahoo":"^TNX"},
 }
 
 def _normalize_market_close(data):
