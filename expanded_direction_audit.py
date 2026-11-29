@@ -1498,7 +1498,8 @@ def _probability_skill(eval_rows,probs,priors=None):
 
 def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,payoffs=None,
                     exclude_features=(),include_samples=False,fit_forecast_scale=True,
-                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
+                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION",
+                    fit_down_timing_gate=True):
     lo,hi={"development":(SAMPLE_START,TRAIN_END),"validation":(TRAIN_END,VALID_END),"diagnostic":(VALID_END,HOLDOUT_END)}[period]
     eval_rows=[r for r in rows if r["horizon"]==horizon and lo<=r["entry_date"]<hi and r["label_available_date"]<hi]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
@@ -1605,7 +1606,7 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     # realised class mix without touching the probability pipeline's own prior.
     prior_fast=_causal_class_priors(all_train,eval_rows,
         half_life_days=DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE)
-    if owns_calibration:
+    if owns_calibration and fit_down_timing_gate:
         down_timing_fit=_fit_down_timing_gate(eval_rows,probs,gated_predictions,prior_fast,
             DOWN_TIMING_GATE_ENABLED_COHORTS)
         down_timing_info=down_timing_fit["chosen"]
@@ -1613,6 +1614,12 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
         temperature_info["down_timing_gate_selection"]={
             "candidates":down_timing_fit["candidates"],
             "base_development_accuracy_pct":down_timing_fit.get("base_development_accuracy_pct")}
+    elif not fit_down_timing_gate:
+        # A model-selection pass must not see a post-selection decision rule, so
+        # nothing is fitted and the reported decision is the ungated one.
+        down_timing_info={"mode":"none","reason":"NOT_FITTED_FOR_MODEL_SELECTION"}
+        if temperature_info is not None:
+            temperature_info["down_timing_gate"]=down_timing_info
     else:
         down_timing_info=(temperature_info or {}).get("down_timing_gate") or {"mode":"none"}
     down_timed_predictions,down_timing_fired,down_timing_report=_apply_down_timing_gate(
@@ -1883,7 +1890,7 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
             # across the same-cohort ordinary-stock pool. SOXL is then a truly
             # separate one-symbol evaluation set, not the model-selection set.
             dev=_backtest_model(selection_rows,selection_training,model,horizon,"development",
-                fit_forecast_scale=False)
+                fit_forecast_scale=False,fit_down_timing_gate=False)
             development_cache[(model,horizon)]=dev
             met=dev.get("metrics") or {}; ic=met.get("datewise_spearman_mean"); top=met.get("top15_mean_net_pct")
             score=(float(ic)+.01*float(top)) if ic is not None and top is not None and met.get("top15_n",0)>=100 else -1e9
