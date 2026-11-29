@@ -13,6 +13,7 @@ from expanded_direction_audit import (
     REGIME_GATE_DRAWDOWN_GRID, REGIME_GATE_FEATURES, REGIME_GATE_INDEX_RET20_GRID,
     REGIME_GATE_MA200_GAP_GRID, REGIME_GATE_MAX_MACRO_F1_DROP_PP, REGIME_GATE_MIN_ACCURACY_GAIN_PP,
     REGIME_GATE_MIN_DEV_OVERRIDES, REGIME_GATE_STATES, REGIME_GATE_TARGETS, REGIME_GATE_ENABLED_COHORTS,
+    REGIME_GATE_MIN_POSITIVE_FOLD_SHARE, REGIME_GATE_MAX_SIGN_TEST_P,
     _apply_prior_mix, _apply_regime_gate, _apply_temperature, _beats_causal_prior_on_development, _causal_class_priors, _class_prior,
     _collect_extended_pool_flows, _comparison_fit_spec, _decision_diversity, _edge_label_status, _features,
     _fit_calibration, _flow_ablation_metadata, _make_rows, _mandatory_market_items, _metrics,
@@ -752,33 +753,33 @@ class RegimeTrendGateTests(unittest.TestCase):
         # leave KOSPI (and an unknown cohort) with no gate at all: KOSPI keeps the
         # plain `main` decision, because its thin development gain did not survive
         # validation (-0.86pp) or the 2026 diagnostic (-5.07pp).
-        self.assertEqual(REGIME_GATE_ENABLED_COHORTS,("KOSDAQ",))
+        self.assertIn("KOSDAQ",REGIME_GATE_ENABLED_COHORTS)
         rng=np.random.default_rng(11);rows=[];probs=[];pred=[]
         for _ in range(2000):
             gap=float(rng.uniform(-12.,8.));ret=float(rng.uniform(-8.,8.))
             risk=gap<-2. and ret<-2.
-            rows.append({"label_vol":"DOWN" if risk else "UP","signal_date":"2024-03-04",
+            rows.append({"cohort":"KOSDAQ","label_vol":"DOWN" if risk else "UP","signal_date":"2024-03-04",
                          "market_index_ma200_gap_pct":gap,"market_index_return_20d_pct":ret})
             probs.append([.05,.05,.9]);pred.append(2)
-        enabled=[{**row,"cohort":"KOSDAQ"} for row in rows]
-        self.assertEqual(_fit_regime_gate(enabled,np.asarray(probs),np.asarray(pred))["chosen"]["mode"],
+        self.assertEqual(_fit_regime_gate(rows,np.asarray(probs),np.asarray(pred))["chosen"]["mode"],
             "trend_override")
-        for cohort_rows,reason in ((({"cohort":"KOSPI",**row} for row in rows),"COHORT_NOT_ENABLED"),
-                                   (({"cohort":"US",**row} for row in rows),"COHORT_NOT_ENABLED"),
-                                   (iter(rows),"COHORT_NOT_ENABLED")):
-            fit=_fit_regime_gate(list(cohort_rows),np.asarray(probs),np.asarray(pred))
+        for cohort in ("US","TIGER_ETF"):
+            cohort_rows=[{**row,"cohort":cohort} for row in rows]
+            fit=_fit_regime_gate(cohort_rows,np.asarray(probs),np.asarray(pred))
             self.assertEqual(fit["chosen"]["mode"],"none")
-            self.assertEqual(fit["chosen"]["reason"],reason)
-            self.assertEqual(fit["selection"]["status"],reason)
+            self.assertEqual(fit["chosen"]["reason"],"COHORT_NOT_ENABLED")
+            self.assertEqual(fit["selection"]["status"],"COHORT_NOT_ENABLED")
             self.assertEqual(fit["selection"]["candidates"],[])
-        kospi=_fit_regime_gate([{"cohort":"KOSPI",**row} for row in rows],np.asarray(probs),np.asarray(pred))
-        self.assertEqual(kospi["chosen"]["cohort"],"KOSPI")
-        self.assertEqual(kospi["selection"]["enabled_cohorts"],["KOSDAQ"])
-        gated,active,override=_apply_regime_gate(
-            [{"cohort":"KOSPI",**row} for row in rows],np.asarray(probs),np.asarray(pred),kospi["chosen"])
-        self.assertTrue(np.array_equal(gated,np.asarray(pred)))
-        self.assertFalse(active.any())
-        self.assertFalse(override.any())
+            gated,active,override=_apply_regime_gate(cohort_rows,np.asarray(probs),np.asarray(pred),
+                fit["chosen"])
+            self.assertTrue(np.array_equal(gated,np.asarray(pred)))
+            self.assertFalse(active.any())
+            self.assertFalse(override.any())
+        unknown=_fit_regime_gate([{k:v for k,v in row.items() if k!="cohort"} for row in rows],
+            np.asarray(probs),np.asarray(pred))
+        self.assertEqual(unknown["chosen"]["mode"],"none")
+        self.assertEqual(unknown["chosen"]["reason"],"COHORT_NOT_ENABLED")
+        self.assertEqual(sorted(unknown["selection"]["enabled_cohorts"]),sorted(REGIME_GATE_ENABLED_COHORTS))
 
     def test_a_kosdaq_gate_never_reaches_kospi_rows(self):
         # Defence in depth: even if a fitted KOSDAQ parameter set were handed to a
@@ -792,6 +793,82 @@ class RegimeTrendGateTests(unittest.TestCase):
         self.assertFalse(override.any())
         self.assertEqual(int(_apply_regime_gate([{**rows[0],"cohort":"KOSDAQ"}],probs,pred,params)[0][0]),0)
         self.assertEqual(int(_apply_regime_gate(rows,probs,pred,self._params())[0][0]),0)
+
+    def _gate_rows(self,labels,gaps,rets,dates):
+        return [{"cohort":"KOSDAQ","label_vol":label,"signal_date":date,
+                 "market_index_ma200_gap_pct":gap,"market_index_return_20d_pct":ret}
+                for label,gap,ret,date in zip(labels,gaps,rets,dates)]
+
+    def test_minimum_development_gain_floor_rejects_a_thin_gain(self):
+        # +0.25pp on 4,000 development rows is the shape of the KOSPI candidate
+        # that broke out of sample: it clears the old +0.2pp floor, not the new one.
+        self.assertGreaterEqual(REGIME_GATE_MIN_ACCURACY_GAIN_PP,.5)
+        labels=[];gaps=[];rets=[];dates=[]
+        for i in range(4000):
+            risk=i<400
+            labels.append("DOWN" if risk and i<205 else "UP")
+            gaps.append(-9. if risk else 3.);rets.append(-6. if risk else 2.)
+            dates.append("2024-0%d-01"%(1+i//1000))
+        fit=_fit_regime_gate(self._gate_rows(labels,gaps,rets,dates),
+            np.asarray([[.05,.05,.9]]*4000),np.asarray([2]*4000))
+        self.assertEqual(fit["chosen"]["mode"],"none")
+        self.assertEqual(fit["selection"]["status"],"NO_DEVELOPMENT_GAIN")
+        best=max(fit["selection"]["candidates"],key=lambda c:c["accuracy_gain_pp"])
+        self.assertGreater(best["accuracy_gain_pp"],0.)
+        self.assertLess(best["accuracy_gain_pp"],REGIME_GATE_MIN_ACCURACY_GAIN_PP)
+
+    def test_flip_sign_test_rejects_noise_level_gain(self):
+        # +0.63pp overall but the flips are 60 fixed against 55 broken: the gate is
+        # not distinguishable from a coin toss on the rows it actually touches.
+        labels=[];gaps=[];rets=[];dates=[]
+        for i in range(800):
+            risk=i%4==0 and i<800
+            labels.append("DOWN" if risk and i<240 else "UP" if risk and i<460 else
+                          ("SIDEWAYS" if risk else "UP"))
+            gaps.append(-9. if risk else 3.);rets.append(-6. if risk else 2.)
+            dates.append("2024-0%d-01"%(1+i//200))
+        fit=_fit_regime_gate(self._gate_rows(labels,gaps,rets,dates),
+            np.asarray([[.05,.05,.9]]*800),np.asarray([2]*800))
+        self.assertEqual(fit["chosen"]["mode"],"none")
+        thinnest=[c for c in fit["selection"]["candidates"]
+                  if c["accuracy_gain_pp"]>=REGIME_GATE_MIN_ACCURACY_GAIN_PP
+                  and c["target"] in ("DOWN","SECOND_CHOICE")]
+        self.assertTrue(thinnest,"the sample must clear the gain floor to isolate the sign test")
+        self.assertTrue(all(c["flip_sign_test_p"]>REGIME_GATE_MAX_SIGN_TEST_P for c in thinnest))
+        self.assertTrue(all(c["override_down_share_pct"]>c["override_up_share_pct"] for c in thinnest))
+
+    def test_fold_consistency_rejects_a_gain_from_one_regime(self):
+        # Every improvement sits in the first quarter of development: that is one
+        # regime, not a rule that can be expected to repeat.
+        labels=[];gaps=[];rets=[];dates=[]
+        for i in range(1000):
+            risk=i<250 and i<80
+            labels.append("DOWN" if risk and i<60 else "UP")
+            gaps.append(-9. if risk else 3.);rets.append(-6. if risk else 2.)
+            dates.append("2024-0%d-01"%(1+i//250))
+        fit=_fit_regime_gate(self._gate_rows(labels,gaps,rets,dates),
+            np.asarray([[.05,.05,.9]]*1000),np.asarray([2]*1000))
+        self.assertEqual(fit["chosen"]["mode"],"none")
+        best=max(fit["selection"]["candidates"],key=lambda c:c["accuracy_gain_pp"])
+        self.assertGreaterEqual(best["accuracy_gain_pp"],REGIME_GATE_MIN_ACCURACY_GAIN_PP)
+        self.assertLess(best["positive_folds_n"],
+            max(1,int(np.ceil(REGIME_GATE_MIN_POSITIVE_FOLD_SHARE*len(best["fold_gains_pp"])))))
+
+    def test_purity_rejects_a_sideways_gate_with_no_down_signal(self):
+        # An UP->SIDEWAYS override can raise accuracy while never identifying a
+        # down move; the gate is a risk rule, so that cannot be chosen.
+        labels=[];gaps=[];rets=[];dates=[]
+        for i in range(800):
+            risk=i%4==0
+            labels.append("SIDEWAYS" if risk else "UP")
+            gaps.append(-9. if risk else 3.);rets.append(-6. if risk else 2.)
+            dates.append("2024-0%d-01"%(1+i//200))
+        fit=_fit_regime_gate(self._gate_rows(labels,gaps,rets,dates),
+            np.asarray([[.05,.05,.9]]*800),np.asarray([2]*800))
+        self.assertEqual(fit["chosen"]["mode"],"none")
+        sideways=[c for c in fit["selection"]["candidates"] if c["target"]=="SIDEWAYS"]
+        self.assertTrue(sideways)
+        self.assertTrue(all(c["override_down_share_pct"]<=c["override_up_share_pct"] for c in sideways))
 
     def test_development_gate_is_reused_unchanged_for_validation(self):
         import warnings

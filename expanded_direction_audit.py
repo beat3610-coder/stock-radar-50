@@ -94,19 +94,41 @@ REGIME_GATE_TARGETS=("DOWN","SIDEWAYS","SECOND_CHOICE")
 # a rule; and a gate that pins the whole development decision to one class trades
 # the UP pin for a DOWN pin, which the F1 guard below rejects.
 REGIME_GATE_MIN_DEV_OVERRIDES=200
-REGIME_GATE_MIN_ACCURACY_GAIN_PP=.2
+# A gate has to clear more than a thin in-sample gain. The previous +0.2pp floor
+# let a KOSPI candidate through on +0.23pp and it lost 0.86pp on validation and
+# 5.07pp on the diagnostic, so the floor is now +0.5pp and the gain must also be
+# consistent across time and concentrated on decisions the gate actually flipped.
+REGIME_GATE_MIN_ACCURACY_GAIN_PP=.5
 REGIME_GATE_MAX_MACRO_F1_DROP_PP=.5
+# Robustness filters on the development fit:
+#   * split development into consecutive chronological folds and require the gain
+#     to be non-negative-ish in most of them, not carried by one regime;
+#   * a sign test on the overridden rows only: the gate must fix clearly more
+#     decisions than it breaks (a +0.23pp gain on 2,643 flips is indistinguishable
+#     from noise, and this test rejects exactly that);
+#   * conditional purity: among the overridden development rows the DOWN share
+#     must exceed the UP share, i.e. the state must actually identify down moves
+#     instead of merely "not up".
+REGIME_GATE_FOLD_COUNT=4
+REGIME_GATE_MIN_POSITIVE_FOLD_SHARE=.5
+REGIME_GATE_FOLD_GAIN_FLOOR_PP=-1.0
+REGIME_GATE_MAX_SIGN_TEST_P=.10
 REGIME_GATE_FEATURES=("market_index_ma200_gap_pct","market_drawdown_120_pct",
     "market_index_return_20d_pct")
 # The gate is enabled per cohort, and only where the out-of-sample evidence held.
 # The KOSPI fit cleared the +0.2pp development floor by only +0.23pp, then lost
-# 0.86pp on validation and 5.07pp on the 2026 diagnostic (28.73 -> 23.66), so the
-# KOSPI decision keeps the plain ungated `main` rule. The KOSDAQ fit chose stricter
-# thresholds on its own (-16pp drawdown, 20-day return <= 0) and held up out of
-# sample (development +0.53pp, diagnostic 27.55 -> 34.21), so only KOSDAQ is
-# enabled. A cohort missing from this list, or an unknown one, never has a gate
-# fitted or applied: an unvalidated cohort cannot receive a risk rule.
-REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
+# 0.86pp on validation and 5.07pp on the 2026 diagnostic (28.73 -> 23.66), so on
+# `main` the KOSPI decision keeps the plain ungated rule. The KOSDAQ fit chose
+# stricter thresholds on its own (-16pp drawdown, 20-day return <= 0) and held up
+# out of sample (development +0.53pp, diagnostic 27.55 -> 34.21), so only KOSDAQ
+# is enabled there. A cohort missing from this list, or an unknown one, never has
+# a gate fitted or applied: an unvalidated cohort cannot receive a risk rule.
+#
+# THIS BRANCH IS AN EXPERIMENT, NOT A MERGE CANDIDATE AS IS: KOSPI is enabled so
+# the stricter robustness filters can be measured on it. If the filters reject
+# every KOSPI candidate the gated KOSPI decision is identical to `main`'s; if one
+# survives, its out-of-sample result is reported before any decision to merge.
+REGIME_GATE_ENABLED_COHORTS=("KOSPI","KOSDAQ")
 MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
@@ -893,6 +915,23 @@ def _macro_f1_predictions(y,pred):
         scores.append(2*precision*recall/(precision+recall) if precision+recall else 0.)
     return sum(scores)/len(scores)
 
+def _sign_test_p(improved,worsened):
+    """One-sided normal-approximation binomial sign test on flipped decisions.
+
+    Returns 1.0 for no flips or no net improvement; a gate that fixes ``improved``
+    decisions and breaks ``worsened`` ones has to beat that at the usual 10% level
+    to count as more than noise.
+    """
+    n=int(improved+worsened)
+    if n<=0 or improved<=worsened:return 1.0
+    z=(improved-worsened-1.)/math.sqrt(n)
+    return .5*math.erfc(z/math.sqrt(2.))
+
+def _chronological_folds(rows,count=REGIME_GATE_FOLD_COUNT):
+    """Consecutive equal folds of development rows ordered by signal date."""
+    order=np.argsort(np.asarray([str(row.get("signal_date","")) for row in rows]))
+    return [fold for fold in np.array_split(order,max(1,int(count))) if len(fold)]
+
 def _fit_regime_gate(rows,probs,predictions):
     """Fit the trend gate on development OOF decisions only.
 
@@ -900,8 +939,12 @@ def _fit_regime_gate(rows,probs,predictions):
     under three guards: the gate must override a meaningful number of development
     rows, it may not pin the decision to fewer than two classes, and it may not
     drop macro-F1 by more than REGIME_GATE_MAX_MACRO_F1_DROP_PP (so trading an UP
-    pin for a DOWN pin is rejected). Without a positive development gain the gate
-    stays off (`mode: none`) and the decision is the ungated one.
+    pin for a DOWN pin is rejected). On top of those, the gain has to be robust:
+    the development sample is split into consecutive chronological folds and most
+    folds must gain, the flips must pass a sign test (the gate fixed clearly more
+    decisions than it broke) and among the flipped rows DOWN must outnumber UP.
+    Without a positive development gain the gate stays off (`mode: none`) and the
+    decision is the ungated one.
 
     The fit is cohort-scoped: unless every row belongs to a cohort listed in
     REGIME_GATE_ENABLED_COHORTS the gate stays off and nothing is fitted, so a
@@ -934,6 +977,7 @@ def _fit_regime_gate(rows,probs,predictions):
     up=pred==2
     p=np.asarray(probs,dtype=float)
     second=np.where(p[:,0]>=p[:,1],0,1)
+    folds=_chronological_folds(rows)
     candidates=[]
     for state in REGIME_GATE_STATES:
         drawdown_grid=REGIME_GATE_DRAWDOWN_GRID if state!="instrument" else (REGIME_GATE_DRAWDOWN_GRID[0],)
@@ -960,6 +1004,13 @@ def _fit_regime_gate(rows,probs,predictions):
                         else:gated[override]=1 if target=="SIDEWAYS" else 0
                         accuracy=float(np.mean(gated==y));f1=_macro_f1_predictions(y,gated)
                         counts={names[j]:int(np.sum(gated==j)) for j in range(3)}
+                        fold_gains=[]
+                        for fold in folds:
+                            fold_gains.append(100*(float(np.mean(gated[fold]==y[fold]))
+                                                   -float(np.mean(pred[fold]==y[fold]))))
+                        improved=int(np.sum(override&(gated==y)))
+                        worsened=int(np.sum(override&(pred==y)))
+                        override_truth=y[override]
                         candidates.append({"state":state,
                             "ma200_gap_max_pct":float(gap_max),
                             "drawdown_120_min_pct":float(drawdown_min),
@@ -969,10 +1020,24 @@ def _fit_regime_gate(rows,probs,predictions):
                             "accuracy_pct":100*accuracy,"accuracy_gain_pp":100*(accuracy-base_accuracy),
                             "macro_f1_pct":100*f1,"macro_f1_delta_pp":100*(f1-base_f1),
                             "predicted_counts":counts,
-                            "distinct_classes":int(sum(1 for c in counts.values() if c))})
+                            "distinct_classes":int(sum(1 for c in counts.values() if c)),
+                            "fold_gains_pp":fold_gains,
+                            "positive_folds_n":int(sum(g>0. for g in fold_gains)),
+                            "worst_fold_gain_pp":min(fold_gains) if fold_gains else 0.,
+                            "flip_improved_n":improved,"flip_worsened_n":worsened,
+                            "flip_sign_test_p":_sign_test_p(improved,worsened),
+                            "override_down_share_pct":100*float(np.mean(override_truth==0)) if overrides else 0.,
+                            "override_up_share_pct":100*float(np.mean(override_truth==2)) if overrides else 0.})
+    def _robust(candidate):
+        required=max(1,int(math.ceil(REGIME_GATE_MIN_POSITIVE_FOLD_SHARE*len(folds))))
+        return (candidate["positive_folds_n"]>=required
+                and candidate["worst_fold_gain_pp"]>=REGIME_GATE_FOLD_GAIN_FLOOR_PP
+                and candidate["flip_sign_test_p"]<=REGIME_GATE_MAX_SIGN_TEST_P
+                and candidate["override_down_share_pct"]>candidate["override_up_share_pct"])
     eligible=[c for c in candidates if c["overrides_n"]>=REGIME_GATE_MIN_DEV_OVERRIDES
               and c["distinct_classes"]>=2
-              and c["macro_f1_delta_pp"]>=-REGIME_GATE_MAX_MACRO_F1_DROP_PP]
+              and c["macro_f1_delta_pp"]>=-REGIME_GATE_MAX_MACRO_F1_DROP_PP
+              and _robust(c)]
     improving=[c for c in eligible if c["accuracy_gain_pp"]>=REGIME_GATE_MIN_ACCURACY_GAIN_PP]
     chosen=max(improving,key=lambda c:(c["accuracy_pct"],c["macro_f1_pct"],-c["overrides_n"])) if improving else None
     top=sorted(candidates,key=lambda c:(c["accuracy_pct"],c["macro_f1_pct"]),reverse=True)[:12]
@@ -982,7 +1047,12 @@ def _fit_regime_gate(rows,probs,predictions):
             "min_accuracy_gain_pp":REGIME_GATE_MIN_ACCURACY_GAIN_PP,
             "max_macro_f1_drop_pp":REGIME_GATE_MAX_MACRO_F1_DROP_PP,
             "require_at_least_two_predicted_classes":True,
-            "require_positive_accuracy_gain":True},
+            "require_positive_accuracy_gain":True,
+            "development_fold_count":len(folds),
+            "min_positive_fold_share":REGIME_GATE_MIN_POSITIVE_FOLD_SHARE,
+            "fold_gain_floor_pp":REGIME_GATE_FOLD_GAIN_FLOOR_PP,
+            "max_flip_sign_test_p":REGIME_GATE_MAX_SIGN_TEST_P,
+            "require_override_down_share_above_up":True},
         "objective":"maximum development three-way accuracy; ties -> macro-F1, then fewer overrides",
         "cohort":cohort,"enabled_cohorts":list(REGIME_GATE_ENABLED_COHORTS),
         "candidate_count":len(candidates),
@@ -1008,6 +1078,14 @@ def _fit_regime_gate(rows,probs,predictions):
         "development_accuracy_gain_pp":chosen["accuracy_gain_pp"],
         "development_macro_f1_delta_pp":chosen["macro_f1_delta_pp"],
         "development_overrides_n":chosen["overrides_n"],
+        "development_fold_gains_pp":chosen["fold_gains_pp"],
+        "development_positive_folds_n":chosen["positive_folds_n"],
+        "development_fold_count":len(folds),
+        "development_flip_improved_n":chosen["flip_improved_n"],
+        "development_flip_worsened_n":chosen["flip_worsened_n"],
+        "development_flip_sign_test_p":chosen["flip_sign_test_p"],
+        "development_override_down_share_pct":chosen["override_down_share_pct"],
+        "development_override_up_share_pct":chosen["override_up_share_pct"],
         "rule":("risk_off per the fitted state (index 20-day return weak and the longer trend broken, "
             "optionally requiring the instrument itself below its own 200-day mean); "
             "an UP decision under risk_off becomes target")}
