@@ -232,6 +232,37 @@ def audit_attempt_summary(audit, *, run_id=None, head=None):
                                      "requested_symbols_n", "budget_exhausted")}}
 
 
+ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE+", "ELITE+D")
+
+
+def _elite(audit):
+    """정예(S/A) 필터 실험 요약만 추린다. 계산은 감사 보고서 값을 그대로 옮긴다."""
+    block = audit.get("elite_filter") or {}
+    status = block.get("status") or "NOT_EVALUATED"
+    out = {"status": status, "rule": block.get("rule"),
+           "limits": block.get("honest_limits") or [], "cohorts": {}}
+    for cohort, report in (block.get("cohorts") or {}).items():
+        scopes = {}
+        for scope in ("single_variant", "pooled_family"):
+            scope_block = report.get(scope) or {}
+            stages = {}
+            for label in ELITE_RENDER_STAGES:
+                entry = (scope_block.get("stages") or {}).get(label) or {}
+                periods = entry.get("periods") or {}
+                stages[label] = {period: periods.get(period)
+                                 for period in ("development", "validation", "diagnostic")}
+            name = scope_block.get("variant") or " + ".join(scope_block.get("variants") or [])
+            scopes[scope] = {"label": name, "stages": stages,
+                             "recent_signal": scope_block.get("recent_signal")}
+        coverage = report.get("coverage") or {}
+        out["cohorts"][cohort] = {
+            "scopes": scopes,
+            "coverage": {key: coverage.get(key) for key in
+                         ("loaded", "requested", "candidate_rows_n", "flow_data_n",
+                          "disclosure_data_n", "earnings_data_n")}}
+    return out
+
+
 def _direction3(audit):
     """3방향(상승·횡보·하락) 분류 정확도. 매수 승률과 다른 지표라 따로 둔다."""
     out = {}
@@ -329,6 +360,7 @@ def build_summary(audit, *, source=None, generated_utc=None, newer_attempt=None)
         "slb": _slb_coverage(audit),
     }
     summary["direction3"] = _direction3(audit)
+    summary["elite"] = _elite(audit)
     summary["earnings_ablation"] = _earnings_ablation(audit)
     summary["universe_note"] = {
         "policy_evaluated": (audit.get("focused_universe_ablation") or {}).get("policy_evaluated"),
@@ -639,6 +671,33 @@ def render(st, summary, live=None):
                              "기준 Brier": stats.get("prior_brier")})
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
         st.caption("정확도가 다수클래스 기준보다 높지 않으면 방향 예측 우위가 없습니다. Brier는 낮을수록 좋습니다.")
+
+    elite = summary.get("elite") or {}
+    if elite.get("status") == "RESEARCH_ONLY_NOT_LIVE_APPROVED" and elite.get("cohorts"):
+        with st.expander("🧪 정예(S/A) 필터 실험 — 같은 조건 과거 성적", expanded=False):
+            rows = []
+            for cohort, block in (elite.get("cohorts") or {}).items():
+                scope = (block.get("scopes") or {}).get("pooled_family") or {}
+                for label, periods in (scope.get("stages") or {}).items():
+                    for name, stats in (periods or {}).items():
+                        if not stats or not stats.get("trades"):
+                            continue
+                        rows.append({"시장": COHORT_LABELS.get(cohort, cohort), "단계": label,
+                                     "기간": PERIOD_LABELS.get(name, name),
+                                     "거래": stats.get("trades"), "승률 %": stats.get("win_rate_pct"),
+                                     "거래당 순손익 %": stats.get("mean_net_pct"),
+                                     "손익비": stats.get("profit_factor"),
+                                     "연속 최대낙폭 %": stats.get("max_drawdown_sequence_pct")})
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            for cohort, block in (elite.get("cohorts") or {}).items():
+                scope = (block.get("scopes") or {}).get("pooled_family") or {}
+                recent = scope.get("recent_signal") or {}
+                if recent.get("display"):
+                    st.caption(f'{COHORT_LABELS.get(cohort, cohort)} · {recent["display"]}')
+            st.caption("정예 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
+                       "(+S등급은 RSI 50~68 추가). 기존 9열 표와 4단계 배지는 그대로 둡니다. "
+                       "연구용이며 실전 매수 승인이 아닙니다.")
 
     coverage = summary.get("coverage") or {}
     st.markdown("**데이터 확보 현황**")
