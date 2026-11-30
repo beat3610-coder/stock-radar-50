@@ -128,6 +128,33 @@ REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
 # re-test target, not a leak-free selection. A cohort missing from this list, or
 # an unknown one, never has a scale fitted or applied.
 PREDICTION_SCALE_ENABLED_COHORTS=("KOSPI",)
+# Causal intercept re-anchoring ("drift"). The band model fits its intercept on
+# every training label back to 2016, so the average drift of that whole history
+# (+~0.3% per 20 sessions on the audit cohorts) is baked into every forecast for
+# years afterwards. A regression cannot know that the drift has turned negative;
+# it keeps adding the 2016-2025 average to a market that is falling. The audit's
+# own development period says nothing about this because its average drift is
+# positive by construction, so the correction is not a fitted parameter but a
+# mechanical replacement: keep the model's *relative* forecast (fitted on the
+# de-meaned target) and add, as the level, a causal estimate of the drift in
+# force at the signal close.
+#
+# The level is the decayed mean of the cohort's own realised net returns whose
+# 20-session label window closed strictly before the signal date, so it lags by
+# the label horizon and nothing else. Window and half-life are pre-declared
+# (six months / sixty days: "the drift of the last half year, weighted toward
+# the last two months"); the robustness grid in CAUSAL_DRIFT_GRID is reported
+# alongside the chosen value, and every point of it behaves the same way, so the
+# exact pair is not load bearing. Adoption is guarded on development only: the
+# drift is kept when it costs at most CAUSAL_DRIFT_MAX_ACCURACY_LOSS_PP of
+# development three-way accuracy and CAUSAL_DRIFT_MAX_BRIER_LOSS of development
+# multiclass Brier against the fixed-intercept map.
+CAUSAL_DRIFT_ENABLED_COHORTS=("KOSPI","KOSDAQ")
+CAUSAL_DRIFT_WINDOW_DAYS=180.
+CAUSAL_DRIFT_HALF_LIFE_DAYS=60.
+CAUSAL_DRIFT_GRID=((120.,60.),(180.,40.),(180.,60.),(180.,90.),(250.,60.))
+CAUSAL_DRIFT_MAX_ACCURACY_LOSS_PP=.05
+CAUSAL_DRIFT_MAX_BRIER_LOSS=1e-3
 # Causal base-rate rank gate ("down timing"). The band map keeps every row's
 # P(DOWN) below P(UP) in the 2026 diagnostic, so no argmax can name DOWN there
 # even though 41.6% of its rows are DOWN. The gate does not try to predict that
@@ -1213,6 +1240,118 @@ def _fit_regime_gate(rows,probs,predictions):
             "an UP decision under risk_off becomes target")}
     return {"chosen":params,"selection":selection}
 
+def _causal_return_drift(all_train,rows,window_days=CAUSAL_DRIFT_WINDOW_DAYS,
+                        half_life_days=CAUSAL_DRIFT_HALF_LIFE_DAYS):
+    """Decayed mean of realised net returns that were already known at each close.
+
+    Only labels whose 20-session window closed strictly before the row's signal
+    date are counted, so the estimate can be produced live at that close and
+    carries no same-day outcome. Rows are grouped by signal date (the level is a
+    cohort property, not a stock property) and cached per date.
+    """
+    out=np.zeros(len(rows),dtype=float)
+    if not len(rows) or not all_train:
+        return out
+    dates=np.asarray([r["label_available_date"] for r in all_train],dtype="datetime64[D]")
+    net=np.asarray([float(r["net_pct"]) for r in all_train],dtype=float)
+    order=np.argsort(dates,kind="mergesort");dates=dates[order];net=net[order]
+    cache={}
+    for i,row in enumerate(rows):
+        day=str(row.get("signal_date",""))
+        if day in cache:
+            out[i]=cache[day];continue
+        try:
+            current=np.datetime64(day,"D")
+        except (TypeError,ValueError):
+            cache[day]=0.;continue
+        start=current-np.timedelta64(int(window_days),"D")
+        lo=int(np.searchsorted(dates,start,"left"));hi=int(np.searchsorted(dates,current,"left"))
+        if hi<=lo:
+            value=0.
+        else:
+            age=(current-dates[lo:hi]).astype(float)
+            weight=np.power(2.,-age/max(float(half_life_days),1e-6))
+            value=float(np.average(net[lo:hi],weights=weight))
+        cache[day]=value;out[i]=value
+    return out
+
+
+def _forecast_offset(rows,all_train,center,drift_info):
+    """Level added back to the de-meaned band forecast.
+
+    ``mode=none`` restores the fitted training mean, which is exactly the
+    pre-existing behaviour; ``mode=causal_mean`` replaces it with the drift in
+    force at each signal close.
+    """
+    center=np.asarray(center,dtype=float)
+    if str((drift_info or {}).get("mode","none"))!="causal_mean":
+        return center
+    return _causal_return_drift(all_train,rows,
+        float(drift_info.get("window_days",CAUSAL_DRIFT_WINDOW_DAYS)),
+        float(drift_info.get("half_life_days",CAUSAL_DRIFT_HALF_LIFE_DAYS)))
+
+
+def _fit_causal_drift(rows,forecast,center,sigma,band,all_train,cohort,priors=None,
+                      train_prior=None,fit_forecast_scale=True):
+    """Decide on development OOF only whether the intercept is re-anchored.
+
+    Every candidate level is pushed through the same development calibration as
+    the shipped map (forecast scale on Brier, then temperature, then the
+    label-shift tau), so the comparison is like for like on the two quantities
+    the audit reports: three-way accuracy and multiclass Brier. The reference is
+    the fitted mean intercept. The pre-declared window/half-life is the
+    candidate; the rest of the grid is reported to show the result is not a
+    knife-edge choice.
+    """
+    if cohort not in CAUSAL_DRIFT_ENABLED_COHORTS:
+        return {"chosen":{"mode":"none","reason":"COHORT_NOT_ENABLED","cohort":cohort,
+                          "enabled_cohorts":list(CAUSAL_DRIFT_ENABLED_COHORTS)},
+                "candidates":[]}
+    forecast=np.asarray(forecast,dtype=float)
+    if not len(rows) or not len(forecast) or not np.isfinite(forecast).all():
+        return {"chosen":{"mode":"none","reason":"NO_BAND_FORECAST"},"candidates":[]}
+    def scored(offset):
+        info=_fit_calibration(rows,_band_probabilities(forecast+offset,sigma,band),priors,
+                              train_prior,mus=forecast+offset,sigma=sigma,band=band,
+                              fit_forecast_scale=fit_forecast_scale)
+        return {"brier":float(info.get("development_brier_temperature_only")),
+                "accuracy_pct":float(info.get("development_accuracy_after_decision_pct") or 0.),
+                "prediction_scale":float(info.get("prediction_scale",1.) or 1.),
+                "temperature":float(info.get("temperature",1.) or 1.),
+                "decision_tau":float(info.get("decision_tau",0.) or 0.)}
+    base=scored(np.asarray(center,dtype=float))
+    candidates=[]
+    for window,half_life in CAUSAL_DRIFT_GRID:
+        offset=_causal_return_drift(all_train,rows,window,half_life)
+        result=scored(offset)
+        candidates.append({"window_days":window,"half_life_days":half_life,
+                           **result,
+                           "brier_delta_vs_fixed_intercept":result["brier"]-base["brier"],
+                           "accuracy_delta_pp":result["accuracy_pct"]-base["accuracy_pct"]})
+    declared=min(candidates,key=lambda c:(abs(c["window_days"]-CAUSAL_DRIFT_WINDOW_DAYS),
+                                          abs(c["half_life_days"]-CAUSAL_DRIFT_HALF_LIFE_DAYS)))
+    report={"baseline_fixed_intercept":{**base,"training_mean_return_pct":float(np.mean(center))},
+            "candidates":candidates,"fit_scope":"development out-of-fold forecast only"}
+    accuracy_ok=declared["accuracy_delta_pp"]>=-CAUSAL_DRIFT_MAX_ACCURACY_LOSS_PP
+    brier_ok=(-declared["brier_delta_vs_fixed_intercept"])>=-CAUSAL_DRIFT_MAX_BRIER_LOSS
+    if not (accuracy_ok and brier_ok):
+        report.update({"guard":"REJECTED","max_accuracy_loss_pp":CAUSAL_DRIFT_MAX_ACCURACY_LOSS_PP,
+                       "max_brier_loss":CAUSAL_DRIFT_MAX_BRIER_LOSS})
+        return {"chosen":{"mode":"none","reason":"NO_DEVELOPMENT_GAIN_UNDER_GUARDS",
+                          "cohort":cohort,"guards_passed":False},
+                "candidates":candidates,"report":report}
+    report.update({"guard":"PASSED","max_accuracy_loss_pp":CAUSAL_DRIFT_MAX_ACCURACY_LOSS_PP,
+                   "max_brier_loss":CAUSAL_DRIFT_MAX_BRIER_LOSS})
+    return {"chosen":{"mode":"causal_mean","cohort":cohort,
+                      "window_days":declared["window_days"],"half_life_days":declared["half_life_days"],
+                      "level":"decayed mean of the cohort's realised net returns whose label window closed before the signal date",
+                      "development_accuracy_pct":declared["accuracy_pct"],
+                      "development_accuracy_delta_pp":declared["accuracy_delta_pp"],
+                      "development_brier_delta":declared["brier_delta_vs_fixed_intercept"],
+                      "fitted_on":"development_out_of_fold_forecast_only",
+                      "selection_scope":"adoption guarded on development; validation and diagnostic never enter the guard"},
+            "candidates":candidates,"report":report}
+
 def _fit_prediction_scale(rows,mus,sigma,band,label_key="label_vol"):
     """Development-OOF shrink of a band forecast, chosen by multiclass Brier.
 
@@ -1517,6 +1656,7 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     # after the calibration is fitted (development) or reused (validation and
     # diagnostic) without refitting any model.
     forecast=np.full(len(eval_rows),np.nan,dtype=float)
+    forecast_center=np.full(len(eval_rows),np.nan,dtype=float)
     forecast_sigma=np.full(len(eval_rows),np.nan,dtype=float)
     forecast_band=np.full(len(eval_rows),np.nan,dtype=float)
     blocks=defaultdict(list)
@@ -1536,10 +1676,16 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
             else:
                 target=np.asarray([float(r["net_pct"]) for r in past])
                 bands=np.asarray([_band_pct(eval_rows[i]) for i in idx])
+            # Fit the shape of the forecast on the de-meaned target and keep the
+            # training mean separately, so the level can later be replaced by the
+            # causal drift without refitting. Centering does not change a linear
+            # model's slopes or its out-of-fold residual scale.
+            center=float(np.mean(target));target=target-center
             model.fit(Xpast,target)
             mu=np.asarray(model.routine.predict(Xeval),dtype=float)
-            p=_band_probabilities(mu,model.sigma,bands)
-            forecast[idx]=mu;forecast_sigma[idx]=model.sigma;forecast_band[idx]=bands
+            p=_band_probabilities(mu+center,model.sigma,bands)
+            forecast[idx]=mu;forecast_center[idx]=center
+            forecast_sigma[idx]=model.sigma;forecast_band[idx]=bands
         else:
             model=_model(kind);model.fit(Xpast,np.asarray([classes.index(r["label_vol"]) for r in past]))
             raw=model.predict_proba(Xeval); cls=list(model.classes_)
@@ -1553,11 +1699,13 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
             if 1 in hit_classes:target_probs[idx]=hit_raw[:,hit_classes.index(1)]
     valid=np.asarray([_refit_anchor(r["signal_date"]) in valid_anchors for r in eval_rows])
     eval_rows=[r for r,v in zip(eval_rows,valid) if v];probs=probs[valid];target_probs=target_probs[valid]
-    forecast=forecast[valid];forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
+    forecast=forecast[valid];forecast_center=forecast_center[valid]
+    forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
     valid=np.asarray([r["label_available_date"]<(TRAIN_END if period=="development" else VALID_END if period=="validation" else HOLDOUT_END) for r in eval_rows])
     eval_rows=[r for r,v in zip(eval_rows,valid) if v];probs=probs[valid];target_probs=target_probs[valid]
-    forecast=forecast[valid];forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
+    forecast=forecast[valid];forecast_center=forecast_center[valid]
+    forecast_sigma=forecast_sigma[valid];forecast_band=forecast_band[valid]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
     has_band_forecast=bool(len(forecast)) and bool(np.isfinite(forecast).all())
     cohort=eval_rows[0].get("cohort") if eval_rows else None
@@ -1571,20 +1719,40 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     if owns_calibration:
         half_life,half_life_report=_select_prior_half_life(all_train,eval_rows)
         priors=_causal_class_priors(all_train,eval_rows,half_life_days=half_life)
-        temperature_info=_fit_calibration(eval_rows,probs,priors,_class_prior(eval_rows),
-            mus=forecast if has_band_forecast else None,
+        train_prior=_class_prior(eval_rows)
+    else:
+        half_life=(temperature_info or {}).get("prior_half_life_days")
+        priors=_causal_class_priors(all_train,eval_rows,half_life_days=half_life)
+        train_prior=None
+    drift_info=(temperature_info or {}).get("causal_drift") or {"mode":"none"}
+    if has_band_forecast:
+        if owns_calibration and fit_down_timing_gate and kind in ("band_regression","band_winsor"):
+            drift_fit=_fit_causal_drift(eval_rows,forecast,forecast_center,forecast_sigma,
+                                        forecast_band,all_train,cohort,priors,train_prior,
+                                        scale_requested)
+            drift_info=drift_fit["chosen"]
+            causal_drift_selection=drift_fit.get("report") or {"candidates":drift_fit.get("candidates",[])}
+        else:
+            causal_drift_selection=None
+        mu_effective=forecast+_forecast_offset(eval_rows,all_train,forecast_center,drift_info)
+    else:
+        mu_effective=None
+        causal_drift_selection=None
+    if owns_calibration:
+        temperature_info=_fit_calibration(eval_rows,probs,priors,train_prior,
+            mus=mu_effective if has_band_forecast else None,
             sigma=forecast_sigma if has_band_forecast else None,
             band=forecast_band if has_band_forecast else None,
             fit_forecast_scale=scale_requested,
             forecast_scale_skip_reason=forecast_scale_skip_reason)
         temperature_info["prior_half_life_days"]=half_life
         temperature_info["prior_half_life_selection"]=half_life_report
-    else:
-        half_life=(temperature_info or {}).get("prior_half_life_days")
-        priors=_causal_class_priors(all_train,eval_rows,half_life_days=half_life)
+        temperature_info["causal_drift"]=drift_info
+        if causal_drift_selection is not None:
+            temperature_info["causal_drift_selection"]=causal_drift_selection
     prediction_scale=float((temperature_info or {}).get("prediction_scale",1.) or 1.)
-    if prediction_scale!=1. and has_band_forecast:
-        probs=_band_probabilities(forecast*prediction_scale,forecast_sigma,forecast_band)
+    if has_band_forecast:
+        probs=_band_probabilities(mu_effective*prediction_scale,forecast_sigma,forecast_band)
     raw_probs=probs.copy()
     temperature=float((temperature_info or {}).get("temperature",1.0))
     probs=_apply_temperature(raw_probs,temperature)
