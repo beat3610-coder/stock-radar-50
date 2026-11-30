@@ -58,6 +58,23 @@ THREE_WAY_HORIZON_RULE=("Pre-declared three-way diagnostic horizon: the 63-symbo
     "The declared value was fixed after the previous round's local study had already observed h=10's "
     "diagnostic accuracy, so the diagnostic number here reproduces that observation and is not "
     "independent evidence for it.")
+# Comparison-only horizons for the same 63-symbol 3-way block. They are built and
+# scored on identical rows so the declared horizon can be compared with a
+# neighbouring breathing span, but they never enter model selection, the declared
+# horizon, the buy ladder, the policy comparison or the stage badges. Nothing here
+# is adopted: a comparison horizon only adds a reported row to the audit.
+THREE_WAY_COMPARISON_HORIZONS={"KOSPI":(15,)}
+THREE_WAY_COMPARISON_RULE=("Comparison horizons are built and scored for the 63-symbol three-way block only. "
+    "They share the rows, the development-selected model and the development-only calibration of the "
+    "declared horizon, and are reported beside it with their own period baseline. Adoption would need "
+    "a separate decision; a comparison row is evidence, not a selection.")
+
+
+def _row_horizons():
+    """Every horizon whose labels must exist: the evaluated grid plus comparisons."""
+    extra={int(h) for horizons in THREE_WAY_COMPARISON_HORIZONS.values() for h in horizons}
+    return tuple(sorted(set(int(h) for h in HORIZONS)|extra))
+
 # band_regression maps a predicted volatility-scaled return through the same band
 # that defines the label, so it uses magnitudes rather than only the class label.
 # band_winsor clips the regression target at development tails and band_z regresses
@@ -456,7 +473,7 @@ def _make_rows(frame,ticker,market,cohort):
           "gap_pct":100*(float(op.iloc[i])/float(close.iloc[i-1])-1),
           "intraday_strength20":float(((close-low)/(high-low).replace(0,np.nan)).iloc[max(0,i-19):i+1].mean())}
         if not all(np.isfinite(vals[k]) for k in FEATURES[:14]):continue
-        for h in HORIZONS:
+        for h in _row_horizons():
             exit_index=i+h
             if exit_index>=len(x):continue
             raw=100*(float(close.iloc[exit_index])/entry-1)
@@ -2046,7 +2063,8 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
       "feature_point_in_time":"All row features use signal-day close or earlier. Direction3 macro features use strict prior US session closes for VIX, USD/KRW, S&P 500, SOX; cohort-local Korean index features use the signal-day Korean close.",
       "cross_sectional_scope":"same signal date and same cohort only; missing symbols are excluded from that date rank",
       "periods":{"development_end":TRAIN_END,"validation_end":VALID_END,"diagnostic_end":HOLDOUT_END}},
-      "label_variants":{"entry":"t+1 open","exit":"t+h close","horizons":list(HORIZONS),
+      "label_variants":{"entry":"t+1 open","exit":"t+h close","horizons":list(_row_horizons()),
+      "selection_horizons":list(HORIZONS),"comparison_horizons":{k:list(v) for k,v in THREE_WAY_COMPARISON_HORIZONS.items()},
       "cost_pct":COST_PCT,"legacy_fixed_thresholds_pct":list(THETAS),"sensitivity_selected_horizon":None,
       "volatility_band":{"formula":"k_cohort * signal_day_realized_vol20_pct * sqrt(h/20)","target_development_sideways_share_pct":100*SIDEWAYS_TARGET_SHARE,
         "cohort_parameters":volatility_k}},
@@ -2202,6 +2220,40 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
                         "scope":("63-symbol audit 3-way diagnostic block only. The buy-policy ladder, "
                             "policy comparison, stage trades and the 63_fixed policy metrics keep the "
                             "development-selected horizon and are unchanged by this block.")}
+                comparison_horizons=tuple(int(x) for x in (THREE_WAY_COMPARISON_HORIZONS.get(cohort) or ()))
+                if comparison_horizons:
+                    comparison={}
+                    for comp_h in comparison_horizons:
+                        if comp_h==int(h) or comp_h not in _row_horizons():
+                            continue
+                        comp_fit_dev=_backtest_model(fixed_eval_rows,training,chosen[1],comp_h,"development")
+                        comp_payoffs=comp_fit_dev.get("class_payoffs_from_development") or _class_payoffs(
+                            [r for r in training if r["horizon"]==comp_h and r["label_available_date"]<TRAIN_END])
+                        comp_periods={"development":comp_fit_dev}
+                        for period in ("validation","diagnostic"):
+                            comp_periods[period]=_backtest_model(fixed_eval_rows,training,chosen[1],comp_h,period,
+                                temperature_info=comp_fit_dev.get("temperature"),payoffs=comp_payoffs)
+                        comp_metrics={}
+                        for period,raw in comp_periods.items():
+                            met=raw.get("metrics") or {}
+                            dec=met.get("down_timing_decision") or met.get("decision") or {}
+                            acc=met.get("accuracy_pct");base=met.get("majority_class_baseline_accuracy_pct")
+                            comp_metrics[period]={"n":raw.get("n",0),
+                                "accuracy_pct":acc,
+                                "majority_class_baseline_accuracy_pct":base,
+                                "accuracy_delta_vs_majority_pp":(acc-base) if acc is not None and base is not None else None,
+                                "down_timing_decision_accuracy_pct":(met.get("down_timing_decision") or {}).get("accuracy_pct"),
+                                "multiclass_brier":met.get("multiclass_brier"),
+                                "predicted_share_pct":dec.get("predicted_share_pct"),
+                                "class_metrics":dec.get("class_metrics")}
+                        comparison[str(comp_h)]={"horizon":comp_h,"model":chosen[1],"adopted":False,
+                            "calibration":comp_fit_dev.get("temperature"),
+                            "period_metrics":comp_metrics,"selection_rule":THREE_WAY_COMPARISON_RULE,
+                            "scope":("reported only: this horizon does not drive the dashboard headline, the buy "
+                                "ladder, the policy comparison or the stage badges")}
+                    cohort_report["three_way_comparison"]={
+                        "declared_horizon":THREE_WAY_HORIZON_DECLARED.get(cohort),
+                        "horizons":comparison}
             for period,raw in periods.items():
                 met=raw.get("metrics");grid=raw.get("buy_policy_candidates",{})
                 comparisons[period]={"n":raw.get("n",0),"metrics":met,"fixed_band_metrics":raw.get("fixed_band_metrics"),

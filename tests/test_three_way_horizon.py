@@ -59,3 +59,13 @@ def test_declared_horizon_block_does_not_rewrite_the_measured_periods():
     }
     summary = dd.build_summary(copy.deepcopy(audit))
     assert summary["cohorts"]["KOSPI"]["periods"]["diagnostic"]["accuracy_pct"] == 37.02
+
+
+def test_comparison_horizons_are_built_but_never_selected():
+    for cohort, horizons in E.THREE_WAY_COMPARISON_HORIZONS.items():
+        assert cohort in ("KOSPI", "KOSDAQ", "US")
+        for h in horizons:
+            assert int(h) in E._row_horizons()
+            assert int(h) not in set(E.HORIZONS)
+    assert E.THREE_WAY_COMPARISON_HORIZONS.get("KOSPI") == (15,)
+    assert "evidence, not a selection" in E.THREE_WAY_COMPARISON_RULE

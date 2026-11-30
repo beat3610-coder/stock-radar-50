@@ -25,6 +25,7 @@ from expanded_direction_audit import (
     PREDICTION_SCALE_GRID, PREDICTION_SCALE_MIN_BRIER_GAIN,
 )
 from providers import get_historical_investor_flows
+import expanded_direction_audit as E
 from universe import MANDATORY_KR, MANDATORY_US, AUDIT_63_BENCHMARK
 from audit_63_fast import _frozen_audit_cohorts
 from market_context import _flow_features
@@ -332,7 +333,12 @@ class ExpandedDirectionAuditTests(unittest.TestCase):
         self.assertEqual(first["entry_date"],str(dates[201].date()))
         self.assertEqual(first["label_available_date"],str(dates[205].date()))
         self.assertEqual(first["exit_date"],first["label_available_date"])
-        self.assertEqual({r["horizon"] for r in rows},{5,10,20})
+        self.assertEqual({r["horizon"] for r in rows},set(E._row_horizons()))
+        self.assertEqual({5,10,20},set(E.HORIZONS))
+        for cohort,horizons in E.THREE_WAY_COMPARISON_HORIZONS.items():
+            for h in horizons:
+                self.assertIn(int(h),{r["horizon"] for r in rows})
+                self.assertNotIn(int(h),set(E.HORIZONS))
 
     def test_causal_priors_only_use_labels_observable_before_each_signal(self):
         train=[{"label_vol":"UP","label_available_date":"2025-12-01"} for _ in range(40)]
