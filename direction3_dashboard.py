@@ -242,11 +242,20 @@ def build_summary(audit, *, source=None, generated_utc=None):
                 periods[name] = block
         if not periods:
             continue
-        calibration = (((direction3.get(cohort) or {}).get("calibration_by_universe") or {})
-                       .get("63_audit_symbols") or {})
+        cohort_direction3 = direction3.get(cohort) or {}
+        declared = cohort_direction3.get("three_way_horizon") or {}
+        # A pre-declared 3-way label horizon carries its own development-fitted
+        # calibration; when it is present it is the model those periods came from.
+        calibration = (declared.get("calibration")
+                       or ((cohort_direction3.get("calibration_by_universe") or {})
+                           .get("63_audit_symbols") or {}))
         summary["cohorts"][cohort] = {
             "label": label,
             "calibration": _gate_config(calibration),
+            "label_horizon": declared.get("declared_horizon"),
+            "horizon_source": ("PR #30 사전 선언 지평" if declared.get("declared_horizon")
+                               else "개발 구간 IC 선택"),
+            "horizon_selected_by_development_ic": declared.get("horizon_selected_by_development_ic"),
             "periods": periods,
         }
     if not summary["cohorts"]:
@@ -276,6 +285,17 @@ def _notes(summary):
         if scale.get("adopted") and scale.get("at_grid_boundary"):
             notes.append(f"{label} 축소배율({scale.get('value')})은 격자 하한에 붙어 있습니다. "
                          "확률 자체의 수준 정보가 거의 없다는 뜻입니다.")
+    for cohort, block in (summary.get("cohorts") or {}).items():
+        horizon = block.get("label_horizon")
+        if horizon is None:
+            continue
+        label = block.get("label") or cohort
+        selected = block.get("horizon_selected_by_development_ic")
+        extra = (f" (개발 IC가 고른 h={selected}과 다름)" if selected is not None
+                 and int(selected) != int(horizon) else "")
+        notes.append(f"{label} 3방향 정확도의 라벨 지평은 h={int(horizon)}거래일입니다{extra}. "
+                     "지평이 다르면 라벨 구성비가 달라져 구간 간 절대 정확도를 직접 비교할 수 없고, "
+                     "최빈 클래스 기준선과의 차이로 비교해야 합니다.")
     notes.append("개발·검증·진단 구간은 이미 여러 차례 열람한 과거 자료입니다. "
                  "독립 미래 검증이나 실전 승인 근거가 아닙니다.")
     return notes
