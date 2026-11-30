@@ -987,6 +987,11 @@ def _apply_down_timing_gate(rows,probs,predictions,prior_fast,params=None,enable
         report.update({"reason":"COHORT_NOT_ENABLED","cohort":cohort,
                        "enabled_cohorts":list(enabled_cohorts)})
         return pred,np.zeros(n,dtype=bool),report
+    if str(params.get("mode","none"))!="base_rate_rank":
+        # The development fit refused the gate for this cohort: the decision must
+        # stay exactly as it was, not fall back to the default parameters.
+        report.update({"reason":params.get("reason","MODE_NONE"),"cohort":cohort})
+        return pred,np.zeros(n,dtype=bool),report
     cap=float(params.get("target_share_cap",DOWN_TIMING_GATE_TARGET_SHARE_CAP))
     floor=float(params.get("min_base_rate",DOWN_TIMING_GATE_MIN_BASE_RATE))
     half_life=float(params.get("reference_half_life_days",DOWN_TIMING_GATE_REFERENCE_HALF_LIFE))
@@ -1043,7 +1048,8 @@ def _fit_down_timing_gate(rows,probs,predictions,prior_fast,enabled_cohorts=None
     candidates=[]
     for half_life in (40.,120.):
         for cap in (.35,.40):
-            params={"target_share_cap":cap,"min_base_rate":DOWN_TIMING_GATE_MIN_BASE_RATE,
+            params={"mode":"base_rate_rank","target_share_cap":cap,
+                    "min_base_rate":DOWN_TIMING_GATE_MIN_BASE_RATE,
                     "reference_half_life_days":half_life,
                     "min_history":DOWN_TIMING_GATE_MIN_HISTORY}
             gated,fired,report=_apply_down_timing_gate(rows,probs,predictions,prior_fast,

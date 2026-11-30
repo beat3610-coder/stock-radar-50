@@ -62,7 +62,8 @@ class DownTimingGateTests(unittest.TestCase):
         probs = _probs(np.linspace(-0.4, 0.1, 80))
         pred = np.full(80, 2, dtype=int)
         low = np.tile([DOWN_TIMING_GATE_MIN_BASE_RATE - 0.02, 0.40, 0.45], (80, 1))
-        _, fired, report = _apply_down_timing_gate(rows, probs, pred, low, {}, ("KOSPI",))
+        _, fired, report = _apply_down_timing_gate(rows, probs, pred, low,
+                                                   {"mode": "base_rate_rank"}, ("KOSPI",))
         self.assertFalse(fired.any())
         self.assertEqual(report["fired_n"], 0)
 
@@ -75,7 +76,8 @@ class DownTimingGateTests(unittest.TestCase):
         prior = np.tile([0.42, 0.30, 0.28], (120, 1))
         out, fired, report = _apply_down_timing_gate(
             rows, probs, pred, prior,
-            {"min_base_rate": 0.0, "target_share_cap": 0.40, "reference_half_life_days": 120.},
+            {"mode": "base_rate_rank", "min_base_rate": 0.0, "target_share_cap": 0.40,
+             "reference_half_life_days": 120.},
             ("KOSPI",))
         self.assertGreater(int(fired.sum()), 0)
         fired_stances = stances[fired]
@@ -89,7 +91,8 @@ class DownTimingGateTests(unittest.TestCase):
         stances = np.linspace(-0.30, 0.10, 120)
         prior = np.tile([0.42, 0.30, 0.28], (120, 1))
         pred = np.full(120, 2, dtype=int)
-        params = {"min_base_rate": 0.0, "target_share_cap": 0.40, "reference_half_life_days": 120.}
+        params = {"mode": "base_rate_rank", "min_base_rate": 0.0, "target_share_cap": 0.40,
+                  "reference_half_life_days": 120.}
         _, first, _ = _apply_down_timing_gate(rows, _probs(stances), pred, prior, params, ("KOSPI",))
         # Rewrite everything that happens after row 60: stances, predictions and
         # the base rate. Rows up to 60 must not move.
@@ -124,13 +127,59 @@ class DownTimingGateTests(unittest.TestCase):
         self.assertTrue(all(g >= -DOWN_TIMING_GATE_MAX_DEV_DROP_PP for g in dropped)
                         or result["chosen"]["mode"] == "none")
 
+    def test_fit_adopts_the_gate_when_the_ranking_helps_on_development(self):
+        rows = _rows(300)
+        stances = -0.15 + 0.25 * np.sin(np.arange(300) / 3.0)
+        probs = _probs(stances)
+        # The lowest stances are the DOWN rows and the base decision names them UP.
+        order = np.argsort(stances)
+        for rank, index in enumerate(order):
+            rows[index]["label_vol"] = "DOWN" if rank < 120 else "UP"
+        pred = np.full(300, 2, dtype=int)
+        prior = np.tile([0.40, 0.30, 0.30], (300, 1))
+        result = _fit_down_timing_gate(rows, probs, pred, prior, ("KOSPI",))
+        self.assertEqual(result["chosen"]["mode"], "base_rate_rank")
+        self.assertGreater(result["chosen"]["development_accuracy_gain_pp"], 0)
+        gated, fired, _ = _apply_down_timing_gate(rows, probs, pred, prior,
+                                                  result["chosen"], ("KOSPI",))
+        self.assertGreater(int(fired.sum()), 0)
+        self.assertLess(float(np.mean(stances[fired])), float(np.mean(stances[~fired])))
+
+    def test_a_refused_fit_leaves_the_decision_untouched(self):
+        rows = _rows(120)
+        probs = _probs(-0.15 + 0.25 * np.sin(np.arange(120) / 3.0))
+        pred = np.full(120, 2, dtype=int)
+        prior = np.tile([0.45, 0.30, 0.25], (120, 1))
+        out, fired, report = _apply_down_timing_gate(
+            rows, probs, pred, prior,
+            {"mode": "none", "reason": "NO_DEVELOPMENT_SUPPORT"}, ("KOSPI",))
+        self.assertFalse(fired.any())
+        np.testing.assert_array_equal(out, pred)
+        self.assertEqual(report["reason"], "NO_DEVELOPMENT_SUPPORT")
+
+    def test_a_selection_pass_cannot_fit_the_gate(self):
+        rows = _rows(120)
+        probs = _probs(-0.15 + 0.25 * np.sin(np.arange(120) / 3.0))
+        pred = np.full(120, 2, dtype=int)
+        prior = np.tile([0.45, 0.30, 0.25], (120, 1))
+        params = {"target_share_cap": 0.40, "min_base_rate": 0.0,
+                  "reference_half_life_days": 120.}
+        # A base_rate_rank parameter set is the only one that may act.
+        out, fired, _ = _apply_down_timing_gate(rows, probs, pred, prior,
+                                                {"mode": "base_rate_rank", **params}, ("KOSPI",))
+        self.assertGreater(int(fired.sum()), 0)
+        out2, fired2, _ = _apply_down_timing_gate(rows, probs, pred, prior,
+                                                  {"mode": "none"}, ("KOSPI",))
+        self.assertEqual(int(fired2.sum()), 0)
+
     def test_min_history_blocks_the_first_rows(self):
         rows = _rows(DOWN_TIMING_GATE_MIN_HISTORY + 5)
         probs = _probs(np.linspace(-0.4, 0.0, DOWN_TIMING_GATE_MIN_HISTORY + 5))
         pred = np.full(len(rows), 2, dtype=int)
         prior = np.tile([0.45, 0.30, 0.25], (len(rows), 1))
         _, fired, _ = _apply_down_timing_gate(rows, probs, pred, prior,
-                                              {"min_base_rate": 0.0}, ("KOSPI",))
+                                              {"mode": "base_rate_rank", "min_base_rate": 0.0},
+                                              ("KOSPI",))
         self.assertFalse(fired[:DOWN_TIMING_GATE_MIN_HISTORY].any())
 
     def test_kospi_is_enabled(self):
