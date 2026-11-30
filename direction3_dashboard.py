@@ -291,7 +291,7 @@ def _notes(summary):
             continue
         label = block.get("label") or cohort
         selected = block.get("horizon_selected_by_development_ic")
-        extra = (f" (개발 IC가 고른 h={selected}와 다름)" if selected is not None
+        extra = (f" (개발 IC가 고른 h={selected}과 다름)" if selected is not None
                  and int(selected) != int(horizon) else "")
         notes.append(f"{label} 3방향 정확도의 라벨 지평은 h={int(horizon)}거래일입니다{extra}. "
                      "지평이 다르면 라벨 구성비가 달라져 구간 간 절대 정확도를 직접 비교할 수 없고, "
