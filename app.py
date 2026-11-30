@@ -263,9 +263,10 @@ if strategy_report.exists():
 # 실제로 걸린 결정의 감사 수치를 보여 준다. 매시간 진화하는 롤링 모델과는 다른 모델이라 따로 표시한다.
 d3_audit=direction3_audit_dashboard.load_summary()
 d3_audit_headline=direction3_audit_dashboard.headline(d3_audit)
-GATE_THRESHOLD_LABELS={"state":"상태 기준","ma200_gap_max_pct":"지수 200일선 갭 상한 %",
+GATE_THRESHOLD_LABELS={"state":"기준","ma200_gap_max_pct":"지수 200일선 갭 상한 %",
   "drawdown_120_min_pct":"120일 낙폭 하한 %","index_return_20d_max_pct":"지수 20일 수익률 상한 %",
   "target":"목표 방향"}
+GATE_THRESHOLD_VALUES={"index":"코호트 지수","DOWN":"하락","UP":"상승","SIDEWAYS":"횡보"}
 with st.expander("🛠️ 검증·승인·지속학습 센터"
                  +(f" — 최신 3방향 모델 {d3_audit_headline}" if d3_audit_headline else ""),expanded=False):
     st.caption("기존 Render 서비스의 커밋된 보고서에서 실제 수치를 읽습니다. 이미 열람한 과거 평가기간은 신규 독립 검증으로 보지 않습니다.")
@@ -321,7 +322,8 @@ with st.expander("🛠️ 검증·승인·지속학습 센터"
             if regime.get("mode") not in (None,"none"):
                 thresholds=regime.get("thresholds") or {}
                 regime_text="적용 · "+", ".join(
-                    f"{GATE_THRESHOLD_LABELS.get(k,k)} {v}" for k,v in thresholds.items())
+                    f"{GATE_THRESHOLD_LABELS.get(k,k)} {GATE_THRESHOLD_VALUES.get(v,v)}"
+                    for k,v in thresholds.items())
             else:
                 regime_text="미적용"+(f" · {regime.get('reason_text')}" if regime.get("reason_text") else "")
             if gate.get("mode")=="base_rate_rank":
