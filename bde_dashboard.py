@@ -232,7 +232,7 @@ def audit_attempt_summary(audit, *, run_id=None, head=None):
                                      "requested_symbols_n", "budget_exhausted")}}
 
 
-ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE+", "ELITE+D")
+ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE-S+D", "ELITE+", "ELITE+D")
 
 
 def _elite(audit):
@@ -695,6 +695,16 @@ def render(st, summary, live=None):
                 recent = scope.get("recent_signal") or {}
                 if recent.get("display"):
                     st.caption(f'{COHORT_LABELS.get(cohort, cohort)} · {recent["display"]}')
+            for cohort, block in (elite.get("cohorts") or {}).items():
+                single = (block.get("scopes") or {}).get("single_variant") or {}
+                s_plus = ((single.get("stages") or {}).get("ELITE+") or {}).get("development") or {}
+                if s_plus.get("trades") and s_plus.get("trades") >= 20:
+                    st.caption(
+                        f'{COHORT_LABELS.get(cohort, cohort)} · S+ 단일전략'
+                        f'({single.get("label") or "—"}): {s_plus.get("trades")}건 · '
+                        f'승률 {s_plus.get("win_rate_pct")}% · 거래당 {s_plus.get("mean_net_pct")}% · '
+                        f'PF {s_plus.get("profit_factor")}'
+                        + (" (소표본)" if s_plus.get("small_sample") else ""))
             st.caption("정예 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
                        "(+S등급은 RSI 50~68 추가). 기존 9열 표와 4단계 배지는 그대로 둡니다. "
                        "연구용이며 실전 매수 승인이 아닙니다.")

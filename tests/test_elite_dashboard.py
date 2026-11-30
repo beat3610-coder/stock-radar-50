@@ -25,6 +25,8 @@ def _audit():
                             "ELITE": {"periods": {"development": {"trades": 412, "win_rate_pct": 55.1},
                                                   "validation": {"trades": 38, "win_rate_pct": 63.2},
                                                   "diagnostic": {"trades": 3, "win_rate_pct": 33.3}}},
+                            "ELITE-S+D": {"periods": {"development": {"trades": 84,
+                                                                       "win_rate_pct": 56.0}}},
                         },
                         "recent_signal": {"status": "EVALUATED", "display": "이 신호는 승률 55.1%"},
                     },
@@ -45,6 +47,7 @@ class EliteSummaryTest(unittest.TestCase):
         self.assertEqual(scopes["single_variant"]["stages"]["B"]["development"]["trades"], 206)
         self.assertEqual(stages["ELITE"]["development"]["win_rate_pct"], 55.1)
         self.assertEqual(stages["ELITE"]["validation"]["trades"], 38)
+        self.assertEqual(stages["ELITE-S+D"]["development"]["win_rate_pct"], 56.0)
         self.assertIn("B", stages)
         self.assertEqual(elite["limits"], ["survivorship bias"])
 
