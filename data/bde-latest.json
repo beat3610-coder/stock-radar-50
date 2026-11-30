@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "kind": "bde_recent_filter_and_candidates",
- "generated_utc": "2026-11-26T08:30:50.926010+00:00",
+ "generated_utc": "2026-11-30T02:03:56.781572+00:00",
  "research_only": true,
  "live_approved": false,
  "evaluation_warning": null,
@@ -22,7 +22,7 @@
   "B+D+E": "legacy_risk_off_disclosure_earnings"
  },
  "source": {
-  "report_created_utc": "2026-11-25T14:35:29.031142+00:00",
+  "report_created_utc": "2026-11-30T00:39:19.227401+00:00",
   "report_status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
   "sample_start": "2016-01-01",
   "windows": {
@@ -32,55 +32,9 @@
   },
   "feature_timing": "all model features and planned payoff/risk fields use signal-day close; next-open values are outcome/execution only",
   "audit_report": "audit-63 artifact: audit-63-latest.json",
-  "run_id": "45635628647",
-  "head": "c99238c81805d378a30eafd2467e22e5f6b4655c",
-  "branch": "feature/opendart-earnings-20261125",
-  "newer_attempt": {
-   "report_created_utc": "2026-11-26T06:23:37.495726+00:00",
-   "run_id": "45767809305",
-   "head": null,
-   "report_status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
-   "cohorts": {
-    "KOSPI": {
-     "bde_stage_status": "UPSTREAM_DISCLOSURE_NOT_EVALUATED",
-     "bde_development_trades": 0,
-     "selected_policy": "legacy_risk_off_trend_filter",
-     "disclosure_development_min_non_missing_pct": 0.0,
-     "earnings_available_symbols_n": 23,
-     "earnings_requested_symbols_n": 30
-    },
-    "KOSDAQ": {
-     "bde_stage_status": "UPSTREAM_DISCLOSURE_NOT_EVALUATED",
-     "bde_development_trades": 0,
-     "selected_policy": "legacy_risk_off_trend_filter",
-     "disclosure_development_min_non_missing_pct": 0.0,
-     "earnings_available_symbols_n": 0,
-     "earnings_requested_symbols_n": 30
-    },
-    "TIGER_ETF": {
-     "bde_stage_status": "UPSTREAM_DISCLOSURE_NOT_EVALUATED",
-     "bde_development_trades": 0,
-     "selected_policy": "legacy_only",
-     "disclosure_development_min_non_missing_pct": 0.0,
-     "earnings_available_symbols_n": 0,
-     "earnings_requested_symbols_n": 0
-    },
-    "SOXL": {
-     "bde_stage_status": "UPSTREAM_DISCLOSURE_NOT_EVALUATED",
-     "bde_development_trades": 0,
-     "selected_policy": "legacy_only",
-     "disclosure_development_min_non_missing_pct": 0.0,
-     "earnings_available_symbols_n": 0,
-     "earnings_requested_symbols_n": 0
-    }
-   },
-   "earnings_collection": {
-    "attempted_symbols_n": 23,
-    "available_symbols_n": 23,
-    "requested_symbols_n": 60,
-    "budget_exhausted": true
-   }
-  }
+  "run_id": "46330132376",
+  "head": "01d6de4a43e53b6891754e6c8e073821c4998777",
+  "branch": "main"
  },
  "cohorts": {
   "KOSPI": {
@@ -1850,11 +1804,11 @@
    "backtest_status": "NOT_EVALUATED",
    "reason": "The dealing endpoint exposes only the latest five trading days; rank is top-100 for one requested date and the API limit is 100 calls/day. No SLB value is imputed or used in historical backtests.",
    "available_range": {
-    "dealing_first_date": "20261118",
-    "dealing_last_date": "20261124",
+    "dealing_first_date": "20261120",
+    "dealing_last_date": "20261126",
     "dealing_observed_days_n": 5,
     "rank_cached_dates": [
-     "20261125"
+     "20261127"
     ]
    },
    "traffic_limit": {
@@ -1867,67 +1821,67 @@
   "KOSPI": {
    "development": {
     "evaluation_rows_n": 10510,
-    "accuracy_pct": 35.0333,
+    "accuracy_pct": 38.5062,
     "majority_class_baseline_accuracy_pct": 35.785,
-    "accuracy_delta_vs_majority_pp": -0.7517,
-    "multiclass_brier": 0.675,
+    "accuracy_delta_vs_majority_pp": 2.7212,
+    "multiclass_brier": 0.6585,
     "prior_brier": 0.6638,
     "class_metrics": {
      "UP": {
-      "precision_pct": 34.5371,
-      "recall_pct": 55.9426
+      "precision_pct": 38.7195,
+      "recall_pct": 30.3909
      },
      "DOWN": {
-      "precision_pct": 35.074,
-      "recall_pct": 21.7544
+      "precision_pct": 37.6244,
+      "recall_pct": 65.3171
      },
      "SIDEWAYS": {
-      "precision_pct": 36.4151,
-      "recall_pct": 25.3614
+      "precision_pct": 42.984,
+      "recall_pct": 15.9001
      }
     }
    },
    "validation": {
     "evaluation_rows_n": 465,
-    "accuracy_pct": 49.8925,
+    "accuracy_pct": 55.0538,
     "majority_class_baseline_accuracy_pct": 49.6774,
-    "accuracy_delta_vs_majority_pp": 0.2151,
-    "multiclass_brier": 0.6448,
+    "accuracy_delta_vs_majority_pp": 5.3763,
+    "multiclass_brier": 0.6485,
     "prior_brier": 0.6236,
     "class_metrics": {
      "UP": {
-      "precision_pct": 57.7049,
-      "recall_pct": 76.1905
-     },
-     "DOWN": {
-      "precision_pct": 21.9178,
-      "recall_pct": 16.1616
-     },
-     "SIDEWAYS": {
-      "precision_pct": 45.977,
-      "recall_pct": 29.6296
-     }
-    }
-   },
-   "diagnostic": {
-    "evaluation_rows_n": 651,
-    "accuracy_pct": 30.5684,
-    "majority_class_baseline_accuracy_pct": 41.6283,
-    "accuracy_delta_vs_majority_pp": -11.0599,
-    "multiclass_brier": 0.7287,
-    "prior_brier": 0.6563,
-    "class_metrics": {
-     "UP": {
-      "precision_pct": 29.8986,
-      "recall_pct": 94.6524
+      "precision_pct": 54.4529,
+      "recall_pct": 92.6407
      },
      "DOWN": {
       "precision_pct": 0.0,
       "recall_pct": 0.0
      },
      "SIDEWAYS": {
-      "precision_pct": 37.2881,
-      "recall_pct": 11.399
+      "precision_pct": 58.3333,
+      "recall_pct": 31.1111
+     }
+    }
+   },
+   "diagnostic": {
+    "evaluation_rows_n": 651,
+    "accuracy_pct": 37.02,
+    "majority_class_baseline_accuracy_pct": 41.7819,
+    "accuracy_delta_vs_majority_pp": -4.7619,
+    "multiclass_brier": 0.6743,
+    "prior_brier": 0.6559,
+    "class_metrics": {
+     "UP": {
+      "precision_pct": 31.5315,
+      "recall_pct": 56.1497
+     },
+     "DOWN": {
+      "precision_pct": 73.1343,
+      "recall_pct": 18.0147
+     },
+     "SIDEWAYS": {
+      "precision_pct": 34.6614,
+      "recall_pct": 45.3125
      }
     }
    }
@@ -1935,135 +1889,135 @@
   "KOSDAQ": {
    "development": {
     "evaluation_rows_n": 9877,
-    "accuracy_pct": 36.6103,
+    "accuracy_pct": 37.7949,
     "majority_class_baseline_accuracy_pct": 35.7295,
-    "accuracy_delta_vs_majority_pp": 0.8808,
-    "multiclass_brier": 0.669,
+    "accuracy_delta_vs_majority_pp": 2.0654,
+    "multiclass_brier": 0.6653,
     "prior_brier": 0.6649,
     "class_metrics": {
      "UP": {
-      "precision_pct": 36.4555,
-      "recall_pct": 41.9099
+      "precision_pct": 37.6719,
+      "recall_pct": 34.9391
      },
      "DOWN": {
-      "precision_pct": 35.7175,
-      "recall_pct": 46.2947
+      "precision_pct": 37.3033,
+      "recall_pct": 61.643
      },
      "SIDEWAYS": {
-      "precision_pct": 39.7902,
-      "recall_pct": 19.2165
+      "precision_pct": 40.9091,
+      "recall_pct": 13.9676
      }
     }
    },
    "validation": {
     "evaluation_rows_n": 455,
-    "accuracy_pct": 45.4945,
+    "accuracy_pct": 53.6264,
     "majority_class_baseline_accuracy_pct": 51.6484,
-    "accuracy_delta_vs_majority_pp": -6.1538,
-    "multiclass_brier": 0.6578,
+    "accuracy_delta_vs_majority_pp": 1.978,
+    "multiclass_brier": 0.6568,
     "prior_brier": 0.6098,
     "class_metrics": {
      "UP": {
-      "precision_pct": 70.0,
-      "recall_pct": 38.7234
-     },
-     "DOWN": {
-      "precision_pct": 29.1339,
-      "recall_pct": 44.0476
-     },
-     "SIDEWAYS": {
-      "precision_pct": 39.899,
-      "recall_pct": 58.0882
-     }
-    }
-   },
-   "diagnostic": {
-    "evaluation_rows_n": 646,
-    "accuracy_pct": 29.8762,
-    "majority_class_baseline_accuracy_pct": 44.582,
-    "accuracy_delta_vs_majority_pp": -14.7059,
-    "multiclass_brier": 0.6769,
-    "prior_brier": 0.6476,
-    "class_metrics": {
-     "UP": {
-      "precision_pct": 27.7328,
-      "recall_pct": 78.7356
-     },
-     "DOWN": {
-      "precision_pct": 44.4444,
-      "recall_pct": 2.7778
-     },
-     "SIDEWAYS": {
-      "precision_pct": 35.8209,
-      "recall_pct": 26.087
-     }
-    }
-   }
-  },
-  "US": {
-   "development": {
-    "evaluation_rows_n": 308,
-    "accuracy_pct": 37.013,
-    "majority_class_baseline_accuracy_pct": 38.961,
-    "accuracy_delta_vs_majority_pp": -1.9481,
-    "multiclass_brier": 0.6622,
-    "prior_brier": 0.6617,
-    "class_metrics": {
-     "UP": {
-      "precision_pct": 42.0168,
-      "recall_pct": 41.6667
-     },
-     "DOWN": {
-      "precision_pct": 39.1304,
-      "recall_pct": 18.5567
-     },
-     "SIDEWAYS": {
-      "precision_pct": 32.1678,
-      "recall_pct": 50.5495
-     }
-    }
-   },
-   "validation": {
-    "evaluation_rows_n": 14,
-    "accuracy_pct": 35.7143,
-    "majority_class_baseline_accuracy_pct": 50.0,
-    "accuracy_delta_vs_majority_pp": -14.2857,
-    "multiclass_brier": 0.6441,
-    "prior_brier": 0.6224,
-    "class_metrics": {
-     "UP": {
-      "precision_pct": 50.0,
-      "recall_pct": 28.5714
+      "precision_pct": 52.8868,
+      "recall_pct": 97.4468
      },
      "DOWN": {
       "precision_pct": 0.0,
       "recall_pct": 0.0
      },
      "SIDEWAYS": {
-      "precision_pct": 37.5,
-      "recall_pct": 75.0
+      "precision_pct": 68.1818,
+      "recall_pct": 11.0294
+     }
+    }
+   },
+   "diagnostic": {
+    "evaluation_rows_n": 646,
+    "accuracy_pct": 34.2105,
+    "majority_class_baseline_accuracy_pct": 44.582,
+    "accuracy_delta_vs_majority_pp": -10.3715,
+    "multiclass_brier": 0.6766,
+    "prior_brier": 0.6476,
+    "class_metrics": {
+     "UP": {
+      "precision_pct": 27.2966,
+      "recall_pct": 59.7701
+     },
+     "DOWN": {
+      "precision_pct": 43.7984,
+      "recall_pct": 39.2361
+     },
+     "SIDEWAYS": {
+      "precision_pct": 57.1429,
+      "recall_pct": 2.1739
+     }
+    }
+   }
+  },
+  "US": {
+   "development": {
+    "evaluation_rows_n": 305,
+    "accuracy_pct": 41.3115,
+    "majority_class_baseline_accuracy_pct": 40.9836,
+    "accuracy_delta_vs_majority_pp": 0.3279,
+    "multiclass_brier": 0.6766,
+    "prior_brier": 0.6579,
+    "class_metrics": {
+     "UP": {
+      "precision_pct": 47.7987,
+      "recall_pct": 60.8
+     },
+     "DOWN": {
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+     },
+     "SIDEWAYS": {
+      "precision_pct": 34.2466,
+      "recall_pct": 56.1798
+     }
+    }
+   },
+   "validation": {
+    "evaluation_rows_n": 13,
+    "accuracy_pct": 30.7692,
+    "majority_class_baseline_accuracy_pct": 53.8462,
+    "accuracy_delta_vs_majority_pp": -23.0769,
+    "multiclass_brier": 0.6399,
+    "prior_brier": 0.5917,
+    "class_metrics": {
+     "UP": {
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+     },
+     "DOWN": {
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+     },
+     "SIDEWAYS": {
+      "precision_pct": 30.7692,
+      "recall_pct": 100.0
      }
     }
    },
    "diagnostic": {
     "evaluation_rows_n": 12,
-    "accuracy_pct": 41.6667,
-    "majority_class_baseline_accuracy_pct": 50.0,
-    "accuracy_delta_vs_majority_pp": -8.3333,
-    "multiclass_brier": 0.6721,
-    "prior_brier": 0.6111,
+    "accuracy_pct": 25.0,
+    "majority_class_baseline_accuracy_pct": 41.6667,
+    "accuracy_delta_vs_majority_pp": -16.6667,
+    "multiclass_brier": 0.8532,
+    "prior_brier": 0.6528,
     "class_metrics": {
      "UP": {
-      "precision_pct": 100.0,
-      "recall_pct": 33.3333
+      "precision_pct": 33.3333,
+      "recall_pct": 20.0
      },
      "DOWN": {
-      "precision_pct": 50.0,
-      "recall_pct": 50.0
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
      },
      "SIDEWAYS": {
-      "precision_pct": 16.6667,
-      "recall_pct": 50.0
+      "precision_pct": 25.0,
+      "recall_pct": 66.6667
      }
     }
    }
@@ -2153,7 +2107,6 @@
   }
  },
  "notes": [
-  "더 새로운 감사 시도(2026-11-26, run 45767809305)는 공시 데이터가 확보되지 않아(개발구간 결측률 0%) 코스피·코스닥·TIGER ETF·SOXL의 B+D+E 단계를 평가하지 못했습니다. 그래서 화면은 마지막으로 실제 평가된 2026-11-25 결과를 유지합니다.",
   "SLB(공매도 잔고)는 백테스트에 반영되지 않았습니다: NOT_EVALUATED",
   "코스피: 실적 피처를 더해도 3방향 모델 성능 변화가 사실상 없습니다(Brier·AUROC 차이 < 0.001/0.01).",
   "코스닥: 실적 피처를 더해도 3방향 모델 성능 변화가 사실상 없습니다(Brier·AUROC 차이 < 0.001/0.01).",
