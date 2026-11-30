@@ -14,6 +14,7 @@ from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
 import signal_badge
+import direction3_dashboard as direction3_audit_dashboard
 
 import audit_runtime
 audit_runtime.ensure_started()
@@ -258,8 +259,89 @@ if strategy_report.exists():
 
 
 # Verification, approval, and ongoing learning monitor
-with st.expander("🛠️ 검증·승인·지속학습 센터",expanded=False):
+# 최신 3방향 모델(63종목 감사) — 병합된 게이트(PR #21 국면·추세, PR #26 축소배율, PR #27 기저율)가
+# 실제로 걸린 결정의 감사 수치를 보여 준다. 매시간 진화하는 롤링 모델과는 다른 모델이라 따로 표시한다.
+d3_audit=direction3_audit_dashboard.load_summary()
+d3_audit_headline=direction3_audit_dashboard.headline(d3_audit)
+GATE_THRESHOLD_LABELS={"state":"상태 기준","ma200_gap_max_pct":"지수 200일선 갭 상한 %",
+  "drawdown_120_min_pct":"120일 낙폭 하한 %","index_return_20d_max_pct":"지수 20일 수익률 상한 %",
+  "target":"목표 방향"}
+with st.expander("🛠️ 검증·승인·지속학습 센터"
+                 +(f" — 최신 3방향 모델 {d3_audit_headline}" if d3_audit_headline else ""),expanded=False):
     st.caption("기존 Render 서비스의 커밋된 보고서에서 실제 수치를 읽습니다. 이미 열람한 과거 평가기간은 신규 독립 검증으로 보지 않습니다.")
+    st.markdown("**🎯 최신 3방향 모델 · 63종목 감사 (코스피 30 · 코스닥 30 · TIGER ETF 2 · SOXL 1)**")
+    if not d3_audit:
+        st.info("3방향 감사 요약(`data/direction3-audit-latest.json`)이 없습니다. "
+                "`python direction3_dashboard.py <audit-63-latest.json>`로 생성합니다.")
+    else:
+        d3_source=d3_audit.get("source") or {}
+        d3_age=direction3_audit_dashboard.summary_age_days(d3_audit)
+        m1,m2,m3=st.columns(3)
+        for column,cohort,name in ((m1,"KOSPI","코스피"),(m2,"KOSDAQ","코스닥")):
+            block=(d3_audit.get("cohorts") or {}).get(cohort) or {}
+            diagnostic=(block.get("periods") or {}).get("diagnostic") or {}
+            deltas=diagnostic.get("stage_deltas_pp") or {}
+            delta=deltas.get("down_timing_minus_prior_stage") or deltas.get("regime_gate_minus_ungated")
+            accuracy=diagnostic.get("accuracy_pct")
+            column.metric(f"{name} 진단 3방향 정확도",
+                          f"{accuracy:.2f}%" if accuracy is not None else "—",
+                          f"{delta:+.2f}%p (게이트 적용 전 대비)" if delta else "게이트 변화 없음")
+        m3.metric("감사 보고서 기준",str(d3_source.get("report_created_utc") or "—")[:10]
+                  +(f" · {d3_age:.1f}일 전" if d3_age is not None else ""))
+        d3_rows=[]
+        for cohort,name in (("KOSPI","코스피"),("KOSDAQ","코스닥")):
+            block=(d3_audit.get("cohorts") or {}).get(cohort) or {}
+            for period,label in (("development","개발"),("validation","검증"),("diagnostic","진단")):
+                stats=(block.get("periods") or {}).get(period) or {}
+                if not stats: continue
+                shares=stats.get("predicted_share_pct") or {}
+                down=(stats.get("class_metrics") or {}).get("DOWN") or {}
+                d3_rows.append({"시장":name,"구간":label,"표본":stats.get("evaluation_rows_n"),
+                  "3방향 정확도 %":stats.get("accuracy_pct"),
+                  "최빈클래스 기준 %":stats.get("majority_class_baseline_accuracy_pct"),
+                  "기준 대비 %p":stats.get("accuracy_delta_vs_majority_pp"),
+                  "표준오차 %p":stats.get("accuracy_standard_error_pp"),
+                  "Brier":stats.get("multiclass_brier"),"기준 Brier":stats.get("prior_brier"),
+                  "하락 재현 %":down.get("recall_pct"),"하락 정밀 %":down.get("precision_pct"),
+                  "예측분포 하락/횡보/상승 %":f"{shares.get('DOWN','—')}/{shares.get('SIDEWAYS','—')}/{shares.get('UP','—')}"})
+        if d3_rows:
+            st.dataframe(pd.DataFrame(d3_rows).fillna("—"),hide_index=True,use_container_width=True)
+            st.caption("정확도는 상승·하락·횡보 3방향 분류 적중률이며 매수 승률이 아닙니다. "
+                       "게이트는 확률을 바꾸지 않고 결정만 바꾸므로 Brier·확률 지표는 직전 단계와 같습니다.")
+        d3_gate_rows=[]
+        for cohort,name in (("KOSPI","코스피"),("KOSDAQ","코스닥")):
+            cal=((d3_audit.get("cohorts") or {}).get(cohort) or {}).get("calibration") or {}
+            scale=cal.get("prediction_scale") or {}
+            regime=cal.get("regime_gate") or {}
+            gate=cal.get("down_timing_gate") or {}
+            if scale.get("adopted"):
+                scale_text=f"적용 {scale.get('value'):g} · 개발 Brier {scale.get('development_brier_gain')} 개선"
+            else:
+                scale_text="미적용"
+            if regime.get("mode") not in (None,"none"):
+                thresholds=regime.get("thresholds") or {}
+                regime_text="적용 · "+", ".join(
+                    f"{GATE_THRESHOLD_LABELS.get(k,k)} {v}" for k,v in thresholds.items())
+            else:
+                regime_text="미적용"+(f" · {regime.get('reason_text')}" if regime.get("reason_text") else "")
+            if gate.get("mode")=="base_rate_rank":
+                gate_text=(f"적용 · 하한 {gate.get('min_base_rate')} · 상한 {gate.get('target_share_cap')}"
+                           f" · 반감기 {gate.get('reference_half_life_days')}일")
+            else:
+                gate_text="미적용"+(f" · {gate.get('reason_text')}" if gate.get("reason_text") else "")
+            d3_gate_rows.append({"시장":name,"PR #26 코스피 축소배율":scale_text,
+                                 "PR #21 국면·추세 게이트":regime_text,
+                                 "PR #27 기저율 DOWN 게이트":gate_text})
+        if d3_gate_rows:
+            st.dataframe(pd.DataFrame(d3_gate_rows),hide_index=True,use_container_width=True)
+            st.caption("게이트 적합은 개발 구간에서만 하고 검증·진단에는 그대로 적용합니다. "
+                       "개발 구간에서 이득이 없으면 스스로 꺼집니다(자동 거부).")
+        for note in d3_audit.get("notes") or []:
+            st.caption("· "+note)
+        if d3_age is not None and d3_age>direction3_audit_dashboard.STALE_AFTER_DAYS:
+            st.warning(f"3방향 감사 요약이 {d3_age:.0f}일 지났습니다. 새 63종목 감사로 다시 생성하기 전까지는 이전 수치입니다.")
+        st.caption("감사 실행 "+str(d3_source.get("run_id") or "—")+" · 커밋 "+str(d3_source.get("head") or "—")[:7]+
+                   " · 아래 롤링 표는 매시간 진화하는 별도 모델(10거래일·±3% 기준)입니다.")
     lab={}
     try: lab=json.loads(Path("data/strategy-lab-latest.json").read_text(encoding="utf-8"))
     except Exception: pass
@@ -301,7 +383,7 @@ with st.expander("🛠️ 검증·승인·지속학습 센터",expanded=False):
     st.dataframe(pd.DataFrame(results),hide_index=True,use_container_width=True)
     st.caption("100종목씩 과거 일봉을 평가한 보고서 기준: 코스피 34.92%(63건), 코스닥 26.67%(30건), 나스닥 0건. 이미 열람된 역사적 진단값입니다.")
     if rolling:
-        st.markdown("**최근 순차학습 결과: 상승·하락·횡보와 매수 성공**")
+        st.markdown("**최근 순차학습 결과(매시간 진화 모델 · 10거래일·±3% 기준) — 위 63종목 감사 모델과 별개**")
         g1,g2,g3=st.columns(3)
         kr_rolling=((rolling.get("markets") or {}).get("KR") or {})
         g1.metric("누적 수식 세대",rolling.get("learning_generation","확인 필요"))
