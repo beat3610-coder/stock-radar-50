@@ -128,6 +128,29 @@ REGIME_GATE_ENABLED_COHORTS=("KOSDAQ",)
 # re-test target, not a leak-free selection. A cohort missing from this list, or
 # an unknown one, never has a scale fitted or applied.
 PREDICTION_SCALE_ENABLED_COHORTS=("KOSPI",)
+# Causal base-rate rank gate ("down timing"). The band map keeps every row's
+# P(DOWN) below P(UP) in the 2026 diagnostic, so no argmax can name DOWN there
+# even though 41.6% of its rows are DOWN. The gate does not try to predict that
+# base rate from market features (a development search found none: see
+# down_timing_research.py); it reads the base rate only from labels whose 20-day
+# window already closed, and once that base rate reaches DOWN_TIMING_GATE_MIN_BASE_RATE
+# it fills the DOWN share the base rate and the cap allow by the model's own rank.
+# The reference distribution is the UP-minus-DOWN stance of the rows known at
+# that close, decayed with DOWN_TIMING_GATE_REFERENCE_HALF_LIFE so it follows
+# the slow drift of the stance level instead of averaging over it.
+# Fitted per cohort on development OOF decisions only, under a no-loss guard
+# (DOWN_TIMING_GATE_MAX_DEV_DROP_PP): the held-out periods never enter the fit,
+# and a cohort missing from the list never has the gate applied. The mechanism
+# was designed after seeing the 2026 diagnostic, so its parameters are
+# development-fitted but its adoption is not a leak-free selection: it is a
+# re-test target, like PREDICTION_SCALE_ENABLED_COHORTS above.
+DOWN_TIMING_GATE_ENABLED_COHORTS=("KOSPI","KOSDAQ")
+DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE=40.
+DOWN_TIMING_GATE_MIN_BASE_RATE=.30
+DOWN_TIMING_GATE_TARGET_SHARE_CAP=.35
+DOWN_TIMING_GATE_REFERENCE_HALF_LIFE=120.
+DOWN_TIMING_GATE_MIN_HISTORY=50
+DOWN_TIMING_GATE_MAX_DEV_DROP_PP=.3
 MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
@@ -917,6 +940,149 @@ def _apply_regime_gate(rows,probs,predictions,params):
             pred[override]=1 if target.startswith("SIDE") else 0
     return pred,active,override
 
+def _stance(probs):
+    """UP-minus-DOWN stance of each calibrated probability row."""
+    p=np.asarray(probs,dtype=float)
+    return p[:,2]-p[:,0]
+
+def _decayed_quantile(values,ages,quantile,half_life):
+    """Weighted quantile with exponential decay on the rows' age in days."""
+    values=np.asarray(values,dtype=float);ages=np.asarray(ages,dtype=float)
+    keep=np.isfinite(values)
+    if not keep.any():return float("nan")
+    values=values[keep];ages=ages[keep]
+    weights=np.power(2.0,-ages/max(float(half_life),1e-6))
+    order=np.argsort(values,kind="mergesort")
+    values=values[order];weights=weights[order]
+    cumulative=np.cumsum(weights)/float(np.sum(weights))
+    return float(np.interp(float(quantile),cumulative,values))
+
+def _apply_down_timing_gate(rows,probs,predictions,prior_fast,params=None,enabled_cohorts=None):
+    """Re-cut the UP/DOWN decision on the model's own ranking when DOWN is common.
+
+    ``prior_fast`` is the causal class prior with a short memory (labels that
+    matured before each signal date), so a turn in the realised class mix reaches
+    the gate with the label horizon as its only lag. Once its DOWN share reaches
+    ``min_base_rate`` the model is being asked to name UP in a DOWN-heavy regime,
+    and the band map keeps every row's P(DOWN) below P(UP), so an argmax cannot
+    express the regime. The gate instead fills the DOWN share the base rate and
+    the cap allow, by rank: a row becomes DOWN when its stance is at or above the
+    ``min(base rate, cap)`` quantile of the UP-minus-DOWN stance of the rows
+    known at that close (the same signal date counts, earlier dates are decayed
+    with a half-life so the reference follows the slow drift of the stance level
+    instead of averaging over it).
+
+    Everything read here is known at the signal close: the base rate counts only
+    labels whose window closed before the signal date, and the reference quantile
+    uses only earlier rows. Returns (predictions, fired_mask, report).
+    """
+    params=params or {}
+    pred=np.asarray(predictions,dtype=int).copy()
+    n=len(pred)
+    report={"mode":"none","fired_n":0,"fired_share_pct":0.,"causal_only":True}
+    if not n:
+        return pred,np.zeros(0,dtype=bool),report
+    cohort=_gate_cohort(rows)
+    if enabled_cohorts is not None and cohort not in enabled_cohorts:
+        report.update({"reason":"COHORT_NOT_ENABLED","cohort":cohort,
+                       "enabled_cohorts":list(enabled_cohorts)})
+        return pred,np.zeros(n,dtype=bool),report
+    if str(params.get("mode","none"))!="base_rate_rank":
+        # The development fit refused the gate for this cohort: the decision must
+        # stay exactly as it was, not fall back to the default parameters.
+        report.update({"reason":params.get("reason","MODE_NONE"),"cohort":cohort})
+        return pred,np.zeros(n,dtype=bool),report
+    cap=float(params.get("target_share_cap",DOWN_TIMING_GATE_TARGET_SHARE_CAP))
+    floor=float(params.get("min_base_rate",DOWN_TIMING_GATE_MIN_BASE_RATE))
+    half_life=float(params.get("reference_half_life_days",DOWN_TIMING_GATE_REFERENCE_HALF_LIFE))
+    min_history=int(params.get("min_history",DOWN_TIMING_GATE_MIN_HISTORY))
+    stance=_stance(probs)
+    base_down=np.asarray(prior_fast,dtype=float)[:,0]
+    # Rows are ordered by signal date, so every row up to (and including) the
+    # last row of the same date is known at this close. Ordinals keep the
+    # reference update O(n log n) per period instead of parsing dates per row.
+    ordinals=np.asarray([date.fromisoformat(str(r.get("signal_date","1900-01-01"))).toordinal()
+                         for r in rows],dtype=float)
+    fired=np.zeros(n,dtype=bool)
+    targets=[]
+    for i in range(n):
+        base=float(base_down[i])
+        if not math.isfinite(base) or base<floor:continue
+        if i+1<min_history:continue
+        past=np.arange(int(np.searchsorted(ordinals,ordinals[i],side="right")))
+        if len(past)<min_history:continue
+        ages=ordinals[i]-ordinals[past]
+        target=min(base,cap)
+        # stance is UP-minus-DOWN, so the DOWN share is the bottom of the
+        # distribution: a row is DOWN when its stance is at or below the
+        # ``target`` quantile of the decayed reference distribution.
+        threshold=_decayed_quantile(stance[past],ages,target,half_life)
+        if not math.isfinite(threshold):continue
+        targets.append(target)
+        if stance[i]<=threshold:
+            fired[i]=True;pred[i]=0
+    used=bool(targets)
+    report.update({"mode":"base_rate_rank","cohort":cohort,
+        "fired_n":int(fired.sum()),"fired_share_pct":100*float(fired.mean()),
+        "min_base_rate":floor,"target_share_cap":cap,
+        "reference_half_life_days":half_life,"min_history":min_history,
+        "base_rate_half_life_days":DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE,
+        "rows_with_base_rate_above_floor_pct":100*float(np.mean(base_down>=floor)) if n else 0.,
+        "mean_target_share_pct":100*float(np.mean(targets)) if used else 0.,
+        "rule":("when the causal (labels matured before the signal date) DOWN base rate reaches "
+                "the floor, rows at or below the min(base rate, cap) quantile of the decayed "
+                "UP-minus-DOWN stance distribution of the rows known at that close are decided DOWN")})
+    return pred,fired,report
+
+def _fit_down_timing_gate(rows,probs,predictions,prior_fast,enabled_cohorts=None):
+    """Adopt the gate on development only when it does not cost accuracy."""
+    names=("DOWN","SIDEWAYS","UP")
+    cohort=_gate_cohort(rows)
+    if enabled_cohorts is not None and cohort not in enabled_cohorts:
+        return {"chosen":{"mode":"none","reason":"COHORT_NOT_ENABLED","cohort":cohort,
+                "enabled_cohorts":list(enabled_cohorts)},"candidates":[]}
+    if not len(rows):
+        return {"chosen":{"mode":"none","reason":"NO_ROWS"},"candidates":[]}
+    y=np.asarray([names.index(r["label_vol"]) for r in rows],dtype=int)
+    base_accuracy=float(np.mean(np.asarray(predictions)==y))
+    candidates=[]
+    for half_life in (40.,120.):
+        for cap in (.35,.40):
+            params={"mode":"base_rate_rank","target_share_cap":cap,
+                    "min_base_rate":DOWN_TIMING_GATE_MIN_BASE_RATE,
+                    "reference_half_life_days":half_life,
+                    "min_history":DOWN_TIMING_GATE_MIN_HISTORY}
+            gated,fired,report=_apply_down_timing_gate(rows,probs,predictions,prior_fast,
+                                                       params,enabled_cohorts)
+            accuracy=float(np.mean(gated==y))
+            candidates.append({"reference_half_life_days":half_life,"target_share_cap":cap,
+                "fired_n":report["fired_n"],"accuracy_pct":100*accuracy,
+                "accuracy_gain_pp":100*(accuracy-base_accuracy),
+                "distinct_classes":int(len({int(v) for v in gated}))})
+    eligible=[c for c in candidates if c["fired_n"]>0 and c["distinct_classes"]>=2
+              and c["accuracy_gain_pp"]>=-DOWN_TIMING_GATE_MAX_DEV_DROP_PP]
+    chosen=max(eligible,key=lambda c:(c["accuracy_pct"],-c["fired_n"])) if eligible else None
+    if chosen is None:
+        return {"chosen":{"mode":"none","reason":"NO_DEVELOPMENT_SUPPORT",
+                "fitted_on":"development_only",
+                "max_development_drop_pp":DOWN_TIMING_GATE_MAX_DEV_DROP_PP},
+                "candidates":candidates,
+                "base_development_accuracy_pct":100*base_accuracy}
+    params={"mode":"base_rate_rank","cohort":cohort,
+        "target_share_cap":chosen["target_share_cap"],
+        "min_base_rate":DOWN_TIMING_GATE_MIN_BASE_RATE,
+        "reference_half_life_days":chosen["reference_half_life_days"],
+        "min_history":DOWN_TIMING_GATE_MIN_HISTORY,
+        "base_rate_half_life_days":DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE,
+        "fitted_on":"development_out_of_fold_decisions_only",
+        "development_accuracy_pct":chosen["accuracy_pct"],
+        "development_accuracy_gain_pp":chosen["accuracy_gain_pp"],
+        "development_fired_n":chosen["fired_n"],
+        "guard":"development accuracy may not fall by more than %.2fpp"%DOWN_TIMING_GATE_MAX_DEV_DROP_PP,
+        "selection_scope":"development only; validation and diagnostic never enter the fit"}
+    return {"chosen":params,"candidates":candidates,
+            "base_development_accuracy_pct":100*base_accuracy}
+
 def _macro_f1_predictions(y,pred):
     scores=[]
     for klass in range(3):
@@ -1338,7 +1504,8 @@ def _probability_skill(eval_rows,probs,priors=None):
 
 def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,payoffs=None,
                     exclude_features=(),include_samples=False,fit_forecast_scale=True,
-                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION"):
+                    forecast_scale_skip_reason="NOT_FITTED_FOR_MODEL_SELECTION",
+                    fit_down_timing_gate=True):
     lo,hi={"development":(SAMPLE_START,TRAIN_END),"validation":(TRAIN_END,VALID_END),"diagnostic":(VALID_END,HOLDOUT_END)}[period]
     eval_rows=[r for r in rows if r["horizon"]==horizon and lo<=r["entry_date"]<hi and r["label_available_date"]<hi]
     if not eval_rows:return {"n":0,"metrics":None,"buy_policy":None,"temperature":temperature_info}
@@ -1440,6 +1607,30 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     gated_predictions,gate_active,gate_override=_apply_regime_gate(
         eval_rows,probs,decision_predictions,gate_info)
     gate_override_n=int(gate_override.sum())
+    # Causal base-rate rank gate. The fast prior is a separate causal quantity
+    # (the same labels, a shorter memory) so the gate can see a turn in the
+    # realised class mix without touching the probability pipeline's own prior.
+    prior_fast=_causal_class_priors(all_train,eval_rows,
+        half_life_days=DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE)
+    if owns_calibration and fit_down_timing_gate:
+        down_timing_fit=_fit_down_timing_gate(eval_rows,probs,gated_predictions,prior_fast,
+            DOWN_TIMING_GATE_ENABLED_COHORTS)
+        down_timing_info=down_timing_fit["chosen"]
+        temperature_info["down_timing_gate"]=down_timing_info
+        temperature_info["down_timing_gate_selection"]={
+            "candidates":down_timing_fit["candidates"],
+            "base_development_accuracy_pct":down_timing_fit.get("base_development_accuracy_pct")}
+    elif not fit_down_timing_gate:
+        # A model-selection pass must not see a post-selection decision rule, so
+        # nothing is fitted and the reported decision is the ungated one.
+        down_timing_info={"mode":"none","reason":"NOT_FITTED_FOR_MODEL_SELECTION"}
+        if temperature_info is not None:
+            temperature_info["down_timing_gate"]=down_timing_info
+    else:
+        down_timing_info=(temperature_info or {}).get("down_timing_gate") or {"mode":"none"}
+    down_timed_predictions,down_timing_fired,down_timing_report=_apply_down_timing_gate(
+        eval_rows,probs,gated_predictions,prior_fast,down_timing_info,
+        DOWN_TIMING_GATE_ENABLED_COHORTS)
     payoffs=payoffs or (_class_payoffs(eval_rows) if period=="development" else {"DOWN":-1.,"SIDEWAYS":0.,"UP":1.})
     theta_results={}
     for theta in THETAS:
@@ -1457,6 +1648,10 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
     vol_metrics["plain_argmax_decision"]=_balanced_decision_report(eval_rows,probs.argmax(axis=1),priors,0.)
     vol_metrics["prior_divide_decision"]=_balanced_decision_report(eval_rows,prior_divide_predictions,priors,
         prior_divide_tau,rule="argmax(p / causal_prior**tau) [PR #18 rule]")
+    vol_metrics["down_timing_gate"]=dict(down_timing_report,
+        overrides_share_pct=100*float(down_timing_fired.mean()) if len(eval_rows) else 0.)
+    vol_metrics["down_timing_decision"]=_balanced_decision_report(eval_rows,down_timed_predictions,priors,decision_tau,
+        rule="regime trend gate, then the causal base-rate rank gate on the remaining decisions")
     vol_metrics["regime_gate_decision"]=_balanced_decision_report(eval_rows,gated_predictions,priors,decision_tau,
         rule=(gate_info or {}).get("rule","regime trend gate on the label-shift decision"))
     gated_counts={classes[j]:int(np.sum(gated_predictions==j)) for j in range(3)}
@@ -1493,6 +1688,9 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
       "decision_summary":{"rule":(temperature_info or {}).get("decision_rule"),"tau":decision_tau,
         "prior_half_life_days":(temperature_info or {}).get("prior_half_life_days"),
         **_decision_diversity(decision_predictions)},
+      "down_timing_decision_summary":{"rule":(down_timing_report or {}).get("rule"),
+        "mode":(down_timing_report or {}).get("mode"),
+        "fired_n":int(down_timing_fired.sum()),**_decision_diversity(down_timed_predictions)},
       "gated_decision_summary":{"rule":(gate_info or {}).get("rule"),
         "gate_mode":(gate_info or {}).get("mode"),"overrides_n":gate_override_n,
         **_decision_diversity(gated_predictions)}}
@@ -1500,6 +1698,7 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
         result["evaluation_samples"]=[{"label":row["label_vol"],
             "prediction":classes[int(decision)],
             "gated_prediction":classes[int(gated)],
+            "down_timed_prediction":classes[int(down_timed)],
             "regime_gate_active":bool(active),
             "regime_gate_override":bool(override),
             "argmax_prediction":classes[int(np.argmax(prob))],
@@ -1510,8 +1709,8 @@ def _backtest_model(rows,train_rows,kind,horizon,period,temperature_info=None,pa
             "market_index_ma200_gap_pct":row.get("market_index_ma200_gap_pct"),
             "market_index_return_20d_pct":row.get("market_index_return_20d_pct"),
             "earnings_momentum":row.get("earnings_momentum")}
-            for row,prob,raw,prior,decision,active,override,gated in zip(
-                eval_rows,probs,raw_probs,priors,decision_predictions,gate_active,gate_override,gated_predictions)]
+            for row,prob,raw,prior,decision,active,override,gated,down_timed in zip(
+                eval_rows,probs,raw_probs,priors,decision_predictions,gate_active,gate_override,gated_predictions,down_timed_predictions)]
     return result
 
 def _balanced_decision_report(rows,predictions,priors,tau,rule="argmax(p / causal_prior**tau)"):
@@ -1697,7 +1896,7 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
             # across the same-cohort ordinary-stock pool. SOXL is then a truly
             # separate one-symbol evaluation set, not the model-selection set.
             dev=_backtest_model(selection_rows,selection_training,model,horizon,"development",
-                fit_forecast_scale=False)
+                fit_forecast_scale=False,fit_down_timing_gate=False)
             development_cache[(model,horizon)]=dev
             met=dev.get("metrics") or {}; ic=met.get("datewise_spearman_mean"); top=met.get("top15_mean_net_pct")
             score=(float(ic)+.01*float(top)) if ic is not None and top is not None and met.get("top15_n",0)>=100 else -1e9
@@ -1878,7 +2077,13 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
         f"{PRIOR_SHRINKAGE_WINDOW_DAYS} days) and one label-shift decision exponent, each chosen on development data and applied unchanged to validation and diagnostic. "
         "The probability-level prior mixture is reported as a reference only and does not feed the decision. "
         "The regime/trend gate is fitted on development OOF decisions only (state plus thresholds on the signal-day cohort-index 20-day return, 200-day gap and 120-day drawdown, and the conservative target class) and is applied unchanged out of sample; it never changes a probability. It is cohort-scoped: enabled only for "
-        f"{list(REGIME_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort.")
+        f"{list(REGIME_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort. "
+        "The base-rate rank gate is fitted on development OOF decisions only (reference half-life and DOWN "
+        "share cap chosen on development accuracy under a no-loss guard, with the causal prior memory fixed at "
+        f"{DOWN_TIMING_GATE_BASE_RATE_HALF_LIFE} days and the activation floor at {DOWN_TIMING_GATE_MIN_BASE_RATE}) "
+        "and applied unchanged out of sample; it reads only labels that matured before each signal date and "
+        "earlier rows, and like the trend gate it never changes a probability. It is cohort-scoped: enabled only for "
+        f"{list(DOWN_TIMING_GATE_ENABLED_COHORTS)} and reported as mode:none on every other cohort.")
     out["direction3"]["probability_calibration"]={cohort:value.get("calibration_by_universe",{})
         for cohort,value in out["direction3"].items() if isinstance(value,dict) and "universe_comparison" in value}
     out["direction3"]["policy_results"]={cohort:{universe_name:periods for universe_name,periods in value.get("universe_comparison",{}).items()}

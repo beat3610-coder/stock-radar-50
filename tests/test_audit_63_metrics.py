@@ -180,4 +180,26 @@ class Audit63MetricsTests(unittest.TestCase):
         self.assertNotIn("regime_gate_decision",legacy)
         self.assertAlmostEqual(legacy["accuracy_pct"],40.)
 
+    def test_three_way_report_puts_the_down_timing_decision_in_front(self):
+        def sample(label,pred,gated,down_timed):
+            return {"label":label,"prediction":pred,"gated_prediction":gated,
+                    "down_timed_prediction":down_timed,
+                    "probabilities":{"UP":.4,"DOWN":.3,"SIDEWAYS":.3},
+                    "raw_probabilities":{"UP":.4,"DOWN":.3,"SIDEWAYS":.3},
+                    "argmax_prediction":"UP","causal_prior":{"UP":.3,"DOWN":.4,"SIDEWAYS":.3}}
+        samples=[sample("DOWN","UP","UP","DOWN") for _ in range(7)]+\
+                [sample("UP","UP","UP","UP") for _ in range(3)]
+        report=_three_way_report(samples)
+        # The base-rate rank gate acts after the trend gate, so its output is the
+        # headline while every earlier block stays visible beside it.
+        self.assertEqual(report["accuracy_pct"],100.)
+        self.assertEqual(report["down_timing_decision"]["predicted_counts"]["DOWN"],7)
+        self.assertAlmostEqual(report["regime_gate_decision"]["accuracy_pct"],30.)
+        self.assertAlmostEqual(report["ungated_decision"]["accuracy_pct"],30.)
+        self.assertAlmostEqual(report["accuracy_down_timing_minus_prior_stage_pp"],70.)
+        self.assertEqual(report["decision_collapse_status"],"DISTRIBUTED")
+        legacy=_three_way_report([{k:v for k,v in row.items() if k!="down_timed_prediction"}
+            for row in samples])
+        self.assertNotIn("down_timing_decision",legacy)
+
 if __name__=="__main__":unittest.main()
