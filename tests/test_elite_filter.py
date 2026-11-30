@@ -42,6 +42,13 @@ class EliteFlagTest(unittest.TestCase):
         self.assertFalse(e.elite_flags({**base, "elite_dist_from_60d_high_pct": -1.0,
                                         "elite_volume_ratio": 1.0})["elite_core"])
 
+    def test_plus_requires_strong_volume(self):
+        row = {"elite_dist_from_60d_high_pct": -1.0, "elite_volume_ratio": 1.5,
+               "flow_inst_5d_to_turnover": 0.02, "signal_rsi": 60.0}
+        self.assertFalse(e.elite_flags(row)["elite_plus"])
+        row["elite_volume_ratio"] = 2.5
+        self.assertTrue(e.elite_flags(row)["elite_plus"])
+
     def test_overbought_rsi_drops_strict_only(self):
         row = {"elite_dist_from_60d_high_pct": -1.0, "elite_volume_ratio": 1.5,
                "flow_inst_5d_to_turnover": 0.02, "signal_rsi": 80.0}
@@ -70,6 +77,7 @@ class GateTest(unittest.TestCase):
         self.assertTrue(e.stage_accepts(elite, "B"))
         self.assertTrue(e.stage_accepts(elite, "ELITE"))
         self.assertTrue(e.stage_accepts(elite, "ELITE+D"))
+        self.assertFalse(e.stage_accepts(elite, "ELITE+"))
         plain = _trade()
         self.assertFalse(e.stage_accepts(plain, "ELITE"))
 

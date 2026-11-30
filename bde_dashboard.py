@@ -232,7 +232,7 @@ def audit_attempt_summary(audit, *, run_id=None, head=None):
                                      "requested_symbols_n", "budget_exhausted")}}
 
 
-ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE+D")
+ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE+", "ELITE+D")
 
 
 def _elite(audit):

@@ -35,19 +35,21 @@ NEAR_HIGH_MAX_PCT=-3.0
 VOLUME_RATIO_MIN=1.2
 RSI_MIN=50.0
 RSI_MAX=68.0
+VOLUME_RATIO_STRONG=2.0
 MIN_STAGE_TRADES=30
 ELITE_VARIANTS={"KOSPI":"trend_breakout","KOSDAQ":"trend_pullback_balanced"}
 PERIODS=("development","validation","diagnostic")
 STAGE_LABELS={
  "A":"legacy_only","B":"legacy_risk_off_hard_gate","B+D":"legacy_risk_off_disclosure",
  "B+D+E":"legacy_risk_off_disclosure_earnings","ELITE":"elite_core","ELITE-S":"elite_strict",
- "ELITE+D":"elite_core_disclosure","ELITE-S+D":"elite_strict_disclosure",
+ "ELITE+":"elite_plus","ELITE+D":"elite_core_disclosure","ELITE-S+D":"elite_strict_disclosure",
  "ELITE+D+E":"elite_core_disclosure_earnings"}
 CONDITION_TEXT={
  "near_high":"종가가 60거래일 최고가 대비 -3% 이내",
  "volume":"거래량이 20거래일 평균의 1.2배 이상",
  "institution_flow":"기관 5거래일 순매수 금액 > 0 (거래대금 대비)",
  "rsi_band":"RSI(14) 50~68 (과열 제외)",
+ "volume_strong":"거래량이 20거래일 평균의 2.0배 이상 (S+ 등급)",
  "b_gate":"시장 국면이 RISK_OFF가 아님",
  "d_gate":"선택된 공시 게이트 통과(나쁜 공시 60일 내 0건, 정기보고 후 최소 경과일)",
  "e_gate":"선택된 실적 게이트에서 REJECT 아님(자료 없으면 ABSTAIN 허용)"}
@@ -168,7 +170,8 @@ def elite_flags(row):
     core=bool(np.isfinite(near) and np.isfinite(volume) and np.isfinite(inst) and
         near>=NEAR_HIGH_MAX_PCT and volume>=VOLUME_RATIO_MIN and inst>0)
     strict=bool(core and np.isfinite(rsi) and RSI_MIN<=rsi<=RSI_MAX)
-    return {"elite_core":core,"elite_strict":strict}
+    plus=bool(strict and np.isfinite(volume) and volume>=VOLUME_RATIO_STRONG)
+    return {"elite_core":core,"elite_strict":strict,"elite_plus":plus}
 
 
 def disclosure_rejects(row,params):
@@ -203,10 +206,13 @@ def stage_accepts(row,stage,disclosure_params=None,earnings_params=None):
         return disclosure_ok and not earnings_rejects(row,earnings_params)
     flags=row.get("elite_flags") or elite_flags(row)
     core,strict=flags["elite_core"],flags["elite_strict"]
+    plus=bool(flags.get("elite_plus"))
     if stage=="ELITE":
         return core
     if stage=="ELITE-S":
         return strict
+    if stage=="ELITE+":
+        return plus
     if stage=="ELITE+D":
         return core and disclosure_ok
     if stage=="ELITE-S+D":
@@ -342,6 +348,7 @@ def run_elite_filter_audit(*,frames_by_cohort=None,flows=None,disclosures=None,e
             "elite_core":{"near_high_max_pct":NEAR_HIGH_MAX_PCT,"volume_ratio_min":VOLUME_RATIO_MIN,
                 "institution_flow_gt":0.0},
             "elite_strict_extra":{"rsi_min":RSI_MIN,"rsi_max":RSI_MAX},
+            "elite_plus_extra":{"volume_ratio_min":VOLUME_RATIO_STRONG},
             "selection_basis":"Development window only (2016-01-01..2025-11-01). Validation and diagnostic windows are report-only.",
             "min_stage_trades":MIN_STAGE_TRADES},
         "universe_sources":sources,
