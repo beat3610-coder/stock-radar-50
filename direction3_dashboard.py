@@ -41,6 +41,7 @@ GATE_LABELS = {
     "regime_gate": "PR #21 국면·추세 게이트",
     "prediction_scale": "PR #26 예측 축소배율",
     "down_timing_gate": "PR #27 인과적 실현 기저율 DOWN 게이트",
+    "causal_drift": "PR #29 인과적 절편 재정박(드리프트)",
 }
 GATE_OFF_LABELS = {
     "COHORT_NOT_ENABLED": "이 코호트에는 적용하지 않음",
@@ -146,6 +147,7 @@ def _gate_config(calibration):
     scale_selection = calibration.get("prediction_scale_selection") or {}
     regime = calibration.get("regime_gate") or {}
     down = calibration.get("down_timing_gate") or {}
+    drift = calibration.get("causal_drift") or {}
     return {
         "temperature": _round(calibration.get("temperature")),
         "decision_tau": _round(calibration.get("decision_tau")),
@@ -181,6 +183,16 @@ def _gate_config(calibration):
             "base_rate_half_life_days": down.get("base_rate_half_life_days"),
             "development_accuracy_gain_pp": _round(down.get("development_accuracy_gain_pp")),
             "source": GATE_LABELS["down_timing_gate"],
+        },
+        "causal_drift": {
+            "mode": drift.get("mode"),
+            "reason": drift.get("reason"),
+            "reason_text": GATE_OFF_LABELS.get(drift.get("reason")),
+            "window_days": drift.get("window_days"),
+            "half_life_days": drift.get("half_life_days"),
+            "development_accuracy_delta_pp": _round(drift.get("development_accuracy_delta_pp")),
+            "development_brier_delta": _round(drift.get("development_brier_delta"), 5),
+            "source": GATE_LABELS["causal_drift"],
         },
     }
 
