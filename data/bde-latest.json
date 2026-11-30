@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "kind": "bde_recent_filter_and_candidates",
- "generated_utc": "2026-11-30T02:03:56.781572+00:00",
+ "generated_utc": "2026-11-30T06:30:35.181872+00:00",
  "research_only": true,
  "live_approved": false,
  "evaluation_warning": null,
@@ -22,7 +22,7 @@
   "B+D+E": "legacy_risk_off_disclosure_earnings"
  },
  "source": {
-  "report_created_utc": "2026-11-30T00:39:19.227401+00:00",
+  "report_created_utc": "2026-11-30T04:52:39.739752+00:00",
   "report_status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
   "sample_start": "2016-01-01",
   "windows": {
@@ -32,9 +32,9 @@
   },
   "feature_timing": "all model features and planned payoff/risk fields use signal-day close; next-open values are outcome/execution only",
   "audit_report": "audit-63 artifact: audit-63-latest.json",
-  "run_id": "46330132376",
-  "head": "01d6de4a43e53b6891754e6c8e073821c4998777",
-  "branch": "main"
+  "run_id": "46355927067",
+  "head": "cd6de92",
+  "branch": "feature/direction3-causal-drift-20261130"
  },
  "cohorts": {
   "KOSPI": {
@@ -1821,67 +1821,67 @@
   "KOSPI": {
    "development": {
     "evaluation_rows_n": 10510,
-    "accuracy_pct": 38.5062,
+    "accuracy_pct": 38.6013,
     "majority_class_baseline_accuracy_pct": 35.785,
-    "accuracy_delta_vs_majority_pp": 2.7212,
-    "multiclass_brier": 0.6585,
+    "accuracy_delta_vs_majority_pp": 2.8164,
+    "multiclass_brier": 0.6584,
     "prior_brier": 0.6638,
     "class_metrics": {
      "UP": {
-      "precision_pct": 38.7195,
-      "recall_pct": 30.3909
+      "precision_pct": 39.7888,
+      "recall_pct": 32.0659
      },
      "DOWN": {
-      "precision_pct": 37.6244,
-      "recall_pct": 65.3171
+      "precision_pct": 37.6359,
+      "recall_pct": 65.3981
      },
      "SIDEWAYS": {
-      "precision_pct": 42.984,
-      "recall_pct": 15.9001
+      "precision_pct": 41.1143,
+      "recall_pct": 14.0604
      }
     }
    },
    "validation": {
     "evaluation_rows_n": 465,
-    "accuracy_pct": 55.0538,
+    "accuracy_pct": 54.6237,
     "majority_class_baseline_accuracy_pct": 49.6774,
-    "accuracy_delta_vs_majority_pp": 5.3763,
-    "multiclass_brier": 0.6485,
+    "accuracy_delta_vs_majority_pp": 4.9462,
+    "multiclass_brier": 0.6469,
     "prior_brier": 0.6236,
     "class_metrics": {
      "UP": {
-      "precision_pct": 54.4529,
-      "recall_pct": 92.6407
+      "precision_pct": 54.522,
+      "recall_pct": 91.342
      },
      "DOWN": {
       "precision_pct": 0.0,
       "recall_pct": 0.0
      },
      "SIDEWAYS": {
-      "precision_pct": 58.3333,
-      "recall_pct": 31.1111
+      "precision_pct": 55.1282,
+      "recall_pct": 31.8519
      }
     }
    },
    "diagnostic": {
     "evaluation_rows_n": 651,
-    "accuracy_pct": 37.02,
+    "accuracy_pct": 39.4777,
     "majority_class_baseline_accuracy_pct": 41.7819,
-    "accuracy_delta_vs_majority_pp": -4.7619,
-    "multiclass_brier": 0.6743,
+    "accuracy_delta_vs_majority_pp": -2.3041,
+    "multiclass_brier": 0.675,
     "prior_brier": 0.6559,
     "class_metrics": {
      "UP": {
-      "precision_pct": 31.5315,
-      "recall_pct": 56.1497
+      "precision_pct": 34.1727,
+      "recall_pct": 50.8021
      },
      "DOWN": {
-      "precision_pct": 73.1343,
-      "recall_pct": 18.0147
+      "precision_pct": 63.6364,
+      "recall_pct": 30.8824
      },
      "SIDEWAYS": {
-      "precision_pct": 34.6614,
-      "recall_pct": 45.3125
+      "precision_pct": 32.3651,
+      "recall_pct": 40.625
      }
     }
    }

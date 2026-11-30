@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
  "kind": "direction3_latest_model_audit",
- "generated_utc": "2026-11-30T02:04:17.542613+00:00",
+ "generated_utc": "2026-11-30T06:30:19.983645+00:00",
  "research_only": true,
  "live_approved": false,
  "source": {
-  "report_created_utc": "2026-11-30T00:39:19.227401+00:00",
+  "report_created_utc": "2026-11-30T04:52:39.739752+00:00",
   "report_status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
   "sample_start": "2016-01-01",
   "windows": {
@@ -15,9 +15,9 @@
   },
   "benchmark": "63종목 감사(코스피 30 · 코스닥 30 · TIGER ETF 2 · SOXL 1)",
   "audit_report": "audit-63 artifact: audit-63-latest.json",
-  "run_id": "46330132376",
-  "head": "01d6de4a43e53b6891754e6c8e073821c4998777",
-  "branch": "main"
+  "run_id": "46355927067",
+  "head": "cd6de92",
+  "branch": "feature/direction3-causal-drift-20261130"
  },
  "model": {
   "probability_mapping": "P(DOWN/SIDEWAYS/UP) from (band forecast * prediction_scale, out-of-fold sigma, signal-day band), then temperature",
@@ -28,14 +28,14 @@
   "KOSPI": {
    "label": "코스피",
    "calibration": {
-    "temperature": 2.0955,
-    "decision_tau": 0.6,
+    "temperature": 2.0927,
+    "decision_tau": 0.5,
     "decision_rule": "argmax(p * (causal_prior / development_prior)**tau)",
     "prediction_scale": {
      "adopted": true,
      "value": 0.05,
      "best_candidate_scale": 0.05,
-     "development_brier_gain": 0.0067,
+     "development_brier_gain": 0.0064,
      "at_grid_boundary": true,
      "status": "DEVELOPMENT_OOF_BRIER_SCALE",
      "source": "PR #26 예측 축소배율"
@@ -52,180 +52,190 @@
      "mode": "base_rate_rank",
      "reason": null,
      "reason_text": null,
-     "target_share_cap": 0.4,
+     "target_share_cap": 0.35,
      "min_base_rate": 0.3,
      "reference_half_life_days": 120.0,
      "base_rate_half_life_days": 40.0,
-     "development_accuracy_gain_pp": -0.0761,
+     "development_accuracy_gain_pp": -0.0095,
      "source": "PR #27 인과적 실현 기저율 DOWN 게이트"
+    },
+    "causal_drift": {
+     "mode": "causal_mean",
+     "reason": null,
+     "reason_text": null,
+     "window_days": 180.0,
+     "half_life_days": 60.0,
+     "development_accuracy_delta_pp": 0.0,
+     "development_brier_delta": -7e-05,
+     "source": "PR #29 인과적 절편 재정박(드리프트)"
     }
    },
    "periods": {
     "development": {
      "evaluation_rows_n": 10510,
-     "accuracy_pct": 38.5062,
+     "accuracy_pct": 38.6013,
      "majority_class_baseline_accuracy_pct": 35.785,
-     "accuracy_delta_vs_majority_pp": 2.7212,
-     "accuracy_standard_error_pp": 0.4747,
-     "multiclass_brier": 0.6585,
+     "accuracy_delta_vs_majority_pp": 2.8164,
+     "accuracy_standard_error_pp": 0.4749,
+     "multiclass_brier": 0.6584,
      "prior_brier": 0.6638,
      "decision_collapse_status": "DISTRIBUTED",
      "predicted_share_pct": {
-      "UP": 28.0875,
-      "DOWN": 61.1989,
-      "SIDEWAYS": 10.7136
+      "UP": 28.8392,
+      "DOWN": 61.2559,
+      "SIDEWAYS": 9.9049
      },
      "class_metrics": {
       "UP": {
-       "precision_pct": 38.7195,
-       "recall_pct": 30.3909,
-       "f1_pct": 34.0533,
-       "predicted": 2952,
+       "precision_pct": 39.7888,
+       "recall_pct": 32.0659,
+       "f1_pct": 35.5124,
+       "predicted": 3031,
        "actual": 3761,
-       "correct": 1143
+       "correct": 1206
       },
       "DOWN": {
-       "precision_pct": 37.6244,
-       "recall_pct": 65.3171,
-       "f1_pct": 47.7459,
-       "predicted": 6432,
+       "precision_pct": 37.6359,
+       "recall_pct": 65.3981,
+       "f1_pct": 47.7768,
+       "predicted": 6438,
        "actual": 3705,
-       "correct": 2420
+       "correct": 2423
       },
       "SIDEWAYS": {
-       "precision_pct": 42.984,
-       "recall_pct": 15.9001,
-       "f1_pct": 23.2134,
-       "predicted": 1126,
+       "precision_pct": 41.1143,
+       "recall_pct": 14.0604,
+       "f1_pct": 20.9547,
+       "predicted": 1041,
        "actual": 3044,
-       "correct": 484
+       "correct": 428
       }
      },
      "stages": {
       "ungated": {
-       "accuracy_pct": 38.5823,
-       "accuracy_delta_vs_majority_pp": 2.7973,
+       "accuracy_pct": 38.6108,
+       "accuracy_delta_vs_majority_pp": 2.8259,
        "predicted_share_pct": {
-        "UP": 33.9581,
-        "DOWN": 53.2255,
-        "SIDEWAYS": 12.8164
+        "UP": 34.7193,
+        "DOWN": 52.3311,
+        "SIDEWAYS": 12.9496
        },
        "predicted_counts": {
-        "UP": 3569,
-        "DOWN": 5594,
-        "SIDEWAYS": 1347
+        "UP": 3649,
+        "DOWN": 5500,
+        "SIDEWAYS": 1361
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 37.7697,
-         "recall_pct": 35.8415,
-         "f1_pct": 36.7804,
-         "predicted": 3569,
+         "precision_pct": 37.983,
+         "recall_pct": 36.8519,
+         "f1_pct": 37.4089,
+         "predicted": 3649,
          "actual": 3761,
-         "correct": 1348
+         "correct": 1386
         },
         "DOWN": {
-         "precision_pct": 38.3268,
-         "recall_pct": 57.8677,
-         "f1_pct": 46.1125,
-         "predicted": 5594,
+         "precision_pct": 38.2727,
+         "recall_pct": 56.8151,
+         "f1_pct": 45.736,
+         "predicted": 5500,
          "actual": 3705,
-         "correct": 2144
+         "correct": 2105
         },
         "SIDEWAYS": {
-         "precision_pct": 41.7966,
-         "recall_pct": 18.4954,
-         "f1_pct": 25.6434,
-         "predicted": 1347,
+         "precision_pct": 41.6605,
+         "recall_pct": 18.6268,
+         "f1_pct": 25.7435,
+         "predicted": 1361,
          "actual": 3044,
-         "correct": 563
+         "correct": 567
         }
        }
       },
       "regime_gate": {
-       "accuracy_pct": 38.5823,
-       "accuracy_delta_vs_majority_pp": 2.7973,
+       "accuracy_pct": 38.6108,
+       "accuracy_delta_vs_majority_pp": 2.8259,
        "predicted_share_pct": {
-        "UP": 33.9581,
-        "DOWN": 53.2255,
-        "SIDEWAYS": 12.8164
+        "UP": 34.7193,
+        "DOWN": 52.3311,
+        "SIDEWAYS": 12.9496
        },
        "predicted_counts": {
-        "UP": 3569,
-        "DOWN": 5594,
-        "SIDEWAYS": 1347
+        "UP": 3649,
+        "DOWN": 5500,
+        "SIDEWAYS": 1361
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 37.7697,
-         "recall_pct": 35.8415,
-         "f1_pct": 36.7804,
-         "predicted": 3569,
+         "precision_pct": 37.983,
+         "recall_pct": 36.8519,
+         "f1_pct": 37.4089,
+         "predicted": 3649,
          "actual": 3761,
-         "correct": 1348
+         "correct": 1386
         },
         "DOWN": {
-         "precision_pct": 38.3268,
-         "recall_pct": 57.8677,
-         "f1_pct": 46.1125,
-         "predicted": 5594,
+         "precision_pct": 38.2727,
+         "recall_pct": 56.8151,
+         "f1_pct": 45.736,
+         "predicted": 5500,
          "actual": 3705,
-         "correct": 2144
+         "correct": 2105
         },
         "SIDEWAYS": {
-         "precision_pct": 41.7966,
-         "recall_pct": 18.4954,
-         "f1_pct": 25.6434,
-         "predicted": 1347,
+         "precision_pct": 41.6605,
+         "recall_pct": 18.6268,
+         "f1_pct": 25.7435,
+         "predicted": 1361,
          "actual": 3044,
-         "correct": 563
+         "correct": 567
         }
        }
       },
       "down_timing_gate": {
-       "accuracy_pct": 38.5062,
-       "accuracy_delta_vs_majority_pp": 2.7212,
+       "accuracy_pct": 38.6013,
+       "accuracy_delta_vs_majority_pp": 2.8164,
        "predicted_share_pct": {
-        "UP": 28.0875,
-        "DOWN": 61.1989,
-        "SIDEWAYS": 10.7136
+        "UP": 28.8392,
+        "DOWN": 61.2559,
+        "SIDEWAYS": 9.9049
        },
        "predicted_counts": {
-        "UP": 2952,
-        "DOWN": 6432,
-        "SIDEWAYS": 1126
+        "UP": 3031,
+        "DOWN": 6438,
+        "SIDEWAYS": 1041
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 38.7195,
-         "recall_pct": 30.3909,
-         "f1_pct": 34.0533,
-         "predicted": 2952,
+         "precision_pct": 39.7888,
+         "recall_pct": 32.0659,
+         "f1_pct": 35.5124,
+         "predicted": 3031,
          "actual": 3761,
-         "correct": 1143
+         "correct": 1206
         },
         "DOWN": {
-         "precision_pct": 37.6244,
-         "recall_pct": 65.3171,
-         "f1_pct": 47.7459,
-         "predicted": 6432,
+         "precision_pct": 37.6359,
+         "recall_pct": 65.3981,
+         "f1_pct": 47.7768,
+         "predicted": 6438,
          "actual": 3705,
-         "correct": 2420
+         "correct": 2423
         },
         "SIDEWAYS": {
-         "precision_pct": 42.984,
-         "recall_pct": 15.9001,
-         "f1_pct": 23.2134,
-         "predicted": 1126,
+         "precision_pct": 41.1143,
+         "recall_pct": 14.0604,
+         "f1_pct": 20.9547,
+         "predicted": 1041,
          "actual": 3044,
-         "correct": 484
+         "correct": 428
         }
        }
       }
      },
      "stage_deltas_pp": {
       "regime_gate_minus_ungated": 0.0,
-      "down_timing_minus_prior_stage": -0.0761
+      "down_timing_minus_prior_stage": -0.0095
      },
      "regime_gate_overrides_n": 0,
      "regime_gate_activated_n": 0,
@@ -233,26 +243,26 @@
     },
     "validation": {
      "evaluation_rows_n": 465,
-     "accuracy_pct": 55.0538,
+     "accuracy_pct": 54.6237,
      "majority_class_baseline_accuracy_pct": 49.6774,
-     "accuracy_delta_vs_majority_pp": 5.3763,
-     "accuracy_standard_error_pp": 2.3068,
-     "multiclass_brier": 0.6485,
+     "accuracy_delta_vs_majority_pp": 4.9462,
+     "accuracy_standard_error_pp": 2.3088,
+     "multiclass_brier": 0.6469,
      "prior_brier": 0.6236,
      "decision_collapse_status": "DISTRIBUTED",
      "predicted_share_pct": {
-      "UP": 84.5161,
+      "UP": 83.2258,
       "DOWN": 0.0,
-      "SIDEWAYS": 15.4839
+      "SIDEWAYS": 16.7742
      },
      "class_metrics": {
       "UP": {
-       "precision_pct": 54.4529,
-       "recall_pct": 92.6407,
-       "f1_pct": 68.5897,
-       "predicted": 393,
+       "precision_pct": 54.522,
+       "recall_pct": 91.342,
+       "f1_pct": 68.2848,
+       "predicted": 387,
        "actual": 231,
-       "correct": 214
+       "correct": 211
       },
       "DOWN": {
        "precision_pct": 0.0,
@@ -263,36 +273,36 @@
        "correct": 0
       },
       "SIDEWAYS": {
-       "precision_pct": 58.3333,
-       "recall_pct": 31.1111,
-       "f1_pct": 40.5797,
-       "predicted": 72,
+       "precision_pct": 55.1282,
+       "recall_pct": 31.8519,
+       "f1_pct": 40.3756,
+       "predicted": 78,
        "actual": 135,
-       "correct": 42
+       "correct": 43
       }
      },
      "stages": {
       "ungated": {
-       "accuracy_pct": 55.0538,
-       "accuracy_delta_vs_majority_pp": 5.3763,
+       "accuracy_pct": 54.6237,
+       "accuracy_delta_vs_majority_pp": 4.9462,
        "predicted_share_pct": {
-        "UP": 84.5161,
+        "UP": 83.2258,
         "DOWN": 0.0,
-        "SIDEWAYS": 15.4839
+        "SIDEWAYS": 16.7742
        },
        "predicted_counts": {
-        "UP": 393,
+        "UP": 387,
         "DOWN": 0,
-        "SIDEWAYS": 72
+        "SIDEWAYS": 78
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 54.4529,
-         "recall_pct": 92.6407,
-         "f1_pct": 68.5897,
-         "predicted": 393,
+         "precision_pct": 54.522,
+         "recall_pct": 91.342,
+         "f1_pct": 68.2848,
+         "predicted": 387,
          "actual": 231,
-         "correct": 214
+         "correct": 211
         },
         "DOWN": {
          "precision_pct": 0.0,
@@ -303,36 +313,36 @@
          "correct": 0
         },
         "SIDEWAYS": {
-         "precision_pct": 58.3333,
-         "recall_pct": 31.1111,
-         "f1_pct": 40.5797,
-         "predicted": 72,
+         "precision_pct": 55.1282,
+         "recall_pct": 31.8519,
+         "f1_pct": 40.3756,
+         "predicted": 78,
          "actual": 135,
-         "correct": 42
+         "correct": 43
         }
        }
       },
       "regime_gate": {
-       "accuracy_pct": 55.0538,
-       "accuracy_delta_vs_majority_pp": 5.3763,
+       "accuracy_pct": 54.6237,
+       "accuracy_delta_vs_majority_pp": 4.9462,
        "predicted_share_pct": {
-        "UP": 84.5161,
+        "UP": 83.2258,
         "DOWN": 0.0,
-        "SIDEWAYS": 15.4839
+        "SIDEWAYS": 16.7742
        },
        "predicted_counts": {
-        "UP": 393,
+        "UP": 387,
         "DOWN": 0,
-        "SIDEWAYS": 72
+        "SIDEWAYS": 78
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 54.4529,
-         "recall_pct": 92.6407,
-         "f1_pct": 68.5897,
-         "predicted": 393,
+         "precision_pct": 54.522,
+         "recall_pct": 91.342,
+         "f1_pct": 68.2848,
+         "predicted": 387,
          "actual": 231,
-         "correct": 214
+         "correct": 211
         },
         "DOWN": {
          "precision_pct": 0.0,
@@ -343,36 +353,36 @@
          "correct": 0
         },
         "SIDEWAYS": {
-         "precision_pct": 58.3333,
-         "recall_pct": 31.1111,
-         "f1_pct": 40.5797,
-         "predicted": 72,
+         "precision_pct": 55.1282,
+         "recall_pct": 31.8519,
+         "f1_pct": 40.3756,
+         "predicted": 78,
          "actual": 135,
-         "correct": 42
+         "correct": 43
         }
        }
       },
       "down_timing_gate": {
-       "accuracy_pct": 55.0538,
-       "accuracy_delta_vs_majority_pp": 5.3763,
+       "accuracy_pct": 54.6237,
+       "accuracy_delta_vs_majority_pp": 4.9462,
        "predicted_share_pct": {
-        "UP": 84.5161,
+        "UP": 83.2258,
         "DOWN": 0.0,
-        "SIDEWAYS": 15.4839
+        "SIDEWAYS": 16.7742
        },
        "predicted_counts": {
-        "UP": 393,
+        "UP": 387,
         "DOWN": 0,
-        "SIDEWAYS": 72
+        "SIDEWAYS": 78
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 54.4529,
-         "recall_pct": 92.6407,
-         "f1_pct": 68.5897,
-         "predicted": 393,
+         "precision_pct": 54.522,
+         "recall_pct": 91.342,
+         "f1_pct": 68.2848,
+         "predicted": 387,
          "actual": 231,
-         "correct": 214
+         "correct": 211
         },
         "DOWN": {
          "precision_pct": 0.0,
@@ -383,12 +393,12 @@
          "correct": 0
         },
         "SIDEWAYS": {
-         "precision_pct": 58.3333,
-         "recall_pct": 31.1111,
-         "f1_pct": 40.5797,
-         "predicted": 72,
+         "precision_pct": 55.1282,
+         "recall_pct": 31.8519,
+         "f1_pct": 40.3756,
+         "predicted": 78,
          "actual": 135,
-         "correct": 42
+         "correct": 43
         }
        }
       }
@@ -403,66 +413,66 @@
     },
     "diagnostic": {
      "evaluation_rows_n": 651,
-     "accuracy_pct": 37.02,
+     "accuracy_pct": 39.4777,
      "majority_class_baseline_accuracy_pct": 41.7819,
-     "accuracy_delta_vs_majority_pp": -4.7619,
-     "accuracy_standard_error_pp": 1.8925,
-     "multiclass_brier": 0.6743,
+     "accuracy_delta_vs_majority_pp": -2.3041,
+     "accuracy_standard_error_pp": 1.9158,
+     "multiclass_brier": 0.675,
      "prior_brier": 0.6559,
      "decision_collapse_status": "DISTRIBUTED",
      "predicted_share_pct": {
-      "UP": 51.1521,
-      "DOWN": 10.2919,
-      "SIDEWAYS": 38.5561
+      "UP": 42.7035,
+      "DOWN": 20.2765,
+      "SIDEWAYS": 37.02
      },
      "class_metrics": {
       "UP": {
-       "precision_pct": 31.5315,
-       "recall_pct": 56.1497,
-       "f1_pct": 40.3846,
-       "predicted": 333,
+       "precision_pct": 34.1727,
+       "recall_pct": 50.8021,
+       "f1_pct": 40.8602,
+       "predicted": 278,
        "actual": 187,
-       "correct": 105
+       "correct": 95
       },
       "DOWN": {
-       "precision_pct": 73.1343,
-       "recall_pct": 18.0147,
-       "f1_pct": 28.9086,
-       "predicted": 67,
+       "precision_pct": 63.6364,
+       "recall_pct": 30.8824,
+       "f1_pct": 41.5842,
+       "predicted": 132,
        "actual": 272,
-       "correct": 49
+       "correct": 84
       },
       "SIDEWAYS": {
-       "precision_pct": 34.6614,
-       "recall_pct": 45.3125,
-       "f1_pct": 39.2777,
-       "predicted": 251,
+       "precision_pct": 32.3651,
+       "recall_pct": 40.625,
+       "f1_pct": 36.0277,
+       "predicted": 241,
        "actual": 192,
-       "correct": 87
+       "correct": 78
       }
      },
      "stages": {
       "ungated": {
-       "accuracy_pct": 30.722,
-       "accuracy_delta_vs_majority_pp": -11.0599,
+       "accuracy_pct": 30.2611,
+       "accuracy_delta_vs_majority_pp": -11.5207,
        "predicted_share_pct": {
-        "UP": 58.5253,
+        "UP": 57.1429,
         "DOWN": 0.0,
-        "SIDEWAYS": 41.4747
+        "SIDEWAYS": 42.8571
        },
        "predicted_counts": {
-        "UP": 381,
+        "UP": 372,
         "DOWN": 0,
-        "SIDEWAYS": 270
+        "SIDEWAYS": 279
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 29.1339,
-         "recall_pct": 59.3583,
-         "f1_pct": 39.0845,
-         "predicted": 381,
+         "precision_pct": 28.7634,
+         "recall_pct": 57.2193,
+         "f1_pct": 38.2826,
+         "predicted": 372,
          "actual": 187,
-         "correct": 111
+         "correct": 107
         },
         "DOWN": {
          "precision_pct": 0.0,
@@ -473,36 +483,36 @@
          "correct": 0
         },
         "SIDEWAYS": {
-         "precision_pct": 32.963,
-         "recall_pct": 46.3542,
-         "f1_pct": 38.5281,
-         "predicted": 270,
+         "precision_pct": 32.2581,
+         "recall_pct": 46.875,
+         "f1_pct": 38.2166,
+         "predicted": 279,
          "actual": 192,
-         "correct": 89
+         "correct": 90
         }
        }
       },
       "regime_gate": {
-       "accuracy_pct": 30.722,
-       "accuracy_delta_vs_majority_pp": -11.0599,
+       "accuracy_pct": 30.2611,
+       "accuracy_delta_vs_majority_pp": -11.5207,
        "predicted_share_pct": {
-        "UP": 58.5253,
+        "UP": 57.1429,
         "DOWN": 0.0,
-        "SIDEWAYS": 41.4747
+        "SIDEWAYS": 42.8571
        },
        "predicted_counts": {
-        "UP": 381,
+        "UP": 372,
         "DOWN": 0,
-        "SIDEWAYS": 270
+        "SIDEWAYS": 279
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 29.1339,
-         "recall_pct": 59.3583,
-         "f1_pct": 39.0845,
-         "predicted": 381,
+         "precision_pct": 28.7634,
+         "recall_pct": 57.2193,
+         "f1_pct": 38.2826,
+         "predicted": 372,
          "actual": 187,
-         "correct": 111
+         "correct": 107
         },
         "DOWN": {
          "precision_pct": 0.0,
@@ -513,59 +523,59 @@
          "correct": 0
         },
         "SIDEWAYS": {
-         "precision_pct": 32.963,
-         "recall_pct": 46.3542,
-         "f1_pct": 38.5281,
-         "predicted": 270,
+         "precision_pct": 32.2581,
+         "recall_pct": 46.875,
+         "f1_pct": 38.2166,
+         "predicted": 279,
          "actual": 192,
-         "correct": 89
+         "correct": 90
         }
        }
       },
       "down_timing_gate": {
-       "accuracy_pct": 37.02,
-       "accuracy_delta_vs_majority_pp": -4.7619,
+       "accuracy_pct": 39.4777,
+       "accuracy_delta_vs_majority_pp": -2.3041,
        "predicted_share_pct": {
-        "UP": 51.1521,
-        "DOWN": 10.2919,
-        "SIDEWAYS": 38.5561
+        "UP": 42.7035,
+        "DOWN": 20.2765,
+        "SIDEWAYS": 37.02
        },
        "predicted_counts": {
-        "UP": 333,
-        "DOWN": 67,
-        "SIDEWAYS": 251
+        "UP": 278,
+        "DOWN": 132,
+        "SIDEWAYS": 241
        },
        "class_metrics": {
         "UP": {
-         "precision_pct": 31.5315,
-         "recall_pct": 56.1497,
-         "f1_pct": 40.3846,
-         "predicted": 333,
+         "precision_pct": 34.1727,
+         "recall_pct": 50.8021,
+         "f1_pct": 40.8602,
+         "predicted": 278,
          "actual": 187,
-         "correct": 105
+         "correct": 95
         },
         "DOWN": {
-         "precision_pct": 73.1343,
-         "recall_pct": 18.0147,
-         "f1_pct": 28.9086,
-         "predicted": 67,
+         "precision_pct": 63.6364,
+         "recall_pct": 30.8824,
+         "f1_pct": 41.5842,
+         "predicted": 132,
          "actual": 272,
-         "correct": 49
+         "correct": 84
         },
         "SIDEWAYS": {
-         "precision_pct": 34.6614,
-         "recall_pct": 45.3125,
-         "f1_pct": 39.2777,
-         "predicted": 251,
+         "precision_pct": 32.3651,
+         "recall_pct": 40.625,
+         "f1_pct": 36.0277,
+         "predicted": 241,
          "actual": 192,
-         "correct": 87
+         "correct": 78
         }
        }
       }
      },
      "stage_deltas_pp": {
       "regime_gate_minus_ungated": 0.0,
-      "down_timing_minus_prior_stage": 6.298
+      "down_timing_minus_prior_stage": 9.2166
      },
      "regime_gate_overrides_n": 0,
      "regime_gate_activated_n": 0,
@@ -612,6 +622,16 @@
      "base_rate_half_life_days": null,
      "development_accuracy_gain_pp": null,
      "source": "PR #27 인과적 실현 기저율 DOWN 게이트"
+    },
+    "causal_drift": {
+     "mode": "none",
+     "reason": "NO_DEVELOPMENT_GAIN_UNDER_GUARDS",
+     "reason_text": "개발 구간 가드 미통과 → 자동 거부",
+     "window_days": null,
+     "half_life_days": null,
+     "development_accuracy_delta_pp": null,
+     "development_brier_delta": null,
+     "source": "PR #29 인과적 절편 재정박(드리프트)"
     }
    },
    "periods": {
@@ -1129,7 +1149,7 @@
   }
  },
  "notes": [
-  "코스피 진단 구간 정확도는 최빈 클래스 기준선보다 4.76%p 낮습니다. 방향 예측 우위가 아직 없습니다.",
+  "코스피 진단 구간 정확도는 최빈 클래스 기준선보다 2.30%p 낮습니다. 방향 예측 우위가 아직 없습니다.",
   "코스피 축소배율(0.05)은 격자 하한에 붙어 있습니다. 확률 자체의 수준 정보가 거의 없다는 뜻입니다.",
   "코스닥 진단 구간 정확도는 최빈 클래스 기준선보다 10.37%p 낮습니다. 방향 예측 우위가 아직 없습니다.",
   "코스닥 기저율 게이트는 개발 구간에서 이득 없음 → 자동 거부.",
