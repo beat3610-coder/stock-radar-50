@@ -2544,6 +2544,24 @@ def run():
     out["slb_coverage"]=_slb_coverage_report(cohorts)
     out["feature_coverage"]["expanded_direction_model"]=expanded["feature_coverage"]
     out["expanded_direction_selection_rule"]=expanded["selection_rule"]
+    print("AUDIT_ELITE_FILTER_START",flush=True)
+    try:
+        from elite_filter_audit import run_elite_filter_audit
+        disclosure_params={cohort:(out["policy_ladder"].get(cohort,{})
+            .get("legacy_risk_off_disclosure") or {}).get("params") or {}
+            for cohort in ("KOSPI","KOSDAQ")}
+        earnings_params={cohort:(out["policy_ladder"].get(cohort,{})
+            .get("legacy_risk_off_disclosure_earnings") or {}).get("params") or {}
+            for cohort in ("KOSPI","KOSDAQ")}
+        out["elite_filter"]=run_elite_filter_audit(earnings=earnings_by_ticker,
+            disclosure_params=disclosure_params,earnings_params=earnings_params,
+            macro_frames=macro_frames)
+        Path("data/elite-filter-latest.json").write_text(
+            json.dumps(out["elite_filter"],ensure_ascii=False,indent=2,default=str),encoding="utf-8")
+        print("AUDIT_ELITE_FILTER_COMPLETE",flush=True)
+    except Exception as exc:
+        out["elite_filter"]={"status":"FAILED","error":f"{type(exc).__name__}: {str(exc)[:300]}"}
+        print(f"AUDIT_ELITE_FILTER_FAILED {type(exc).__name__}: {str(exc)[:200]}",flush=True)
     out["runtime_seconds"]=(datetime.now(timezone.utc)-started).total_seconds()
     Path("data/audit-63-latest.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,default=str),encoding="utf-8")
     print(f"AUDIT_EXPANDED_UNIVERSE_COMPLETE requested={expanded['universe_expansion']['requested']} loaded={expanded['universe_expansion']['loaded']} failures={len(expanded['universe_expansion']['failures'])}",flush=True)
