@@ -141,3 +141,32 @@ class ReportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpGateTest(unittest.TestCase):
+    def _row(self, p_up=0.5, volume=2.5, rsi=60.0):
+        return {"elite_dist_from_60d_high_pct": -1.0, "elite_volume_ratio": volume,
+                "flow_inst_5d_to_turnover": 0.02, "signal_rsi": rsi,
+                "market_regime": "RISK_ON", "up_p_up_raw": p_up,
+                "disclosure_bad_60d": 0.0, "disclosure_periodic_days_since": 90.0}
+
+    def test_missing_probability_rejects(self):
+        self.assertFalse(e.up_gate_accepts({"up_p_up_raw": float("nan")}))
+        self.assertFalse(e.up_gate_accepts({}))
+        self.assertFalse(e.up_gate_accepts({"up_p_up_raw": 0.39}))
+        self.assertTrue(e.up_gate_accepts({"up_p_up_raw": 0.40}))
+
+    def test_wide_flag_needs_1_8_volume(self):
+        self.assertTrue(e.elite_flags(self._row(volume=1.85))["elite_wide"])
+        self.assertFalse(e.elite_flags(self._row(volume=1.7))["elite_wide"])
+        self.assertFalse(e.elite_flags(self._row(volume=1.85))["elite_plus"])
+
+    def test_up_gate_stages(self):
+        good = self._row()
+        self.assertTrue(e.stage_accepts(good, "ELITE-S+UP"))
+        self.assertTrue(e.stage_accepts(good, "ELITE-W+UP"))
+        self.assertTrue(e.stage_accepts(good, "ELITE-W+UP+D", {}, {}))
+        low = self._row(p_up=0.30)
+        self.assertFalse(e.stage_accepts(low, "ELITE-S+UP"))
+        self.assertFalse(e.stage_accepts(low, "ELITE-W+UP"))
+        self.assertTrue(e.stage_accepts(low, "ELITE-W"))

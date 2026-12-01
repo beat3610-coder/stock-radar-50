@@ -2558,6 +2558,13 @@ def run():
             macro_frames=macro_frames)
         Path("data/elite-filter-latest.json").write_text(
             json.dumps(out["elite_filter"],ensure_ascii=False,indent=2,default=str),encoding="utf-8")
+        # The UP gate is research-only, but its numbers belong in one small file
+        # so a reviewer can diff the direction3 reproduction and the gate table
+        # without reading the whole elite block.
+        gate_summary={cohort:entry.get("up_gate") for cohort,entry in
+            (out["elite_filter"].get("cohorts") or {}).items()}
+        Path("data/elite-up-gate-latest.json").write_text(
+            json.dumps(gate_summary,ensure_ascii=False,indent=2,default=str),encoding="utf-8")
         print("AUDIT_ELITE_FILTER_COMPLETE",flush=True)
     except Exception as exc:
         out["elite_filter"]={"status":"FAILED","error":f"{type(exc).__name__}: {str(exc)[:300]}"}
