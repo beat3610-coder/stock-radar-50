@@ -43,6 +43,11 @@ VOLUME_RATIO_STRONG=2.0
 VOLUME_RATIO_WIDE=1.8
 UP_GATE_MIN=0.40
 UP_GATE_HORIZON=20
+# Two reporting variants of the same gate, both fixed on development only:
+# the calibrated probability the app actually shows (compressed scale, so its
+# floor sits at 0.36) and the declared 10-session horizon at the same 0.40.
+UP_GATE_CAL_MIN=0.36
+UP_GATE10_MIN=0.40
 UP_GATE_SENSITIVITY=((1.8,0.36),(1.8,0.38),(1.8,0.40),(1.8,0.42),(1.8,0.45),
                      (2.0,0.36),(2.0,0.40),(2.0,0.42))
 MIN_STAGE_TRADES=30
@@ -53,7 +58,9 @@ STAGE_LABELS={
  "B+D+E":"legacy_risk_off_disclosure_earnings","ELITE":"elite_core","ELITE-S":"elite_strict",
  "ELITE+":"elite_plus","ELITE+D":"elite_core_disclosure","ELITE-S+D":"elite_strict_disclosure",
  "ELITE+D+E":"elite_core_disclosure_earnings","ELITE-W":"elite_wide_volume",
- "ELITE-S+UP":"elite_plus_up_gate","ELITE-S+UP+D":"elite_plus_up_gate_disclosure","ELITE-W+UP":"elite_wide_up_gate",
+ "ELITE-S+UP":"elite_plus_up_gate","ELITE-S+UPC":"elite_plus_up_gate_calibrated",
+ "ELITE-S+UP10":"elite_plus_up_gate_h10",
+ "ELITE-S+UP+D":"elite_plus_up_gate_disclosure","ELITE-W+UP":"elite_wide_up_gate",
  "ELITE-W+D":"elite_wide_disclosure","ELITE-W+UP+D":"elite_wide_up_gate_disclosure"}
 CONDITION_TEXT={
  "near_high":"종가가 60거래일 최고가 대비 -3% 이내",
@@ -63,6 +70,8 @@ CONDITION_TEXT={
  "volume_strong":"거래량이 20거래일 평균의 2.0배 이상 (S+ 등급)",
  "volume_wide":"거래량이 20거래일 평균의 1.8배 이상 (W 등급, 개발구간에서 고른 넓은 정예)",
  "up_gate":"3방향 밴드모형의 20거래일 UP(+3% 초과) 확률이 0.40 이상 (개발구간에서 확정)",
+ "up_gate_calibrated":"화면에 표시되는 보정 UP 확률이 0.36 이상 (같은 게이트의 보정 스케일 판)",
+ "up_gate_h10":"3방향 모형의 10거래일(선언 지평) UP 확률이 0.40 이상",
  "b_gate":"시장 국면이 RISK_OFF가 아님",
  "d_gate":"선택된 공시 게이트 통과(나쁜 공시 60일 내 0건, 정기보고 후 최소 경과일)",
  "e_gate":"선택된 실적 게이트에서 REJECT 아님(자료 없으면 ABSTAIN 허용)"}
@@ -206,6 +215,11 @@ def earnings_rejects(row,params):
         op_yoy_min=params.get("op_yoy_min"),opm_min=params.get("opm_min"))=="REJECT"
 
 
+def _finite_between(value,minimum):
+    number=_finite(value)
+    return bool(np.isfinite(number) and number>=float(minimum))
+
+
 def up_gate_accepts(row,p_min=UP_GATE_MIN):
     """The direction3 UP gate: a missing or unfitted probability rejects."""
     value=_finite(row.get("up_p_up_raw"))
@@ -239,6 +253,10 @@ def stage_accepts(row,stage,disclosure_params=None,earnings_params=None):
         return strict and disclosure_ok
     if stage=="ELITE+D+E":
         return core and disclosure_ok and not earnings_rejects(row,earnings_params)
+    if stage=="ELITE-S+UPC":
+        return plus and _finite_between(row.get("up_p_up"),UP_GATE_CAL_MIN)
+    if stage=="ELITE-S+UP10":
+        return plus and _finite_between(row.get("up_p_up_raw_h10"),UP_GATE10_MIN)
     if stage=="ELITE-W":
         return bool(flags.get("elite_wide"))
     if stage=="ELITE-S+UP":
