@@ -1145,12 +1145,14 @@ with detail_tab:
                         fig.add_hline(y=r[key],row=1,col=1,line_dash="dot",line_color=color,
                                       annotation_text=label,annotation_position="top left")
                 # 1년 최고·최저 구간을 차트 위에 옅은 점선으로 그려 현재가 위치를 바로 보이게 한다.
-                for key,label,color,pos in (("hi52","1년 최고가","#c9a227","top right"),
-                                            ("lo52","1년 최저가","#5b8fc9","bottom right")):
+                # 라벨은 범례에 남겨 그림 밖으로 잘리지 않게 한다.
+                for key,label,color in (("hi52","1년 최고가","#c9a227"),("lo52","1년 최저가","#5b8fc9")):
                     if r[key] is not None:
-                        fig.add_hline(y=r[key],row=1,col=1,line_dash="dashdot",line_color=color,
-                                      annotation_text=f'{label} {fmt(r[key],mkt)}',annotation_position=pos,
-                                      annotation_font_size=10)
+                        fig.add_trace(go.Scatter(x=[v.index[0],v.index[-1]],y=[r[key],r[key]],mode="lines",
+                                                 name=f'{label} {fmt(r[key],mkt)}',
+                                                 line=dict(color=color,width=1,dash="dashdot"),
+                                                 hovertemplate=f'{label} %{{y:,.0f}}<extra></extra>'),
+                                      row=1,col=1)
                 fig.update_layout(height=840,xaxis_rangeslider_visible=False,margin=dict(l=8,r=8,t=18,b=8))
                 st.plotly_chart(fig,use_container_width=True)
                 st.subheader("익절·손절 매매 계획 (과거 10거래일 경로 기준)")
