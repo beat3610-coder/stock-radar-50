@@ -232,7 +232,12 @@ def audit_attempt_summary(audit, *, run_id=None, head=None):
                                      "requested_symbols_n", "budget_exhausted")}}
 
 
-ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE-S+D", "ELITE+", "ELITE+D")
+ELITE_RENDER_STAGES = ("B", "B+D", "ELITE", "ELITE-S", "ELITE-S+D", "ELITE+", "ELITE+D",
+                       "ELITE-W", "ELITE-S+UP", "ELITE-S+UPC", "ELITE-S+UP10", "ELITE-S+UP+D",
+                       "ELITE-W+UP", "ELITE-W+D", "ELITE-W+UP+D", "ELITE+D+E")
+# 화면에서 게이트 성적을 나란히 비교할 등급과 관점. ELITE+는 게이트 이전 S+ 기준선이다.
+ELITE_UP_GATE_STAGES = ("ELITE+", "ELITE-S+UP", "ELITE-S+UPC", "ELITE-S+UP10",
+                        "ELITE-W", "ELITE-W+UP")
 
 
 def _elite(audit):
@@ -255,12 +260,75 @@ def _elite(audit):
             scopes[scope] = {"label": name, "stages": stages,
                              "recent_signal": scope_block.get("recent_signal")}
         coverage = report.get("coverage") or {}
+        gate = report.get("up_gate") or {}
+        accuracy = (gate.get("accuracy") or {}).get("horizons") or {}
+        horizon = accuracy.get("20") or {}
         out["cohorts"][cohort] = {
             "scopes": scopes,
+            "up_gate": {"status": gate.get("status"), "gate_min": gate.get("gate_min"),
+                        "horizon": gate.get("horizon"),
+                        "rows_n": _int_if_integral(gate.get("rows_n")),
+                        "rows_with_probability_n": _int_if_integral(
+                            gate.get("rows_with_probability_n")),
+                        "gate_available_from": gate.get("gate_available_from"),
+                        "raw_accuracy_pct": {name: _round((horizon.get("raw_accuracy") or {}).get(name, [None])[0])
+                                             for name in ("development", "validation", "diagnostic")}},
             "coverage": {key: coverage.get(key) for key in
                          ("loaded", "requested", "candidate_rows_n", "flow_data_n",
                           "disclosure_data_n", "earnings_data_n")}}
     return out
+
+
+def _win_cell(stats):
+    """한 칸에 승률·건수·손익비를 묶어 PR 표와 같은 모양으로 보여준다."""
+    if not stats or not stats.get("trades"):
+        return "—"
+    text = f'{stats.get("win_rate_pct")}% ({stats.get("trades")}건'
+    if stats.get("profit_factor") is not None:
+        text += f', PF {stats.get("profit_factor")}'
+    return text + ")"
+
+
+def up_gate_rows(elite):
+    """게이트 등급의 개발·검증 성적을 관점별로 나란히 놓을 행으로 만든다."""
+    rows = []
+    for cohort, block in (elite.get("cohorts") or {}).items():
+        scopes = block.get("scopes") or {}
+        for label in ELITE_UP_GATE_STAGES:
+            row = {"시장": COHORT_LABELS.get(cohort, cohort), "등급": label}
+            filled = False
+            for scope_key, prefix in (("pooled_family", "5패턴"), ("single_variant", "단일전략")):
+                stages = (scopes.get(scope_key) or {}).get("stages") or {}
+                stage = stages.get(label) or {}
+                for period, suffix in (("development", "개발"), ("validation", "검증")):
+                    stats = stage.get(period) or {}
+                    row[f"{prefix} {suffix}"] = _win_cell(stats)
+                    filled = filled or bool(stats.get("trades"))
+            if filled:
+                rows.append(row)
+    return rows
+
+
+def up_gate_headline(elite):
+    """권장 등급(ELITE-S+UPC)의 개발·검증 승률을 한 줄로 요약한다."""
+    parts = []
+    for cohort, block in (elite.get("cohorts") or {}).items():
+        scopes = block.get("scopes") or {}
+        pooled = ((scopes.get("pooled_family") or {}).get("stages") or {}).get("ELITE-S+UPC") or {}
+        single = ((scopes.get("single_variant") or {}).get("stages") or {}).get("ELITE-S+UPC") or {}
+        dev, single_dev = pooled.get("development") or {}, single.get("development") or {}
+        val = pooled.get("validation") or {}
+        if not dev.get("trades") and not single_dev.get("trades"):
+            continue
+        text = [f'{COHORT_LABELS.get(cohort, cohort)} ELITE-S+UPC']
+        if dev.get("trades"):
+            text.append(f'5패턴 개발 {dev.get("win_rate_pct")}%({dev.get("trades")}건)')
+        if single_dev.get("trades"):
+            text.append(f'단일전략 개발 {single_dev.get("win_rate_pct")}%({single_dev.get("trades")}건)')
+        if val.get("trades"):
+            text.append(f'검증 {val.get("win_rate_pct")}%({val.get("trades")}건)')
+        parts.append(" · ".join(text))
+    return " / ".join(parts)
 
 
 def _direction3(audit):
@@ -690,6 +758,29 @@ def render(st, summary, live=None):
                                      "연속 최대낙폭 %": stats.get("max_drawdown_sequence_pct")})
             if rows:
                 st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            gate_rows = up_gate_rows(elite)
+            if gate_rows:
+                st.markdown("**3방향 UP 확률 게이트 성적 (연구용)**")
+                st.dataframe(pd.DataFrame(gate_rows), hide_index=True, use_container_width=True)
+                headline = up_gate_headline(elite)
+                if headline:
+                    st.caption(headline)
+                gates = [(cohort, block.get("up_gate") or {})
+                         for cohort, block in (elite.get("cohorts") or {}).items()
+                         if (block.get("up_gate") or {}).get("status") == "EVALUATED"]
+                if gates:
+                    gate_min = (gates[0][1].get("gate_min"))
+                    gate_text = f'≥{float(gate_min):.2f}' if gate_min is not None else "—"
+                    per_cohort = " · ".join(
+                        f'{COHORT_LABELS.get(cohort, cohort)} '
+                        f'{gate.get("rows_with_probability_n")}/{gate.get("rows_n")}건'
+                        for cohort, gate in gates)
+                    st.caption(
+                        f'게이트: 3방향 밴드모형의 {gates[0][1].get("horizon")}세션 UP(+3% 초과) '
+                        f'확률 {gate_text} (화면 보정확률 판은 ≥0.36) · '
+                        f'{gates[0][1].get("gate_available_from")} 이후 신호에만 적용 · '
+                        f'확률이 붙은 후보 {per_cohort} · '
+                        '임계값은 개발구간에서만 확정했고 검증·진단은 참고용입니다.')
             for cohort, block in (elite.get("cohorts") or {}).items():
                 scope = (block.get("scopes") or {}).get("pooled_family") or {}
                 recent = scope.get("recent_signal") or {}
@@ -706,8 +797,9 @@ def render(st, summary, live=None):
                         f'PF {s_plus.get("profit_factor")}'
                         + (" (소표본)" if s_plus.get("small_sample") else ""))
             st.caption("정예 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
-                       "(+S등급은 RSI 50~68 추가). 기존 9열 표와 4단계 배지는 그대로 둡니다. "
-                       "연구용이며 실전 매수 승인이 아닙니다.")
+                       "(+S등급은 RSI 50~68, W등급은 거래량 1.8배). UP 게이트 등급은 그 위에 "
+                       "3방향 모형의 상승 확률 문턱을 더한 연구 가설입니다. 기존 9열 표와 "
+                       "4단계 배지는 그대로 둡니다. 연구용이며 실전 매수 승인이 아닙니다.")
 
     coverage = summary.get("coverage") or {}
     st.markdown("**데이터 확보 현황**")

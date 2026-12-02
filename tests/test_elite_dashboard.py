@@ -27,10 +27,20 @@ def _audit():
                                                   "diagnostic": {"trades": 3, "win_rate_pct": 33.3}}},
                             "ELITE-S+D": {"periods": {"development": {"trades": 84,
                                                                        "win_rate_pct": 56.0}}},
+                            "ELITE-S+UPC": {"periods": {
+                                "development": {"trades": 31, "win_rate_pct": 74.19,
+                                                "mean_net_pct": 2.5, "profit_factor": 4.757},
+                                "validation": {"trades": 5, "win_rate_pct": 80.0,
+                                               "mean_net_pct": 3.0, "profit_factor": 8.749}}},
                         },
                         "recent_signal": {"status": "EVALUATED", "display": "이 신호는 승률 55.1%"},
                     },
                     "coverage": {"loaded": 100, "requested": 100, "candidate_rows_n": 2000},
+                    "up_gate": {"status": "EVALUATED", "gate_min": 0.40, "horizon": 20,
+                                "rows_n": 2185, "rows_with_probability_n": 1742,
+                                "gate_available_from": "2018-01-05",
+                                "accuracy": {"horizons": {"20": {"raw_accuracy": {
+                                    "development": [37.06, 173945]}}}}},
                 },
             },
         },
@@ -62,6 +72,35 @@ class EliteSummaryTest(unittest.TestCase):
         summary = b.build_summary(audit)
         self.assertEqual(summary["elite"]["status"], "FAILED")
         self.assertEqual(summary["elite"]["cohorts"], {})
+
+    def test_up_gate_stages_and_headline_are_carried(self):
+        elite = b.build_summary(_audit())["elite"]
+        stages = elite["cohorts"]["KOSPI"]["scopes"]["pooled_family"]["stages"]
+        self.assertIn("ELITE-S+UPC", stages)
+        self.assertIn("ELITE-S+UP10", stages)
+        self.assertEqual(stages["ELITE-S+UPC"]["development"]["win_rate_pct"], 74.19)
+        gate = elite["cohorts"]["KOSPI"]["up_gate"]
+        self.assertEqual(gate["status"], "EVALUATED")
+        self.assertEqual(gate["gate_min"], 0.40)
+        self.assertEqual(gate["rows_with_probability_n"], 1742)
+        rows = b.up_gate_rows(elite)
+        labels = {row["등급"] for row in rows}
+        self.assertIn("ELITE-S+UPC", labels)
+        upc = next(row for row in rows if row["등급"] == "ELITE-S+UPC")
+        self.assertEqual(upc["5패턴 개발"], "74.19% (31건, PF 4.757)")
+        self.assertIn("80.0%", upc["5패턴 검증"])
+        headline = b.up_gate_headline(elite)
+        self.assertIn("ELITE-S+UPC", headline)
+        self.assertIn("74.19%", headline)
+        self.assertIn("80.0%", headline)
+
+    def test_up_gate_missing_is_safe(self):
+        audit = _audit()
+        audit["elite_filter"]["cohorts"]["KOSPI"].pop("up_gate")
+        elite = b.build_summary(audit)["elite"]
+        self.assertIsNone(elite["cohorts"]["KOSPI"]["up_gate"]["status"])
+        self.assertEqual(elite["cohorts"]["KOSPI"]["up_gate"]["raw_accuracy_pct"]["development"], None)
+        self.assertIn("ELITE-S+UPC", b.up_gate_headline(elite))
 
 
 if __name__ == "__main__":

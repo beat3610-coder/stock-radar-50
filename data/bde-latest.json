@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "kind": "bde_recent_filter_and_candidates",
- "generated_utc": "2026-11-30T14:40:28.548518+00:00",
+ "generated_utc": "2026-12-02T00:49:43.789814+00:00",
  "research_only": true,
  "live_approved": false,
  "evaluation_warning": null,
@@ -22,7 +22,7 @@
   "B+D+E": "legacy_risk_off_disclosure_earnings"
  },
  "source": {
-  "report_created_utc": "2026-11-30T12:55:58.885529+00:00",
+  "report_created_utc": "2026-12-01T00:14:21.578414+00:00",
   "report_status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
   "sample_start": "2016-01-01",
   "windows": {
@@ -32,9 +32,9 @@
   },
   "feature_timing": "all model features and planned payoff/risk fields use signal-day close; next-open values are outcome/execution only",
   "audit_report": "audit-63 artifact: audit-63-latest.json",
-  "run_id": "46423239968",
-  "head": "c6643493",
-  "branch": "feature/elite-buy-filter-20261130"
+  "run_id": "46543423309",
+  "head": "95f1eba",
+  "branch": "feature/elite-up-gate-20261201"
  },
  "cohorts": {
   "KOSPI": {
@@ -1889,23 +1889,23 @@
   "KOSDAQ": {
    "development": {
     "evaluation_rows_n": 9877,
-    "accuracy_pct": 37.805,
+    "accuracy_pct": 37.8455,
     "majority_class_baseline_accuracy_pct": 35.7295,
-    "accuracy_delta_vs_majority_pp": 2.0755,
+    "accuracy_delta_vs_majority_pp": 2.116,
     "multiclass_brier": 0.6653,
     "prior_brier": 0.6649,
     "class_metrics": {
      "UP": {
-      "precision_pct": 37.6909,
-      "recall_pct": 34.9674
+      "precision_pct": 37.733,
+      "recall_pct": 34.9957
      },
      "DOWN": {
-      "precision_pct": 37.31,
-      "recall_pct": 61.643
+      "precision_pct": 37.3276,
+      "recall_pct": 61.5839
      },
      "SIDEWAYS": {
-      "precision_pct": 40.9091,
-      "recall_pct": 13.9676
+      "precision_pct": 41.0382,
+      "recall_pct": 14.1363
      }
     }
    },
@@ -1914,7 +1914,7 @@
     "accuracy_pct": 53.6264,
     "majority_class_baseline_accuracy_pct": 51.6484,
     "accuracy_delta_vs_majority_pp": 1.978,
-    "multiclass_brier": 0.6568,
+    "multiclass_brier": 0.6569,
     "prior_brier": 0.6098,
     "class_metrics": {
      "UP": {
@@ -1936,7 +1936,7 @@
     "accuracy_pct": 34.2105,
     "majority_class_baseline_accuracy_pct": 44.582,
     "accuracy_delta_vs_majority_pp": -10.3715,
-    "multiclass_brier": 0.6766,
+    "multiclass_brier": 0.6764,
     "prior_brier": 0.6476,
     "class_metrics": {
      "UP": {
@@ -2004,7 +2004,7 @@
     "accuracy_pct": 25.0,
     "majority_class_baseline_accuracy_pct": 41.6667,
     "accuracy_delta_vs_majority_pp": -16.6667,
-    "multiclass_brier": 0.8536,
+    "multiclass_brier": 0.8532,
     "prior_brier": 0.6528,
     "class_metrics": {
      "UP": {
@@ -2034,6 +2034,10 @@
     "institution_flow": "기관 5거래일 순매수 금액 > 0 (거래대금 대비)",
     "rsi_band": "RSI(14) 50~68 (과열 제외)",
     "volume_strong": "거래량이 20거래일 평균의 2.0배 이상 (S+ 등급)",
+    "volume_wide": "거래량이 20거래일 평균의 1.8배 이상 (W 등급, 개발구간에서 고른 넓은 정예)",
+    "up_gate": "3방향 밴드모형의 20거래일 UP(+3% 초과) 확률이 0.40 이상 (개발구간에서 확정)",
+    "up_gate_calibrated": "화면에 표시되는 보정 UP 확률이 0.36 이상 (같은 게이트의 보정 스케일 판)",
+    "up_gate_h10": "3방향 모형의 10거래일(선언 지평) UP 확률이 0.40 이상",
     "b_gate": "시장 국면이 RISK_OFF가 아님",
     "d_gate": "선택된 공시 게이트 통과(나쁜 공시 60일 내 0건, 정기보고 후 최소 경과일)",
     "e_gate": "선택된 실적 게이트에서 REJECT 아님(자료 없으면 ABSTAIN 허용)"
@@ -2050,6 +2054,19 @@
    "elite_plus_extra": {
     "volume_ratio_min": 2.0
    },
+   "elite_wide_extra": {
+    "volume_ratio_min": 1.8
+   },
+   "up_gate": {
+    "source": "three-way band_regression UP probability, 20 sessions, causal 24-month refits",
+    "p_up_min": 0.4,
+    "horizon": 20,
+    "stages": [
+     "ELITE-S+UP",
+     "ELITE-W+UP",
+     "ELITE-W+UP+D"
+    ]
+   },
    "selection_basis": "Development window only (2016-01-01..2025-11-01). Validation and diagnostic windows are report-only.",
    "min_stage_trades": 30
   },
@@ -2058,7 +2075,10 @@
    "Conditions were fixed after development-window exploration of a small condition grid; validation is the only honest test and it is thin.",
    "The elite tier is a research hypothesis about the shipped signal family, not proof that a 65-70% buy win rate exists.",
    "Disclosure (D) and earnings (E) gates only have cached coverage for part of the pool; missing data rejects D and abstains on E, which is reported per cohort.",
-   "2026 diagnostic history has already been inspected in earlier rounds, so it is a regression diagnostic, not an independent holdout."
+   "2026 diagnostic history has already been inspected in earlier rounds, so it is a regression diagnostic, not an independent holdout.",
+   "The UP gate needs 24 months of matured direction3 labels before its first refit, so it is unavailable for 2016-2017 signals and those rows are rejected by the gate stages.",
+   "The UP gate's 0.40 floor and the 1.8x volume cut were both chosen on the development window from a small grid; the volume threshold carries most of the 70% reading and is the change most exposed to grid fitting.",
+   "The direction3 model reproduces the audit's development three-way accuracy on this denser panel but not its validation/diagnostic levels (different evaluation rows), so the probabilities here are the same model family, not the identical fitted object."
   ],
   "cohorts": {
    "KOSPI": {
@@ -2266,6 +2286,294 @@
          "profit_factor": 1.389,
          "max_drawdown_pct": 36.37,
          "max_drawdown_sequence_pct": 36.37,
+         "traded_symbols": 53,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 8,
+         "win_rate_pct": 37.5,
+         "mean_net_pct": 1.539,
+         "profit_factor": 1.73,
+         "max_drawdown_pct": 7.98,
+         "max_drawdown_sequence_pct": 7.98,
+         "traded_symbols": 7,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W": {
+        "development": {
+         "trades": 35,
+         "win_rate_pct": 68.57,
+         "mean_net_pct": 2.753,
+         "profit_factor": 3.054,
+         "max_drawdown_pct": 8.09,
+         "max_drawdown_sequence_pct": 8.09,
+         "traded_symbols": 31,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 5,
+         "win_rate_pct": 80.0,
+         "mean_net_pct": 6.953,
+         "profit_factor": 8.749,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 5,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP": {
+        "development": {
+         "trades": 15,
+         "win_rate_pct": 73.33,
+         "mean_net_pct": 4.665,
+         "profit_factor": 5.0,
+         "max_drawdown_pct": 6.77,
+         "max_drawdown_sequence_pct": 6.77,
+         "traded_symbols": 15,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UPC": {
+        "development": {
+         "trades": 21,
+         "win_rate_pct": 71.43,
+         "mean_net_pct": 4.048,
+         "profit_factor": 4.73,
+         "max_drawdown_pct": 8.93,
+         "max_drawdown_sequence_pct": 8.93,
+         "traded_symbols": 19,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 5,
+         "win_rate_pct": 80.0,
+         "mean_net_pct": 6.953,
+         "profit_factor": 8.749,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 5,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP10": {
+        "development": {
+         "trades": 12,
+         "win_rate_pct": 83.33,
+         "mean_net_pct": 5.711,
+         "profit_factor": 9.224,
+         "max_drawdown_pct": 4.25,
+         "max_drawdown_sequence_pct": 4.25,
+         "traded_symbols": 12,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP+D": {
+        "development": {
+         "trades": 8,
+         "win_rate_pct": 62.5,
+         "mean_net_pct": 4.147,
+         "profit_factor": 3.505,
+         "max_drawdown_pct": 6.77,
+         "max_drawdown_sequence_pct": 6.77,
+         "traded_symbols": 8,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP": {
+        "development": {
+         "trades": 20,
+         "win_rate_pct": 65.0,
+         "mean_net_pct": 3.307,
+         "profit_factor": 3.328,
+         "max_drawdown_pct": 8.09,
+         "max_drawdown_sequence_pct": 8.09,
+         "traded_symbols": 20,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+D": {
+        "development": {
+         "trades": 20,
+         "win_rate_pct": 60.0,
+         "mean_net_pct": 2.802,
+         "profit_factor": 2.73,
+         "max_drawdown_pct": 9.03,
+         "max_drawdown_sequence_pct": 9.03,
+         "traded_symbols": 17,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP+D": {
+        "development": {
+         "trades": 10,
+         "win_rate_pct": 50.0,
+         "mean_net_pct": 2.765,
+         "profit_factor": 2.473,
+         "max_drawdown_pct": 6.77,
+         "max_drawdown_sequence_pct": 6.77,
+         "traded_symbols": 10,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE+D+E": {
+        "development": {
+         "trades": 83,
+         "win_rate_pct": 48.19,
+         "mean_net_pct": 0.87,
+         "profit_factor": 1.443,
+         "max_drawdown_pct": 33.6,
+         "max_drawdown_sequence_pct": 33.6,
          "traded_symbols": 53,
          "small_sample": false
         },
@@ -2539,6 +2847,294 @@
          "traded_symbols": 0,
          "small_sample": true
         }
+       },
+       "ELITE-W": {
+        "development": {
+         "trades": 66,
+         "win_rate_pct": 65.15,
+         "mean_net_pct": 2.47,
+         "profit_factor": 2.686,
+         "max_drawdown_pct": 19.31,
+         "max_drawdown_sequence_pct": 19.31,
+         "traded_symbols": 51,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 5,
+         "win_rate_pct": 80.0,
+         "mean_net_pct": 6.953,
+         "profit_factor": 8.749,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 5,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP": {
+        "development": {
+         "trades": 24,
+         "win_rate_pct": 79.17,
+         "mean_net_pct": 4.372,
+         "profit_factor": 5.126,
+         "max_drawdown_pct": 11.4,
+         "max_drawdown_sequence_pct": 11.4,
+         "traded_symbols": 22,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UPC": {
+        "development": {
+         "trades": 31,
+         "win_rate_pct": 74.19,
+         "mean_net_pct": 3.839,
+         "profit_factor": 4.757,
+         "max_drawdown_pct": 8.93,
+         "max_drawdown_sequence_pct": 8.93,
+         "traded_symbols": 27,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 5,
+         "win_rate_pct": 80.0,
+         "mean_net_pct": 6.953,
+         "profit_factor": 8.749,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 5,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP10": {
+        "development": {
+         "trades": 18,
+         "win_rate_pct": 88.89,
+         "mean_net_pct": 5.669,
+         "profit_factor": 13.245,
+         "max_drawdown_pct": 4.25,
+         "max_drawdown_sequence_pct": 4.25,
+         "traded_symbols": 16,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP+D": {
+        "development": {
+         "trades": 11,
+         "win_rate_pct": 81.82,
+         "mean_net_pct": 5.122,
+         "profit_factor": 6.399,
+         "max_drawdown_pct": 6.35,
+         "max_drawdown_sequence_pct": 6.35,
+         "traded_symbols": 10,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP": {
+        "development": {
+         "trades": 33,
+         "win_rate_pct": 69.7,
+         "mean_net_pct": 3.31,
+         "profit_factor": 3.725,
+         "max_drawdown_pct": 11.4,
+         "max_drawdown_sequence_pct": 11.4,
+         "traded_symbols": 30,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 5.894,
+         "profit_factor": 6.254,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+D": {
+        "development": {
+         "trades": 37,
+         "win_rate_pct": 64.86,
+         "mean_net_pct": 2.6,
+         "profit_factor": 2.6,
+         "max_drawdown_pct": 18.24,
+         "max_drawdown_sequence_pct": 18.24,
+         "traded_symbols": 29,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP+D": {
+        "development": {
+         "trades": 15,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 3.392,
+         "profit_factor": 3.588,
+         "max_drawdown_pct": 6.45,
+         "max_drawdown_sequence_pct": 6.45,
+         "traded_symbols": 14,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.936,
+         "profit_factor": 4.3,
+         "max_drawdown_pct": 4.49,
+         "max_drawdown_sequence_pct": 4.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE+D+E": {
+        "development": {
+         "trades": 128,
+         "win_rate_pct": 49.22,
+         "mean_net_pct": 0.996,
+         "profit_factor": 1.511,
+         "max_drawdown_pct": 56.12,
+         "max_drawdown_sequence_pct": 56.12,
+         "traded_symbols": 61,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 13,
+         "win_rate_pct": 46.15,
+         "mean_net_pct": 1.332,
+         "profit_factor": 1.563,
+         "max_drawdown_pct": 16.31,
+         "max_drawdown_sequence_pct": 16.31,
+         "traded_symbols": 12,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
        }
       },
       "recent_signal": {
@@ -2560,6 +3156,19 @@
        },
        "display": "이 신호는 같은 조건의 과거 신호 중 승률 50.17% · 평균 0.846% (n=291, 2016~2026)"
       }
+     }
+    },
+    "up_gate": {
+     "status": "EVALUATED",
+     "gate_min": 0.4,
+     "horizon": 20,
+     "rows_n": 2185,
+     "rows_with_probability_n": 1742,
+     "gate_available_from": "2018-01-05",
+     "raw_accuracy_pct": {
+      "development": 37.06,
+      "validation": 46.84,
+      "diagnostic": 26.97
      }
     },
     "coverage": {
@@ -2769,6 +3378,294 @@
         }
        },
        "ELITE+D": {
+        "development": {
+         "trades": 11,
+         "win_rate_pct": 45.45,
+         "mean_net_pct": 0.753,
+         "profit_factor": 1.233,
+         "max_drawdown_pct": 18.44,
+         "max_drawdown_sequence_pct": 18.44,
+         "traded_symbols": 10,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W": {
+        "development": {
+         "trades": 8,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 4.656,
+         "profit_factor": 3.851,
+         "max_drawdown_pct": 12.64,
+         "max_drawdown_sequence_pct": 12.64,
+         "traded_symbols": 7,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP": {
+        "development": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 5.538,
+         "profit_factor": 3.56,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UPC": {
+        "development": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 5.538,
+         "profit_factor": 3.56,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP10": {
+        "development": {
+         "trades": 2,
+         "win_rate_pct": 50.0,
+         "mean_net_pct": 3.346,
+         "profit_factor": 2.031,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 2,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP+D": {
+        "development": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 5.538,
+         "profit_factor": 3.56,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP": {
+        "development": {
+         "trades": 4,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 7.347,
+         "profit_factor": 5.528,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+D": {
+        "development": {
+         "trades": 5,
+         "win_rate_pct": 60.0,
+         "mean_net_pct": 2.052,
+         "profit_factor": 1.785,
+         "max_drawdown_pct": 12.64,
+         "max_drawdown_sequence_pct": 12.64,
+         "traded_symbols": 4,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP+D": {
+        "development": {
+         "trades": 3,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 5.538,
+         "profit_factor": 3.56,
+         "max_drawdown_pct": 6.49,
+         "max_drawdown_sequence_pct": 6.49,
+         "traded_symbols": 3,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE+D+E": {
         "development": {
          "trades": 11,
          "win_rate_pct": 45.45,
@@ -3047,6 +3944,294 @@
          "traded_symbols": 0,
          "small_sample": true
         }
+       },
+       "ELITE-W": {
+        "development": {
+         "trades": 21,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.298,
+         "profit_factor": 5.094,
+         "max_drawdown_pct": 10.62,
+         "max_drawdown_sequence_pct": 10.62,
+         "traded_symbols": 18,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 1,
+         "win_rate_pct": 100.0,
+         "mean_net_pct": 13.937,
+         "profit_factor": null,
+         "max_drawdown_pct": 0.0,
+         "max_drawdown_sequence_pct": 0.0,
+         "traded_symbols": 1,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP": {
+        "development": {
+         "trades": 11,
+         "win_rate_pct": 72.73,
+         "mean_net_pct": 5.318,
+         "profit_factor": 8.674,
+         "max_drawdown_pct": 7.51,
+         "max_drawdown_sequence_pct": 7.51,
+         "traded_symbols": 11,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UPC": {
+        "development": {
+         "trades": 11,
+         "win_rate_pct": 72.73,
+         "mean_net_pct": 5.318,
+         "profit_factor": 8.674,
+         "max_drawdown_pct": 7.51,
+         "max_drawdown_sequence_pct": 7.51,
+         "traded_symbols": 11,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP10": {
+        "development": {
+         "trades": 8,
+         "win_rate_pct": 75.0,
+         "mean_net_pct": 4.031,
+         "profit_factor": 5.537,
+         "max_drawdown_pct": 7.03,
+         "max_drawdown_sequence_pct": 7.03,
+         "traded_symbols": 8,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-S+UP+D": {
+        "development": {
+         "trades": 9,
+         "win_rate_pct": 66.67,
+         "mean_net_pct": 4.392,
+         "profit_factor": 6.185,
+         "max_drawdown_pct": 7.51,
+         "max_drawdown_sequence_pct": 7.51,
+         "traded_symbols": 9,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP": {
+        "development": {
+         "trades": 14,
+         "win_rate_pct": 71.43,
+         "mean_net_pct": 5.31,
+         "profit_factor": 6.037,
+         "max_drawdown_pct": 7.51,
+         "max_drawdown_sequence_pct": 7.51,
+         "traded_symbols": 14,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 1,
+         "win_rate_pct": 100.0,
+         "mean_net_pct": 13.937,
+         "profit_factor": null,
+         "max_drawdown_pct": 0.0,
+         "max_drawdown_sequence_pct": 0.0,
+         "traded_symbols": 1,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+D": {
+        "development": {
+         "trades": 17,
+         "win_rate_pct": 58.82,
+         "mean_net_pct": 3.436,
+         "profit_factor": 3.649,
+         "max_drawdown_pct": 10.62,
+         "max_drawdown_sequence_pct": 10.62,
+         "traded_symbols": 15,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 1,
+         "win_rate_pct": 100.0,
+         "mean_net_pct": 13.937,
+         "profit_factor": null,
+         "max_drawdown_pct": 0.0,
+         "max_drawdown_sequence_pct": 0.0,
+         "traded_symbols": 1,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE-W+UP+D": {
+        "development": {
+         "trades": 11,
+         "win_rate_pct": 63.64,
+         "mean_net_pct": 3.893,
+         "profit_factor": 3.901,
+         "max_drawdown_pct": 7.51,
+         "max_drawdown_sequence_pct": 7.51,
+         "traded_symbols": 11,
+         "small_sample": true
+        },
+        "validation": {
+         "trades": 1,
+         "win_rate_pct": 100.0,
+         "mean_net_pct": 13.937,
+         "profit_factor": null,
+         "max_drawdown_pct": 0.0,
+         "max_drawdown_sequence_pct": 0.0,
+         "traded_symbols": 1,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
+       },
+       "ELITE+D+E": {
+        "development": {
+         "trades": 33,
+         "win_rate_pct": 39.39,
+         "mean_net_pct": 0.86,
+         "profit_factor": 1.331,
+         "max_drawdown_pct": 37.6,
+         "max_drawdown_sequence_pct": 37.6,
+         "traded_symbols": 26,
+         "small_sample": false
+        },
+        "validation": {
+         "trades": 1,
+         "win_rate_pct": 100.0,
+         "mean_net_pct": 13.937,
+         "profit_factor": null,
+         "max_drawdown_pct": 0.0,
+         "max_drawdown_sequence_pct": 0.0,
+         "traded_symbols": 1,
+         "small_sample": true
+        },
+        "diagnostic": {
+         "trades": 0,
+         "win_rate_pct": null,
+         "mean_net_pct": null,
+         "profit_factor": null,
+         "max_drawdown_pct": null,
+         "max_drawdown_sequence_pct": null,
+         "traded_symbols": 0,
+         "small_sample": true
+        }
        }
       },
       "recent_signal": {
@@ -3072,8 +4257,21 @@
       }
      }
     },
+    "up_gate": {
+     "status": "EVALUATED",
+     "gate_min": 0.4,
+     "horizon": 20,
+     "rows_n": 530,
+     "rows_with_probability_n": 436,
+     "gate_available_from": "2018-01-29",
+     "raw_accuracy_pct": {
+      "development": 38.59,
+      "validation": 49.28,
+      "diagnostic": 30.54
+     }
+    },
     "coverage": {
-     "loaded": 98,
+     "loaded": 97,
      "requested": 100,
      "candidate_rows_n": 530,
      "flow_data_n": 530,
