@@ -1,10 +1,11 @@
 {
- "generated_at_kst": "2026-12-02 13:37:58.858846+09:00",
+ "generated_at_kst": "2026-12-03 04:25:38.624427+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
   "source_report_created_utc": "2026-12-01T00:14:21.578414+00:00",
   "price_source": "FinanceDataReader → NAVER via providers.get_historical_prices",
+  "flow_source": "NAVER mobile stock trend API via providers.get_historical_investor_flows",
   "disclosure_window_start": "2024-01-01",
   "sample_start": "2016-01-01",
   "recent_bars": 12,
@@ -19,27 +20,27 @@
  "market_series": {
   "KOSPI": {
    "status": "ok",
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-02",
    "source": "FinanceDataReader KS11"
   },
   "KOSDAQ": {
    "status": "ok",
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-02",
    "source": "FinanceDataReader KQ11"
   },
   "SP500": {
    "status": "ok",
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-02",
    "source": "FinanceDataReader US500"
   },
   "SOX": {
    "status": "ok",
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-02",
    "source": "FinanceDataReader ^SOX"
   },
   "VIX": {
    "status": "ok",
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-02",
    "source": "FinanceDataReader ^VIX"
   },
   "USDKRW": {
@@ -350,25 +351,40 @@
    "bars": 1549
   },
   "472150": {
-   "source": "validated local OHLCV cache (723 bars; through 2026-12-02)",
+   "source": "FinanceDataReader NAVER:472150 (723 bars)",
    "last": "2026-12-02",
    "bars": 723
   },
   "0262B0": {
-   "source": "validated local OHLCV cache (17 bars; through 2026-12-02)",
+   "source": "FinanceDataReader NAVER:0262B0 (17 bars)",
    "last": "2026-12-02",
    "bars": 17
   },
   "SOXL": {
-   "source": "validated local OHLCV cache (2745 bars; through 2026-12-01)",
-   "last": "2026-12-01",
-   "bars": 2745
+   "source": "FinanceDataReader SOXL (2746 bars)",
+   "last": "2026-12-02",
+   "bars": 2746
   }
  },
  "price_errors": {},
  "disclosure": {
   "requested": 60,
   "available": 60
+ },
+ "flow": {
+  "requested": 60,
+  "available": 60,
+  "window_days": 90,
+  "window_start": "2026-09-03",
+  "window_end": "2026-12-02",
+  "source": "Naver mobile stock trend API",
+  "not_applicable": {
+   "SOXL": "미국 상장 종목이라 국내 외국인·기관 수급 원천이 없습니다.",
+   "472150": "ETF는 공개 투자자별 수급 집계 대상이 아님(감사 수집 대상에서도 제외).",
+   "0262B0": "ETF는 공개 투자자별 수급 집계 대상이 아님(감사 수집 대상에서도 제외)."
+  },
+  "error_n": 0,
+  "errors": []
  },
  "cohorts": {
   "KOSPI": {
@@ -390,11 +406,12 @@
    "diagnostics": {
     "symbols_checked": 30,
     "market_regime": "RISK_OFF",
-    "market_index_ma200_gap_pct": -18.9,
+    "flow_data_available_mean": 1.0,
+    "market_index_ma200_gap_pct": -17.92,
     "market_volatility_ratio": 1.21,
     "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.28,
-    "cohort_proxy_ma200_gap_pct": -9.89,
+    "usdkrw_20d_change_pct": -1.31,
+    "cohort_proxy_ma200_gap_pct": -9.8,
     "condition_failures": {
      "종가 > MA200": 26,
      "PDI > MDI": 13,
@@ -407,11 +424,11 @@
     "near_misses": [
      {
       "ticker": "068270",
-      "close": 220500.0,
-      "breakout_pct": -2.43,
-      "rsi": 63.1,
+      "close": 222000.0,
+      "breakout_pct": -1.77,
+      "rsi": 65.1,
       "adx": 23.4,
-      "volume_ratio": 0.56
+      "volume_ratio": 0.76
      }
     ]
    }
@@ -435,19 +452,20 @@
    "diagnostics": {
     "symbols_checked": 30,
     "market_regime": "RISK_OFF",
-    "market_index_ma200_gap_pct": -21.8,
+    "flow_data_available_mean": 1.0,
+    "market_index_ma200_gap_pct": -21.6,
     "market_volatility_ratio": 1.25,
     "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.28,
-    "cohort_proxy_ma200_gap_pct": -24.12,
+    "usdkrw_20d_change_pct": -1.31,
+    "cohort_proxy_ma200_gap_pct": -25.48,
     "condition_failures": {
      "종가 > MA200": 22,
      "PDI > MDI": 4,
      "MA200 20일 상승": 22,
      "MA60 > MA200": 21,
-     "ATR/가격 0.6~7.5%": 21,
+     "ATR/가격 0.6~7.5%": 23,
      "ADX >= 18": 9,
-     "종가 <= MA20×1.08": 15
+     "종가 <= MA20×1.08": 10
     },
     "near_misses": []
    }
@@ -471,11 +489,12 @@
    "diagnostics": {
     "symbols_checked": 1,
     "market_regime": "RISK_OFF",
-    "market_index_ma200_gap_pct": -18.9,
+    "flow_data_available_mean": 0.0,
+    "market_index_ma200_gap_pct": -17.92,
     "market_volatility_ratio": 1.21,
     "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.28,
-    "cohort_proxy_ma200_gap_pct": -31.49,
+    "usdkrw_20d_change_pct": -1.31,
+    "cohort_proxy_ma200_gap_pct": -31.79,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 0,
@@ -490,7 +509,7 @@
   },
   "SOXL": {
    "symbols": 1,
-   "signal_bar_date": "2026-12-01",
+   "signal_bar_date": "2026-12-02",
    "selected_label": "A",
    "legacy_variant": null,
    "raw_signal_n": 0,
@@ -507,11 +526,12 @@
    "diagnostics": {
     "symbols_checked": 1,
     "market_regime": "RISK_OFF",
-    "market_index_ma200_gap_pct": -13.78,
+    "flow_data_available_mean": 0.0,
+    "market_index_ma200_gap_pct": -9.79,
     "market_volatility_ratio": 1.46,
-    "vix_expanding_percentile": 0.85,
-    "usdkrw_20d_change_pct": -1.55,
-    "cohort_proxy_ma200_gap_pct": -62.85,
+    "vix_expanding_percentile": 0.73,
+    "usdkrw_20d_change_pct": -1.31,
+    "cohort_proxy_ma200_gap_pct": -64.65,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 1,
