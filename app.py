@@ -1015,15 +1015,17 @@ with detail_tab:
             try:
                 data,src,r,flow_data,flow_error=analyze_item((code,name,mkt,""),with_flow=with_flow)
                 st.caption(f'가격 기준일: {r["date"]} | 공급처: {src} | 통화: {"KRW" if mkt in ("KR","KQ") else "USD"}')
-                a,b,c,d,e,f=st.columns(6)
-                a.metric("종가",fmt(r["price"],mkt),f'{r["change"]:+.2f}%')
+                # 카드 폭을 넉넉히 두어 '1년 최고가' 라벨과 도움말 아이콘이 잘리지 않게 두 줄로 나눈다.
+                price_row=st.columns(3)
+                price_row[0].metric("종가",fmt(r["price"],mkt),f'{r["change"]:+.2f}%')
                 high_gap=(r["price"]/r["hi52"]-1)*100 if r["hi52"] else None
                 low_gap=(r["price"]/r["lo52"]-1)*100 if r["lo52"] else None
-                b.metric("1년 최고",fmt(r["hi52"],mkt),help="최근 252거래일(약 1년) 장중 고가 최고치")
-                c.metric("1년 최저",fmt(r["lo52"],mkt),help="최근 252거래일(약 1년) 장중 저가 최저치")
-                d.metric("분석 점수",r["score"] if r["score"] is not None else "시세 부족")
-                e.metric("RSI14",fmt(r["rsi"]),f'{r["rsi_delta5"]:+.1f}p/5일' if r["rsi_delta5"] is not None else None)
-                f.metric("ADX14",fmt(r["adx"]))
+                price_row[1].metric("1년 최고가",fmt(r["hi52"],mkt),help="최근 252거래일(약 1년) 장중 고가 최고치")
+                price_row[2].metric("1년 최저가",fmt(r["lo52"],mkt),help="최근 252거래일(약 1년) 장중 저가 최저치")
+                power_row=st.columns(3)
+                power_row[0].metric("분석 점수",r["score"] if r["score"] is not None else "시세 부족")
+                power_row[1].metric("RSI14",fmt(r["rsi"]),f'{r["rsi_delta5"]:+.1f}p/5일' if r["rsi_delta5"] is not None else None)
+                power_row[2].metric("ADX14",fmt(r["adx"]))
                 st.caption("점수 유형: "+r["score_basis"]+
                            (f' | 현재가 위치: 1년 최고가 대비 {high_gap:+.1f}% · 1년 최저가 대비 {low_gap:+.1f}%'
                             if high_gap is not None and low_gap is not None else "")+
