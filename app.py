@@ -1019,16 +1019,14 @@ with detail_tab:
                 a.metric("종가",fmt(r["price"],mkt),f'{r["change"]:+.2f}%')
                 high_gap=(r["price"]/r["hi52"]-1)*100 if r["hi52"] else None
                 low_gap=(r["price"]/r["lo52"]-1)*100 if r["lo52"] else None
-                b.metric("1년 최고가",fmt(r["hi52"],mkt),
-                         f'현재가 {high_gap:+.1f}%' if high_gap is not None else None,
-                         delta_color="off",help="최근 252거래일(약 1년) 장중 고가 최고치")
-                c.metric("1년 최저가",fmt(r["lo52"],mkt),
-                         f'현재가 {low_gap:+.1f}%' if low_gap is not None else None,
-                         delta_color="off",help="최근 252거래일(약 1년) 장중 저가 최저치")
+                b.metric("1년 최고가",fmt(r["hi52"],mkt),help="최근 252거래일(약 1년) 장중 고가 최고치")
+                c.metric("1년 최저가",fmt(r["lo52"],mkt),help="최근 252거래일(약 1년) 장중 저가 최저치")
                 d.metric("분석 점수",r["score"] if r["score"] is not None else "시세 부족")
                 e.metric("RSI14",fmt(r["rsi"]),f'{r["rsi_delta5"]:+.1f}p/5일' if r["rsi_delta5"] is not None else None)
                 f.metric("ADX14",fmt(r["adx"]))
                 st.caption("점수 유형: "+r["score_basis"]+
+                           (f' | 현재가 위치: 1년 최고가 대비 {high_gap:+.1f}% · 1년 최저가 대비 {low_gap:+.1f}%'
+                            if high_gap is not None and low_gap is not None else "")+
                            " | 1년 최고·최저는 최근 252거래일 장중 고가·저가 기준이며 상장 1년 미만 종목은 표시하지 않습니다.")
                 qc=r["quote_check"]
                 if qc["status"]=="mismatch":
