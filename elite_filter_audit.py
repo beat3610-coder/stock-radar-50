@@ -22,7 +22,7 @@ import pandas as pd
 
 from audit_300 import metrics
 from disclosures import disclosure_features_for_signal, get_cached_company_disclosures
-from naver_api_universe import naver_api_top100
+from naver_api_universe import naver_api_top_market
 from opendart import earnings_features_for_signal, earnings_gate_status
 from strategy_lab import TRAIN_END, VALID_END, HOLDOUT_END, candidates_from_frame
 from market_context import _macro_feature_row, _macro_indicators
@@ -77,12 +77,17 @@ CONDITION_TEXT={
  "e_gate":"선택된 실적 게이트에서 REJECT 아님(자료 없으면 ABSTAIN 허용)"}
 
 
-def elite_universe():
-    """Same current-constituent Korean pool the direction3 audit already uses."""
+def elite_universe(kospi_limit=100):
+    """Same current-constituent Korean pool the direction3 audit already uses.
+
+    ``kospi_limit`` widens only the KOSPI ranking (research expansion); the
+    KOSDAQ leg stays at its shipped top-100 so a wider KOSPI pool cannot change
+    the KOSDAQ cohort by accident.
+    """
     rows={}
     sources={}
-    for market,cohort in (("KR","KOSPI"),("KQ","KOSDAQ")):
-        items,source=naver_api_top100(market)
+    for market,cohort,limit in (("KR","KOSPI",kospi_limit),("KQ","KOSDAQ",100)):
+        items,source=naver_api_top_market(market,limit)
         rows[cohort]=[(code,name,market) for code,name,_ in items]
         sources[cohort]=source
     return rows,sources
@@ -388,14 +393,18 @@ def _disclosure_end():
 
 def run_elite_filter_audit(*,frames_by_cohort=None,flows=None,disclosures=None,earnings=None,
         disclosure_params=None,earnings_params=None,macro_frames=None,regime_by_date=None,
-        workers=6,flow_workers=12,progress=print):
-    """Evaluate the predeclared elite filter on the expanded Korean universe."""
-    universe,sources=elite_universe()
+        workers=6,flow_workers=12,progress=print,kospi_limit=100):
+    """Evaluate the predeclared elite filter on the expanded Korean universe.
+
+    ``kospi_limit`` widens the KOSPI ranking only (research expansion). The
+    default 100 reproduces the shipped table exactly.
+    """
+    universe,sources=elite_universe(kospi_limit)
     out={"created_utc":datetime.now(timezone.utc).isoformat(),
         "status":"RESEARCH_ONLY_NOT_LIVE_APPROVED",
         "sample_start":SAMPLE_START,
         "windows":{"development_end":TRAIN_END,"validation_end":VALID_END,"diagnostic_end":HOLDOUT_END},
-        "rule":{"universe":"Naver KOSPI top-100 + KOSDAQ top-100 current constituents (not point-in-time)",
+        "rule":{"universe":f"Naver KOSPI top-{int(kospi_limit)} + KOSDAQ top-100 current constituents (not point-in-time)",
             "signal":"strategy_lab candidate builder, same variant the audit selects per cohort",
             "conditions":CONDITION_TEXT,
             "elite_core":{"near_high_max_pct":NEAR_HIGH_MAX_PCT,"volume_ratio_min":VOLUME_RATIO_MIN,
