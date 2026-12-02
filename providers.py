@@ -212,13 +212,19 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None):
     return frames,diagnostics
 
 
-def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None):
+def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None,max_stale_days=7):
     """Fetch/cache dated foreign/institution share flows from Naver's free API.
 
     The API returns ten trading sessions at a time. ``bizdate`` walks backward
     from the oldest returned session, so this collector can build an auditable
     2015+ history without KRX credentials or a paid feed. Partial histories are
     returned with diagnostics; callers must preserve missing values as NaN.
+
+    ``max_stale_days`` is how old the cached newest session may be before the
+    recent edge is refetched. Research passes nothing (7 days); a live screen
+    that needs the last published session passes 0. When the cache already
+    covers the requested start, paging stops at the cached edge instead of
+    re-walking the whole window.
     """
     import logging
     import requests
@@ -237,6 +243,8 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None):
         except Exception:
             cached=pd.DataFrame(columns=["foreign_net_shares","institution_net_shares"])
     rows=cached.to_dict("index") if not cached.empty else {}
+    cached_max=cached.index.max().normalize() if not cached.empty else None
+    cache_covers_start=bool(not cached.empty and cached.index.min().normalize()<=start)
     requests_n=0;attempts=[];failures=[];pages=0;consecutive_no_progress=0
     session=requests.Session()
     session.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
@@ -249,7 +257,7 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None):
 
     # Refresh the recent edge when cache is stale; then page back until the
     # requested historical boundary or a genuinely partial provider response.
-    recent_missing=(not rows or max(rows)<end-pd.Timedelta(days=7))
+    recent_missing=(not rows or max(rows)<end-pd.Timedelta(days=int(max_stale_days)))
     cursors=[None] if recent_missing else []
     oldest=pd.Timestamp(min(rows)) if rows else None
     if oldest is not None and oldest>start and not recent_missing:
@@ -299,6 +307,11 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None):
         page_oldest=min(row[0] for row in page_rows)
         if page_oldest<=start:
             break
+        if cache_covers_start and cached_max is not None and page_oldest<=cached_max:
+            # The cache already holds everything older than its newest session,
+            # so the refreshed page closes the gap: re-walking the window would
+            # only repeat rows we already have.
+            break
         if len(rows)==before:
             consecutive_no_progress+=1
             if consecutive_no_progress>3:
@@ -335,7 +348,17 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None):
       "last_date":str(frame.index.max().date()) if not frame.empty else None,"rows_n":len(frame),"requests_n":requests_n,
       "pages_n":pages,"attempted":requests_n>0 or path.exists(),"available":not frame.empty,"failures":failures,"retry_log":attempts}
     if not frame.empty:
-        frame.to_csv(path,index_label="Date")
+        # Persist every collected row, not just the requested window: a narrow
+        # live query (e.g. the last 90 days) must not truncate the auditable
+        # history that earlier warmups built up.
+        stored=pd.DataFrame.from_dict(rows,orient="index")
+        if not stored.empty:
+            stored.index=pd.to_datetime(stored.index).normalize()
+            stored=stored.apply(pd.to_numeric,errors="coerce")
+            stored=stored[~stored.index.duplicated(keep="last")].sort_index()
+            stored.to_csv(path,index_label="Date")
+        else:
+            frame.to_csv(path,index_label="Date")
     meta_path.write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2),encoding="utf-8")
     frame.attrs["collection_diagnostics"]=diagnostics
     if frame.empty:

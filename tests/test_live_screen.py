@@ -1,8 +1,12 @@
 import json
+from datetime import timedelta
 
+import numpy as np
+import pandas as pd
 import pytest
 
 import live_screen as ls
+from market_context import build_market_context
 
 
 def _summary():
@@ -117,3 +121,93 @@ def test_status_reports_missing_and_written_files(tmp_path):
 
 def test_market_cohort_mapping_matches_the_audit():
     assert ls.MARKET == {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
+
+
+def _price_frame(periods=300, end="2026-12-01", seed=3):
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range(end=end, periods=periods)
+    close = np.maximum(10000 + np.cumsum(rng.normal(0, 60, periods)), 1000.0)
+    return pd.DataFrame({"Open": close, "High": close * 1.01, "Low": close * 0.99,
+                         "Close": close, "Volume": rng.integers(100000, 500000, periods).astype(float)},
+                        index=dates)
+
+
+def _flow_frame(price, sessions=40):
+    dates = price.index[-sessions:]
+    return pd.DataFrame({"foreign_net_shares": np.linspace(-1000, 4000, sessions),
+                         "institution_net_shares": np.linspace(2000, -500, sessions)}, index=dates)
+
+
+def test_collect_flow_frames_loads_a_recent_window_for_the_live_context():
+    price = _price_frame()
+    calls = []
+    fetcher_kwargs = {}
+
+    def fake_fetch(ticker, *, start_date, **kwargs):
+        calls.append((ticker, start_date))
+        fetcher_kwargs.update(kwargs)
+        return _flow_frame(price), "fake naver flow"
+
+    flows, diag = ls._collect_flow_frames({"005930": price}, fetcher=fake_fetch)
+    assert diag["requested"] == 1 and diag["available"] == 1 and diag["errors"] == []
+    expected_start = (pd.Timestamp(price.index[-1]).normalize()
+                      - timedelta(days=ls.FLOW_WINDOW_DAYS)).date()
+    assert calls == [("005930", str(expected_start))]
+    assert fetcher_kwargs == {"max_stale_days": ls.FLOW_MAX_STALE_DAYS}
+    context = build_market_context({"005930": price}, {}, "KOSPI", flows)
+    row = context["features"]["005930"][str(pd.Timestamp(price.index[-1]).date())]
+    # 감사와 같은 수급 피처가 라이브 경로에서도 실제 값으로 채워진다.
+    assert row["flow_data_available"] == 1.0
+    assert np.isfinite(row["foreign_flow_20d_to_turnover"])
+    assert np.isfinite(row["institution_flow_20d_to_turnover"])
+    assert np.isfinite(row["foreign_flow_5d_to_turnover"])
+    assert np.isfinite(row["foreign_buy_streak"])
+
+
+def test_collect_flow_frames_fails_open_and_leaves_flow_features_missing():
+    price = _price_frame()
+
+    def boom(ticker, *, start_date, **kwargs):
+        raise RuntimeError("naver flow unavailable")
+
+    flows, diag = ls._collect_flow_frames({"005930": price}, fetcher=boom)
+    assert flows == {}
+    assert diag["requested"] == 1 and diag["available"] == 0
+    assert diag["errors"] == [{"ticker": "005930", "error": "naver flow unavailable"}]
+    context = build_market_context({"005930": price}, {}, "KOSPI", flows)
+    row = context["features"]["005930"][str(pd.Timestamp(price.index[-1]).date())]
+    # 실패는 0으로 채우지 않고 결측으로 남는다.
+    assert row["flow_data_available"] == 0.0
+    assert not np.isfinite(row["foreign_flow_20d_to_turnover"])
+
+
+def test_live_run_passes_market_flows_instead_of_an_empty_dictionary(tmp_path, monkeypatch):
+    summary = tmp_path / "bde-latest.json"
+    summary.write_text(json.dumps(_summary()), encoding="utf-8")
+    price = _price_frame()
+    captured = {}
+    real_build = ls.build_market_context
+
+    def spy(frames, macro, cohort, flow_frames=None):
+        captured[cohort] = flow_frames
+        return real_build(frames, macro, cohort, flow_frames)
+
+    monkeypatch.setattr(ls, "get_market_series_bundle", lambda **kwargs: ({}, {}))
+    monkeypatch.setattr(ls, "get_historical_prices",
+                        lambda ticker, market, **kwargs: (price, "test prices"))
+    monkeypatch.setattr(ls, "get_company_disclosures",
+                        lambda *args, **kwargs: {"records": [], "diagnostics": {"available": False}})
+    monkeypatch.setattr(ls, "get_historical_investor_flows",
+                        lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
+    monkeypatch.setattr(ls, "build_market_context", spy)
+
+    out = tmp_path / "live.json"
+    output = ls.run(summary_path=summary, out_path=out)
+
+    assert set(captured["KOSPI"]) == {"005930"}
+    assert output["flow"]["requested"] == 1 and output["flow"]["available"] == 1
+    assert output["cohorts"]["KOSPI"]["diagnostics"]["flow_data_available_mean"] == 1.0
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    assert saved["flow"]["window_days"] == ls.FLOW_WINDOW_DAYS
+    assert saved["flow"]["window_end"] == str(pd.Timestamp(price.index[-1]).date())
+    assert saved["basis"]["flow_source"].startswith("NAVER")
