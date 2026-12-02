@@ -1,7 +1,7 @@
 """화면 다이어트 회귀 테스트 (Streamlit AppTest, 네트워크 없음).
 
 지키려는 것:
-  1. 결과표·후보표의 기본 표시는 핵심 9개 열뿐이고, 나머지 진단 열은 기본으로 숨는다.
+  1. 결과표·후보표의 기본 표시는 핵심 11개 열(현재가 기준 1년 최고·최저 포함)뿐이고, 나머지 진단 열은 기본으로 숨는다.
   2. 숨긴 열은 체크박스로만 펼치고, 계산·CSV용 내부 데이터(74개 열)는 그대로 남는다.
   3. 상단 연구·검증 패널은 접힌 채로 뜨고, B+D+E 패널은 접힌 상태에서도
      오늘 후보 수와 시장 국면을 한 줄로 보여준다.
@@ -16,8 +16,8 @@ import universe
 import providers
 from streamlit.testing.v1 import AppTest
 
-CORE = ["구분", "종목", "매매 판단", "종가", "전일대비 %",
-        "통합 목표가", "손절 참고", "기대손익비(R)", "점수"]
+CORE = ["구분", "종목", "매매 판단", "종가", "1년 최고가", "1년 최저가",
+        "전일대비 %", "통합 목표가", "손절 참고", "기대손익비(R)", "점수"]
 
 universe.get_universe = lambda: {
     "KR": [("005930", "KR_SAMPLE_SAMSUNG", "KR", "Tech")], "KQ": [], "US": [],
@@ -68,7 +68,7 @@ assert len(run) == 1, [b.label for b in at.button][:10]
 at = run[0].click().run()
 assert not at.exception, [str(x.message) for x in at.exception]
 
-# 1) 기본 표시 열 = 핵심 9개 (결과표 + 후보표 둘 다)
+# 1) 기본 표시 열 = 핵심 11개 (결과표 + 후보표 둘 다)
 shown = tables_with_core(at)
 assert len(shown) == 2, [list(getattr(d.value, "columns", []))[:5] for d in at.dataframe]
 for frame in shown:
@@ -77,6 +77,14 @@ for frame in shown:
 assert str(shown[0]["통합 목표가"].dtype).startswith("float"), shown[0]["통합 목표가"].dtype
 assert str(shown[0]["전일대비 %"].dtype).startswith("float"), shown[0]["전일대비 %"].dtype
 assert shown[0]["매매 판단"].dtype == object, shown[0]["매매 판단"].dtype
+
+# 1-0) 1년 최고가·최저가는 기본 표에서 현재가 옆에 바로 보이고, 252거래일 고가/저가로 계산된다.
+for frame in shown:
+    for column in ("1년 최고가", "1년 최저가"):
+        assert column in frame.columns, list(frame.columns)
+        assert frame[column].notna().all(), frame[column].tolist()
+assert shown[0]["1년 최고가"].iloc[0] >= shown[0]["종가"].iloc[0], shown[0][["종가", "1년 최고가"]].iloc[0].to_dict()
+assert shown[0]["1년 최저가"].iloc[0] <= shown[0]["종가"].iloc[0], shown[0][["종가", "1년 최저가"]].iloc[0].to_dict()
 
 # 1-1) 매매 판단은 4단계 컬러 배지로만 그리고, 원문 신호는 상세 열에 그대로 남긴다.
 import signal_badge

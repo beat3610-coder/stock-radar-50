@@ -19,10 +19,10 @@ import direction3_dashboard as direction3_audit_dashboard
 import audit_runtime
 audit_runtime.ensure_started()
 
-# 화면 다이어트 원칙: 기본 표에는 매매 판단에 바로 쓰는 9개 열만 보여준다.
+# 화면 다이어트 원칙: 기본 표에는 매매 판단에 바로 쓰는 핵심 열만 보여준다(현재가·1년 최고가·1년 최저가 포함).
 # 나머지 진단·산정 근거 열은 계산·CSV·세션 상태에 그대로 남기고 화면에서만 접는다.
-CORE_DISPLAY_COLUMNS=("구분","종목","매매 판단","종가","전일대비 %",
-                      "통합 목표가","손절 참고","기대손익비(R)","점수")
+CORE_DISPLAY_COLUMNS=("구분","종목","매매 판단","종가","1년 최고가","1년 최저가",
+                      "전일대비 %","통합 목표가","손절 참고","기대손익비(R)","점수")
 
 def dark_theme():
     """지금 화면 테마가 다크인지. 배지 배경·글자색 대비를 여기에 맞춘다."""
@@ -660,8 +660,8 @@ def to_row(item,with_flow=True,market_rank=None):
       "200일선":round(r["ma200"],2) if r["ma200"] is not None else None,
       "거래량/20일 평균":round(r["volratio"],2) if r["volratio"] is not None else None,
       "OBV":"매수 우세" if r["obv_up"] else "우세 아님" if r["volume_available"] else "자료 없음",
-      "52주 고점":round(r["hi52"],2) if r["hi52"] else None,
-      "52주 저점":round(r["lo52"],2) if r["lo52"] else None,
+      "1년 최고가":round(r["hi52"],2) if r["hi52"] else None,
+      "1년 최저가":round(r["lo52"],2) if r["lo52"] else None,
       "손절 참고":round(r["stop"],2) if r["stop"] is not None else None,
       "손절폭 %":round(r["stop_risk_pct"],2) if r["stop_risk_pct"] is not None else None,
       "통합 목표가":round(r["trade_target"],2) if r["trade_target"] is not None else None,
@@ -840,7 +840,7 @@ def ranking_page(mkt):
         primary_cols=("구분","종목","코드","업종","거래일","통화","분석 상태","목표가 산정 상태",
                       "매매 판단","종가","통합 목표가","손절 참고","중장기 상승추세",
                       "목표 상승여력 %","손절폭 %","기대손익비(R)","과거 비용 반영 손익 %",
-                      "2차 익절 참고","과거 저항 참고","목표가 미산정 사유","52주 고점","52주 저점")
+                      "2차 익절 참고","과거 저항 참고","목표가 미산정 사유","1년 최고가","1년 최저가")
         first=[col for col in primary_cols if col in df.columns]
         df=df[first+[col for col in df.columns if col not in first]]
         batch_codes=set(state["batches"][page-1])
@@ -851,7 +851,7 @@ def ranking_page(mkt):
         # Display thousands separators for every price/target/MA field,
         # without converting stored numeric values or changing CSV data.
         price_cols=("종가","20일선","60일선","120일선","200일선",
-                    "52주 고점","52주 저점","손절 참고","통합 목표가","2차 익절 참고","과거 저항 참고",
+                    "1년 최고가","1년 최저가","손절 참고","통합 목표가","2차 익절 참고","과거 저항 참고",
                     "1차 저항 목표","2차 저항 목표","2R 손익비 목표")
         number_formats={col:("{:,.2f}" if mkt=="US" else "{:,.0f}") for col in price_cols if col in shown.columns}
         for col in ("점수","기술점수","기술만점","목표 분석점수"):
@@ -887,7 +887,7 @@ def ranking_page(mkt):
         missing_targets=int(shown["통합 목표가"].isna().sum()) if "통합 목표가" in shown else 0
         if missing_targets:
             st.info(f"현재 묶음 {missing_targets}개 종목은 과거 경로 부족 또는 상승 목표가 미성립으로 목표가를 산정하지 않았습니다. 저항선은 별도 참고치입니다.")
-        # 화면 다이어트: 기본 표는 핵심 9개 열만 보여 가로 스크롤 없이 한눈에 보이게 한다.
+        # 화면 다이어트: 기본 표는 핵심 열만 보여 가로 스크롤 없이 한눈에 보이게 한다(1년 최고가·최저가 포함).
         # 계산·CSV 저장은 아래 전체 열(df)을 그대로 유지한다.
         # 매매 판단은 4단계 컬러 배지로 보여 주고, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
         stage_counts=signal_badge.stage_counts(shown["매매 판단"])
@@ -968,14 +968,14 @@ with candidate_tab:
                               key="candidate_sort_"+active)
         candidates=candidates.sort_values(sort_col,ascending=False,na_position="last")
         columns=["구분","종목","코드","전략 검증 통과 후보","전략 진입 조건","전략 연구 목표상승 %","전략 연구 손절폭 %","매매 판단","기술 판단(목표 검증 전)",
-                 "시장 위험국면","실전 전략 승인","종가","전일대비 %","통합 목표가","손절 참고","목표 상승여력 %","손절폭 %",
+                 "시장 위험국면","실전 전략 승인","종가","1년 최고가","1년 최저가","전일대비 %","통합 목표가","손절 참고","목표 상승여력 %","손절폭 %",
                  "기대손익비(R)","과거 비용 반영 손익 %",
                  "과거 1차 익절 우선 %","과거 전체 표본","학습 표본","독립 평가 표본",
                  "점수","종가 교차검증","매매 판단 근거","거래일"]
         columns=[col for col in columns if col in candidates]
         st.caption(f"조건에 해당하는 종목 {len(candidates)}개")
         if len(candidates):
-            fmt_cols={col:("{:,.2f}" if active=="US" and col!="점수" else "{:,.0f}") for col in ("종가","통합 목표가","손절 참고","점수") if col in columns}
+            fmt_cols={col:("{:,.2f}" if active=="US" and col!="점수" else "{:,.0f}") for col in ("종가","1년 최고가","1년 최저가","통합 목표가","손절 참고","점수") if col in columns}
             fmt_cols.update({col:"{:.2f}" for col in ("전일대비 %","목표 상승여력 %","손절폭 %","기대손익비(R)","과거 1차 익절 우선 %","과거 비용 반영 손익 %","전략 연구 목표상승 %","전략 연구 손절폭 %") if col in columns})
             # 결과표와 같은 원칙: 핵심 열만 보이고, 진단 열은 필요할 때만 펼친다.
             # 매매 판단은 4단계 배지로, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
@@ -1015,13 +1015,21 @@ with detail_tab:
             try:
                 data,src,r,flow_data,flow_error=analyze_item((code,name,mkt,""),with_flow=with_flow)
                 st.caption(f'가격 기준일: {r["date"]} | 공급처: {src} | 통화: {"KRW" if mkt in ("KR","KQ") else "USD"}')
-                a,b,c,d,e=st.columns(5)
+                a,b,c,d,e,f=st.columns(6)
                 a.metric("종가",fmt(r["price"],mkt),f'{r["change"]:+.2f}%')
-                b.metric("분석 점수",r["score"] if r["score"] is not None else "시세 부족")
-                st.caption("점수 유형: "+r["score_basis"])
-                c.metric("RSI14",fmt(r["rsi"]),f'{r["rsi_delta5"]:+.1f}p/5일' if r["rsi_delta5"] is not None else None)
-                d.metric("ADX14",fmt(r["adx"]))
-                e.metric("52주 고점",fmt(r["hi52"],mkt))
+                high_gap=(r["price"]/r["hi52"]-1)*100 if r["hi52"] else None
+                low_gap=(r["price"]/r["lo52"]-1)*100 if r["lo52"] else None
+                b.metric("1년 최고가",fmt(r["hi52"],mkt),
+                         f'현재가 {high_gap:+.1f}%' if high_gap is not None else None,
+                         delta_color="off",help="최근 252거래일(약 1년) 장중 고가 최고치")
+                c.metric("1년 최저가",fmt(r["lo52"],mkt),
+                         f'현재가 {low_gap:+.1f}%' if low_gap is not None else None,
+                         delta_color="off",help="최근 252거래일(약 1년) 장중 저가 최저치")
+                d.metric("분석 점수",r["score"] if r["score"] is not None else "시세 부족")
+                e.metric("RSI14",fmt(r["rsi"]),f'{r["rsi_delta5"]:+.1f}p/5일' if r["rsi_delta5"] is not None else None)
+                f.metric("ADX14",fmt(r["adx"]))
+                st.caption("점수 유형: "+r["score_basis"]+
+                           " | 1년 최고·최저는 최근 252거래일 장중 고가·저가 기준이며 상장 1년 미만 종목은 표시하지 않습니다.")
                 qc=r["quote_check"]
                 if qc["status"]=="mismatch":
                     st.warning(f'보조 공급처 종가 차이 {qc["difference_pct"]:.2f}% — 2% 초과 시 매수 판단 유보, 소폭 차이는 참고 표시')
@@ -1138,6 +1146,13 @@ with detail_tab:
                     if r[key] is not None:
                         fig.add_hline(y=r[key],row=1,col=1,line_dash="dot",line_color=color,
                                       annotation_text=label,annotation_position="top left")
+                # 1년 최고·최저 구간을 차트 위에 옅은 점선으로 그려 현재가 위치를 바로 보이게 한다.
+                for key,label,color,pos in (("hi52","1년 최고가","#c9a227","top right"),
+                                            ("lo52","1년 최저가","#5b8fc9","bottom right")):
+                    if r[key] is not None:
+                        fig.add_hline(y=r[key],row=1,col=1,line_dash="dashdot",line_color=color,
+                                      annotation_text=f'{label} {fmt(r[key],mkt)}',annotation_position=pos,
+                                      annotation_font_size=10)
                 fig.update_layout(height=840,xaxis_rangeslider_visible=False,margin=dict(l=8,r=8,t=18,b=8))
                 st.plotly_chart(fig,use_container_width=True)
                 st.subheader("익절·손절 매매 계획 (과거 10거래일 경로 기준)")

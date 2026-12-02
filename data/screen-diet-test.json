@@ -5,6 +5,8 @@
     "종목",
     "매매 판단",
     "종가",
+    "1년 최고가",
+    "1년 최저가",
     "전일대비 %",
     "통합 목표가",
     "손절 참고",
@@ -21,8 +23,8 @@
     "📊 시장별 매매전략 비교",
     "🛠️ 검증·승인·지속학습 센터"
   ],
-  "bde_headline": "🧭 B+D+E 실전 필터 · 최근 후보 — 오늘 B+D+E 후보 0건 | 시장국면 RISK_OFF | 기준일 2026-11-26",
-  "default_columns": 9,
-  "expanded_columns": 74,
+  "bde_headline": "🧭 B+D+E 실전 필터 · 최근 후보 — 오늘 B+D+E 후보 0건 | 시장국면 RISK_OFF | 기준일 2026-12-02",
+  "default_columns": 11,
+  "expanded_columns": 75,
   "internal_row_columns": 74
 }
