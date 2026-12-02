@@ -625,9 +625,12 @@ def render(st, summary, live=None):
                                 "지수 MA200 갭 %": diag.get("market_index_ma200_gap_pct"),
                                 "변동성비(20/60)": diag.get("market_volatility_ratio"),
                                 "VIX 확장백분위": diag.get("vix_expanding_percentile"),
-                                "코호트 프록시 갭 %": diag.get("cohort_proxy_ma200_gap_pct")})
+                                "코호트 프록시 갭 %": diag.get("cohort_proxy_ma200_gap_pct"),
+                                "수급 20일 채움": diag.get("flow_data_available_mean")})
         if diagnostics:
             st.dataframe(pd.DataFrame(diagnostics), hide_index=True, use_container_width=True)
+            st.caption("수급 20일 채움 = 신호일까지 최근 20거래일 중 외국인·기관 수급이 확인된 비율(평균). "
+                       "당일 수급이 아직 게시되지 않았거나 원천 실패면 1.0 미만이며, 그 값은 0으로 채우지 않습니다.")
         misses = {c: [m for m in ((b.get("diagnostics") or {}).get("near_misses") or [])]
                   for c, b in (live.get("cohorts") or {}).items()}
         if any(misses.values()):

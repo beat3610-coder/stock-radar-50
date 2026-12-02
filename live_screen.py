@@ -6,6 +6,9 @@
 낮추거나 새로 고르지 않는다.
 
 - 시세: `providers.get_historical_prices` (FinanceDataReader → NAVER, 무료)
+- 수급: `providers.get_historical_investor_flows` (NAVER 무료 API). 감사와 같은 수급
+  피처(외국인·기관 5일·20일 누적, 연속 순매수)를 쓰도록 종목별 시계열을 최근 창만큼
+  모아 `build_market_context`에 넘긴다. 국내 원천이 없는 미국 종목은 결측(0 아님)으로 둔다.
 - 공시: `disclosures` 공개 DART 검색(무료, 키 불필요). 이 스크립트는 최근 창만
   필요하므로 2024-01-01부터 수집한다(감사는 2015-12-01부터).
 - 실적: `OPENDART_API_KEY`가 있으면 OpenDART, 없으면 E단계는 판정 보류(ABSTAIN)로
@@ -22,6 +25,7 @@ import argparse
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,7 +37,8 @@ import bde_dashboard as bd
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
 from market_context import build_market_context
-from providers import get_historical_prices, get_market_series_bundle
+from providers import (get_historical_investor_flows, get_historical_prices,
+                       get_market_series_bundle)
 from strategy_lab import PARAMS, qualifying
 
 SUMMARY_PATH = Path("data/bde-latest.json")
@@ -42,6 +47,9 @@ MARKET = {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
 RECENT_BARS = 12
 LOOKBACK = 220
 DISCLOSURE_START = "2024-01-01"
+FLOW_WINDOW_DAYS = 90
+FLOW_WORKERS = 6
+FLOW_MAX_STALE_DAYS = 0
 KST = timezone(timedelta(hours=9))
 
 
@@ -133,6 +141,65 @@ CONDITION_LABELS = {
 }
 
 
+def _collect_flow_frames(frames, *, fetcher=None, workers=FLOW_WORKERS, window_days=FLOW_WINDOW_DAYS,
+                         max_stale_days=FLOW_MAX_STALE_DAYS):
+    """국내 종목별 외국인·기관 순매수 시계열을 최근 창만큼 모은다.
+
+    수급 피처는 신호일까지 20거래일 누적이 필요하므로 마지막 봉 기준 `window_days`일
+    전부터 요청하고, 라이브이므로 캐시가 낡았으면 마지막 게시 세션까지 새로 받는다
+    (`max_stale_days=0`). 네트워크·원천 실패는 0이 아니라 결측으로 남겨 감사와 같은
+    fail-open 동작을 유지하고, 무엇이 실패했는지 진단에 기록한다.
+    """
+    fetcher = fetcher or get_historical_investor_flows
+    collected = {}
+    diagnostics = {"requested": len(frames), "available": 0, "window_days": int(window_days),
+                   "window_start": None, "window_end": None,
+                   "source": "Naver mobile stock trend API", "errors": []}
+    if not frames:
+        return collected, diagnostics
+
+    def fetch(ticker, last_bar):
+        start = (pd.Timestamp(last_bar).normalize()
+                 - timedelta(days=int(window_days))).date()
+        frame, _source = fetcher(ticker, start_date=str(start), max_stale_days=max_stale_days)
+        return pd.Timestamp(start), frame
+
+    starts, ends = [], []
+    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
+        futures = {}
+        for ticker, frame in frames.items():
+            if frame is None or frame.empty:
+                diagnostics["errors"].append({"ticker": ticker, "error": "no price history"})
+                continue
+            futures[pool.submit(fetch, ticker, pd.Timestamp(frame.index[-1]))] = ticker
+        for future in as_completed(futures):
+            ticker = futures[future]
+            try:
+                start, flow = future.result()
+            except Exception as exc:
+                diagnostics["errors"].append({"ticker": ticker, "error": str(exc)[:160]})
+                _log(f"FLOW_FAIL {ticker} {exc}")
+                continue
+            if flow is None or getattr(flow, "empty", True):
+                diagnostics["errors"].append({"ticker": ticker, "error": "empty flow frame"})
+                _log(f"FLOW_FAIL {ticker} empty")
+                continue
+            collected[ticker] = flow
+            diagnostics["available"] += 1
+            starts.append(start)
+            ends.append(pd.Timestamp(frames[ticker].index[-1]))
+    if starts:
+        diagnostics["window_start"] = str(min(starts).date())
+        diagnostics["window_end"] = str(max(ends).date())
+    _log("FLOW " + json.dumps({k: v for k, v in diagnostics.items() if k != "errors"},
+                              ensure_ascii=False))
+    return collected, diagnostics
+
+
+def _flow_fill(stats):
+    return [float(v) for v in stats if isinstance(v, (int, float)) and np.isfinite(float(v))]
+
+
 def _cohort_diagnostics(frames, context, gap, bar_date):
     """원신호가 왜 0건인지 설명할 시장·조건 진단(게이트와 별개)."""
     market = (context.get("market_rows") or {}).get(bar_date) or {}
@@ -165,8 +232,11 @@ def _cohort_diagnostics(frames, context, gap, bar_date):
                          "rsi": round(float(row.RSI), 1), "adx": round(float(row.ADX), 1),
                          "volume_ratio": (round(float(row.Volume) / float(row.VOL20), 2)
                                           if np.isfinite(float(row.VOL20)) and float(row.VOL20) > 0 else None)})
+    flow_fill = _flow_fill((((context.get("features") or {}).get(ticker) or {}).get(bar_date) or {}).get("flow_data_available")
+                           for ticker in frames)
     return {"symbols_checked": checked,
             "market_regime": (context.get("regime_by_date") or {}).get(bar_date),
+            "flow_data_available_mean": round(float(np.mean(flow_fill)), 3) if flow_fill else None,
             "market_index_ma200_gap_pct": _num(market.get("market_index_ma200_gap_pct")),
             "market_volatility_ratio": _num(market.get("market_volatility_ratio")),
             "vix_expanding_percentile": _num(market.get("vix_expanding_percentile")),
@@ -254,6 +324,19 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             _log(f"DISC_FAIL {ticker} {exc}")
     _log(f"DISC {json.dumps({k: v for k, v in disclosure_diag.items() if k != 'errors'}, ensure_ascii=False)}")
 
+    _log("FLOW FETCH")
+    flow_frames, flow_diag = _collect_flow_frames({t: frames[t] for t in korean})
+    us_flow_tickers = [t for cohort in ("SOXL", "US") if cohort in tickers_by_cohort
+                       for t in tickers_by_cohort[cohort] if t in frames]
+    if us_flow_tickers:
+        flow_diag["not_applicable"] = {
+            t: "미국 상장 종목이라 국내 외국인·기관 수급 원천이 없습니다." for t in us_flow_tickers}
+    etf_flow_tickers = [t for t in tickers_by_cohort.get("TIGER_ETF", []) if t in frames]
+    if etf_flow_tickers:
+        flow_diag.setdefault("not_applicable", {}).update(
+            {t: "ETF는 공개 투자자별 수급 집계 대상이 아님(감사 수집 대상에서도 제외)."
+             for t in etf_flow_tickers})
+
     signal_days = {}
     cohort_rows = {}
     for cohort, tickers in tickers_by_cohort.items():
@@ -262,7 +345,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             cohort_rows[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0}
             continue
         cframes = {t: frames[t] for t in present}
-        context = build_market_context(cframes, macro, cohort, {})
+        cohort_flows = {t: flow_frames[t] for t in cframes if t in flow_frames}
+        context = build_market_context(cframes, macro, cohort, cohort_flows)
         breadth, gap, market_ret60 = A._make_cohort_context(cframes)
         variant = cohorts[cohort].get("legacy_variant")
         rows = []
@@ -314,6 +398,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
               "basis": {"source_summary": str(summary_path),
                         "source_report_created_utc": (bd.load_summary(summary_path) or {}).get("source", {}).get("report_created_utc"),
                         "price_source": "FinanceDataReader → NAVER via providers.get_historical_prices",
+                        "flow_source": "NAVER mobile stock trend API via providers.get_historical_investor_flows",
                         "disclosure_window_start": DISCLOSURE_START,
                         "sample_start": config["sample_start"],
                         "recent_bars": recent_bars,
@@ -322,6 +407,9 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                                     "source": v.get("source")} for k, v in macro_diag.items()},
               "price_sources": sources, "price_errors": price_errors,
               "disclosure": {k: v for k, v in disclosure_diag.items() if k != "errors"},
+              "flow": {**{k: v for k, v in flow_diag.items() if k != "errors"},
+                       "error_n": len(flow_diag["errors"]),
+                       "errors": flow_diag["errors"][:5]},
               "cohorts": {}, "notes": []}
     for cohort, block in cohort_rows.items():
         if "rows" not in block:
@@ -353,6 +441,10 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                                "보류는 통과도 탈락도 아니며, B+D+E 판정을 확정하려면 키가 있는 환경에서 다시 실행해야 합니다.")
     output["notes"].append("이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, "
                            "게이트 기준·종목·기간 상수는 감사와 동일합니다.")
+    if flow_diag["requested"] and flow_diag["available"] < flow_diag["requested"]:
+        output["notes"].append(
+            f"외국인·기관 수급을 {flow_diag['available']}/{flow_diag['requested']}종목만 불러왔습니다. "
+            "못 불러온 종목은 수급 피처를 결측으로 두었고(0으로 채우지 않음) 다른 피처는 그대로입니다.")
     output["notes"].append("연구용입니다. 실전 매수 승인이 아니며 주문 기능은 없습니다.")
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)

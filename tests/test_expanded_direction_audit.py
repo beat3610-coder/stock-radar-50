@@ -240,6 +240,31 @@ class ExpandedDirectionAuditTests(unittest.TestCase):
             self.assertEqual(diag["requests_n"],2)
             self.assertEqual(diag["failures"],[])
 
+    def test_narrow_live_window_does_not_truncate_the_collected_flow_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache=Path(directory)/"prices"
+            flow_dir=cache.parent/"flows";flow_dir.mkdir()
+            history=pd.bdate_range("2023-06-01","2026-11-20")
+            cached=pd.DataFrame({"foreign_net_shares":10,"institution_net_shares":-5},index=history)
+            path=flow_dir/"naver_005930.csv"
+            cached.to_csv(path,index_label="Date")
+            class Session:
+                def __init__(self):self.headers={};self.calls=0
+                def get(self,url,params,timeout):
+                    self.calls+=1
+                    raise AssertionError("warm cache should answer the live window without a request")
+            session=Session()
+            with patch("providers.PRICE_CACHE",cache),patch("requests.Session",lambda:session):
+                frame,_=get_historical_investor_flows("005930",start_date="2026-09-01",end_date="2026-11-20")
+            # 호출자는 좁은 창만 받는다.
+            self.assertEqual(str(frame.index.min().date()),"2026-09-01")
+            self.assertEqual(session.calls,0)
+            # 그러나 캐시에는 감사용 전체 이력이 그대로 남아야 한다(라이브 90일 조회가 절단하지 않음).
+            kept=pd.read_csv(path,index_col=0,parse_dates=True)
+            self.assertEqual(str(kept.index.min().date()),"2023-06-01")
+            self.assertEqual(str(kept.index.max().date()),"2026-11-20")
+            self.assertEqual(len(kept),len(history))
+
     def test_refit_anchor_is_calendar_aligned_and_never_reaches_the_block(self):
         self.assertEqual(REFIT_MONTH,24)
         self.assertEqual(_refit_anchor("2024-05-01"),"2024-01-01")
