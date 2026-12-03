@@ -1,5 +1,5 @@
 {
-  "tested_at_utc": "2026-12-02T19:21:22.415764+00:00",
+  "tested_at_utc": "2026-12-03T05:57:31.582203+00:00",
   "ticker": "005930",
   "source": "Naver investor daily",
   "html_diagnostic": {
@@ -34,9 +34,9 @@
     "naver_mobile_legacy": {
       "status": 200,
       "url": "https://m.stock.naver.com/api/stock/005930/integration",
-      "bytes": 9236,
+      "bytes": 9228,
       "content_type": "application/json;charset=UTF-8",
-      "sample": "{'stockEndType': 'stock', 'itemCode': '005930', 'reutersCode': '005930', 'stockName': '삼성전자', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '193,200'}, {'code': 'openPrice', 'key': '시가', 'value': '196,000', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '202,500', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '191,600', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key': '거래량', 'value': '27,370,268'}, {'code': 'accumulatedTradingValue', 'key': '대금', 'value': '5조 3,876억'}, {'code': 'marketValue', 'key': '시총', 'value': '1,122조 4,855억'}, {'code': 'foreignRate', 'key': '외인소진율', 'value': '46.04%'}, {'code': 'highPriceOf52Weeks', 'key': '52주 최고', 'value': '380,000'}, {'code': 'lowPriceOf52Weeks', 'key': '52주 최저', 'value"
+      "sample": "{'stockEndType': 'stock', 'itemCode': '005930', 'reutersCode': '005930', 'stockName': '삼성전자', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '195,500'}, {'code': 'openPrice', 'key': '시가', 'value': '193,100', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '202,000', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '192,500', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key': '거래량', 'value': '17,608,802'}, {'code': 'accumulatedTradingValue', 'key': '대금', 'value': '3조 4,997억'}, {'code': 'marketValue', 'key': '시총', 'value': '1,168조 865억'}, {'code': 'foreignRate', 'key': '외인소진율', 'value': '46.06%'}, {'code': 'highPriceOf52Weeks', 'key': '52주 최고', 'value': '380,000'}, {'code': 'lowPriceOf52Weeks', 'key': '52주 최저', 'value'"
     }
   },
   "verified_primary_source": {
