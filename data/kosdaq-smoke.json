@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-03T04:21:43.613710+00:00",
+  "time": "2026-12-03T04:42:51.429684+00:00",
   "kosdaq": {
     "count": 100,
     "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-03 / research-only snapshot (not PIT)",
@@ -36,48 +36,48 @@
       "code": "196170",
       "name": "알테오젠",
       "source": "FinanceDataReader NAVER:196170 (566 bars)",
-      "close": 191700.0,
+      "close": 192000.0,
       "signal": "매수 보류",
       "score": 28,
-      "target": 220790.0,
+      "target": 220795.0,
       "upside": 8.344778285986044,
-      "rr": 0.6552314297126438,
+      "rr": 0.6562568310110994,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "277810",
       "name": "레인보우로보틱스",
       "source": "FinanceDataReader NAVER:277810 (566 bars)",
-      "close": 582000.0,
+      "close": 589000.0,
       "signal": "관찰·수급 미확인",
       "score": 55,
       "target": 600000.0,
       "upside": 34.80055020632737,
-      "rr": 1.326603584089244,
+      "rr": 1.2865227724165584,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "247540",
       "name": "에코프로비엠",
       "source": "FinanceDataReader NAVER:247540 (566 bars)",
-      "close": 94300.0,
+      "close": 94800.0,
       "signal": "매수 보류",
       "score": 38,
-      "target": 96400.0,
+      "target": 97400.0,
       "upside": 9.483430026106154,
-      "rr": 0.6569259245359331,
+      "rr": 0.6604090948675134,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "086520",
       "name": "에코프로",
       "source": "FinanceDataReader NAVER:086520 (566 bars)",
-      "close": 74500.0,
+      "close": 75200.0,
       "signal": "매수 보류",
       "score": 38,
       "target": 76800.0,
       "upside": 6.418485237483962,
-      "rr": 0.44850909706332204,
+      "rr": 0.45272327649881566,
       "gate": "기술적 추세·위험 경고 우선"
     }
   ]
