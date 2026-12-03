@@ -266,12 +266,12 @@ def main():
                                  "elite_strict": bool(strict.iloc[i]),
                                  "elite_plus": bool(plus.iloc[i])})
     control = {}
-    for label, pred in (("B", lambda r: r.get("market_regime") != "RISK_OFF"),
+    for label, pred in (("B", lambda r: True),
                         ("ELITE-S", lambda r: r["elite_strict"]),
                         ("ELITE+", lambda r: r["elite_plus"])):
-        rows = [r for r in control_rows if pred(r)]
-        if label == "B":
-            rows = [r for r in rows if regime.get(r["signal_date"], "UNKNOWN") != "RISK_OFF"]
+        # every stage in the audit rejects RISK_OFF, so the B gate applies to all
+        rows = [r for r in control_rows
+                if pred(r) and regime.get(r["signal_date"], "UNKNOWN") != "RISK_OFF"]
         accepted = resolve_non_overlapping(rows)
         control[label] = {p: metrics(period(accepted, p)) for p in
                           ("development", "validation", "diagnostic")}

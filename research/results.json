@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-03T04:02:04.385196+00:00",
+  "created_utc": "2026-12-03T04:06:16.157823+00:00",
   "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
   "universe": {
     "source": "Naver stock API KOSPI marketSum current ranking / 2026-12-03 / research-only snapshot (not PIT)",
@@ -54,18 +54,18 @@
     },
     "ELITE-S": {
       "development": {
-        "trades": 80,
-        "win_rate_pct": 55.0,
-        "mean_net_pct": 1.161,
-        "profit_factor": 1.65,
-        "max_drawdown_pct": 22.55
+        "trades": 71,
+        "win_rate_pct": 54.93,
+        "mean_net_pct": 0.931,
+        "profit_factor": 1.52,
+        "max_drawdown_pct": 19.87
       },
       "validation": {
-        "trades": 11,
-        "win_rate_pct": 54.55,
-        "mean_net_pct": 3.045,
-        "profit_factor": 3.003,
-        "max_drawdown_pct": 7.99
+        "trades": 10,
+        "win_rate_pct": 60.0,
+        "mean_net_pct": 3.795,
+        "profit_factor": 4.091,
+        "max_drawdown_pct": 4.49
       },
       "diagnostic": {
         "trades": 1,
@@ -75,20 +75,20 @@
         "max_drawdown_pct": 0.0
       },
       "trades_all": {
-        "trades": 92,
-        "win_rate_pct": 55.43,
-        "mean_net_pct": 1.375,
-        "profit_factor": 1.793,
-        "max_drawdown_pct": 22.55
+        "trades": 82,
+        "win_rate_pct": 56.1,
+        "mean_net_pct": 1.27,
+        "profit_factor": 1.746,
+        "max_drawdown_pct": 19.87
       }
     },
     "ELITE+": {
       "development": {
-        "trades": 23,
-        "win_rate_pct": 65.22,
-        "mean_net_pct": 2.774,
-        "profit_factor": 2.836,
-        "max_drawdown_pct": 14.04
+        "trades": 21,
+        "win_rate_pct": 66.67,
+        "mean_net_pct": 2.987,
+        "profit_factor": 3.152,
+        "max_drawdown_pct": 8.93
       },
       "validation": {
         "trades": 5,
@@ -105,11 +105,11 @@
         "max_drawdown_pct": null
       },
       "trades_all": {
-        "trades": 28,
-        "win_rate_pct": 67.86,
-        "mean_net_pct": 3.52,
-        "profit_factor": 3.512,
-        "max_drawdown_pct": 14.04
+        "trades": 26,
+        "win_rate_pct": 69.23,
+        "mean_net_pct": 3.75,
+        "profit_factor": 3.899,
+        "max_drawdown_pct": 8.93
       }
     }
   },
