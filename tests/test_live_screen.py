@@ -211,3 +211,42 @@ def test_live_run_passes_market_flows_instead_of_an_empty_dictionary(tmp_path, m
     assert saved["flow"]["window_days"] == ls.FLOW_WINDOW_DAYS
     assert saved["flow"]["window_end"] == str(pd.Timestamp(price.index[-1]).date())
     assert saved["basis"]["flow_source"].startswith("NAVER")
+
+
+# --------------------------------------------------------------------------- #
+# 나스닥100 연구 판정 블록(🟢 매수(연구))
+# --------------------------------------------------------------------------- #
+def _us_frames():
+    index = pd.date_range("2024-01-01", periods=260, freq="B")
+    close = pd.Series(range(260), index=index, dtype=float) + 100.0
+    return pd.DataFrame({"Open": close, "High": close * 1.01, "Low": close * 0.99,
+                         "Close": close, "Volume": 1000.0}, index=index)
+
+
+def test_us_research_block_counts_states_and_records_missing(monkeypatch):
+    import us_research_badge as u
+    frames = {"AAPL": _us_frames(), "MSFT": _us_frames()}
+
+    def fake_classify(frame, index_row, code=""):
+        return {"state": u.PASSED if code == "AAPL" else u.FAILED,
+                "label": "통과" if code == "AAPL" else "미통과", "facts": {"rsi": 51.0}}
+
+    monkeypatch.setattr(u, "classify", fake_classify)
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("no price history")
+
+    monkeypatch.setattr(ls, "get_historical_prices", boom)
+    block = ls._us_research_block(["AAPL", "MSFT", "NVDA"], frames, {}, {}, {"idx_gap200": 5.0})
+    assert block["status"] == "ok"
+    assert block["counts"] == {u.PASSED: 1, u.FAILED: 1}
+    assert [v["ticker"] for v in block["verdicts"]] == ["AAPL", "MSFT"]
+    assert block["missing"][0]["ticker"] == "NVDA"  # limit=None → 시세 조회 시도 후 실패
+    assert block["stage"] == u.STAGE and block["exit_spec"] == u.EXIT_SPEC
+
+
+def test_us_research_block_locks_without_the_index_row(monkeypatch):
+    import us_research_badge as u
+    block = ls._us_research_block(["AAPL"], {}, {}, {}, {})
+    assert block["status"] == "NO_INDEX" and block["verdicts"] == []
+    assert "QQQ" in block["note"]

@@ -29,6 +29,7 @@ import pandas as pd
 
 import signal_badge
 import s_plus_pattern
+import us_research_badge
 
 ELITE_STAGE = "B+D+E"
 JUDGE_COLUMN = "정예(B+D+E+S+) 판정"
@@ -43,8 +44,9 @@ MARKET_COHORTS = {"KR": ("KOSPI", "TIGER_ETF"), "KQ": ("KOSDAQ",), "US": ()}
 MARKET_LABELS = {"KR": "코스피", "KQ": "코스닥", "US": "나스닥"}
 
 MARKET_NOTES = {
-    "US": ("정예(B+D+E+S+)는 한국 공시(D·E)와 외국인·기관 수급(S+)을 필요로 해 미국 종목에는 "
-           "적용되지 않습니다. 그래서 나스닥 종목은 '평가 대상 아님'으로 두고, 나스닥 표에는 🟢 매수가 뜨지 않습니다."),
+    "US": ("코스피·코스닥 정예(B+D+E+S+, ELITE-S+UPC)는 한국 공시(D·E)와 외국인·기관 수급(S+)을 "
+           "필요로 해 미국 종목에는 적용되지 않습니다. 나스닥 표는 대신 나스닥100 전용 연구 기준을 쓰고 "
+           "통과 종목에만 🟢 매수(연구)를 붙입니다(기대 승률 55% 안팎, 70% 정예와 다른 기준)."),
     "KR": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스피 30종목에서 계산합니다. "
            "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
     "KQ": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스닥 30종목에서 계산합니다. "
@@ -302,12 +304,14 @@ def verdict(snap, market, code):
     for block in cohorts:
         if code and code in block["passed"]:
             return PASSED, ""
+    note = us_research_badge.no_baseline_note_for(code)
     for block in cohorts:
         reason = block["reasons"].get(code)
         if reason:
-            return NOT_PASSED, REASON_TEXT.get(reason, reason)
+            text = REASON_TEXT.get(reason, reason)
+            return NOT_PASSED, (text + note) if note else text
         if code and code in block["instruments"]:
-            return NOT_PASSED, NO_SIGNAL_TEXT
+            return NOT_PASSED, (NO_SIGNAL_TEXT + note) if note else NO_SIGNAL_TEXT
     return NOT_EVALUATED, OUTSIDE_TEXT
 
 
@@ -325,7 +329,11 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
     """배지 표 사본에서 정예를 통과하지 못한 🟢 매수를 🟡 관심으로 내린다.
 
     이미 원신호가 배지로 바뀐 표(`signal_badge.badge_frame`)를 받는다. 원본 frame은 건드리지 않는다.
+    미국(US)은 B+D+E·S+ 정예 대신 나스닥100 연구 기준을 쓰므로 `us_research_badge`가 판정한다.
     """
+    if market == "US":
+        return us_research_badge.judge(frame, badge_column=badge_column,
+                                       detail_column=detail_column)
     badge_column = badge_column or signal_badge.BADGE_COLUMN
     detail_column = detail_column or signal_badge.DETAIL_COLUMN
     view = frame.copy()
@@ -351,9 +359,13 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
 
 
 def annotate(frame, snap, market, ticker_column="코드"):
-    """원본 행(원신호 그대로)에 판정 열만 붙인 사본. CSV처럼 원문을 보존하는 자리에 쓴다."""
+    """원본 행(원신호 그대로)에 판정 열만 붙인 사본. CSV처럼 원문을 보존하는 자리에 쓴다.
+
+    미국(US)은 정예 대신 나스닥100 연구 판정 열을 이미 행에 갖고 있으므로(앱이 표를
+    만들 때 계산) 정예 열을 덧붙이지 않는다. CSV에서 두 기준이 섞이지 않게 한다.
+    """
     view = frame.copy()
-    if ticker_column not in view.columns:
+    if market == "US" or ticker_column not in view.columns:
         return view
     view[JUDGE_COLUMN] = [_label(snap, market, code) for code in view[ticker_column].map(code_of)]
     return view
@@ -366,6 +378,8 @@ def passed_count(snap, market, codes):
 
 def rule_text(snap, market):
     """표 위에 붙일 한 줄 규칙 설명. 왜 매수가 안 뜨는지도 여기서 말한다."""
+    if market == "US":
+        return us_research_badge.rule_text()
     if (snap or {}).get("status") != "ok":
         return ("🟢 매수는 1차 예선 + B+D+E + S+ 정예 4조건을 모두 통과한 종목에만 표시합니다. "
                 "지금은 정예 판정 자료가 없어 🟢 매수를 잠갔습니다(안전 기본값).")

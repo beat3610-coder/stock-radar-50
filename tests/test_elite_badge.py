@@ -130,14 +130,25 @@ def test_missing_live_file_locks_buy_badge():
     assert e.verdict(snap, "KR", "005930")[0] == e.NOT_EVALUATED
 
 
-def test_us_stock_is_not_elite_evaluated():
+def test_us_stock_uses_the_research_layer_not_the_elite_gate():
+    """미국은 B+D+E·S+ 정예 대신 나스닥100 연구 기준으로 판정한다(2026-12-03)."""
+    import us_research_badge
     snap = e.snapshot(_live([_row("005930", "삼성전자")]), _summary(), now="2026-12-03")
     frame = signal_badge.badge_frame(pd.DataFrame(
         {"코드": ["AAPL", "SOXL"], "종목": ["애플", "SOXL"], "매매 판단": ["매수 검토", "매수 검토"]}))
+    # 연구 판정 열이 없으면(옛 세션) 매수를 잠근다.
+    locked = e.judge(frame, snap, "US")
+    assert set(locked[signal_badge.BADGE_COLUMN]) == {signal_badge.WATCH}
+    assert all(v.startswith(us_research_badge.NO_DATA)
+               for v in locked[us_research_badge.JUDGE_COLUMN])
+    # 통과 종목은 🟢 매수(연구), 기준 없는 SOXL은 🟡 관심 + 표본 부족.
+    frame[us_research_badge.STATE_COLUMN] = [us_research_badge.PASSED, us_research_badge.NO_BASELINE]
+    frame[us_research_badge.JUDGE_COLUMN] = ["통과", "표본 부족(기준 없음)"]
     judged = e.judge(frame, snap, "US")
-    assert set(judged[signal_badge.BADGE_COLUMN]) == {signal_badge.WATCH}
-    assert all(v.startswith(e.NOT_EVALUATED) for v in judged[e.JUDGE_COLUMN])
-    assert "미국" in e.rule_text(snap, "US")
+    assert judged[signal_badge.BADGE_COLUMN].tolist() == [
+        signal_badge.BUY_RESEARCH, signal_badge.WATCH]
+    text = e.rule_text(snap, "US")
+    assert "나스닥100 연구 기준" in text and "55%" in text
 
 
 def test_kosdaq_cohort_passes_its_own_ticker():
@@ -396,3 +407,13 @@ def test_live_row_carries_s_plus_payload_for_today_signal():
     no_flow = ls._row("005930", "KOSPI", "trend_breakout", 139, x, frame, {"features": {}},
                       {}, {}, {})
     assert no_flow["elite"]["s_plus"] is False
+
+
+def test_tiger_covered_call_rows_name_the_missing_research_baseline():
+    """코스피 표의 TIGER 커버드콜 2종은 별도 연구 기준이 없다는 것도 함께 적는다."""
+    snap = e.snapshot(_live(), _summary(), now="2026-12-03")
+    state, reason = e.verdict(snap, "KR", "472150")
+    assert state == e.NOT_PASSED
+    assert "표본 부족" in reason
+    # 코스피 일반 종목에는 그 꼬리말이 붙지 않는다.
+    assert "표본 부족" not in e.verdict(snap, "KR", "005930")[1]

@@ -15,6 +15,7 @@ from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
 import signal_badge
 import elite_badge
+import us_research_badge
 import direction3_dashboard as direction3_audit_dashboard
 
 import audit_runtime
@@ -587,6 +588,12 @@ def flows(code,date):return get_flows(code,date)
 def quote_check(code,market,date,close,source):
     return verify_recent_close(code,market,date,close,source)
 
+@st.cache_data(ttl=21600,show_spinner=False)
+def us_index_row():
+    """나스닥100 연구 기준의 지수 국면(QQQ). 실패하면 빈 dict로 두고 판정을 잠근다."""
+    try:return us_research_badge.latest_index_row()
+    except Exception:return {}
+
 try: listing=universe()
 except Exception as e:
     st.error(f"종목 목록 초기화 실패: {e}")
@@ -625,6 +632,7 @@ def to_row(item,with_flow=True,market_rank=None):
         ideas=playbook(data,market,capital=(10_000_000.0 if market in ("KR","KQ") else 100_000.0))["setups"]
     except Exception:
         ideas=[]
+    us_info=us_research_badge.classify(data,us_index_row(),code) if market=="US" else None
     research_market=strategy_status().get(market,{})
     qualifying_ideas=[z for z in ideas
        if research_market.get("research_eligible") and
@@ -641,6 +649,8 @@ def to_row(item,with_flow=True,market_rank=None):
       "종가":round(r["price"],2),"전일대비 %":round(r["change"],2),
       "점수":r["score"],"점수 기준":r["score_basis"],"기술점수":r["technical_score"],"기술만점":r["technical_max"],
       "매매 판단":r["signal"],
+      "나스닥100 연구 상태":us_info["state"] if us_info else "",
+      "나스닥100 연구 판정":us_info["label"] if us_info else "",
       "전략 진입 조건":" / ".join(labels.get(z["strategy"],z["strategy"]) for z in ideas) if ideas else "해당 없음",
       "전략 검증 통과 후보":("예·실전 승인 아님" if qualifying_ideas else "아니오"),
       "전략 연구 목표상승 %":best_idea["target_upside_pct"] if best_idea else None,
@@ -725,6 +735,10 @@ active=st.segmented_control("분석할 시장 선택",options=list(MARKET_LABELS
     selection_mode="single",key="active_market")
 if active is None:active="KR"
 st.caption("현재 선택: "+MARKET_LABELS[active]+" — 결과표·상세 차트·시장별 수급 조회 대상에 함께 적용")
+if active=="US":
+    st.info("🇺🇸 나스닥100 표의 🟢 매수(연구)는 나스닥100 전용 연구 기준(기대 승률 55% 안팎 · 개발 56.8% · 검증 54.5% 11건)으로 판정합니다. "
+            "코스피·코스닥 정예(ELITE-S+UPC 70%대)와 다른 기준이며 수치를 섞지 않습니다. "
+            "TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)으로 두었습니다.")
 entries=listing[active]
 st.caption("국내 구성 출처: "+listing["KR_source"])
 st.caption("코스닥 구성 출처: "+listing["KQ_source"])
@@ -820,7 +834,12 @@ def ranking_page(mkt):
         elite_passed=elite_badge.passed_count(elite_snapshot,mkt,[x.get("코드") for x in checked])
         st.caption(f"분석 완료 기준 1차 예선 매수 신호: 수급 확인 {approved}개 · 기술매수 후보(수급 미확인) {technical_only}개 "
                    f"· 목표가·손익비로 유보 {gated}개 · 기타 {success-approved-technical_only-gated}개")
-        st.caption(f"이 중 B+D+E + S+ 정예 4조건 통과 {elite_passed}개 — 🟢 매수는 B+D+E와 S+ 정예 4조건을 모두 통과한 종목에만 표시합니다.")
+        if mkt=="US":
+            us_passed=sum(1 for x in checked if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.PASSED)
+            us_nobase=sum(1 for x in checked if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.NO_BASELINE)
+            st.caption(f"이 중 나스닥100 연구 기준 통과 {us_passed}개 · 표본 부족 {us_nobase}개 — 🟢 매수(연구)는 연구 기준을 통과한 종목에만 표시합니다(기대 승률 55% 안팎).")
+        else:
+            st.caption(f"이 중 B+D+E + S+ 정예 4조건 통과 {elite_passed}개 — 🟢 매수는 B+D+E와 S+ 정예 4조건을 모두 통과한 종목에만 표시합니다.")
         if approved==0:
             st.info("1차 예선 매수 신호 0개는 매수할 주식이 없다는 뜻이 아닙니다. "
                     "수급 미확인 시에는 기술적 매수 후보로 분류하고, 과거 10거래일 경로·손절 위험으로 추가 유보될 수 있습니다. "
@@ -915,6 +934,11 @@ def ranking_page(mkt):
                     f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘")+
                    " · CSV 저장은 전체 열")
         st.caption(elite_badge.rule_text(elite_snapshot,mkt))
+        if mkt=="US":
+            st.caption(us_research_badge.summary_line(gated_view.get(us_research_badge.STATE_COLUMN,[])))
+            st.caption(us_research_badge.no_baseline_text("US"))
+        else:
+            st.caption(us_research_badge.no_baseline_text("KR"))
         st.caption(f"매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
                    f"1차 예선만 통과해 이번 묶음에서 🟡 관심으로 내린 종목은 "
                    f"{elite_badge.regressed_count(raw_badge_view,gated_view)}개이고, "
@@ -981,7 +1005,8 @@ with candidate_tab:
         sort_col=st.selectbox("정렬 기준",["점수","목표 상승여력 %","기대손익비(R)","전략 연구 목표상승 %"],
                               key="candidate_sort_"+active)
         candidates=candidates.sort_values(sort_col,ascending=False,na_position="last")
-        columns=["구분","종목","코드","전략 검증 통과 후보","전략 진입 조건","전략 연구 목표상승 %","전략 연구 손절폭 %","매매 판단","기술 판단(목표 검증 전)",
+        columns=["구분","종목","코드","전략 검증 통과 후보","전략 진입 조건","전략 연구 목표상승 %","전략 연구 손절폭 %","매매 판단",
+                 "나스닥100 연구 상태","나스닥100 연구 판정","기술 판단(목표 검증 전)",
                  "시장 위험국면","실전 전략 승인","종가","1년 최고가","1년 최저가","전일대비 %","통합 목표가","손절 참고","목표 상승여력 %","손절폭 %",
                  "기대손익비(R)","과거 비용 반영 손익 %",
                  "과거 1차 익절 우선 %","과거 전체 표본","학습 표본","독립 평가 표본",
@@ -996,6 +1021,8 @@ with candidate_tab:
             raw_badge_view=signal_badge.badge_frame(candidates[columns])
             badge_view=elite_badge.judge(raw_badge_view,elite_snapshot,active)
             st.caption(elite_badge.rule_text(elite_snapshot,active))
+            if active=="US":
+                st.caption(us_research_badge.summary_line(badge_view.get(us_research_badge.STATE_COLUMN,[])))
             core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
             detail_cols=signal_badge.detail_first(detail_cols)
             show_details=st.checkbox(
@@ -1121,8 +1148,11 @@ with detail_tab:
                 st.subheader("종합 판단: "+r["signal"])
                 st.write(r["reason"] or "강한 매수 조건 미충족")
                 # 표와 같은 기준: 1차 예선 매수 신호라도 B+D+E·S+ 정예 4조건을 통과하지 못하면 표에는 🟡 관심으로 뜹니다.
+                if mkt=="US":
+                    us_info=us_research_badge.classify(data,us_index_row(),code)
+                    st.caption("표의 🟢 매수(연구) 기준: "+us_info["label"]+" — 나스닥100 연구 기준(기대 승률 55% 안팎, 70% 정예와 별개).")
                 elite_state,elite_reason=elite_badge.verdict(elite_snapshot,mkt,code)
-                if signal_badge.stage_of(r["signal"])==signal_badge.BUY and elite_state!=elite_badge.PASSED:
+                if mkt!="US" and signal_badge.stage_of(r["signal"])==signal_badge.BUY and elite_state!=elite_badge.PASSED:
                     st.caption(f"표의 🟢 매수 기준: 정예(B+D+E+S+) 판정 '{elite_state}'"
                                + (f" ({elite_reason})" if elite_reason else "")
                                + " — 그래서 종목별 표에는 🟡 관심으로 표시됩니다(1차 예선은 통과).")
@@ -1295,7 +1325,14 @@ with guide_tab:
 - 위 69%대는 감사에서 **B(시장국면) 위에 S+만 얹은 등급**의 값입니다. 표의 🟢 매수는 여기에 공시(D)·실적(E)까지 더한 더 좁은 집합이라, 69%대를 표의 조건 그대로의 승률로 읽으면 안 됩니다(그 조합은 감사에 별도 행이 없어 성적을 따로 주장하지 않습니다).
 - 상단에 안내한 과거 매수 승률 74%대는 그 위 등급인 `ELITE-S+UPC`(S+ + 3방향 상승확률 게이트)의 **개발구간** 성적입니다: 코스피 31건 74.2%·검증 5건 80.0%, 코스닥 11건 72.7%·검증 0건, 코스피+코스닥 합산 42건 73.8%.
 - 1차 예선만 통과했거나 S+가 미달인 종목은 🟡 관심으로 내리고, 원문 신호(예: 매수 검토)는 '매매 판단 상세' 열과 CSV에 그대로 남깁니다. 왜 내렸는지는 '정예(B+D+E+S+) 판정' 열에 적습니다(예: 시장 위험국면·공시·실적 미달, S+ 조건 미달(거래량 20일평균 2.0배 · RSI 50~68), 정예 신호 없음).
-- 정예 판정은 코스피·코스닥 각 30종목 감사 코호트에서만 계산되며 나스닥 종목에는 적용되지 않습니다(한국 공시·실적·수급 필요). 판정 대상이 아닌 종목은 '평가 대상 아님'으로 두고 🟢 매수로 올리지 않습니다.
+- 정예 판정은 코스피·코스닥 각 30종목 감사 코호트에서만 계산되며 나스닥 종목에는 적용되지 않습니다(한국 공시·실적·수급 필요). 나스닥은 아래 별도 연구 기준을 씁니다.
+
+**🟢 매수(연구) 표시 기준 (나스닥100, 2026-12-03 추가)**
+- 나스닥100은 공시(D)·실적(E)·국내 수급(S+)이 없어 코스피·코스닥 정예를 쓸 수 없습니다. 대신 `us_etf_elite_audit.py`가 **개발구간(2016-01~2025-11)만 보고** 고른 눌림 규칙 `DIP_deep_idxpb_band`를 씁니다: 상승추세(종가>200일선, 60일선>200일선, 200일선 20일 상승, PDI>MDI) 안에서 종가가 20일선 아래 1.5~4% 눌렸다가(RSI≤55, 60일선 위) 전일 대비 반등하고, **QQQ가 200일선 위이면서 20일 수익률이 마이너스(지수 자체 조정)**일 때 다음 시가 매수합니다. 청산은 2.0R 목표·1.8 ATR 손절·최대 10거래일(`swing2.0`)입니다.
+- 기대 성적: **개발 56.8%(74건, PF 1.38) · 검증 54.5%(11건) · 2026 진단 66.7%(6건)**. 검증 표본이 30건 미만이라 계속 '연구'로만 표기하며, **70% 정예(ELITE-S+UPC)와 숫자를 섞지 않습니다.** 4,096개 조건 조합을 훑은 선택 편향, 오늘의 나스닥100 구성종목 기준 생존편향, 거래가 27개월에 몰리는 국면 편중이 있습니다.
+- 원신호가 🔴 매도이거나 '시세 미검증·매수 보류'처럼 가격 확인이 안 된 행은 연구 기준을 통과해도 🟢 매수(연구)로 올리지 않습니다. 나머지 행은 기준 통과 시 🟢 매수(연구), 미통과 시 원신호가 🟢 매수였으면 🟡 관심으로 내리고 사유를 '나스닥100 연구 판정' 열에 적습니다.
+- **TIGER 커버드콜 ETF 2종(472150·0262B0)과 SOXL은 표본 부족(기준 없음)**입니다. 472150은 2023-12-12 상장으로 개발구간 눌림 신호가 0건, 0262B0은 2026-11-10 상장(18봉)으로 검증 불가, SOXL은 3배 레버리지(ATR 5~7%)가 실행 손절 7% 상한에 걸려 개발 25~26건·검증 0건입니다. 이 종목들에는 🟢 매수(연구)가 뜨지 않습니다.
+- 이 기준도 **연구용**이며 실전 매수 승인이 아닙니다. 2026 구간은 이미 여러 라운드에서 열람한 과거 자료입니다.
 - RISK_OFF(지수 200일선 아래) 같은 시장 위험국면에서는 정예 후보가 0건이라 어떤 종목에도 🟢 매수가 뜨지 않습니다. 이는 고장이 아니라 쉬라는 신호입니다.
 
 **시세 품질:** 동일 거래일 종가를 Yahoo 보조 시세와 대조하고 0.5% 초과 차이는 참고 경고로 표시합니다. **2% 초과 차이만 신규 매수 신호를 유보**합니다. 무료 시세는 공식 KRX 확정 종가와 대조하지 않았으며 OHLCV 전체의 정확성을 보증하지 않습니다. 실제 주문 전 증권사 종가·거래일을 확인하세요.

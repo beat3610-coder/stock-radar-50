@@ -11,10 +11,14 @@
 import pandas as pd
 
 BUY = "🟢 매수"
+# 연구 기준(나스닥100) 통과를 뜻하는 매수 변형. 단계는 BUY와 같게 다룬다.
+BUY_RESEARCH = "🟢 매수(연구)"
 WATCH = "🟡 관심"
 NEUTRAL = "⚪ 관망"
 SELL = "🔴 매도"
 STAGES = (BUY, WATCH, NEUTRAL, SELL)
+# 배지 단계 → 그 단계로 세는 표기들(필터·색·집계가 함께 본다).
+STAGE_MEMBERS = {BUY: (BUY, BUY_RESEARCH), WATCH: (WATCH,), NEUTRAL: (NEUTRAL,), SELL: (SELL,)}
 FILTER_OPTIONS = ("전체",) + STAGES
 
 BADGE_COLUMN = "매매 판단"
@@ -78,6 +82,8 @@ def stage_of(signal):
     text = _text(signal)
     if text in STAGES:
         return text
+    if text == BUY_RESEARCH:
+        return BUY
     if text in SIGNAL_STAGE:
         return SIGNAL_STAGE[text]
     if "매도" in text or "하락" in text:
@@ -122,10 +128,10 @@ def stage_counts(signals):
 
 
 def filter_stage(frame, stage, column=BADGE_COLUMN):
-    """`전체`면 그대로, 아니면 해당 배지 단계 행만."""
+    """`전체`면 그대로, 아니면 해당 배지 단계 행만(🟢 매수는 매수(연구)도 포함)."""
     if stage not in STAGES or column not in frame.columns:
         return frame
-    return frame[frame[column] == stage]
+    return frame[frame[column].map(stage_of) == stage]
 
 
 def badge_css(label, dark=False):

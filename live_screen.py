@@ -37,6 +37,7 @@ import pandas as pd
 
 import audit_63_fast as A
 import bde_dashboard as bd
+import us_research_badge
 import s_plus_pattern
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
@@ -290,7 +291,56 @@ def _earnings_block(tickers, signal_days):
     return features, diagnostics
 
 
-def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RECENT_BARS):
+def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=None,
+                       start_date="2016-01-01"):
+    """나스닥100 연구 기준(`us_research_badge`)으로 오늘 종목별 판정을 만든다.
+
+    시세는 B+D+E 코호트와 같은 공급처(`get_historical_prices`)를 쓰고, 새로 받은
+    종목은 `sources`·`price_errors`에 남긴다. 판정 함수는 `us_etf_elite_audit.classify_latest`
+    하나뿐이며 여기서 기준을 다시 계산하지 않는다.
+    """
+    if not index_row:
+        return {"status": "NO_INDEX", "index_ticker": us_research_badge.INDEX_KEY,
+                "note": "QQQ 지수 국면을 불러오지 못해 연구 판정을 잠갔습니다.", "verdicts": []}
+    verdicts, missing, loaded = [], [], 0
+    for ticker in tickers:
+        frame = frames.get(ticker)
+        if frame is None:
+            if limit is not None and loaded >= limit:
+                missing.append({"ticker": ticker, "reason": "limit"})
+                continue
+            try:
+                frame, source = get_historical_prices(ticker, "US", start_date=start_date,
+                                                      min_bars=250)
+                frames[ticker] = frame
+                sources[ticker] = {"source": source, "last": str(frame.index[-1].date()),
+                                   "bars": int(len(frame))}
+                loaded += 1
+                _log(f"PRICE {us_research_badge.COHORT} {ticker} {source} "
+                     f"last={frame.index[-1].date()} bars={len(frame)}")
+            except Exception as exc:
+                price_errors[ticker] = str(exc)[:200]
+                missing.append({"ticker": ticker, "reason": str(exc)[:120]})
+                _log(f"PRICE_FAIL {us_research_badge.COHORT} {ticker} {exc}")
+                continue
+        result = us_research_badge.classify(frame, index_row, ticker)
+        verdicts.append({"ticker": ticker, "state": result["state"], "label": result["label"],
+                         "signal_date": str(pd.Timestamp(frame.index[-1]).date()),
+                         **{k: (None if isinstance(v, float) and not np.isfinite(v) else v)
+                            for k, v in (result.get("facts") or {}).items()}})
+    counts = {}
+    for verdict in verdicts:
+        counts[verdict["state"]] = counts.get(verdict["state"], 0) + 1
+    return {"status": "ok", "cohort": us_research_badge.COHORT,
+            "stage": us_research_badge.STAGE, "exit_spec": us_research_badge.EXIT_SPEC,
+            "index_ticker": us_research_badge.INDEX_KEY,
+            "index": {k: v for k, v in index_row.items()},
+            "counts": counts, "verdicts": sorted(verdicts, key=lambda v: v["ticker"]),
+            "missing": missing, "note": us_research_badge.rule_text()}
+
+
+def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RECENT_BARS,
+        us_research=False):
     config = load_config(summary_path)
     cohorts = {name: block for name, block in config["cohorts"].items() if block.get("instruments")}
     tickers_by_cohort = {name: [row["ticker"] for row in block["instruments"]]
@@ -451,6 +501,21 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     if earnings_diag["mode"] == "abstain_no_api_key":
         output["notes"].append("OpenDART 키가 없어 E(실적) 단계는 판정 보류(ABSTAIN)입니다. "
                                "보류는 통과도 탈락도 아니며, B+D+E 판정을 확정하려면 키가 있는 환경에서 다시 실행해야 합니다.")
+    for cohort, block in output["cohorts"].items():
+        block["research"] = us_research_badge.cohort_status(cohort)
+    if us_research:
+        from universe import NASDAQ_SNAPSHOT
+        _log("US RESEARCH CLASSIFY")
+        index_row = us_research_badge.latest_index_row(macro)
+        output["us_research"] = _us_research_block(
+            [t for t in NASDAQ_SNAPSHOT if t != "SOXL"], frames, sources, price_errors,
+            index_row, limit=limit, start_date=config["sample_start"])
+        _log("US_RESEARCH " + json.dumps(
+            {k: v for k, v in output["us_research"].items() if k in ("status", "counts")},
+            ensure_ascii=False))
+        output["notes"].append(
+            "나스닥100은 B+D+E 대신 연구 기준(" + us_research_badge.STAGE + ", 기대 승률 55% 안팎)으로 판정했습니다. "
+            "TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)입니다.")
     output["notes"].append("이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, "
                            "게이트 기준·종목·기간 상수는 감사와 동일합니다.")
     if flow_diag["requested"] and flow_diag["available"] < flow_diag["requested"]:
@@ -477,6 +542,10 @@ def status(path=OUT_PATH):
                       "signal_bar_date": data.get("signal_bar_date"),
                       "counts": {c: b.get("counts_by_stage") for c, b in (data.get("cohorts") or {}).items()},
                       "raw_signal_n": {c: b.get("raw_signal_n") for c, b in (data.get("cohorts") or {}).items()},
+                      "research": {c: (b.get("research") or {}).get("status")
+                                   for c, b in (data.get("cohorts") or {}).items()},
+                      "us_research": {k: v for k, v in (data.get("us_research") or {}).items()
+                                       if k in ("status", "counts", "index_ticker", "stage")},
                       "notes": data.get("notes")}, ensure_ascii=False, indent=1))
     return 0
 
@@ -488,11 +557,13 @@ def main(argv=None):
     parser.add_argument("--summary", default=str(SUMMARY_PATH))
     parser.add_argument("--out", default=str(OUT_PATH))
     parser.add_argument("--status", action="store_true")
+    parser.add_argument("--us-research", action="store_true",
+                        help="나스닥100 연구 기준(🟢 매수(연구)) 오늘 판정도 함께 계산")
     args = parser.parse_args(argv)
     if args.status:
         return status(args.out)
     run(limit=args.limit, summary_path=args.summary, out_path=args.out,
-        recent_bars=args.recent_bars)
+        recent_bars=args.recent_bars, us_research=args.us_research)
     return 0
 
 
