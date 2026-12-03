@@ -14,6 +14,7 @@ from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
 import signal_badge
+import elite_badge
 import direction3_dashboard as direction3_audit_dashboard
 
 import audit_runtime
@@ -102,6 +103,8 @@ def bde_headline(live):
 
 bde_summary=load_bde_summary()
 bde_live=load_bde_live()
+# 표의 🟢 매수도 상단 🧭 B+D+E 패널과 같은 판정 파일을 쓴다(정예 통과 종목에만 매수).
+elite_snapshot=elite_badge.snapshot(bde_live,bde_summary)
 with st.expander("🧭 B+D+E 실전 필터 · 최근 후보"+bde_headline(bde_live),expanded=False):
     render_bde(st,bde_summary,bde_live)
 # Historical model research is displayed separately from live trade signals.
@@ -814,10 +817,12 @@ def ranking_page(mkt):
         gated=sum("매수 유보" in str(x.get("매매 판단","")) and
                   str(x.get("기술 판단(목표 검증 전)","")).startswith(("매수 검토","강한 매수 검토","기술매수 후보"))
                   for x in checked)
-        st.caption(f"분석 완료 기준 수급 확인 매수 검토 {approved}개 · 기술매수 후보(수급 미확인) {technical_only}개 "
+        elite_passed=elite_badge.passed_count(elite_snapshot,mkt,[x.get("코드") for x in checked])
+        st.caption(f"분석 완료 기준 1차 예선 매수 신호: 수급 확인 {approved}개 · 기술매수 후보(수급 미확인) {technical_only}개 "
                    f"· 목표가·손익비로 유보 {gated}개 · 기타 {success-approved-technical_only-gated}개")
+        st.caption(f"이 중 정예(B+D+E) 통과 {elite_passed}개 — 🟢 매수는 정예를 통과한 종목에만 표시합니다.")
         if approved==0:
-            st.info("매수 검토 0개는 매수할 주식이 없다는 뜻이 아닙니다. "
+            st.info("1차 예선 매수 신호 0개는 매수할 주식이 없다는 뜻이 아닙니다. "
                     "수급 미확인 시에는 기술적 매수 후보로 분류하고, 과거 10거래일 경로·손절 위험으로 추가 유보될 수 있습니다. "
                     "기술 판단(목표 검증 전) 열과 매매 판단 근거를 확인하세요. 백테스트 검증 전 참고 신호입니다.")
     if success:
@@ -890,12 +895,15 @@ def ranking_page(mkt):
         # 화면 다이어트: 기본 표는 핵심 열만 보여 가로 스크롤 없이 한눈에 보이게 한다(1년 최고가·최저가 포함).
         # 계산·CSV 저장은 아래 전체 열(df)을 그대로 유지한다.
         # 매매 판단은 4단계 컬러 배지로 보여 주고, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
-        stage_counts=signal_badge.stage_counts(shown["매매 판단"])
+        # 🟢 매수는 1차 예선과 정예(B+D+E)를 모두 통과한 종목에만 남긴다. 정예를 못 넘은 매수는 🟡 관심으로 내린다.
+        raw_badge_view=signal_badge.badge_frame(shown)
+        gated_view=elite_badge.judge(raw_badge_view,elite_snapshot,mkt)
+        stage_counts=signal_badge.stage_counts(gated_view["매매 판단"])
         stage_pick=st.selectbox(
             "신호 단계 필터",list(signal_badge.FILTER_OPTIONS),
             key="stage_filter_"+mkt+("_flow" if with_flow else "_tech"),
             format_func=lambda s:s if s=="전체" else f"{s} ({stage_counts.get(s,0)}개)")
-        badge_view=signal_badge.filter_stage(signal_badge.badge_frame(shown),stage_pick)
+        badge_view=signal_badge.filter_stage(gated_view,stage_pick)
         core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
         detail_cols=signal_badge.detail_first(detail_cols)
         show_details=st.checkbox(
@@ -906,7 +914,11 @@ def ranking_page(mkt):
                    (f"핵심 {len(core_cols)}개 + 상세 {len(detail_cols)}개(가로 스크롤 필요)" if show_details else
                     f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘")+
                    " · CSV 저장은 전체 열")
-        st.caption("매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
+        st.caption(elite_badge.rule_text(elite_snapshot,mkt))
+        st.caption(f"매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
+                   f"1차 예선만 통과해 이번 묶음에서 🟡 관심으로 내린 종목은 "
+                   f"{elite_badge.regressed_count(raw_badge_view,gated_view)}개이고, "
+                   "사유는 '정예(B+D+E) 판정' 열(상세 펼침)에 적었습니다. "
                    "원문 판단과 유보 사유는 '매매 판단 상세' 열(상세 펼침)과 CSV에 그대로 남습니다.")
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
@@ -979,7 +991,9 @@ with candidate_tab:
             fmt_cols.update({col:"{:.2f}" for col in ("전일대비 %","목표 상승여력 %","손절폭 %","기대손익비(R)","과거 1차 익절 우선 %","과거 비용 반영 손익 %","전략 연구 목표상승 %","전략 연구 손절폭 %") if col in columns})
             # 결과표와 같은 원칙: 핵심 열만 보이고, 진단 열은 필요할 때만 펼친다.
             # 매매 판단은 4단계 배지로, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
-            badge_view=signal_badge.badge_frame(candidates[columns])
+            raw_badge_view=signal_badge.badge_frame(candidates[columns])
+            badge_view=elite_badge.judge(raw_badge_view,elite_snapshot,active)
+            st.caption(elite_badge.rule_text(elite_snapshot,active))
             core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
             detail_cols=signal_badge.detail_first(detail_cols)
             show_details=st.checkbox(
@@ -1104,6 +1118,12 @@ with detail_tab:
                 st.divider()
                 st.subheader("종합 판단: "+r["signal"])
                 st.write(r["reason"] or "강한 매수 조건 미충족")
+                # 표와 같은 기준: 1차 예선 매수 신호라도 정예(B+D+E)를 통과하지 못하면 표에는 🟡 관심으로 뜹니다.
+                elite_state,elite_reason=elite_badge.verdict(elite_snapshot,mkt,code)
+                if signal_badge.stage_of(r["signal"])==signal_badge.BUY and elite_state!=elite_badge.PASSED:
+                    st.caption(f"표의 🟢 매수 기준: 정예(B+D+E) 판정 '{elite_state}'"
+                               + (f" ({elite_reason})" if elite_reason else "")
+                               + " — 그래서 종목별 표에는 🟡 관심으로 표시됩니다(1차 예선은 통과).")
                 if r["technical_signal_before_gate"]!=r["signal"]:
                     st.caption("목표가·손익비 적용 전 기술 판단: "+r["technical_signal_before_gate"])
                 if r["signal"] in ("상승 신호·매수 유보","기술상승·매수 유보(수급 미확인)"):
@@ -1265,6 +1285,12 @@ with guide_tab:
 - **신규 매수 검증:** 기술적 매수 신호여도 과거 완료된 10거래일 가격 경로에서 관측한 유리변동 중앙값 2% 이상, 1차 익절/손절 손익비 1.2R 이상, 손절폭 12% 이하여야 매수 검토를 유지합니다. 자료가 부족하면 유보합니다. 수급 미확인은 별도 후보로 표시하고 과열·하락 경고를 우선합니다. 이 기준은 **백테스트로 우수성이 입증되지 않은 시험 운영값**입니다.
 - **수급 조회 실패:** 기술점수가 60점 이상이면 **기술매수 후보·수급 미확인**으로 별도 표시하고, 목표·손익비 미달은 **기술상승·매수 유보(수급 미확인)**으로 표기합니다. 이를 외국인·기관 매수가 확인된 실제 **매수 검토**와 혼동하지 마세요. 수급 조회 설정을 바꾸면 이전 분석 결과와 별개로 저장됩니다.
 - **ETF 주의:** SOXL의 3배 레버리지와 TIGER 커버드콜 ETF의 분배금·분배락은 저항 목표 산식에 반영되지 않습니다.
+
+**🟢 매수 표시 기준 (2026-12-03 통일)**
+- 🟢 매수는 1차 예선(점수·수급·손익비)을 통과하고 **상단 🧭 B+D+E 실전 필터의 정예(B+D+E) 판정도 통과한 종목**에만 표시합니다. 상단에 안내한 과거 매수 승률 74%대는 바로 이 정예 자리의 성적입니다.
+- 1차 예선만 통과한 종목은 🟡 관심으로 내리고, 원문 신호(예: 매수 검토)는 '매매 판단 상세' 열과 CSV에 그대로 남깁니다. 왜 내렸는지는 '정예(B+D+E) 판정' 열에 적습니다(예: 시장 위험국면·공시·실적 미달, 정예 신호 없음).
+- 정예 판정은 코스피·코스닥 각 30종목 감사 코호트에서만 계산되며 나스닥 종목에는 적용되지 않습니다(한국 공시·실적 게이트). 판정 대상이 아닌 종목은 '평가 대상 아님'으로 두고 🟢 매수로 올리지 않습니다.
+- RISK_OFF(지수 200일선 아래) 같은 시장 위험국면에서는 정예 후보가 0건이라 어떤 종목에도 🟢 매수가 뜨지 않습니다. 이는 고장이 아니라 쉬라는 신호입니다.
 
 **시세 품질:** 동일 거래일 종가를 Yahoo 보조 시세와 대조하고 0.5% 초과 차이는 참고 경고로 표시합니다. **2% 초과 차이만 신규 매수 신호를 유보**합니다. 무료 시세는 공식 KRX 확정 종가와 대조하지 않았으며 OHLCV 전체의 정확성을 보증하지 않습니다. 실제 주문 전 증권사 종가·거래일을 확인하세요.
 

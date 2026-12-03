@@ -112,6 +112,12 @@ assert list(expanded[0].columns)[len(CORE)] == signal_badge.DETAIL_COLUMN, list(
 raw = set(expanded[0][signal_badge.DETAIL_COLUMN])
 assert raw and not (raw & badges), raw
 
+# 1-2) 🟢 매수는 정예(B+D+E) 판정을 통과한 행에만 남는다(1차 예선만 통과 → 🟡 관심).
+import elite_badge
+assert elite_badge.JUDGE_COLUMN in expanded[0].columns, list(expanded[0].columns)[:14]
+for badge, verdict in zip(expanded[0][signal_badge.BADGE_COLUMN], expanded[0][elite_badge.JUDGE_COLUMN]):
+    assert (badge == signal_badge.BUY) == str(verdict).startswith(elite_badge.PASSED), (badge, verdict)
+
 cand_boxes = [c for c in at.checkbox if c.label.startswith("🔧 후보 상세 열")]
 assert len(cand_boxes) == 1, [c.label for c in at.checkbox]
 assert cand_boxes[0].value is False, cand_boxes[0].value
