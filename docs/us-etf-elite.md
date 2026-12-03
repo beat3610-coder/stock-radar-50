@@ -187,6 +187,9 @@ python -m pytest tests/test_us_etf_elite.py -q
 - 시세는 `providers.get_historical_prices`(FinanceDataReader → Yahoo, 무료)를 그대로 씁니다.
   지수는 `get_market_series_bundle`에 QQQ를 추가해 QQQ·SOX·KOSPI를 씁니다.
 - 전체 실행은 캐시가 빈 상태에서 약 10~15분(시세 수집 포함)입니다.
+- 새 테스트는 아직 CI 워크플로에 연결되지 않았습니다(GitHub App에 `workflows` 쓰기 권한이 없음).
+  연결하려면 `.github/workflows/probability-audit-tests.yml`의 unittest 목록에 한 줄 추가:
+  `- run: python -m unittest tests.test_us_etf_elite -v`
 
 ## 10. 결론
 
