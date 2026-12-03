@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from engine import compute
-from expanded_direction_audit import (BandRegressionModel, FEATURES, MACRO_FEATURES, FLOW_FEATURES,
+from expanded_direction_audit import (range_position, BandRegressionModel, FEATURES, MACRO_FEATURES, FLOW_FEATURES,
     RELATIVE_FEATURES, TRAIN_END, VALID_END, HOLDOUT_END, MIN_TRAIN, SIDEWAYS_TARGET_SHARE,
     PREDICTION_SCALE_GRID, PREDICTION_SCALE_MIN_BRIER_GAIN, _apply_temperature,
     _band_probabilities, _fit_temperature, _refit_anchor)
@@ -42,7 +42,7 @@ GATE_HORIZONS=(20,10)
 MIN_TRAIN_ROWS=MIN_TRAIN
 
 BASE16=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct","rsi","ma20_gap","ma60_gap",
-        "ma200_gap","turnover_ratio","volume_flow5","gap_pct","intraday_strength20")
+        "ma200_gap","turnover_ratio","volume_flow5","gap_pct","intraday_strength20","range_pos_20")
 XS=("xs_ret20","xs_ret60","xs_volatility20","xs_turnover20")
 SCALE_ENABLED=("KOSPI",)
 
@@ -65,6 +65,7 @@ def _ticker_features(frame):
     f["volume_flow5"]=(np.sign(rets)*volume).rolling(5,min_periods=5).sum()/v5.where(v5>0)
     f["gap_pct"]=100*(op/close.shift(1)-1)
     f["intraday_strength20"]=((close-low)/(high-low).replace(0,np.nan)).rolling(20,min_periods=20).mean()
+    f["range_pos_20"]=range_position(close)
     return f,vol20,close,op
 
 

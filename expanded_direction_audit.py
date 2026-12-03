@@ -202,8 +202,8 @@ MIN_DEVELOPMENT_IC=.01
 SPREAD_CUTS=(.05,.10,.15); SIDEWAYS_MAX=(.25,.35,.45); EV_FLOORS=(0.0,.10,.20)
 BASE_FEATURES=("ret5","ret20","ret60","ret120","atr_pct","vol20_pct",
           "rsi","ma20_gap","ma60_gap","ma200_gap","turnover_ratio",
-          "volume_flow5","gap_pct","intraday_strength20","xs_ret20",
-          "xs_ret60","xs_volatility20","xs_turnover20")
+          "volume_flow5","gap_pct","intraday_strength20","range_pos_20",
+          "xs_ret20","xs_ret60","xs_volatility20","xs_turnover20")
 MACRO_FEATURES=("vix_level","vix_change_5d_pct","vix_expanding_percentile","usdkrw_change_20d_pct",
  "sp500_return_20d_pct","sox_return_20d_pct","market_index_ma20_gap_pct","market_index_ma60_gap_pct",
  "market_index_ma200_gap_pct","market_index_return_5d_pct","market_index_return_20d_pct",
@@ -216,7 +216,7 @@ FLOW_FEATURES=("foreign_flow_5d_to_turnover","foreign_flow_20d_to_turnover",
 FEATURES=BASE_FEATURES+MACRO_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
 CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "rsi":50,"ma20_gap":0,"ma60_gap":0,"ma200_gap":0,"turnover_ratio":1,
- "volume_flow5":0,"gap_pct":0,"intraday_strength20":.5,"xs_ret20":.5,
+ "volume_flow5":0,"gap_pct":0,"intraday_strength20":.5,"range_pos_20":.5,"xs_ret20":.5,
  "xs_ret60":.5,"xs_volatility20":.5,"xs_turnover20":.5,
  "vix_level":20,"vix_change_5d_pct":0,"vix_expanding_percentile":.5,"usdkrw_change_20d_pct":0,
  "sp500_return_20d_pct":0,"sox_return_20d_pct":0,"market_index_ma20_gap_pct":0,"market_index_ma60_gap_pct":0,
@@ -229,7 +229,7 @@ CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "foreign_buy_streak":0,"institution_buy_streak":0,"flow_direction_agreement":0,"flow_data_available":0}
 SCALES={"ret5":10,"ret20":20,"ret60":35,"ret120":55,"atr_pct":3,"vol20_pct":5,
  "rsi":25,"ma20_gap":10,"ma60_gap":18,"ma200_gap":30,"turnover_ratio":2,
- "volume_flow5":1,"gap_pct":5,"intraday_strength20":.5,"xs_ret20":.5,
+ "volume_flow5":1,"gap_pct":5,"intraday_strength20":.5,"range_pos_20":.3,"xs_ret20":.5,
  "xs_ret60":.5,"xs_volatility20":.5,"xs_turnover20":.5,
  "vix_level":20,"vix_change_5d_pct":20,"vix_expanding_percentile":.5,"usdkrw_change_20d_pct":5,
  "sp500_return_20d_pct":10,"sox_return_20d_pct":15,"market_index_ma20_gap_pct":10,"market_index_ma60_gap_pct":18,
@@ -435,11 +435,26 @@ def _mandatory_market_items(items, market):
     for ticker, name, _reason in items:
         yield ticker, name, market
 
+def range_position(close,window=20):
+    """Where the close sits inside its own trailing high-low range (0..1).
+
+    Uses the signal-day close and earlier bars only. A flat range (high equal
+    to low) gets the neutral 0.5 instead of NaN, so the feature never drops a
+    row on a limit-locked stretch. The audit already carries multi-horizon
+    returns and moving-average gaps; this adds the short-term position inside
+    the recent range, which separates a stock breaking down at the bottom of
+    its own 20-day range from one holding the top.
+    """
+    high=close.rolling(window,min_periods=window).max()
+    low=close.rolling(window,min_periods=window).min()
+    span=(high-low).replace(0,np.nan)
+    return ((close-low)/span).fillna(0.5).clip(0.,1.)
+
 def _make_rows(frame,ticker,market,cohort):
     x=compute(frame); rows=[]; close=x.Close.astype(float); volume=x.Volume.astype(float)
     turnover=close*volume; high=x.High.astype(float); low=x.Low.astype(float); op=x.Open.astype(float)
     rets=close.pct_change(); atr=x.ATR.astype(float); vol20=rets.rolling(20,min_periods=20).std(ddof=0)*100
-    tv20=turnover.rolling(20,min_periods=20).mean()
+    tv20=turnover.rolling(20,min_periods=20).mean(); range20=range_position(close)
     for i in range(200,len(x)-20,SIGNAL_STEP):
         day=pd.Timestamp(x.index[i]).date().isoformat()
         if day<SAMPLE_START or day>=HOLDOUT_END:continue
@@ -454,7 +469,8 @@ def _make_rows(frame,ticker,market,cohort):
           "turnover_ratio":float(turnover.iloc[i]/tv20.iloc[i]) if tv20.iloc[i]>0 else 1.,
           "volume_flow5":float(np.sign(rets.iloc[max(0,i-4):i+1]).dot(volume.iloc[max(0,i-4):i+1]))/max(1,float(volume.iloc[max(0,i-4):i+1].sum())),
           "gap_pct":100*(float(op.iloc[i])/float(close.iloc[i-1])-1),
-          "intraday_strength20":float(((close-low)/(high-low).replace(0,np.nan)).iloc[max(0,i-19):i+1].mean())}
+          "intraday_strength20":float(((close-low)/(high-low).replace(0,np.nan)).iloc[max(0,i-19):i+1].mean()),
+          "range_pos_20":float(range20.iloc[i])}
         if not all(np.isfinite(vals[k]) for k in FEATURES[:14]):continue
         for h in HORIZONS:
             exit_index=i+h
