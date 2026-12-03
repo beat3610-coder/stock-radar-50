@@ -116,6 +116,9 @@ MARKET_SERIES={
     "KOSDAQ":{"fdr":"KQ11","yahoo":"^KQ11"},
     "SP500":{"fdr":"US500","yahoo":"^GSPC"},
     "SOX":{"fdr":"^SOX","yahoo":"^SOX"},
+    # NASDAQ-100 ETF: the regime index for the US equity cohort (SOX stays the
+    # reference for the 3x semiconductor product).
+    "QQQ":{"fdr":"QQQ","yahoo":"QQQ"},
     "VIX":{"fdr":"^VIX","yahoo":"^VIX"},
     "USDKRW":{"fdr":"USD/KRW","yahoo":"KRW=X"},
 }
