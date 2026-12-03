@@ -465,6 +465,24 @@ def resolve_non_overlapping(trades):
     return chosen
 
 
+def cluster_stats(trades):
+    """How many separate market episodes the trades actually represent.
+
+    A dip rule fires on many names in the same market week, so 74 trades can be
+    a dozen independent bets. Reporting the distinct months keeps the sample
+    size honest.
+    """
+    if not trades:
+        return {"trades": 0, "distinct_months": 0, "largest_month": None}
+    months = {}
+    for trade in trades:
+        key = trade["signal_date"][:7]
+        months[key] = months.get(key, 0) + 1
+    top = max(months.items(), key=lambda item: item[1])
+    return {"trades": len(trades), "distinct_months": len(months),
+            "largest_month": {"month": top[0], "trades": top[1]}}
+
+
 def summarise(trades):
     result = metrics(trades)
     if result["trades"]:
@@ -787,6 +805,7 @@ def run(*, frames=None, coverage=None, regimes=None, market_diag=None, progress=
             "Korean ETF prices are exchange prices without distribution reinvestment; a covered-call ETF pays monthly, so price-only returns understate total return.",
             "Entries assume the next session open, a 2.5% gap limit, a 7% stop cap and a 0.35% round-trip cost.",
             "Thresholds were fixed on the development window (2016-01-01..2025-11-01) only, but many variants were examined; the development numbers are optimistic by that selection.",
+            "Trades cluster by market episode: the recommended dip rule's 74 development trades sit in 27 distinct months, so the effective independent sample is far smaller than the trade count.",
             "Validation and 2026 diagnostic windows are report-only and already examined in earlier rounds: they are a regression check, not independent evidence.",
         ],
         "coverage": coverage or {},
@@ -816,6 +835,10 @@ def run(*, frames=None, coverage=None, regimes=None, market_diag=None, progress=
         if chosen:
             block = entry["stages"][chosen["stage"]]
             spec_entry = block["exit_specs"][chosen["exit_spec"]]
+            applied_rows = resolve_non_overlapping(
+                [r for r in rows if r["trigger"] == STAGES[cohort][chosen["stage"]]["trigger"]
+                 and r["exit_spec"] == chosen["exit_spec"]
+                 and gate_accepts(r, STAGES[cohort][chosen["stage"]]["gates"])])
             entry["recommended"] = {
                 "stage": chosen["stage"], "exit_spec": chosen["exit_spec"],
                 "rationale": chosen["rationale"],
@@ -823,6 +846,9 @@ def run(*, frames=None, coverage=None, regimes=None, market_diag=None, progress=
                 "validation": spec_entry["periods"]["validation"],
                 "diagnostic": spec_entry["periods"]["diagnostic"],
                 "split": spec_entry["split"],
+                "clusters": {period: cluster_stats([r for r in applied_rows
+                                                    if r["period"] == period])
+                             for period in PERIODS},
             }
             stage = STAGES[cohort][chosen["stage"]]
             applied = [r for r in rows if r["trigger"] == stage["trigger"]

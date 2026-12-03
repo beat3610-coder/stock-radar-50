@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-03T04:18:46.895523+00:00",
+ "created_utc": "2026-12-03T04:26:01.315939+00:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "sample_start": "2016-01-01",
  "windows": {
@@ -200,6 +200,7 @@
   "Korean ETF prices are exchange prices without distribution reinvestment; a covered-call ETF pays monthly, so price-only returns understate total return.",
   "Entries assume the next session open, a 2.5% gap limit, a 7% stop cap and a 0.35% round-trip cost.",
   "Thresholds were fixed on the development window (2016-01-01..2025-11-01) only, but many variants were examined; the development numbers are optimistic by that selection.",
+  "Trades cluster by market episode: the recommended dip rule's 74 development trades sit in 27 distinct months, so the effective independent sample is far smaller than the trade count.",
   "Validation and 2026 diagnostic windows are report-only and already examined in earlier rounds: they are a regression check, not independent evidence."
  ],
  "coverage": {
@@ -4368,6 +4369,32 @@
       "wilson_lb_pct": 38.6,
       "small_sample": false,
       "symbols": 46
+     }
+    },
+    "clusters": {
+     "development": {
+      "trades": 74,
+      "distinct_months": 27,
+      "largest_month": {
+       "month": "2019-08",
+       "trades": 11
+      }
+     },
+     "validation": {
+      "trades": 11,
+      "distinct_months": 4,
+      "largest_month": {
+       "month": "2026-03",
+       "trades": 5
+      }
+     },
+     "diagnostic": {
+      "trades": 6,
+      "distinct_months": 3,
+      "largest_month": {
+       "month": "2026-07",
+       "trades": 3
+      }
      }
     }
    },
