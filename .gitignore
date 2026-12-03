@@ -1,3 +1,8 @@
-.cache/
+# KRX 원본 데이터는 이용약관(제12조② 복제·배포 금지)에 따라 저장소에 올리지 않는다.
+data/krx_short/raw/
+data/krx_short/all/
+data/krx_short/quarantine/
+data/krx_short/short_balance_panel.csv
+data/krx_short/price_cache.parquet
+data/krx_short/close_cache.json
 __pycache__/
-*.py[cod]

@@ -1,0 +1,223 @@
+{
+  "direction": {
+    "baseline": {
+      "train_all": {
+        "n": 10607,
+        "acc": 37.41,
+        "brier": 0.70048,
+        "macro_f1": 34.98,
+        "actual": {
+          "UP": 4188,
+          "DOWN": 3334,
+          "SIDEWAYS": 3085
+        }
+      },
+      "train_KQ": {
+        "n": 5306,
+        "acc": 38.67,
+        "brier": 0.70584,
+        "macro_f1": 32.66,
+        "actual": {
+          "UP": 2210,
+          "DOWN": 1911,
+          "SIDEWAYS": 1185
+        }
+      },
+      "train_KR": {
+        "n": 5301,
+        "acc": 36.14,
+        "brier": 0.69512,
+        "macro_f1": 35.09,
+        "actual": {
+          "UP": 1978,
+          "DOWN": 1423,
+          "SIDEWAYS": 1900
+        }
+      },
+      "validation_all": {
+        "n": 3000,
+        "acc": 42.43,
+        "brier": 0.65968,
+        "macro_f1": 31.89,
+        "actual": {
+          "UP": 1331,
+          "DOWN": 965,
+          "SIDEWAYS": 704
+        }
+      },
+      "validation_KQ": {
+        "n": 1500,
+        "acc": 46.93,
+        "brier": 0.64546,
+        "macro_f1": 31.61,
+        "actual": {
+          "UP": 708,
+          "DOWN": 520,
+          "SIDEWAYS": 272
+        }
+      },
+      "validation_KR": {
+        "n": 1500,
+        "acc": 37.93,
+        "brier": 0.6739,
+        "macro_f1": 29.76,
+        "actual": {
+          "UP": 623,
+          "DOWN": 445,
+          "SIDEWAYS": 432
+        }
+      },
+      "diagnostic_all": {
+        "n": 4317,
+        "acc": 40.91,
+        "brier": 0.69466,
+        "macro_f1": 31.48,
+        "actual": {
+          "UP": 1548,
+          "DOWN": 1968,
+          "SIDEWAYS": 801
+        }
+      },
+      "diagnostic_KQ": {
+        "n": 2157,
+        "acc": 42.61,
+        "brier": 0.69792,
+        "macro_f1": 29.43,
+        "actual": {
+          "UP": 788,
+          "DOWN": 1062,
+          "SIDEWAYS": 307
+        }
+      },
+      "diagnostic_KR": {
+        "n": 2160,
+        "acc": 39.21,
+        "brier": 0.6914,
+        "macro_f1": 32.35,
+        "actual": {
+          "UP": 760,
+          "DOWN": 906,
+          "SIDEWAYS": 494
+        }
+      }
+    },
+    "treatment": {
+      "train_all": {
+        "n": 10607,
+        "acc": 38.09,
+        "brier": 0.70206,
+        "macro_f1": 35.69,
+        "actual": {
+          "UP": 4188,
+          "DOWN": 3334,
+          "SIDEWAYS": 3085
+        }
+      },
+      "train_KQ": {
+        "n": 5306,
+        "acc": 40.01,
+        "brier": 0.70617,
+        "macro_f1": 34.44,
+        "actual": {
+          "UP": 2210,
+          "DOWN": 1911,
+          "SIDEWAYS": 1185
+        }
+      },
+      "train_KR": {
+        "n": 5301,
+        "acc": 36.16,
+        "brier": 0.69795,
+        "macro_f1": 34.89,
+        "actual": {
+          "UP": 1978,
+          "DOWN": 1423,
+          "SIDEWAYS": 1900
+        }
+      },
+      "validation_all": {
+        "n": 3000,
+        "acc": 42.43,
+        "brier": 0.66496,
+        "macro_f1": 33.15,
+        "actual": {
+          "UP": 1331,
+          "DOWN": 965,
+          "SIDEWAYS": 704
+        }
+      },
+      "validation_KQ": {
+        "n": 1500,
+        "acc": 47.0,
+        "brier": 0.64817,
+        "macro_f1": 32.99,
+        "actual": {
+          "UP": 708,
+          "DOWN": 520,
+          "SIDEWAYS": 272
+        }
+      },
+      "validation_KR": {
+        "n": 1500,
+        "acc": 37.87,
+        "brier": 0.68174,
+        "macro_f1": 30.4,
+        "actual": {
+          "UP": 623,
+          "DOWN": 445,
+          "SIDEWAYS": 432
+        }
+      },
+      "diagnostic_all": {
+        "n": 4317,
+        "acc": 40.65,
+        "brier": 0.69515,
+        "macro_f1": 31.52,
+        "actual": {
+          "UP": 1548,
+          "DOWN": 1968,
+          "SIDEWAYS": 801
+        }
+      },
+      "diagnostic_KQ": {
+        "n": 2157,
+        "acc": 42.74,
+        "brier": 0.69862,
+        "macro_f1": 30.03,
+        "actual": {
+          "UP": 788,
+          "DOWN": 1062,
+          "SIDEWAYS": 307
+        }
+      },
+      "diagnostic_KR": {
+        "n": 2160,
+        "acc": 38.56,
+        "brier": 0.69169,
+        "macro_f1": 31.94,
+        "actual": {
+          "UP": 760,
+          "DOWN": 906,
+          "SIDEWAYS": 494
+        }
+      }
+    }
+  },
+  "trades": {
+    "baseline": {
+      "trades": 43,
+      "win_rate_pct": 46.51,
+      "mean_net_pct": 0.615,
+      "profit_factor": 1.264,
+      "max_drawdown_pct": 24.41
+    },
+    "gate_z60_1.0": {
+      "trades": 40,
+      "win_rate_pct": 42.5,
+      "mean_net_pct": 0.294,
+      "profit_factor": 1.118,
+      "max_drawdown_pct": 27.09
+    },
+    "n_all": 43
+  }
+}

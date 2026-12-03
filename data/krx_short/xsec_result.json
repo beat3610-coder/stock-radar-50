@@ -1,0 +1,32 @@
+{
+  "sb_ratio": {
+    "mean_ic": -0.0469,
+    "t_stat": -5.14,
+    "hit_neg_pct": 60.9,
+    "days": 432
+  },
+  "sb_ratio_20d_chg": {
+    "mean_ic": -0.0202,
+    "t_stat": -2.67,
+    "hit_neg_pct": 50.5,
+    "days": 432
+  },
+  "sb_ratio_5d_chg": {
+    "mean_ic": -0.0023,
+    "t_stat": -0.31,
+    "hit_neg_pct": 50.2,
+    "days": 432
+  },
+  "sb_ratio_z60": {
+    "mean_ic": -0.0285,
+    "t_stat": -4.35,
+    "hit_neg_pct": 55.3,
+    "days": 432
+  },
+  "quintile_spread_top_minus_bottom": {
+    "mean_10d_spread_pct": -0.545,
+    "t_stat": -1.47,
+    "days": 432,
+    "cum_spread_pct": -97.29
+  }
+}
