@@ -1,0 +1,2737 @@
+{
+  "created_utc": "2026-12-03T04:02:04.385196+00:00",
+  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
+  "universe": {
+    "source": "Naver stock API KOSPI marketSum current ranking / 2026-12-03 / research-only snapshot (not PIT)",
+    "requested": 100,
+    "loaded": 100,
+    "d_cache_tickers": 28
+  },
+  "windows": {
+    "development_end": "2025-11-01",
+    "validation_end": "2026-04-01",
+    "diagnostic_end": "2026-11-01"
+  },
+  "execution": {
+    "fill": "next open",
+    "max_gap_pct": 2.5,
+    "stop": "min(close-1.8*ATR, close*0.98), floor close*0.905",
+    "target": "close+2.0*(close-stop)",
+    "max_hold_days": 10,
+    "cost_pct": 0.35,
+    "entry_gate": "net RR>=1.30, net upside>=3%, stop<=7%"
+  },
+  "control_trend_breakout": {
+    "B": {
+      "development": {
+        "trades": 200,
+        "win_rate_pct": 45.0,
+        "mean_net_pct": 0.173,
+        "profit_factor": 1.08,
+        "max_drawdown_pct": 64.88
+      },
+      "validation": {
+        "trades": 21,
+        "win_rate_pct": 52.38,
+        "mean_net_pct": 2.527,
+        "profit_factor": 2.266,
+        "max_drawdown_pct": 13.66
+      },
+      "diagnostic": {
+        "trades": 2,
+        "win_rate_pct": 50.0,
+        "mean_net_pct": -2.38,
+        "profit_factor": 0.019,
+        "max_drawdown_pct": 4.85
+      },
+      "trades_all": {
+        "trades": 223,
+        "win_rate_pct": 45.74,
+        "mean_net_pct": 0.371,
+        "profit_factor": 1.174,
+        "max_drawdown_pct": 64.88
+      }
+    },
+    "ELITE-S": {
+      "development": {
+        "trades": 80,
+        "win_rate_pct": 55.0,
+        "mean_net_pct": 1.161,
+        "profit_factor": 1.65,
+        "max_drawdown_pct": 22.55
+      },
+      "validation": {
+        "trades": 11,
+        "win_rate_pct": 54.55,
+        "mean_net_pct": 3.045,
+        "profit_factor": 3.003,
+        "max_drawdown_pct": 7.99
+      },
+      "diagnostic": {
+        "trades": 1,
+        "win_rate_pct": 100.0,
+        "mean_net_pct": 0.09,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.0
+      },
+      "trades_all": {
+        "trades": 92,
+        "win_rate_pct": 55.43,
+        "mean_net_pct": 1.375,
+        "profit_factor": 1.793,
+        "max_drawdown_pct": 22.55
+      }
+    },
+    "ELITE+": {
+      "development": {
+        "trades": 23,
+        "win_rate_pct": 65.22,
+        "mean_net_pct": 2.774,
+        "profit_factor": 2.836,
+        "max_drawdown_pct": 14.04
+      },
+      "validation": {
+        "trades": 5,
+        "win_rate_pct": 80.0,
+        "mean_net_pct": 6.953,
+        "profit_factor": 8.749,
+        "max_drawdown_pct": 4.49
+      },
+      "diagnostic": {
+        "trades": 0,
+        "win_rate_pct": null,
+        "mean_net_pct": null,
+        "profit_factor": null,
+        "max_drawdown_pct": null
+      },
+      "trades_all": {
+        "trades": 28,
+        "win_rate_pct": 67.86,
+        "mean_net_pct": 3.52,
+        "profit_factor": 3.512,
+        "max_drawdown_pct": 14.04
+      }
+    }
+  },
+  "patterns": {
+    "P1_pullback": {
+      "rule": "상승추세(종가>MA200, MA60>MA200, MA200 상승) + 60일 고점 대비 -5~-15% + RSI 35~50 + 양봉 + 거래량 20일 평균 이상",
+      "total_trades": 806,
+      "periods": {
+        "development": {
+          "trades": 749,
+          "win_rate_pct": 46.86,
+          "mean_net_pct": 0.023,
+          "profit_factor": 1.011,
+          "max_drawdown_pct": 97.71,
+          "per_year": 76.16
+        },
+        "validation": {
+          "trades": 34,
+          "win_rate_pct": 61.76,
+          "mean_net_pct": 2.168,
+          "profit_factor": 2.061,
+          "max_drawdown_pct": 22.93,
+          "per_year": 82.24
+        },
+        "diagnostic": {
+          "trades": 17,
+          "win_rate_pct": 47.06,
+          "mean_net_pct": -0.357,
+          "profit_factor": 0.889,
+          "max_drawdown_pct": 23.41,
+          "per_year": 29.02
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 561,
+          "win_rate_pct": 45.81,
+          "mean_net_pct": -0.123,
+          "profit_factor": 0.941,
+          "max_drawdown_pct": 94.6,
+          "per_year": 57.04
+        },
+        "validation": {
+          "trades": 34,
+          "win_rate_pct": 61.76,
+          "mean_net_pct": 2.168,
+          "profit_factor": 2.061,
+          "max_drawdown_pct": 22.93,
+          "per_year": 82.24
+        },
+        "diagnostic": {
+          "trades": 16,
+          "win_rate_pct": 43.75,
+          "mean_net_pct": -0.948,
+          "profit_factor": 0.722,
+          "max_drawdown_pct": 23.41,
+          "per_year": 27.31
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 427,
+            "win_rate_pct": 46.6,
+            "mean_net_pct": 0.05,
+            "profit_factor": 1.023,
+            "max_drawdown_pct": 86.24
+          },
+          "NEUTRAL": {
+            "trades": 189,
+            "win_rate_pct": 46.56,
+            "mean_net_pct": -0.097,
+            "profit_factor": 0.953,
+            "max_drawdown_pct": 66.76
+          },
+          "RISK_OFF": {
+            "trades": 190,
+            "win_rate_pct": 50.53,
+            "mean_net_pct": 0.509,
+            "profit_factor": 1.231,
+            "max_drawdown_pct": 66.46
+          }
+        },
+        "all_history": {
+          "trades": 616,
+          "win_rate_pct": 46.59,
+          "mean_net_pct": 0.005,
+          "profit_factor": 1.002,
+          "max_drawdown_pct": 94.6
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 113,
+          "win_rate_pct": 41.59,
+          "mean_net_pct": -0.457,
+          "profit_factor": 0.817,
+          "max_drawdown_pct": 63.32,
+          "per_year": 11.49
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 60.0,
+          "mean_net_pct": -0.178,
+          "profit_factor": 0.931,
+          "max_drawdown_pct": 12.48,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 119,
+          "win_rate_pct": 42.02,
+          "mean_net_pct": -0.448,
+          "profit_factor": 0.82,
+          "max_drawdown_pct": 64.04
+        }
+      },
+      "all_history": {
+        "trades": 806,
+        "win_rate_pct": 47.52,
+        "mean_net_pct": 0.123,
+        "profit_factor": 1.058,
+        "max_drawdown_pct": 97.71
+      },
+      "yearly": {
+        "2017": {
+          "trades": 145,
+          "win_rate_pct": 44.83,
+          "mean_net_pct": -0.206,
+          "profit_factor": 0.908,
+          "max_drawdown_pct": 66.21
+        },
+        "2018": {
+          "trades": 65,
+          "win_rate_pct": 38.46,
+          "mean_net_pct": -1.123,
+          "profit_factor": 0.603,
+          "max_drawdown_pct": 72.44
+        },
+        "2019": {
+          "trades": 66,
+          "win_rate_pct": 51.52,
+          "mean_net_pct": 0.303,
+          "profit_factor": 1.175,
+          "max_drawdown_pct": 35.67
+        },
+        "2020": {
+          "trades": 41,
+          "win_rate_pct": 46.34,
+          "mean_net_pct": -0.507,
+          "profit_factor": 0.814,
+          "max_drawdown_pct": 53.45
+        },
+        "2021": {
+          "trades": 130,
+          "win_rate_pct": 40.77,
+          "mean_net_pct": -0.627,
+          "profit_factor": 0.72,
+          "max_drawdown_pct": 76.15
+        },
+        "2022": {
+          "trades": 41,
+          "win_rate_pct": 51.22,
+          "mean_net_pct": -0.156,
+          "profit_factor": 0.926,
+          "max_drawdown_pct": 40.17
+        },
+        "2023": {
+          "trades": 74,
+          "win_rate_pct": 45.95,
+          "mean_net_pct": -0.535,
+          "profit_factor": 0.757,
+          "max_drawdown_pct": 55.19
+        },
+        "2024": {
+          "trades": 105,
+          "win_rate_pct": 53.33,
+          "mean_net_pct": 1.197,
+          "profit_factor": 1.677,
+          "max_drawdown_pct": 34.32
+        },
+        "2025": {
+          "trades": 98,
+          "win_rate_pct": 54.08,
+          "mean_net_pct": 1.601,
+          "profit_factor": 1.975,
+          "max_drawdown_pct": 22.23
+        },
+        "2026": {
+          "trades": 41,
+          "win_rate_pct": 56.1,
+          "mean_net_pct": 1.17,
+          "profit_factor": 1.459,
+          "max_drawdown_pct": 23.41
+        }
+      },
+      "exit_reasons": {
+        "take": {
+          "trades": 71,
+          "win_rate_pct": 100.0
+        },
+        "time": {
+          "trades": 450,
+          "win_rate_pct": 66.4
+        },
+        "stop": {
+          "trades": 245,
+          "win_rate_pct": 0.0
+        },
+        "stop_gap": {
+          "trades": 27,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 13,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 806,
+        "overlap_n": 1,
+        "overlap_pct": 0.1
+      },
+      "overlap_elite_strict": {
+        "trades": 806,
+        "overlap_n": 2,
+        "overlap_pct": 0.2
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 641,
+        "union_per_year": 59.17,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 59.18,
+          "validation": 91.92,
+          "diagnostic": 27.31
+        }
+      }
+    },
+    "P1_pullback_flow": {
+      "rule": "P1 + 기관 5일 순매수 > 0",
+      "total_trades": 283,
+      "periods": {
+        "development": {
+          "trades": 268,
+          "win_rate_pct": 49.63,
+          "mean_net_pct": 0.532,
+          "profit_factor": 1.273,
+          "max_drawdown_pct": 62.46,
+          "per_year": 27.25
+        },
+        "validation": {
+          "trades": 6,
+          "win_rate_pct": 16.67,
+          "mean_net_pct": -2.966,
+          "profit_factor": 0.374,
+          "max_drawdown_pct": 19.74,
+          "per_year": 14.51
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "mean_net_pct": -2.216,
+          "profit_factor": 0.362,
+          "max_drawdown_pct": 24.18,
+          "per_year": 13.65
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 184,
+          "win_rate_pct": 47.28,
+          "mean_net_pct": 0.179,
+          "profit_factor": 1.093,
+          "max_drawdown_pct": 51.29,
+          "per_year": 18.71
+        },
+        "validation": {
+          "trades": 6,
+          "win_rate_pct": 16.67,
+          "mean_net_pct": -2.966,
+          "profit_factor": 0.374,
+          "max_drawdown_pct": 19.74,
+          "per_year": 14.51
+        },
+        "diagnostic": {
+          "trades": 7,
+          "win_rate_pct": 28.57,
+          "mean_net_pct": -3.833,
+          "profit_factor": 0.035,
+          "max_drawdown_pct": 24.18,
+          "per_year": 11.95
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 120,
+            "win_rate_pct": 42.5,
+            "mean_net_pct": -0.447,
+            "profit_factor": 0.804,
+            "max_drawdown_pct": 53.16
+          },
+          "NEUTRAL": {
+            "trades": 78,
+            "win_rate_pct": 51.28,
+            "mean_net_pct": 0.663,
+            "profit_factor": 1.373,
+            "max_drawdown_pct": 39.27
+          },
+          "RISK_OFF": {
+            "trades": 85,
+            "win_rate_pct": 55.29,
+            "mean_net_pct": 1.396,
+            "profit_factor": 1.716,
+            "max_drawdown_pct": 33.31
+          }
+        },
+        "all_history": {
+          "trades": 198,
+          "win_rate_pct": 45.96,
+          "mean_net_pct": -0.01,
+          "profit_factor": 0.995,
+          "max_drawdown_pct": 51.29
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 41,
+          "win_rate_pct": 48.78,
+          "mean_net_pct": 0.503,
+          "profit_factor": 1.257,
+          "max_drawdown_pct": 19.51,
+          "per_year": 4.17
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -7.139,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 7.14,
+          "per_year": 2.42
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 42,
+          "win_rate_pct": 47.62,
+          "mean_net_pct": 0.321,
+          "profit_factor": 1.155,
+          "max_drawdown_pct": 19.51
+        }
+      },
+      "all_history": {
+        "trades": 283,
+        "win_rate_pct": 48.76,
+        "mean_net_pct": 0.413,
+        "profit_factor": 1.202,
+        "max_drawdown_pct": 62.46
+      },
+      "yearly": {
+        "2017": {
+          "trades": 53,
+          "win_rate_pct": 43.4,
+          "mean_net_pct": -0.318,
+          "profit_factor": 0.863,
+          "max_drawdown_pct": 45.1
+        },
+        "2018": {
+          "trades": 22,
+          "win_rate_pct": 31.82,
+          "mean_net_pct": -1.245,
+          "profit_factor": 0.574,
+          "max_drawdown_pct": 31.81
+        },
+        "2019": {
+          "trades": 29,
+          "win_rate_pct": 68.97,
+          "mean_net_pct": 1.67,
+          "profit_factor": 2.534,
+          "max_drawdown_pct": 15.78
+        },
+        "2020": {
+          "trades": 10,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -1.721,
+          "profit_factor": 0.544,
+          "max_drawdown_pct": 29.87
+        },
+        "2021": {
+          "trades": 34,
+          "win_rate_pct": 58.82,
+          "mean_net_pct": 0.924,
+          "profit_factor": 1.636,
+          "max_drawdown_pct": 13.48
+        },
+        "2022": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -0.262,
+          "profit_factor": 0.88,
+          "max_drawdown_pct": 19.16
+        },
+        "2023": {
+          "trades": 27,
+          "win_rate_pct": 48.15,
+          "mean_net_pct": 0.198,
+          "profit_factor": 1.101,
+          "max_drawdown_pct": 12.61
+        },
+        "2024": {
+          "trades": 44,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": 1.024,
+          "profit_factor": 1.587,
+          "max_drawdown_pct": 32.07
+        },
+        "2025": {
+          "trades": 39,
+          "win_rate_pct": 51.28,
+          "mean_net_pct": 1.875,
+          "profit_factor": 2.057,
+          "max_drawdown_pct": 30.51
+        },
+        "2026": {
+          "trades": 11,
+          "win_rate_pct": 36.36,
+          "mean_net_pct": -1.95,
+          "profit_factor": 0.491,
+          "max_drawdown_pct": 24.18
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 79,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 163,
+          "win_rate_pct": 64.4
+        },
+        "take": {
+          "trades": 27,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 8,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 6,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 283,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 283,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 224,
+        "union_per_year": 20.68,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 20.85,
+          "validation": 26.61,
+          "diagnostic": 11.95
+        }
+      }
+    },
+    "P1_pullback_vol12": {
+      "rule": "P1 + 거래량 1.2배 이상",
+      "total_trades": 459,
+      "periods": {
+        "development": {
+          "trades": 427,
+          "win_rate_pct": 48.95,
+          "mean_net_pct": 0.109,
+          "profit_factor": 1.051,
+          "max_drawdown_pct": 81.9,
+          "per_year": 43.42
+        },
+        "validation": {
+          "trades": 17,
+          "win_rate_pct": 64.71,
+          "mean_net_pct": 3.685,
+          "profit_factor": 2.95,
+          "max_drawdown_pct": 16.64,
+          "per_year": 41.12
+        },
+        "diagnostic": {
+          "trades": 11,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": -0.352,
+          "profit_factor": 0.897,
+          "max_drawdown_pct": 17.57,
+          "per_year": 18.77
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 325,
+          "win_rate_pct": 48.0,
+          "mean_net_pct": 0.059,
+          "profit_factor": 1.029,
+          "max_drawdown_pct": 74.05,
+          "per_year": 33.05
+        },
+        "validation": {
+          "trades": 17,
+          "win_rate_pct": 64.71,
+          "mean_net_pct": 3.685,
+          "profit_factor": 2.95,
+          "max_drawdown_pct": 16.64,
+          "per_year": 41.12
+        },
+        "diagnostic": {
+          "trades": 11,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": -0.352,
+          "profit_factor": 0.897,
+          "max_drawdown_pct": 17.57,
+          "per_year": 18.77
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 240,
+            "win_rate_pct": 50.83,
+            "mean_net_pct": 0.435,
+            "profit_factor": 1.223,
+            "max_drawdown_pct": 51.62
+          },
+          "NEUTRAL": {
+            "trades": 116,
+            "win_rate_pct": 44.83,
+            "mean_net_pct": -0.082,
+            "profit_factor": 0.965,
+            "max_drawdown_pct": 61.35
+          },
+          "RISK_OFF": {
+            "trades": 103,
+            "win_rate_pct": 52.43,
+            "mean_net_pct": 0.276,
+            "profit_factor": 1.121,
+            "max_drawdown_pct": 44.05
+          }
+        },
+        "all_history": {
+          "trades": 356,
+          "win_rate_pct": 48.88,
+          "mean_net_pct": 0.267,
+          "profit_factor": 1.129,
+          "max_drawdown_pct": 74.05
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 64,
+          "win_rate_pct": 46.88,
+          "mean_net_pct": -0.059,
+          "profit_factor": 0.974,
+          "max_drawdown_pct": 36.72,
+          "per_year": 6.51
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 8.227,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0,
+          "per_year": 2.42
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 65,
+          "win_rate_pct": 47.69,
+          "mean_net_pct": 0.069,
+          "profit_factor": 1.031,
+          "max_drawdown_pct": 36.72
+        }
+      },
+      "all_history": {
+        "trades": 459,
+        "win_rate_pct": 49.67,
+        "mean_net_pct": 0.269,
+        "profit_factor": 1.127,
+        "max_drawdown_pct": 81.9
+      },
+      "yearly": {
+        "2017": {
+          "trades": 84,
+          "win_rate_pct": 47.62,
+          "mean_net_pct": -0.152,
+          "profit_factor": 0.923,
+          "max_drawdown_pct": 45.63
+        },
+        "2018": {
+          "trades": 27,
+          "win_rate_pct": 29.63,
+          "mean_net_pct": -2.539,
+          "profit_factor": 0.278,
+          "max_drawdown_pct": 53.08
+        },
+        "2019": {
+          "trades": 47,
+          "win_rate_pct": 53.19,
+          "mean_net_pct": 0.386,
+          "profit_factor": 1.193,
+          "max_drawdown_pct": 29.77
+        },
+        "2020": {
+          "trades": 30,
+          "win_rate_pct": 46.67,
+          "mean_net_pct": -0.109,
+          "profit_factor": 0.96,
+          "max_drawdown_pct": 40.74
+        },
+        "2021": {
+          "trades": 61,
+          "win_rate_pct": 52.46,
+          "mean_net_pct": 0.774,
+          "profit_factor": 1.415,
+          "max_drawdown_pct": 26.41
+        },
+        "2022": {
+          "trades": 26,
+          "win_rate_pct": 42.31,
+          "mean_net_pct": -0.614,
+          "profit_factor": 0.747,
+          "max_drawdown_pct": 30.98
+        },
+        "2023": {
+          "trades": 43,
+          "win_rate_pct": 46.51,
+          "mean_net_pct": -0.571,
+          "profit_factor": 0.747,
+          "max_drawdown_pct": 34.66
+        },
+        "2024": {
+          "trades": 60,
+          "win_rate_pct": 51.67,
+          "mean_net_pct": 1.096,
+          "profit_factor": 1.605,
+          "max_drawdown_pct": 41.5
+        },
+        "2025": {
+          "trades": 56,
+          "win_rate_pct": 55.36,
+          "mean_net_pct": 0.902,
+          "profit_factor": 1.499,
+          "max_drawdown_pct": 22.77
+        },
+        "2026": {
+          "trades": 25,
+          "win_rate_pct": 64.0,
+          "mean_net_pct": 2.674,
+          "profit_factor": 2.28,
+          "max_drawdown_pct": 21.77
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 252,
+          "win_rate_pct": 69.0
+        },
+        "stop": {
+          "trades": 140,
+          "win_rate_pct": 0.0
+        },
+        "take": {
+          "trades": 45,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 13,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 9,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 459,
+        "overlap_n": 1,
+        "overlap_pct": 0.2
+      },
+      "overlap_elite_strict": {
+        "trades": 459,
+        "overlap_n": 2,
+        "overlap_pct": 0.4
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 381,
+        "union_per_year": 35.17,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 35.18,
+          "validation": 50.8,
+          "diagnostic": 18.77
+        }
+      }
+    },
+    "P1_pullback_deep": {
+      "rule": "상승추세 + 60일 고점 대비 -8~-18% + RSI 30~45 + 양봉 + 거래량 평균 이상",
+      "total_trades": 344,
+      "periods": {
+        "development": {
+          "trades": 322,
+          "win_rate_pct": 48.14,
+          "mean_net_pct": 0.232,
+          "profit_factor": 1.108,
+          "max_drawdown_pct": 77.82,
+          "per_year": 32.74
+        },
+        "validation": {
+          "trades": 13,
+          "win_rate_pct": 53.85,
+          "mean_net_pct": 2.014,
+          "profit_factor": 2.03,
+          "max_drawdown_pct": 6.11,
+          "per_year": 31.45
+        },
+        "diagnostic": {
+          "trades": 7,
+          "win_rate_pct": 14.29,
+          "mean_net_pct": -5.151,
+          "profit_factor": 0.074,
+          "max_drawdown_pct": 31.22,
+          "per_year": 11.95
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 246,
+          "win_rate_pct": 45.53,
+          "mean_net_pct": -0.059,
+          "profit_factor": 0.973,
+          "max_drawdown_pct": 68.74,
+          "per_year": 25.01
+        },
+        "validation": {
+          "trades": 13,
+          "win_rate_pct": 53.85,
+          "mean_net_pct": 2.014,
+          "profit_factor": 2.03,
+          "max_drawdown_pct": 6.11,
+          "per_year": 31.45
+        },
+        "diagnostic": {
+          "trades": 7,
+          "win_rate_pct": 14.29,
+          "mean_net_pct": -5.151,
+          "profit_factor": 0.074,
+          "max_drawdown_pct": 31.22,
+          "per_year": 11.95
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 191,
+            "win_rate_pct": 46.07,
+            "mean_net_pct": 0.045,
+            "profit_factor": 1.02,
+            "max_drawdown_pct": 62.73
+          },
+          "NEUTRAL": {
+            "trades": 77,
+            "win_rate_pct": 44.16,
+            "mean_net_pct": -0.185,
+            "profit_factor": 0.919,
+            "max_drawdown_pct": 36.98
+          },
+          "RISK_OFF": {
+            "trades": 76,
+            "win_rate_pct": 56.58,
+            "mean_net_pct": 1.173,
+            "profit_factor": 1.593,
+            "max_drawdown_pct": 33.46
+          }
+        },
+        "all_history": {
+          "trades": 268,
+          "win_rate_pct": 45.52,
+          "mean_net_pct": -0.021,
+          "profit_factor": 0.991,
+          "max_drawdown_pct": 68.74
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 45,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.904,
+          "profit_factor": 0.662,
+          "max_drawdown_pct": 40.07,
+          "per_year": 4.58
+        },
+        "validation": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 3.04,
+          "profit_factor": 3.832,
+          "max_drawdown_pct": 2.15,
+          "per_year": 4.84
+        },
+        "diagnostic": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -6.198,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 6.2,
+          "per_year": 1.71
+        },
+        "all_history": {
+          "trades": 48,
+          "win_rate_pct": 39.58,
+          "mean_net_pct": -0.85,
+          "profit_factor": 0.683,
+          "max_drawdown_pct": 40.47
+        }
+      },
+      "all_history": {
+        "trades": 344,
+        "win_rate_pct": 47.97,
+        "mean_net_pct": 0.243,
+        "profit_factor": 1.111,
+        "max_drawdown_pct": 77.82
+      },
+      "yearly": {
+        "2017": {
+          "trades": 72,
+          "win_rate_pct": 41.67,
+          "mean_net_pct": -0.501,
+          "profit_factor": 0.787,
+          "max_drawdown_pct": 57.68
+        },
+        "2018": {
+          "trades": 24,
+          "win_rate_pct": 54.17,
+          "mean_net_pct": 0.094,
+          "profit_factor": 1.04,
+          "max_drawdown_pct": 37.74
+        },
+        "2019": {
+          "trades": 23,
+          "win_rate_pct": 56.52,
+          "mean_net_pct": 1.22,
+          "profit_factor": 1.706,
+          "max_drawdown_pct": 12.61
+        },
+        "2020": {
+          "trades": 18,
+          "win_rate_pct": 44.44,
+          "mean_net_pct": -0.951,
+          "profit_factor": 0.634,
+          "max_drawdown_pct": 38.13
+        },
+        "2021": {
+          "trades": 61,
+          "win_rate_pct": 37.7,
+          "mean_net_pct": -0.647,
+          "profit_factor": 0.736,
+          "max_drawdown_pct": 55.72
+        },
+        "2022": {
+          "trades": 15,
+          "win_rate_pct": 73.33,
+          "mean_net_pct": 1.852,
+          "profit_factor": 2.518,
+          "max_drawdown_pct": 11.28
+        },
+        "2023": {
+          "trades": 30,
+          "win_rate_pct": 46.67,
+          "mean_net_pct": 0.325,
+          "profit_factor": 1.146,
+          "max_drawdown_pct": 31.54
+        },
+        "2024": {
+          "trades": 42,
+          "win_rate_pct": 61.9,
+          "mean_net_pct": 2.078,
+          "profit_factor": 2.37,
+          "max_drawdown_pct": 18.84
+        },
+        "2025": {
+          "trades": 43,
+          "win_rate_pct": 48.84,
+          "mean_net_pct": 0.82,
+          "profit_factor": 1.411,
+          "max_drawdown_pct": 19.37
+        },
+        "2026": {
+          "trades": 16,
+          "win_rate_pct": 37.5,
+          "mean_net_pct": -0.888,
+          "profit_factor": 0.756,
+          "max_drawdown_pct": 34.88
+        }
+      },
+      "exit_reasons": {
+        "take": {
+          "trades": 30,
+          "win_rate_pct": 100.0
+        },
+        "time": {
+          "trades": 198,
+          "win_rate_pct": 66.7
+        },
+        "stop": {
+          "trades": 101,
+          "win_rate_pct": 0.0
+        },
+        "stop_gap": {
+          "trades": 12,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 3,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 344,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 344,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 294,
+        "union_per_year": 27.14,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 27.15,
+          "validation": 43.54,
+          "diagnostic": 11.95
+        }
+      }
+    },
+    "P2_oversold": {
+      "rule": "RSI<=32 + 볼린저 하단 이탈(밴드 내 3% 이내) + 양봉 + 거래량 평균 이상",
+      "total_trades": 385,
+      "periods": {
+        "development": {
+          "trades": 369,
+          "win_rate_pct": 46.88,
+          "mean_net_pct": 0.402,
+          "profit_factor": 1.178,
+          "max_drawdown_pct": 90.04,
+          "per_year": 37.52
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.195,
+          "profit_factor": 0.937,
+          "max_drawdown_pct": 14.79,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -1.023,
+          "profit_factor": 0.688,
+          "max_drawdown_pct": 14.35,
+          "per_year": 13.65
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 172,
+          "win_rate_pct": 49.42,
+          "mean_net_pct": 0.716,
+          "profit_factor": 1.373,
+          "max_drawdown_pct": 61.17,
+          "per_year": 17.49
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.195,
+          "profit_factor": 0.937,
+          "max_drawdown_pct": 14.79,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -1.023,
+          "profit_factor": 0.688,
+          "max_drawdown_pct": 14.35,
+          "per_year": 13.65
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 87,
+            "win_rate_pct": 48.28,
+            "mean_net_pct": 0.351,
+            "profit_factor": 1.187,
+            "max_drawdown_pct": 39.14
+          },
+          "NEUTRAL": {
+            "trades": 101,
+            "win_rate_pct": 49.5,
+            "mean_net_pct": 1.001,
+            "profit_factor": 1.484,
+            "max_drawdown_pct": 57.01
+          },
+          "RISK_OFF": {
+            "trades": 197,
+            "win_rate_pct": 44.67,
+            "mean_net_pct": 0.128,
+            "profit_factor": 1.05,
+            "max_drawdown_pct": 79.21
+          }
+        },
+        "all_history": {
+          "trades": 188,
+          "win_rate_pct": 48.94,
+          "mean_net_pct": 0.7,
+          "profit_factor": 1.354,
+          "max_drawdown_pct": 61.17
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 40,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.229,
+          "profit_factor": 1.107,
+          "max_drawdown_pct": 29.99,
+          "per_year": 4.07
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 2.131,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0,
+          "per_year": 2.42
+        },
+        "diagnostic": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -4.136,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 4.14,
+          "per_year": 1.71
+        },
+        "all_history": {
+          "trades": 43,
+          "win_rate_pct": 51.16,
+          "mean_net_pct": 0.351,
+          "profit_factor": 1.168,
+          "max_drawdown_pct": 29.99
+        }
+      },
+      "all_history": {
+        "trades": 385,
+        "win_rate_pct": 46.75,
+        "mean_net_pct": 0.407,
+        "profit_factor": 1.179,
+        "max_drawdown_pct": 90.04
+      },
+      "yearly": {
+        "2017": {
+          "trades": 32,
+          "win_rate_pct": 40.62,
+          "mean_net_pct": -0.457,
+          "profit_factor": 0.79,
+          "max_drawdown_pct": 27.41
+        },
+        "2018": {
+          "trades": 46,
+          "win_rate_pct": 54.35,
+          "mean_net_pct": 0.975,
+          "profit_factor": 1.449,
+          "max_drawdown_pct": 39.08
+        },
+        "2019": {
+          "trades": 62,
+          "win_rate_pct": 38.71,
+          "mean_net_pct": -0.608,
+          "profit_factor": 0.723,
+          "max_drawdown_pct": 54.33
+        },
+        "2020": {
+          "trades": 66,
+          "win_rate_pct": 31.82,
+          "mean_net_pct": -1.688,
+          "profit_factor": 0.485,
+          "max_drawdown_pct": 82.85
+        },
+        "2021": {
+          "trades": 40,
+          "win_rate_pct": 72.5,
+          "mean_net_pct": 3.527,
+          "profit_factor": 3.848,
+          "max_drawdown_pct": 21.29
+        },
+        "2022": {
+          "trades": 47,
+          "win_rate_pct": 29.79,
+          "mean_net_pct": -1.85,
+          "profit_factor": 0.429,
+          "max_drawdown_pct": 65.52
+        },
+        "2023": {
+          "trades": 38,
+          "win_rate_pct": 60.53,
+          "mean_net_pct": 2.901,
+          "profit_factor": 3.128,
+          "max_drawdown_pct": 19.75
+        },
+        "2024": {
+          "trades": 26,
+          "win_rate_pct": 57.69,
+          "mean_net_pct": 2.385,
+          "profit_factor": 2.23,
+          "max_drawdown_pct": 17.43
+        },
+        "2025": {
+          "trades": 14,
+          "win_rate_pct": 64.29,
+          "mean_net_pct": 2.302,
+          "profit_factor": 3.101,
+          "max_drawdown_pct": 12.11
+        },
+        "2026": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 1.22,
+          "profit_factor": 1.515,
+          "max_drawdown_pct": 14.35
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 200,
+          "win_rate_pct": 65.5
+        },
+        "stop": {
+          "trades": 115,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 5,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 44,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 21,
+          "win_rate_pct": 0.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 385,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 385,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 214,
+        "union_per_year": 19.75,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 19.63,
+          "validation": 24.19,
+          "diagnostic": 13.65
+        }
+      }
+    },
+    "P2_oversold_flow": {
+      "rule": "P2 + 기관 또는 외국인 5일 순매수 > 0",
+      "total_trades": 182,
+      "periods": {
+        "development": {
+          "trades": 168,
+          "win_rate_pct": 45.83,
+          "mean_net_pct": 0.38,
+          "profit_factor": 1.168,
+          "max_drawdown_pct": 69.21,
+          "per_year": 17.08
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.925,
+          "profit_factor": 0.703,
+          "max_drawdown_pct": 14.79,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 6,
+          "win_rate_pct": 16.67,
+          "mean_net_pct": -2.622,
+          "profit_factor": 0.221,
+          "max_drawdown_pct": 15.18,
+          "per_year": 10.24
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 66,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.811,
+          "profit_factor": 1.419,
+          "max_drawdown_pct": 24.47,
+          "per_year": 6.71
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.925,
+          "profit_factor": 0.703,
+          "max_drawdown_pct": 14.79,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 6,
+          "win_rate_pct": 16.67,
+          "mean_net_pct": -2.622,
+          "profit_factor": 0.221,
+          "max_drawdown_pct": 15.18,
+          "per_year": 10.24
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 33,
+            "win_rate_pct": 45.45,
+            "mean_net_pct": 0.095,
+            "profit_factor": 1.044,
+            "max_drawdown_pct": 19.46
+          },
+          "NEUTRAL": {
+            "trades": 47,
+            "win_rate_pct": 51.06,
+            "mean_net_pct": 1.015,
+            "profit_factor": 1.512,
+            "max_drawdown_pct": 21.12
+          },
+          "RISK_OFF": {
+            "trades": 102,
+            "win_rate_pct": 43.14,
+            "mean_net_pct": 0.102,
+            "profit_factor": 1.041,
+            "max_drawdown_pct": 59.72
+          }
+        },
+        "all_history": {
+          "trades": 80,
+          "win_rate_pct": 48.75,
+          "mean_net_pct": 0.635,
+          "profit_factor": 1.311,
+          "max_drawdown_pct": 24.47
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 12,
+          "win_rate_pct": 33.33,
+          "mean_net_pct": -1.475,
+          "profit_factor": 0.572,
+          "max_drawdown_pct": 27.14,
+          "per_year": 1.22
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 2.131,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0,
+          "per_year": 2.42
+        },
+        "diagnostic": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -4.136,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 4.14,
+          "per_year": 1.71
+        },
+        "all_history": {
+          "trades": 15,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.784,
+          "profit_factor": 0.741,
+          "max_drawdown_pct": 27.14
+        }
+      },
+      "all_history": {
+        "trades": 182,
+        "win_rate_pct": 45.6,
+        "mean_net_pct": 0.336,
+        "profit_factor": 1.147,
+        "max_drawdown_pct": 69.21
+      },
+      "yearly": {
+        "2017": {
+          "trades": 11,
+          "win_rate_pct": 27.27,
+          "mean_net_pct": -1.873,
+          "profit_factor": 0.36,
+          "max_drawdown_pct": 19.46
+        },
+        "2018": {
+          "trades": 32,
+          "win_rate_pct": 56.25,
+          "mean_net_pct": 1.435,
+          "profit_factor": 1.716,
+          "max_drawdown_pct": 24.91
+        },
+        "2019": {
+          "trades": 33,
+          "win_rate_pct": 42.42,
+          "mean_net_pct": -0.934,
+          "profit_factor": 0.591,
+          "max_drawdown_pct": 34.62
+        },
+        "2020": {
+          "trades": 27,
+          "win_rate_pct": 22.22,
+          "mean_net_pct": -2.165,
+          "profit_factor": 0.291,
+          "max_drawdown_pct": 55.51
+        },
+        "2021": {
+          "trades": 12,
+          "win_rate_pct": 83.33,
+          "mean_net_pct": 5.296,
+          "profit_factor": 8.62,
+          "max_drawdown_pct": 6.36
+        },
+        "2022": {
+          "trades": 23,
+          "win_rate_pct": 30.43,
+          "mean_net_pct": -1.715,
+          "profit_factor": 0.418,
+          "max_drawdown_pct": 40.97
+        },
+        "2023": {
+          "trades": 13,
+          "win_rate_pct": 61.54,
+          "mean_net_pct": 3.524,
+          "profit_factor": 2.932,
+          "max_drawdown_pct": 17.9
+        },
+        "2024": {
+          "trades": 11,
+          "win_rate_pct": 54.55,
+          "mean_net_pct": 2.781,
+          "profit_factor": 2.313,
+          "max_drawdown_pct": 8.08
+        },
+        "2025": {
+          "trades": 8,
+          "win_rate_pct": 62.5,
+          "mean_net_pct": 2.347,
+          "profit_factor": 2.672,
+          "max_drawdown_pct": 10.83
+        },
+        "2026": {
+          "trades": 12,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.491,
+          "profit_factor": 1.217,
+          "max_drawdown_pct": 15.18
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 60,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 97,
+          "win_rate_pct": 64.9
+        },
+        "stop_gap": {
+          "trades": 5,
+          "win_rate_pct": 0.0
+        },
+        "take": {
+          "trades": 17,
+          "win_rate_pct": 100.0
+        },
+        "take_gap": {
+          "trades": 3,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 182,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 182,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 106,
+        "union_per_year": 9.78,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 8.85,
+          "validation": 24.19,
+          "diagnostic": 10.24
+        }
+      }
+    },
+    "P2_oversold_trend": {
+      "rule": "P2 + 상승추세(MA200 위 정배열)",
+      "total_trades": 19,
+      "periods": {
+        "development": {
+          "trades": 19,
+          "win_rate_pct": 36.84,
+          "mean_net_pct": -0.194,
+          "profit_factor": 0.924,
+          "max_drawdown_pct": 17.66,
+          "per_year": 1.93
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 13,
+          "win_rate_pct": 23.08,
+          "mean_net_pct": -1.391,
+          "profit_factor": 0.597,
+          "max_drawdown_pct": 26.4,
+          "per_year": 1.32
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 10,
+            "win_rate_pct": 30.0,
+            "mean_net_pct": -0.082,
+            "profit_factor": 0.97,
+            "max_drawdown_pct": 13.91
+          },
+          "NEUTRAL": {
+            "trades": 3,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -5.752,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 16.3
+          },
+          "RISK_OFF": {
+            "trades": 6,
+            "win_rate_pct": 66.67,
+            "mean_net_pct": 2.4,
+            "profit_factor": 5.466,
+            "max_drawdown_pct": 1.85
+          }
+        },
+        "all_history": {
+          "trades": 13,
+          "win_rate_pct": 23.08,
+          "mean_net_pct": -1.391,
+          "profit_factor": 0.597,
+          "max_drawdown_pct": 26.4
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -6.574,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 23.82,
+          "per_year": 0.41
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -6.574,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 23.82
+        }
+      },
+      "all_history": {
+        "trades": 19,
+        "win_rate_pct": 36.84,
+        "mean_net_pct": -0.194,
+        "profit_factor": 0.924,
+        "max_drawdown_pct": 17.66
+      },
+      "yearly": {
+        "2017": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "mean_net_pct": -1.769,
+          "profit_factor": 0.327,
+          "max_drawdown_pct": 11.27
+        },
+        "2019": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -1.198,
+          "profit_factor": 0.551,
+          "max_drawdown_pct": 5.33
+        },
+        "2020": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 12.104,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        },
+        "2021": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -3.964,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 15.09
+        },
+        "2022": {
+          "trades": 2,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 4.987,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        },
+        "2023": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -4.624,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 4.62
+        },
+        "2024": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -7.302,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 7.3
+        },
+        "2025": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 4.422,
+          "profit_factor": 8.181,
+          "max_drawdown_pct": 1.85
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 6,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 10,
+          "win_rate_pct": 40.0
+        },
+        "take": {
+          "trades": 3,
+          "win_rate_pct": 100.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 19,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 19,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 39,
+        "union_per_year": 3.6,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 3.46,
+          "validation": 12.09,
+          "diagnostic": 0.0
+        }
+      }
+    },
+    "P2_oversold_deep": {
+      "rule": "RSI<=28 + 볼린저 하단 이탈 + 양봉",
+      "total_trades": 284,
+      "periods": {
+        "development": {
+          "trades": 277,
+          "win_rate_pct": 43.32,
+          "mean_net_pct": -0.067,
+          "profit_factor": 0.974,
+          "max_drawdown_pct": 93.4,
+          "per_year": 28.17
+        },
+        "validation": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -4.743,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 9.27,
+          "per_year": 4.84
+        },
+        "diagnostic": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 6.701,
+          "profit_factor": 84.543,
+          "max_drawdown_pct": 0.16,
+          "per_year": 3.41
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 138,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.877,
+          "profit_factor": 1.423,
+          "max_drawdown_pct": 54.35,
+          "per_year": 14.03
+        },
+        "validation": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -4.743,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 9.27,
+          "per_year": 4.84
+        },
+        "diagnostic": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 6.701,
+          "profit_factor": 84.543,
+          "max_drawdown_pct": 0.16,
+          "per_year": 3.41
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 51,
+            "win_rate_pct": 58.82,
+            "mean_net_pct": 1.911,
+            "profit_factor": 2.332,
+            "max_drawdown_pct": 16.49
+          },
+          "NEUTRAL": {
+            "trades": 94,
+            "win_rate_pct": 45.74,
+            "mean_net_pct": 0.418,
+            "profit_factor": 1.177,
+            "max_drawdown_pct": 67.31
+          },
+          "RISK_OFF": {
+            "trades": 139,
+            "win_rate_pct": 36.69,
+            "mean_net_pct": -1.004,
+            "profit_factor": 0.673,
+            "max_drawdown_pct": 89.26
+          }
+        },
+        "all_history": {
+          "trades": 145,
+          "win_rate_pct": 50.34,
+          "mean_net_pct": 0.943,
+          "profit_factor": 1.462,
+          "max_drawdown_pct": 54.35
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 24,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 1.108,
+          "profit_factor": 1.626,
+          "max_drawdown_pct": 13.65,
+          "per_year": 2.44
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 24,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 1.108,
+          "profit_factor": 1.626,
+          "max_drawdown_pct": 13.65
+        }
+      },
+      "all_history": {
+        "trades": 284,
+        "win_rate_pct": 43.66,
+        "mean_net_pct": -0.01,
+        "profit_factor": 0.996,
+        "max_drawdown_pct": 93.4
+      },
+      "yearly": {
+        "2017": {
+          "trades": 17,
+          "win_rate_pct": 64.71,
+          "mean_net_pct": 2.179,
+          "profit_factor": 2.536,
+          "max_drawdown_pct": 9.95
+        },
+        "2018": {
+          "trades": 34,
+          "win_rate_pct": 38.24,
+          "mean_net_pct": 0.075,
+          "profit_factor": 1.026,
+          "max_drawdown_pct": 38.64
+        },
+        "2019": {
+          "trades": 62,
+          "win_rate_pct": 35.48,
+          "mean_net_pct": -0.681,
+          "profit_factor": 0.735,
+          "max_drawdown_pct": 58.8
+        },
+        "2020": {
+          "trades": 52,
+          "win_rate_pct": 26.92,
+          "mean_net_pct": -2.413,
+          "profit_factor": 0.349,
+          "max_drawdown_pct": 83.35
+        },
+        "2021": {
+          "trades": 20,
+          "win_rate_pct": 60.0,
+          "mean_net_pct": 0.964,
+          "profit_factor": 1.475,
+          "max_drawdown_pct": 21.25
+        },
+        "2022": {
+          "trades": 34,
+          "win_rate_pct": 35.29,
+          "mean_net_pct": -1.688,
+          "profit_factor": 0.462,
+          "max_drawdown_pct": 49.69
+        },
+        "2023": {
+          "trades": 34,
+          "win_rate_pct": 58.82,
+          "mean_net_pct": 2.475,
+          "profit_factor": 2.903,
+          "max_drawdown_pct": 14.49
+        },
+        "2024": {
+          "trades": 19,
+          "win_rate_pct": 63.16,
+          "mean_net_pct": 1.841,
+          "profit_factor": 1.819,
+          "max_drawdown_pct": 30.72
+        },
+        "2025": {
+          "trades": 6,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 4.157,
+          "profit_factor": 4.085,
+          "max_drawdown_pct": 7.92
+        },
+        "2026": {
+          "trades": 6,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 3.229,
+          "profit_factor": 4.204,
+          "max_drawdown_pct": 6.04
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 134,
+          "win_rate_pct": 64.9
+        },
+        "stop": {
+          "trades": 92,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 3,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 34,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 21,
+          "win_rate_pct": 0.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 284,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "overlap_elite_strict": {
+        "trades": 284,
+        "overlap_n": 0,
+        "overlap_pct": 0.0
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 171,
+        "union_per_year": 15.78,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 16.17,
+          "validation": 16.93,
+          "diagnostic": 3.41
+        }
+      }
+    },
+    "P3_accumulation": {
+      "rule": "가격 횡보(|20일 수익률|<=5%) + MA60>MA200 + 기관·외국인 동시 5일 순매수(기관 3일 이상) + 거래량 1.2배 + 양봉",
+      "total_trades": 562,
+      "periods": {
+        "development": {
+          "trades": 533,
+          "win_rate_pct": 45.59,
+          "mean_net_pct": 0.274,
+          "profit_factor": 1.122,
+          "max_drawdown_pct": 88.89,
+          "per_year": 54.2
+        },
+        "validation": {
+          "trades": 22,
+          "win_rate_pct": 54.55,
+          "mean_net_pct": 0.913,
+          "profit_factor": 1.343,
+          "max_drawdown_pct": 18.72,
+          "per_year": 53.22
+        },
+        "diagnostic": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 2.496,
+          "profit_factor": 2.214,
+          "max_drawdown_pct": 6.17,
+          "per_year": 5.12
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 427,
+          "win_rate_pct": 46.14,
+          "mean_net_pct": 0.216,
+          "profit_factor": 1.096,
+          "max_drawdown_pct": 90.3,
+          "per_year": 43.42
+        },
+        "validation": {
+          "trades": 20,
+          "win_rate_pct": 55.0,
+          "mean_net_pct": 1.219,
+          "profit_factor": 1.47,
+          "max_drawdown_pct": 18.72,
+          "per_year": 48.38
+        },
+        "diagnostic": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 2.496,
+          "profit_factor": 2.214,
+          "max_drawdown_pct": 6.17,
+          "per_year": 5.12
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 331,
+            "win_rate_pct": 49.85,
+            "mean_net_pct": 0.794,
+            "profit_factor": 1.382,
+            "max_drawdown_pct": 63.4
+          },
+          "NEUTRAL": {
+            "trades": 122,
+            "win_rate_pct": 37.7,
+            "mean_net_pct": -1.17,
+            "profit_factor": 0.579,
+            "max_drawdown_pct": 84.16
+          },
+          "RISK_OFF": {
+            "trades": 109,
+            "win_rate_pct": 43.12,
+            "mean_net_pct": 0.407,
+            "profit_factor": 1.179,
+            "max_drawdown_pct": 60.76
+          }
+        },
+        "all_history": {
+          "trades": 453,
+          "win_rate_pct": 46.58,
+          "mean_net_pct": 0.265,
+          "profit_factor": 1.117,
+          "max_drawdown_pct": 90.3
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 100,
+          "win_rate_pct": 54.0,
+          "mean_net_pct": 1.264,
+          "profit_factor": 1.744,
+          "max_drawdown_pct": 23.93,
+          "per_year": 10.17
+        },
+        "validation": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -1.881,
+          "profit_factor": 0.55,
+          "max_drawdown_pct": 10.5,
+          "per_year": 9.68
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 105,
+          "win_rate_pct": 52.38,
+          "mean_net_pct": 1.075,
+          "profit_factor": 1.586,
+          "max_drawdown_pct": 23.93
+        }
+      },
+      "all_history": {
+        "trades": 562,
+        "win_rate_pct": 45.91,
+        "mean_net_pct": 0.293,
+        "profit_factor": 1.129,
+        "max_drawdown_pct": 88.89
+      },
+      "yearly": {
+        "2017": {
+          "trades": 77,
+          "win_rate_pct": 58.44,
+          "mean_net_pct": 1.165,
+          "profit_factor": 1.659,
+          "max_drawdown_pct": 38.7
+        },
+        "2018": {
+          "trades": 21,
+          "win_rate_pct": 19.05,
+          "mean_net_pct": -2.521,
+          "profit_factor": 0.225,
+          "max_drawdown_pct": 42.27
+        },
+        "2019": {
+          "trades": 40,
+          "win_rate_pct": 47.5,
+          "mean_net_pct": 0.705,
+          "profit_factor": 1.414,
+          "max_drawdown_pct": 20.27
+        },
+        "2020": {
+          "trades": 24,
+          "win_rate_pct": 45.83,
+          "mean_net_pct": 1.696,
+          "profit_factor": 1.79,
+          "max_drawdown_pct": 20.49
+        },
+        "2021": {
+          "trades": 95,
+          "win_rate_pct": 44.21,
+          "mean_net_pct": 0.041,
+          "profit_factor": 1.017,
+          "max_drawdown_pct": 59.25
+        },
+        "2022": {
+          "trades": 34,
+          "win_rate_pct": 23.53,
+          "mean_net_pct": -2.446,
+          "profit_factor": 0.319,
+          "max_drawdown_pct": 58.5
+        },
+        "2023": {
+          "trades": 79,
+          "win_rate_pct": 43.04,
+          "mean_net_pct": 0.367,
+          "profit_factor": 1.182,
+          "max_drawdown_pct": 25.32
+        },
+        "2024": {
+          "trades": 98,
+          "win_rate_pct": 43.88,
+          "mean_net_pct": -0.456,
+          "profit_factor": 0.826,
+          "max_drawdown_pct": 79.22
+        },
+        "2025": {
+          "trades": 80,
+          "win_rate_pct": 53.75,
+          "mean_net_pct": 1.416,
+          "profit_factor": 1.69,
+          "max_drawdown_pct": 27.78
+        },
+        "2026": {
+          "trades": 14,
+          "win_rate_pct": 64.29,
+          "mean_net_pct": 2.897,
+          "profit_factor": 2.435,
+          "max_drawdown_pct": 9.71
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 242,
+          "win_rate_pct": 63.6
+        },
+        "stop": {
+          "trades": 195,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 21,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 83,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 21,
+          "win_rate_pct": 0.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 562,
+        "overlap_n": 5,
+        "overlap_pct": 0.9
+      },
+      "overlap_elite_strict": {
+        "trades": 562,
+        "overlap_n": 16,
+        "overlap_pct": 2.8
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 473,
+        "union_per_year": 43.66,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 45.05,
+          "validation": 58.05,
+          "diagnostic": 5.12
+        }
+      }
+    },
+    "P3_accumulation_broad": {
+      "rule": "횡보 + MA60>MA200 + 기관+외국인 합계 순매수 + 기관 3일 이상 + 거래량 1.2배 + 양봉",
+      "total_trades": 865,
+      "periods": {
+        "development": {
+          "trades": 813,
+          "win_rate_pct": 44.65,
+          "mean_net_pct": 0.113,
+          "profit_factor": 1.049,
+          "max_drawdown_pct": 96.51,
+          "per_year": 82.67
+        },
+        "validation": {
+          "trades": 37,
+          "win_rate_pct": 45.95,
+          "mean_net_pct": 0.775,
+          "profit_factor": 1.267,
+          "max_drawdown_pct": 43.02,
+          "per_year": 89.5
+        },
+        "diagnostic": {
+          "trades": 10,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -0.649,
+          "profit_factor": 0.787,
+          "max_drawdown_pct": 27.01,
+          "per_year": 17.07
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 639,
+          "win_rate_pct": 44.76,
+          "mean_net_pct": 0.072,
+          "profit_factor": 1.032,
+          "max_drawdown_pct": 93.34,
+          "per_year": 64.98
+        },
+        "validation": {
+          "trades": 35,
+          "win_rate_pct": 45.71,
+          "mean_net_pct": 0.943,
+          "profit_factor": 1.327,
+          "max_drawdown_pct": 38.99,
+          "per_year": 84.66
+        },
+        "diagnostic": {
+          "trades": 10,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -0.649,
+          "profit_factor": 0.787,
+          "max_drawdown_pct": 27.01,
+          "per_year": 17.07
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 496,
+            "win_rate_pct": 48.59,
+            "mean_net_pct": 0.594,
+            "profit_factor": 1.276,
+            "max_drawdown_pct": 70.67
+          },
+          "NEUTRAL": {
+            "trades": 192,
+            "win_rate_pct": 35.42,
+            "mean_net_pct": -1.157,
+            "profit_factor": 0.571,
+            "max_drawdown_pct": 93.34
+          },
+          "RISK_OFF": {
+            "trades": 177,
+            "win_rate_pct": 44.07,
+            "mean_net_pct": 0.206,
+            "profit_factor": 1.086,
+            "max_drawdown_pct": 75.88
+          }
+        },
+        "all_history": {
+          "trades": 688,
+          "win_rate_pct": 44.91,
+          "mean_net_pct": 0.106,
+          "profit_factor": 1.046,
+          "max_drawdown_pct": 93.34
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 136,
+          "win_rate_pct": 49.26,
+          "mean_net_pct": 0.647,
+          "profit_factor": 1.323,
+          "max_drawdown_pct": 32.17,
+          "per_year": 13.83
+        },
+        "validation": {
+          "trades": 7,
+          "win_rate_pct": 42.86,
+          "mean_net_pct": 2.022,
+          "profit_factor": 1.676,
+          "max_drawdown_pct": 9.9,
+          "per_year": 16.93
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 144,
+          "win_rate_pct": 48.61,
+          "mean_net_pct": 0.668,
+          "profit_factor": 1.321,
+          "max_drawdown_pct": 32.17
+        }
+      },
+      "all_history": {
+        "trades": 865,
+        "win_rate_pct": 44.74,
+        "mean_net_pct": 0.126,
+        "profit_factor": 1.054,
+        "max_drawdown_pct": 96.51
+      },
+      "yearly": {
+        "2017": {
+          "trades": 131,
+          "win_rate_pct": 52.67,
+          "mean_net_pct": 0.821,
+          "profit_factor": 1.467,
+          "max_drawdown_pct": 48.7
+        },
+        "2018": {
+          "trades": 42,
+          "win_rate_pct": 23.81,
+          "mean_net_pct": -2.31,
+          "profit_factor": 0.275,
+          "max_drawdown_pct": 63.99
+        },
+        "2019": {
+          "trades": 71,
+          "win_rate_pct": 45.07,
+          "mean_net_pct": 0.07,
+          "profit_factor": 1.037,
+          "max_drawdown_pct": 38.89
+        },
+        "2020": {
+          "trades": 34,
+          "win_rate_pct": 41.18,
+          "mean_net_pct": 0.509,
+          "profit_factor": 1.198,
+          "max_drawdown_pct": 44.32
+        },
+        "2021": {
+          "trades": 120,
+          "win_rate_pct": 44.17,
+          "mean_net_pct": 0.031,
+          "profit_factor": 1.014,
+          "max_drawdown_pct": 60.69
+        },
+        "2022": {
+          "trades": 47,
+          "win_rate_pct": 23.4,
+          "mean_net_pct": -2.143,
+          "profit_factor": 0.366,
+          "max_drawdown_pct": 65.84
+        },
+        "2023": {
+          "trades": 114,
+          "win_rate_pct": 38.6,
+          "mean_net_pct": -0.182,
+          "profit_factor": 0.924,
+          "max_drawdown_pct": 57.87
+        },
+        "2024": {
+          "trades": 144,
+          "win_rate_pct": 47.92,
+          "mean_net_pct": 0.006,
+          "profit_factor": 1.002,
+          "max_drawdown_pct": 80.85
+        },
+        "2025": {
+          "trades": 135,
+          "win_rate_pct": 51.85,
+          "mean_net_pct": 1.06,
+          "profit_factor": 1.465,
+          "max_drawdown_pct": 43.04
+        },
+        "2026": {
+          "trades": 27,
+          "win_rate_pct": 55.56,
+          "mean_net_pct": 1.849,
+          "profit_factor": 1.752,
+          "max_drawdown_pct": 32.73
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 376,
+          "win_rate_pct": 63.8
+        },
+        "stop": {
+          "trades": 300,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 22,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 125,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 42,
+          "win_rate_pct": 0.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 865,
+        "overlap_n": 5,
+        "overlap_pct": 0.6
+      },
+      "overlap_elite_strict": {
+        "trades": 865,
+        "overlap_n": 18,
+        "overlap_pct": 2.1
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 708,
+        "union_per_year": 65.35,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 66.6,
+          "validation": 94.34,
+          "diagnostic": 17.07
+        }
+      }
+    },
+    "P3_accumulation_tight": {
+      "rule": "10일 가격범위 6% 이내 + MA60>MA200 + 양쪽 순매수 + 거래량 1.5배 + 양봉",
+      "total_trades": 236,
+      "periods": {
+        "development": {
+          "trades": 231,
+          "win_rate_pct": 42.86,
+          "mean_net_pct": -0.017,
+          "profit_factor": 0.992,
+          "max_drawdown_pct": 71.51,
+          "per_year": 23.49
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "mean_net_pct": 5.029,
+          "profit_factor": 5.586,
+          "max_drawdown_pct": 5.48,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        }
+      },
+      "b_gated": {
+        "development": {
+          "trades": 202,
+          "win_rate_pct": 45.05,
+          "mean_net_pct": 0.15,
+          "profit_factor": 1.074,
+          "max_drawdown_pct": 60.41,
+          "per_year": 20.54
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "mean_net_pct": 5.029,
+          "profit_factor": 5.586,
+          "max_drawdown_pct": 5.48,
+          "per_year": 12.09
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "regime_split": {
+          "RISK_ON": {
+            "trades": 151,
+            "win_rate_pct": 45.7,
+            "mean_net_pct": 0.169,
+            "profit_factor": 1.081,
+            "max_drawdown_pct": 51.51
+          },
+          "NEUTRAL": {
+            "trades": 56,
+            "win_rate_pct": 46.43,
+            "mean_net_pct": 0.536,
+            "profit_factor": 1.307,
+            "max_drawdown_pct": 40.72
+          },
+          "RISK_OFF": {
+            "trades": 29,
+            "win_rate_pct": 27.59,
+            "mean_net_pct": -1.181,
+            "profit_factor": 0.482,
+            "max_drawdown_pct": 43.84
+          }
+        },
+        "all_history": {
+          "trades": 207,
+          "win_rate_pct": 45.89,
+          "mean_net_pct": 0.268,
+          "profit_factor": 1.134,
+          "max_drawdown_pct": 60.41
+        }
+      },
+      "b_d_gated": {
+        "development": {
+          "trades": 41,
+          "win_rate_pct": 51.22,
+          "mean_net_pct": 1.144,
+          "profit_factor": 1.613,
+          "max_drawdown_pct": 15.55,
+          "per_year": 4.17
+        },
+        "validation": {
+          "trades": 2,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 7.551,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0,
+          "per_year": 4.84
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null,
+          "per_year": 0.0
+        },
+        "all_history": {
+          "trades": 43,
+          "win_rate_pct": 53.49,
+          "mean_net_pct": 1.442,
+          "profit_factor": 1.81,
+          "max_drawdown_pct": 15.55
+        }
+      },
+      "all_history": {
+        "trades": 236,
+        "win_rate_pct": 43.64,
+        "mean_net_pct": 0.09,
+        "profit_factor": 1.044,
+        "max_drawdown_pct": 71.51
+      },
+      "yearly": {
+        "2017": {
+          "trades": 37,
+          "win_rate_pct": 62.16,
+          "mean_net_pct": 1.618,
+          "profit_factor": 2.057,
+          "max_drawdown_pct": 15.32
+        },
+        "2018": {
+          "trades": 6,
+          "win_rate_pct": 33.33,
+          "mean_net_pct": 0.871,
+          "profit_factor": 1.683,
+          "max_drawdown_pct": 7.17
+        },
+        "2019": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -0.421,
+          "profit_factor": 0.761,
+          "max_drawdown_pct": 20.76
+        },
+        "2020": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "mean_net_pct": 0.795,
+          "profit_factor": 1.367,
+          "max_drawdown_pct": 9.89
+        },
+        "2021": {
+          "trades": 45,
+          "win_rate_pct": 35.56,
+          "mean_net_pct": -1.354,
+          "profit_factor": 0.518,
+          "max_drawdown_pct": 54.14
+        },
+        "2022": {
+          "trades": 11,
+          "win_rate_pct": 27.27,
+          "mean_net_pct": -1.931,
+          "profit_factor": 0.411,
+          "max_drawdown_pct": 30.64
+        },
+        "2023": {
+          "trades": 44,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": 0.591,
+          "profit_factor": 1.42,
+          "max_drawdown_pct": 13.37
+        },
+        "2024": {
+          "trades": 36,
+          "win_rate_pct": 30.56,
+          "mean_net_pct": -1.126,
+          "profit_factor": 0.504,
+          "max_drawdown_pct": 43.07
+        },
+        "2025": {
+          "trades": 30,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 1.584,
+          "profit_factor": 1.797,
+          "max_drawdown_pct": 23.0
+        },
+        "2026": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 6.576,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 109,
+          "win_rate_pct": 60.6
+        },
+        "stop": {
+          "trades": 78,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 5,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 32,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 12,
+          "win_rate_pct": 0.0
+        }
+      },
+      "overlap_elite_plus": {
+        "trades": 236,
+        "overlap_n": 5,
+        "overlap_pct": 2.1
+      },
+      "overlap_elite_strict": {
+        "trades": 236,
+        "overlap_n": 14,
+        "overlap_pct": 5.9
+      },
+      "combined_with_elite_plus": {
+        "union_trades": 228,
+        "union_per_year": 21.05,
+        "elite_trades": 26,
+        "per_year_by_phase": {
+          "development": 22.27,
+          "validation": 21.77,
+          "diagnostic": 0.0
+        }
+      }
+    }
+  },
+  "cohort_disclosure_note": "D gate only evaluable for tickers with a cached disclosure history; missing data rejects, exactly like the audit."
+}

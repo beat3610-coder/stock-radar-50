@@ -1,0 +1,1446 @@
+{
+  "created_utc": "2026-12-03T03:57:04.544580+00:00",
+  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
+  "note": "Variants defined after development-window inspection; validation/diagnostic are diagnostics only.",
+  "disclosure_available_n": 28,
+  "patterns": {
+    "P1_conviction": {
+      "all": {
+        "trades": 14,
+        "win_rate_pct": 42.86,
+        "mean_net_pct": -0.204,
+        "profit_factor": 0.927,
+        "max_drawdown_pct": 22.93
+      },
+      "periods": {
+        "development": {
+          "trades": 13,
+          "win_rate_pct": 38.46,
+          "mean_net_pct": -1.038,
+          "profit_factor": 0.657,
+          "max_drawdown_pct": 22.93
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 10.628,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 6,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 6,
+          "win_rate_pct": 66.7
+        },
+        "take": {
+          "trades": 2,
+          "win_rate_pct": 100.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 11,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": 0.563,
+          "profit_factor": 1.249,
+          "max_drawdown_pct": 18.1
+        },
+        "periods": {
+          "development": {
+            "trades": 10,
+            "win_rate_pct": 40.0,
+            "mean_net_pct": -0.443,
+            "profit_factor": 0.822,
+            "max_drawdown_pct": 18.1
+          },
+          "validation": {
+            "trades": 1,
+            "win_rate_pct": 100.0,
+            "mean_net_pct": 10.628,
+            "profit_factor": null,
+            "max_drawdown_pct": 0.0
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "time": {
+            "trades": 5,
+            "win_rate_pct": 60.0
+          },
+          "take": {
+            "trades": 2,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": -0.172,
+          "profit_factor": 0.912,
+          "max_drawdown_pct": 3.91
+        },
+        "periods": {
+          "development": {
+            "trades": 2,
+            "win_rate_pct": 50.0,
+            "mean_net_pct": -0.172,
+            "profit_factor": 0.912,
+            "max_drawdown_pct": 3.91
+          },
+          "validation": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "stop": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "d_coverage": 2
+    },
+    "P1_reclaim_ma20": {
+      "all": {
+        "trades": 257,
+        "win_rate_pct": 38.13,
+        "mean_net_pct": -0.43,
+        "profit_factor": 0.812,
+        "max_drawdown_pct": 88.76
+      },
+      "periods": {
+        "development": {
+          "trades": 240,
+          "win_rate_pct": 37.08,
+          "mean_net_pct": -0.589,
+          "profit_factor": 0.746,
+          "max_drawdown_pct": 88.76
+        },
+        "validation": {
+          "trades": 11,
+          "win_rate_pct": 63.64,
+          "mean_net_pct": 2.8,
+          "profit_factor": 2.413,
+          "max_drawdown_pct": 14.86
+        },
+        "diagnostic": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -2.557,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 5.08
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 81,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 132,
+          "win_rate_pct": 51.5
+        },
+        "take": {
+          "trades": 27,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 14,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 3,
+          "win_rate_pct": 100.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 210,
+          "win_rate_pct": 35.71,
+          "mean_net_pct": -0.595,
+          "profit_factor": 0.743,
+          "max_drawdown_pct": 84.95
+        },
+        "periods": {
+          "development": {
+            "trades": 193,
+            "win_rate_pct": 34.2,
+            "mean_net_pct": -0.807,
+            "profit_factor": 0.658,
+            "max_drawdown_pct": 84.33
+          },
+          "validation": {
+            "trades": 11,
+            "win_rate_pct": 63.64,
+            "mean_net_pct": 2.8,
+            "profit_factor": 2.413,
+            "max_drawdown_pct": 14.86
+          },
+          "diagnostic": {
+            "trades": 2,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -2.557,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 5.08
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 67,
+            "win_rate_pct": 0.0
+          },
+          "time": {
+            "trades": 105,
+            "win_rate_pct": 47.6
+          },
+          "take": {
+            "trades": 22,
+            "win_rate_pct": 100.0
+          },
+          "stop_gap": {
+            "trades": 13,
+            "win_rate_pct": 0.0
+          },
+          "take_gap": {
+            "trades": 3,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 47,
+          "win_rate_pct": 40.43,
+          "mean_net_pct": -0.401,
+          "profit_factor": 0.83,
+          "max_drawdown_pct": 41.0
+        },
+        "periods": {
+          "development": {
+            "trades": 44,
+            "win_rate_pct": 38.64,
+            "mean_net_pct": -0.568,
+            "profit_factor": 0.761,
+            "max_drawdown_pct": 41.0
+          },
+          "validation": {
+            "trades": 3,
+            "win_rate_pct": 66.67,
+            "mean_net_pct": 2.045,
+            "profit_factor": 1.975,
+            "max_drawdown_pct": 6.29
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 23,
+            "win_rate_pct": 56.5
+          },
+          "stop": {
+            "trades": 14,
+            "win_rate_pct": 0.0
+          },
+          "stop_gap": {
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "take": {
+            "trades": 6,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "d_coverage": 47
+    },
+    "P2_capitulation": {
+      "all": {
+        "trades": 1,
+        "win_rate_pct": 0.0,
+        "mean_net_pct": -5.878,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 5.88
+      },
+      "periods": {
+        "development": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -5.878,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 5.88
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 1,
+          "win_rate_pct": 0.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -5.878,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 5.88
+        },
+        "periods": {
+          "development": {
+            "trades": 1,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -5.878,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 5.88
+          },
+          "validation": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -5.878,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 5.88
+        },
+        "periods": {
+          "development": {
+            "trades": 1,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -5.878,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 5.88
+          },
+          "validation": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "d_coverage": 1
+    },
+    "P2_hammer": {
+      "all": {
+        "trades": 235,
+        "win_rate_pct": 47.23,
+        "mean_net_pct": 0.267,
+        "profit_factor": 1.11,
+        "max_drawdown_pct": 64.76
+      },
+      "periods": {
+        "development": {
+          "trades": 226,
+          "win_rate_pct": 47.79,
+          "mean_net_pct": 0.251,
+          "profit_factor": 1.105,
+          "max_drawdown_pct": 64.76
+        },
+        "validation": {
+          "trades": 6,
+          "win_rate_pct": 33.33,
+          "mean_net_pct": 0.129,
+          "profit_factor": 1.047,
+          "max_drawdown_pct": 10.23
+        },
+        "diagnostic": {
+          "trades": 3,
+          "win_rate_pct": 33.33,
+          "mean_net_pct": 1.718,
+          "profit_factor": 1.408,
+          "max_drawdown_pct": 12.23
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 109,
+          "win_rate_pct": 74.3
+        },
+        "stop": {
+          "trades": 76,
+          "win_rate_pct": 0.0
+        },
+        "take": {
+          "trades": 29,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 20,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 1,
+          "win_rate_pct": 100.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 135,
+          "win_rate_pct": 46.67,
+          "mean_net_pct": 0.215,
+          "profit_factor": 1.095,
+          "max_drawdown_pct": 63.35
+        },
+        "periods": {
+          "development": {
+            "trades": 126,
+            "win_rate_pct": 47.62,
+            "mean_net_pct": 0.183,
+            "profit_factor": 1.083,
+            "max_drawdown_pct": 63.35
+          },
+          "validation": {
+            "trades": 6,
+            "win_rate_pct": 33.33,
+            "mean_net_pct": 0.129,
+            "profit_factor": 1.047,
+            "max_drawdown_pct": 10.23
+          },
+          "diagnostic": {
+            "trades": 3,
+            "win_rate_pct": 33.33,
+            "mean_net_pct": 1.718,
+            "profit_factor": 1.408,
+            "max_drawdown_pct": 12.23
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 58,
+            "win_rate_pct": 74.1
+          },
+          "stop": {
+            "trades": 47,
+            "win_rate_pct": 0.0
+          },
+          "take": {
+            "trades": 20,
+            "win_rate_pct": 100.0
+          },
+          "stop_gap": {
+            "trades": 10,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 21,
+          "win_rate_pct": 38.1,
+          "mean_net_pct": -0.486,
+          "profit_factor": 0.83,
+          "max_drawdown_pct": 39.82
+        },
+        "periods": {
+          "development": {
+            "trades": 20,
+            "win_rate_pct": 35.0,
+            "mean_net_pct": -1.29,
+            "profit_factor": 0.57,
+            "max_drawdown_pct": 39.82
+          },
+          "validation": {
+            "trades": 1,
+            "win_rate_pct": 100.0,
+            "mean_net_pct": 15.602,
+            "profit_factor": null,
+            "max_drawdown_pct": 0.0
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "stop_gap": {
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "stop": {
+            "trades": 8,
+            "win_rate_pct": 0.0
+          },
+          "take": {
+            "trades": 3,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "d_coverage": 21
+    },
+    "P3_breakout_prep": {
+      "all": {
+        "trades": 409,
+        "win_rate_pct": 44.5,
+        "mean_net_pct": 0.321,
+        "profit_factor": 1.145,
+        "max_drawdown_pct": 83.16
+      },
+      "periods": {
+        "development": {
+          "trades": 385,
+          "win_rate_pct": 43.38,
+          "mean_net_pct": 0.12,
+          "profit_factor": 1.054,
+          "max_drawdown_pct": 83.16
+        },
+        "validation": {
+          "trades": 15,
+          "win_rate_pct": 73.33,
+          "mean_net_pct": 5.216,
+          "profit_factor": 6.144,
+          "max_drawdown_pct": 5.93
+        },
+        "diagnostic": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -1.123,
+          "profit_factor": 0.709,
+          "max_drawdown_pct": 11.68
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 175,
+          "win_rate_pct": 62.9
+        },
+        "take": {
+          "trades": 55,
+          "win_rate_pct": 100.0
+        },
+        "take_gap": {
+          "trades": 17,
+          "win_rate_pct": 100.0
+        },
+        "stop": {
+          "trades": 148,
+          "win_rate_pct": 0.0
+        },
+        "stop_gap": {
+          "trades": 14,
+          "win_rate_pct": 0.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 342,
+          "win_rate_pct": 45.32,
+          "mean_net_pct": 0.281,
+          "profit_factor": 1.126,
+          "max_drawdown_pct": 74.03
+        },
+        "periods": {
+          "development": {
+            "trades": 321,
+            "win_rate_pct": 43.61,
+            "mean_net_pct": -0.0,
+            "profit_factor": 1.0,
+            "max_drawdown_pct": 74.03
+          },
+          "validation": {
+            "trades": 14,
+            "win_rate_pct": 78.57,
+            "mean_net_pct": 5.618,
+            "profit_factor": 6.318,
+            "max_drawdown_pct": 5.93
+          },
+          "diagnostic": {
+            "trades": 4,
+            "win_rate_pct": 50.0,
+            "mean_net_pct": 0.01,
+            "profit_factor": 1.003,
+            "max_drawdown_pct": 7.23
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 151,
+            "win_rate_pct": 64.9
+          },
+          "take_gap": {
+            "trades": 12,
+            "win_rate_pct": 100.0
+          },
+          "stop": {
+            "trades": 123,
+            "win_rate_pct": 0.0
+          },
+          "take": {
+            "trades": 45,
+            "win_rate_pct": 100.0
+          },
+          "stop_gap": {
+            "trades": 11,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 68,
+          "win_rate_pct": 51.47,
+          "mean_net_pct": 0.804,
+          "profit_factor": 1.432,
+          "max_drawdown_pct": 21.95
+        },
+        "periods": {
+          "development": {
+            "trades": 61,
+            "win_rate_pct": 52.46,
+            "mean_net_pct": 0.941,
+            "profit_factor": 1.553,
+            "max_drawdown_pct": 21.95
+          },
+          "validation": {
+            "trades": 5,
+            "win_rate_pct": 60.0,
+            "mean_net_pct": 2.115,
+            "profit_factor": 2.124,
+            "max_drawdown_pct": 9.2
+          },
+          "diagnostic": {
+            "trades": 1,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -7.232,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 7.23
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 33,
+            "win_rate_pct": 69.7
+          },
+          "stop": {
+            "trades": 21,
+            "win_rate_pct": 0.0
+          },
+          "take_gap": {
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "take": {
+            "trades": 10,
+            "win_rate_pct": 100.0
+          },
+          "stop_gap": {
+            "trades": 2,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "d_coverage": 68
+    },
+    "P1_transition": {
+      "all": {
+        "trades": 163,
+        "win_rate_pct": 47.85,
+        "mean_net_pct": -0.02,
+        "profit_factor": 0.99,
+        "max_drawdown_pct": 54.9
+      },
+      "periods": {
+        "development": {
+          "trades": 155,
+          "win_rate_pct": 49.03,
+          "mean_net_pct": 0.149,
+          "profit_factor": 1.078,
+          "max_drawdown_pct": 54.9
+        },
+        "validation": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -2.323,
+          "profit_factor": 0.534,
+          "max_drawdown_pct": 12.38
+        },
+        "diagnostic": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -4.279,
+          "profit_factor": 0.047,
+          "max_drawdown_pct": 16.2
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 45,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 96,
+          "win_rate_pct": 64.6
+        },
+        "take": {
+          "trades": 14,
+          "win_rate_pct": 100.0
+        },
+        "stop_gap": {
+          "trades": 6,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 2,
+          "win_rate_pct": 100.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 117,
+          "win_rate_pct": 46.15,
+          "mean_net_pct": -0.209,
+          "profit_factor": 0.897,
+          "max_drawdown_pct": 38.96
+        },
+        "periods": {
+          "development": {
+            "trades": 109,
+            "win_rate_pct": 47.71,
+            "mean_net_pct": 0.018,
+            "profit_factor": 1.01,
+            "max_drawdown_pct": 38.96
+          },
+          "validation": {
+            "trades": 4,
+            "win_rate_pct": 25.0,
+            "mean_net_pct": -2.323,
+            "profit_factor": 0.534,
+            "max_drawdown_pct": 12.38
+          },
+          "diagnostic": {
+            "trades": 4,
+            "win_rate_pct": 25.0,
+            "mean_net_pct": -4.279,
+            "profit_factor": 0.047,
+            "max_drawdown_pct": 16.2
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 34,
+            "win_rate_pct": 0.0
+          },
+          "time": {
+            "trades": 70,
+            "win_rate_pct": 62.9
+          },
+          "take": {
+            "trades": 9,
+            "win_rate_pct": 100.0
+          },
+          "stop_gap": {
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "take_gap": {
+            "trades": 1,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 26,
+          "win_rate_pct": 46.15,
+          "mean_net_pct": 0.262,
+          "profit_factor": 1.117,
+          "max_drawdown_pct": 19.94
+        },
+        "periods": {
+          "development": {
+            "trades": 25,
+            "win_rate_pct": 48.0,
+            "mean_net_pct": 0.558,
+            "profit_factor": 1.272,
+            "max_drawdown_pct": 19.94
+          },
+          "validation": {
+            "trades": 1,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -7.139,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 7.14
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 12,
+            "win_rate_pct": 66.7
+          },
+          "take": {
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "stop": {
+            "trades": 9,
+            "win_rate_pct": 0.0
+          },
+          "stop_gap": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "take_gap": {
+            "trades": 1,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "d_coverage": 26
+    },
+    "P2_transition": {
+      "all": {
+        "trades": 28,
+        "win_rate_pct": 50.0,
+        "mean_net_pct": 0.576,
+        "profit_factor": 1.214,
+        "max_drawdown_pct": 34.68
+      },
+      "periods": {
+        "development": {
+          "trades": 25,
+          "win_rate_pct": 44.0,
+          "mean_net_pct": 0.104,
+          "profit_factor": 1.035,
+          "max_drawdown_pct": 34.68
+        },
+        "validation": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 8.799,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        },
+        "diagnostic": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "mean_net_pct": 4.457,
+          "profit_factor": null,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      "exit_reasons": {
+        "time": {
+          "trades": 16,
+          "win_rate_pct": 62.5
+        },
+        "stop": {
+          "trades": 5,
+          "win_rate_pct": 0.0
+        },
+        "stop_gap": {
+          "trades": 3,
+          "win_rate_pct": 0.0
+        },
+        "take": {
+          "trades": 4,
+          "win_rate_pct": 100.0
+        }
+      },
+      "b_gated": {
+        "all": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "mean_net_pct": 0.096,
+          "profit_factor": 1.06,
+          "max_drawdown_pct": 12.23
+        },
+        "periods": {
+          "development": {
+            "trades": 5,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -2.548,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 12.23
+          },
+          "validation": {
+            "trades": 1,
+            "win_rate_pct": 100.0,
+            "mean_net_pct": 8.799,
+            "profit_factor": null,
+            "max_drawdown_pct": 0.0
+          },
+          "diagnostic": {
+            "trades": 1,
+            "win_rate_pct": 100.0,
+            "mean_net_pct": 4.457,
+            "profit_factor": null,
+            "max_drawdown_pct": 0.0
+          }
+        },
+        "exit_reasons": {
+          "time": {
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "stop": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "b_d_gated": {
+        "all": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "mean_net_pct": -5.878,
+          "profit_factor": 0.0,
+          "max_drawdown_pct": 5.88
+        },
+        "periods": {
+          "development": {
+            "trades": 1,
+            "win_rate_pct": 0.0,
+            "mean_net_pct": -5.878,
+            "profit_factor": 0.0,
+            "max_drawdown_pct": 5.88
+          },
+          "validation": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          },
+          "diagnostic": {
+            "trades": 0,
+            "win_rate_pct": null,
+            "mean_net_pct": null,
+            "profit_factor": null,
+            "max_drawdown_pct": null
+          }
+        },
+        "exit_reasons": {
+          "stop": {
+            "trades": 1,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "d_coverage": 1
+    }
+  },
+  "defensive": {
+    "DEF_pullback_flow": {
+      "all": {
+        "trades": 22,
+        "win_rate_pct": 45.45,
+        "mean_net_pct": -0.137,
+        "profit_factor": 0.947,
+        "max_drawdown_pct": 29.9
+      },
+      "periods": {
+        "development": {
+          "trades": 22,
+          "win_rate_pct": 45.45,
+          "mean_net_pct": -0.137,
+          "profit_factor": 0.947,
+          "max_drawdown_pct": 29.9
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        }
+      },
+      "exit_reasons": {
+        "stop": {
+          "trades": 6,
+          "win_rate_pct": 0.0
+        },
+        "time": {
+          "trades": 12,
+          "win_rate_pct": 58.3
+        },
+        "stop_gap": {
+          "trades": 1,
+          "win_rate_pct": 0.0
+        },
+        "take_gap": {
+          "trades": 1,
+          "win_rate_pct": 100.0
+        },
+        "take": {
+          "trades": 2,
+          "win_rate_pct": 100.0
+        }
+      }
+    },
+    "DEF_oversold_bigvol": {
+      "all": {
+        "trades": 0,
+        "win_rate_pct": null,
+        "mean_net_pct": null,
+        "profit_factor": null,
+        "max_drawdown_pct": null
+      },
+      "periods": {
+        "development": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        },
+        "diagnostic": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        }
+      },
+      "exit_reasons": {}
+    }
+  },
+  "geometry": {
+    "P1_pullback": {
+      "rr1.0": {
+        "development": {
+          "trades": 120,
+          "win_rate_pct": 42.5,
+          "mean_net_pct": -0.06,
+          "profit_factor": 0.975,
+          "max_drawdown_pct": 64.82
+        },
+        "validation": {
+          "trades": 7,
+          "win_rate_pct": 57.14,
+          "mean_net_pct": 0.228,
+          "profit_factor": 1.1,
+          "max_drawdown_pct": 9.99
+        },
+        "diagnostic": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 2.392,
+          "profit_factor": 3.186,
+          "max_drawdown_pct": 3.28
+        }
+      },
+      "rr1.5": {
+        "development": {
+          "trades": 550,
+          "win_rate_pct": 46.91,
+          "mean_net_pct": -0.013,
+          "profit_factor": 0.994,
+          "max_drawdown_pct": 94.17
+        },
+        "validation": {
+          "trades": 20,
+          "win_rate_pct": 65.0,
+          "mean_net_pct": 2.247,
+          "profit_factor": 2.146,
+          "max_drawdown_pct": 18.52
+        },
+        "diagnostic": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.163,
+          "profit_factor": 1.054,
+          "max_drawdown_pct": 17.99
+        }
+      },
+      "rr1.6": {
+        "development": {
+          "trades": 620,
+          "win_rate_pct": 47.26,
+          "mean_net_pct": 0.088,
+          "profit_factor": 1.042,
+          "max_drawdown_pct": 90.1
+        },
+        "validation": {
+          "trades": 27,
+          "win_rate_pct": 59.26,
+          "mean_net_pct": 1.455,
+          "profit_factor": 1.624,
+          "max_drawdown_pct": 24.14
+        },
+        "diagnostic": {
+          "trades": 15,
+          "win_rate_pct": 53.33,
+          "mean_net_pct": 0.532,
+          "profit_factor": 1.19,
+          "max_drawdown_pct": 17.3
+        }
+      },
+      "rr1.8": {
+        "development": {
+          "trades": 705,
+          "win_rate_pct": 47.23,
+          "mean_net_pct": 0.018,
+          "profit_factor": 1.009,
+          "max_drawdown_pct": 95.37
+        },
+        "validation": {
+          "trades": 29,
+          "win_rate_pct": 62.07,
+          "mean_net_pct": 1.99,
+          "profit_factor": 1.916,
+          "max_drawdown_pct": 24.14
+        },
+        "diagnostic": {
+          "trades": 15,
+          "win_rate_pct": 53.33,
+          "mean_net_pct": 0.446,
+          "profit_factor": 1.16,
+          "max_drawdown_pct": 17.3
+        }
+      },
+      "rr2.0": {
+        "development": {
+          "trades": 749,
+          "win_rate_pct": 46.86,
+          "mean_net_pct": 0.023,
+          "profit_factor": 1.011,
+          "max_drawdown_pct": 97.71
+        },
+        "validation": {
+          "trades": 34,
+          "win_rate_pct": 61.76,
+          "mean_net_pct": 2.168,
+          "profit_factor": 2.061,
+          "max_drawdown_pct": 22.93
+        },
+        "diagnostic": {
+          "trades": 17,
+          "win_rate_pct": 47.06,
+          "mean_net_pct": -0.357,
+          "profit_factor": 0.889,
+          "max_drawdown_pct": 23.41
+        }
+      },
+      "rr2.5": {
+        "development": {
+          "trades": 779,
+          "win_rate_pct": 45.96,
+          "mean_net_pct": 0.031,
+          "profit_factor": 1.015,
+          "max_drawdown_pct": 97.89
+        },
+        "validation": {
+          "trades": 35,
+          "win_rate_pct": 62.86,
+          "mean_net_pct": 2.455,
+          "profit_factor": 2.236,
+          "max_drawdown_pct": 22.93
+        },
+        "diagnostic": {
+          "trades": 17,
+          "win_rate_pct": 47.06,
+          "mean_net_pct": -0.046,
+          "profit_factor": 0.986,
+          "max_drawdown_pct": 23.41
+        }
+      },
+      "rr3.0": {
+        "development": {
+          "trades": 783,
+          "win_rate_pct": 46.1,
+          "mean_net_pct": 0.037,
+          "profit_factor": 1.017,
+          "max_drawdown_pct": 98.22
+        },
+        "validation": {
+          "trades": 35,
+          "win_rate_pct": 60.0,
+          "mean_net_pct": 2.257,
+          "profit_factor": 2.04,
+          "max_drawdown_pct": 29.04
+        },
+        "diagnostic": {
+          "trades": 17,
+          "win_rate_pct": 47.06,
+          "mean_net_pct": -0.47,
+          "profit_factor": 0.854,
+          "max_drawdown_pct": 23.41
+        }
+      }
+    },
+    "P2_oversold": {
+      "rr1.0": {
+        "development": {
+          "trades": 88,
+          "win_rate_pct": 48.86,
+          "mean_net_pct": 0.93,
+          "profit_factor": 1.49,
+          "max_drawdown_pct": 36.19
+        },
+        "validation": {
+          "trades": 0,
+          "win_rate_pct": null,
+          "mean_net_pct": null,
+          "profit_factor": null,
+          "max_drawdown_pct": null
+        },
+        "diagnostic": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 4.099,
+          "profit_factor": 3.973,
+          "max_drawdown_pct": 4.14
+        }
+      },
+      "rr1.5": {
+        "development": {
+          "trades": 267,
+          "win_rate_pct": 47.19,
+          "mean_net_pct": 0.536,
+          "profit_factor": 1.234,
+          "max_drawdown_pct": 86.27
+        },
+        "validation": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 2.638,
+          "profit_factor": 3.198,
+          "max_drawdown_pct": 3.6
+        },
+        "diagnostic": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "mean_net_pct": -0.569,
+          "profit_factor": 0.782,
+          "max_drawdown_pct": 10.9
+        }
+      },
+      "rr1.6": {
+        "development": {
+          "trades": 293,
+          "win_rate_pct": 47.1,
+          "mean_net_pct": 0.576,
+          "profit_factor": 1.26,
+          "max_drawdown_pct": 80.22
+        },
+        "validation": {
+          "trades": 3,
+          "win_rate_pct": 66.67,
+          "mean_net_pct": 2.842,
+          "profit_factor": 3.368,
+          "max_drawdown_pct": 3.6
+        },
+        "diagnostic": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "mean_net_pct": -0.435,
+          "profit_factor": 0.833,
+          "max_drawdown_pct": 10.9
+        }
+      },
+      "rr1.8": {
+        "development": {
+          "trades": 339,
+          "win_rate_pct": 46.9,
+          "mean_net_pct": 0.463,
+          "profit_factor": 1.208,
+          "max_drawdown_pct": 87.3
+        },
+        "validation": {
+          "trades": 4,
+          "win_rate_pct": 50.0,
+          "mean_net_pct": 0.689,
+          "profit_factor": 1.26,
+          "max_drawdown_pct": 10.35
+        },
+        "diagnostic": {
+          "trades": 6,
+          "win_rate_pct": 33.33,
+          "mean_net_pct": 0.604,
+          "profit_factor": 1.278,
+          "max_drawdown_pct": 10.9
+        }
+      },
+      "rr2.0": {
+        "development": {
+          "trades": 369,
+          "win_rate_pct": 46.88,
+          "mean_net_pct": 0.402,
+          "profit_factor": 1.178,
+          "max_drawdown_pct": 90.04
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.195,
+          "profit_factor": 0.937,
+          "max_drawdown_pct": 14.79
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -1.023,
+          "profit_factor": 0.688,
+          "max_drawdown_pct": 14.35
+        }
+      },
+      "rr2.5": {
+        "development": {
+          "trades": 395,
+          "win_rate_pct": 46.08,
+          "mean_net_pct": 0.362,
+          "profit_factor": 1.16,
+          "max_drawdown_pct": 92.94
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.755,
+          "profit_factor": 0.757,
+          "max_drawdown_pct": 14.79
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -0.604,
+          "profit_factor": 0.816,
+          "max_drawdown_pct": 14.35
+        }
+      },
+      "rr3.0": {
+        "development": {
+          "trades": 398,
+          "win_rate_pct": 45.73,
+          "mean_net_pct": 0.405,
+          "profit_factor": 1.178,
+          "max_drawdown_pct": 93.28
+        },
+        "validation": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "mean_net_pct": -0.755,
+          "profit_factor": 0.757,
+          "max_drawdown_pct": 14.79
+        },
+        "diagnostic": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "mean_net_pct": -0.185,
+          "profit_factor": 0.943,
+          "max_drawdown_pct": 14.35
+        }
+      }
+    }
+  }
+}

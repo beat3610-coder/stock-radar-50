@@ -1,0 +1,133 @@
+{
+  "disclosure_tickers": 28,
+  "elite": {
+    "development": {
+      "trades": 21,
+      "win_rate_pct": 66.67,
+      "mean_net_pct": 2.987,
+      "profit_factor": 3.152,
+      "max_drawdown_pct": 8.93,
+      "per_year": 2.14
+    },
+    "validation": {
+      "trades": 5,
+      "win_rate_pct": 80.0,
+      "mean_net_pct": 6.953,
+      "profit_factor": 8.749,
+      "max_drawdown_pct": 4.49,
+      "per_year": 12.09
+    },
+    "diagnostic": {
+      "trades": 0,
+      "win_rate_pct": null,
+      "mean_net_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct": null,
+      "per_year": 0.0
+    }
+  },
+  "p3_b": {
+    "development": {
+      "trades": 437,
+      "win_rate_pct": 46.68,
+      "mean_net_pct": 0.247,
+      "profit_factor": 1.112,
+      "max_drawdown_pct": 89.8,
+      "per_year": 44.44
+    },
+    "validation": {
+      "trades": 20,
+      "win_rate_pct": 55.0,
+      "mean_net_pct": 1.219,
+      "profit_factor": 1.47,
+      "max_drawdown_pct": 18.72,
+      "per_year": 48.38
+    },
+    "diagnostic": {
+      "trades": 3,
+      "win_rate_pct": 66.67,
+      "mean_net_pct": 2.496,
+      "profit_factor": 2.214,
+      "max_drawdown_pct": 6.17,
+      "per_year": 5.12
+    }
+  },
+  "p3_bd": {
+    "development": {
+      "trades": 100,
+      "win_rate_pct": 54.0,
+      "mean_net_pct": 1.264,
+      "profit_factor": 1.744,
+      "max_drawdown_pct": 23.93,
+      "per_year": 10.17
+    },
+    "validation": {
+      "trades": 4,
+      "win_rate_pct": 25.0,
+      "mean_net_pct": -1.881,
+      "profit_factor": 0.55,
+      "max_drawdown_pct": 10.5,
+      "per_year": 9.68
+    },
+    "diagnostic": {
+      "trades": 0,
+      "win_rate_pct": null,
+      "mean_net_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct": null,
+      "per_year": 0.0
+    }
+  },
+  "union_b": {
+    "development": {
+      "trades": 453,
+      "win_rate_pct": 47.68,
+      "mean_net_pct": 0.364,
+      "profit_factor": 1.167,
+      "max_drawdown_pct": 86.38,
+      "per_year": 46.06
+    },
+    "validation": {
+      "trades": 24,
+      "win_rate_pct": 58.33,
+      "mean_net_pct": 1.999,
+      "profit_factor": 1.851,
+      "max_drawdown_pct": 18.72,
+      "per_year": 58.05
+    },
+    "diagnostic": {
+      "trades": 3,
+      "win_rate_pct": 66.67,
+      "mean_net_pct": 2.496,
+      "profit_factor": 2.214,
+      "max_drawdown_pct": 6.17,
+      "per_year": 5.12
+    }
+  },
+  "union_bd": {
+    "development": {
+      "trades": 120,
+      "win_rate_pct": 56.67,
+      "mean_net_pct": 1.617,
+      "profit_factor": 2.0,
+      "max_drawdown_pct": 16.49,
+      "per_year": 12.2
+    },
+    "validation": {
+      "trades": 9,
+      "win_rate_pct": 55.56,
+      "mean_net_pct": 3.027,
+      "profit_factor": 2.284,
+      "max_drawdown_pct": 5.93,
+      "per_year": 21.77
+    },
+    "diagnostic": {
+      "trades": 0,
+      "win_rate_pct": null,
+      "mean_net_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct": null,
+      "per_year": 0.0
+    }
+  }
+}
