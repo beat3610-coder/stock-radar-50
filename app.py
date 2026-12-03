@@ -918,7 +918,7 @@ def ranking_page(mkt):
         st.caption(f"매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
                    f"1차 예선만 통과해 이번 묶음에서 🟡 관심으로 내린 종목은 "
                    f"{elite_badge.regressed_count(raw_badge_view,gated_view)}개이고, "
-                   "사유는 '정예(B+D+E) 판정' 열(상세 펼침)에 적었습니다. "
+                   "사유는 '정예(B+D+E) 판정' 열(상세 펼침)과 CSV에 적었습니다. "
                    "원문 판단과 유보 사유는 '매매 판단 상세' 열(상세 펼침)과 CSV에 그대로 남습니다.")
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
@@ -932,7 +932,9 @@ def ranking_page(mkt):
         if not badge_view.empty:
             st.dataframe(styled,hide_index=True,use_container_width=True,
                          height=max(260,min(510,60+len(badge_view)*26)) if show_details else max(220,min(420,60+len(badge_view)*22)))
-        st.download_button("📥 분석 결과 CSV 저장",df.fillna("—").to_csv(index=False).encode("utf-8-sig"),f"STOCK_RADAR200_{mkt}.csv","text/csv",key="csv"+mkt)
+        # CSV는 원신호를 그대로 두고 정예 판정 열을 덧붙인다(표와 같은 기준, 파일로 받아도 오해 없게).
+        csv_view=elite_badge.annotate(df,elite_snapshot,mkt)
+        st.download_button("📥 분석 결과 CSV 저장",csv_view.fillna("—").to_csv(index=False).encode("utf-8-sig"),f"STOCK_RADAR200_{mkt}.csv","text/csv",key="csv"+mkt)
     else:
         st.info("위 버튼을 눌러 종목별 시세 분석을 시작하세요. 항목을 추측해서 채우지 않습니다.")
     if fail:

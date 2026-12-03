@@ -177,6 +177,16 @@ def verdict(snap, market, code):
     return NOT_EVALUATED, OUTSIDE_TEXT
 
 
+def _label(snap, market, code):
+    """한 종목의 판정 열 문장(상태 + 사우)."""
+    state, reason = verdict(snap, market, code)
+    if state == PASSED:
+        return PASSED
+    if state == NOT_PASSED:
+        return f"{NOT_PASSED} · {reason}" if reason else NOT_PASSED
+    return f"{NOT_EVALUATED} · {reason}" if reason else NOT_EVALUATED
+
+
 def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail_column=None):
     """배지 표 사본에서 정예를 통과하지 못한 🟢 매수를 🟡 관심으로 내린다.
 
@@ -193,14 +203,7 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
         codes = pd.Series([""] * len(view), index=view.index)
     results = [verdict(snap, market, code) for code in codes]
     states = [state for state, _ in results]
-    labels = []
-    for state, reason in results:
-        if state == PASSED:
-            labels.append(PASSED)
-        elif state == NOT_PASSED:
-            labels.append(f"{NOT_PASSED} · {reason}" if reason else NOT_PASSED)
-        else:
-            labels.append(f"{NOT_EVALUATED} · {reason}" if reason else NOT_EVALUATED)
+    labels = [_label(snap, market, code) for code in codes]
     anchor = detail_column if detail_column in view.columns else badge_column
     position = list(view.columns).index(anchor) + 1
     if JUDGE_COLUMN in view.columns:
@@ -210,6 +213,15 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
     blocked = (view[badge_column] == signal_badge.BUY) & (pd.Series(states, index=view.index) != PASSED)
     if blocked.any():
         view.loc[blocked, badge_column] = signal_badge.WATCH
+    return view
+
+
+def annotate(frame, snap, market, ticker_column="코드"):
+    """원본 행(원신호 그대로)에 판정 열만 붙인 사본. CSV처럼 원문을 보존하는 자리에 쓴다."""
+    view = frame.copy()
+    if ticker_column not in view.columns:
+        return view
+    view[JUDGE_COLUMN] = [_label(snap, market, code) for code in view[ticker_column].map(code_of)]
     return view
 
 

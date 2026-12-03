@@ -145,6 +145,18 @@ def test_passed_count_uses_market_cohorts():
     assert e.passed_count(snap, "US", ["005930"]) == 0
 
 
+def test_annotate_adds_verdict_to_raw_rows_without_touching_signal():
+    snap = e.snapshot(_live([_row("005930", "삼성전자")]), _summary(), now="2026-12-03")
+    raw = pd.DataFrame({"코드": ["005930", "373220"], "종목": ["삼성전자", "LG에너지솔루션"],
+                        "매매 판단": ["매수 검토", "매수 검토"]})
+    csv_view = e.annotate(raw, snap, "KR")
+    assert list(csv_view["매매 판단"]) == ["매수 검토", "매수 검토"]
+    labels = dict(zip(csv_view["코드"], csv_view[e.JUDGE_COLUMN]))
+    assert labels["005930"].startswith(e.PASSED)
+    assert labels["373220"].startswith(e.NOT_PASSED)
+    assert e.JUDGE_COLUMN not in raw.columns
+
+
 def test_real_repo_files_parse():
     """저장소에 커밋된 실제 B+D+E 파일에서도 정예 집합을 만든다(네트워크 없음)."""
     live_path = Path("data/live-candidates-latest.json")
