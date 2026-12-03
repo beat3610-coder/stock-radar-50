@@ -331,6 +331,43 @@ def up_gate_headline(elite):
     return " / ".join(parts)
 
 
+def elite_pool_line(elite):
+    """코스피+코스닥 정예 등급(ELITE-S+UPC) 합산 성적 한 줄.
+
+    사용자 결정(2026-12-03)에 따라 코스닥 정예를 같은 정예 집합에 넣었으므로,
+    합산 빈도와 승률을 화면에서 바로 볼 수 있게 한다. 값은 감사 보고서의 개발·검증
+    구간 성적을 코호트별로 더해 승률만 거래 수로 가중 평균한다(추정 없음).
+    """
+    per = []
+    for cohort in ("KOSPI", "KOSDAQ"):
+        block = (elite.get("cohorts") or {}).get(cohort) or {}
+        stages = (((block.get("scopes") or {}).get("pooled_family") or {}).get("stages") or {})
+        entry = stages.get("ELITE-S+UPC") or {}
+        dev = entry.get("development") or {}
+        val = entry.get("validation") or {}
+        if dev.get("trades"):
+            per.append((cohort, dev, val))
+    if len(per) < 2:
+        return ""
+    trades = sum(int(dev["trades"]) for _c, dev, _v in per)
+    wins = sum(round(int(dev["trades"]) * float(dev["win_rate_pct"]) / 100.0)
+               for _c, dev, _v in per if dev.get("win_rate_pct") is not None)
+    val_trades = sum(int((val or {}).get("trades") or 0) for _c, _dev, val in per)
+    text = (f'코스피+코스닥 정예 합산: 개발 {trades}건 '
+            f'{100.0 * wins / trades:.1f}%')
+    if val_trades:
+        val_wins = sum(round(int(val["trades"]) * float(val["win_rate_pct"]) / 100.0)
+                       for _c, _dev, val in per
+                       if (val or {}).get("trades") and val.get("win_rate_pct") is not None)
+        text += f' · 검증 {val_trades}건 {100.0 * val_wins / val_trades:.1f}%'
+    else:
+        text += " · 검증 0건"
+    text += (" (코스닥 정예 검증 표본 0건이라 코스피보다 근거가 얇습니다)" if
+             not any(int((val or {}).get("trades") or 0) for c, _dev, val in per if c == "KOSDAQ")
+             else "")
+    return text
+
+
 def _direction3(audit):
     """3방향(상승·횡보·하락) 분류 정확도. 매수 승률과 다른 지표라 따로 둔다."""
     out = {}
@@ -768,6 +805,9 @@ def render(st, summary, live=None):
                 headline = up_gate_headline(elite)
                 if headline:
                     st.caption(headline)
+                pool = elite_pool_line(elite)
+                if pool:
+                    st.caption(pool)
                 gates = [(cohort, block.get("up_gate") or {})
                          for cohort, block in (elite.get("cohorts") or {}).items()
                          if (block.get("up_gate") or {}).get("status") == "EVALUATED"]

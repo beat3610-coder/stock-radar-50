@@ -170,3 +170,53 @@ def test_real_repo_files_parse():
     assert set(snap["cohorts"]) >= {"KOSPI", "KOSDAQ"}
     for cohort, block in snap["cohorts"].items():
         assert block["passed"].keys() <= set(block["instruments"]) | set(block["reasons"]), cohort
+
+
+def _elite_summary():
+    """감사 요약의 정예 등급 블록(코스피 31건 74.19% · 코스닥 11건 72.73%)."""
+    def stages(trades, win, val_trades, val_win):
+        return {"pooled_family": {"stages": {"ELITE-S+UPC": {
+            "development": {"trades": trades, "win_rate_pct": win},
+            "validation": {"trades": val_trades, "win_rate_pct": val_win}}}}}
+    return {"cohorts": {"KOSPI": {"instruments": [{"ticker": "005930"}]},
+                        "KOSDAQ": {"instruments": [{"ticker": "196170"}]}},
+            "elite": {"cohorts": {"KOSPI": {"scopes": stages(31, 74.19, 5, 80.0)},
+                                  "KOSDAQ": {"scopes": stages(11, 72.73, 0, None)}}}}
+
+
+def test_cohort_notes_name_both_cohorts_and_the_market():
+    """코스피·코스닥 모두 감사 코호트로 판정하고, 시장별로 자기 코호트를 말한다."""
+    snap = e.snapshot(_live(), _summary(), now="2026-12-03")
+    kr, kq = e.rule_text(snap, "KR"), e.rule_text(snap, "KQ")
+    assert "코스피 30 + 코스닥 30" in kr and "코스피 30종목에서" in kr
+    assert "코스피 30 + 코스닥 30" in kq and "코스닥 30종목에서" in kq
+
+
+def test_grade_line_pools_kospi_and_kosdaq_elite():
+    snap = e.snapshot(_live(), _elite_summary(), now="2026-12-03")
+    assert snap["grades"]["KOSPI"]["trades"] == 31
+    assert snap["grades"]["KOSDAQ"]["validation_trades"] == 0
+    line = e.rule_text(snap, "KQ")
+    assert "코스피 31건 74.2%" in line
+    assert "코스닥 11건 72.7%" in line
+    assert "합산 42건 73.8%" in line            # 42건 중 31건 승 = 73.809…%
+    assert "검증: 코스피 5건 80.0% · 코스닥 0건" in line
+
+
+def test_grade_line_skips_missing_evidence_instead_of_guessing():
+    assert e.grade_line({}) == ""
+    snap = e.snapshot(_live(), {"cohorts": {}}, now="2026-12-03")
+    assert snap["grades"] == {}
+    assert "ELITE-S+UPC 과거" not in e.rule_text(snap, "KR")
+
+
+def test_pool_line_sums_cohorts_and_flags_thin_kosdaq_validation():
+    import bde_dashboard as bd
+    elite = {"cohorts": {"KOSPI": {"scopes": _elite_summary()["elite"]["cohorts"]["KOSPI"]["scopes"]},
+                         "KOSDAQ": {"scopes": _elite_summary()["elite"]["cohorts"]["KOSDAQ"]["scopes"]}}}
+    text = bd.elite_pool_line(elite)
+    assert "개발 42건 73.8%" in text and "검증 5건 80.0%" in text
+    assert "코스닥 정예 검증 표본 0건" in text
+    # 한 코호트만 있으면 합산을 만들지 않는다.
+    only = {"cohorts": {"KOSPI": elite["cohorts"]["KOSPI"]}}
+    assert bd.elite_pool_line(only) == ""

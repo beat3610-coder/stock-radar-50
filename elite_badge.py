@@ -39,11 +39,16 @@ MARKET_LABELS = {"KR": "코스피", "KQ": "코스닥", "US": "나스닥"}
 MARKET_NOTES = {
     "US": ("정예(B+D+E)는 DART 공시·OpenDART 실적 게이트라 미국 종목에는 적용되지 않습니다. "
            "그래서 나스닥 종목은 '평가 대상 아님'으로 두고, 나스닥 표에는 🟢 매수가 뜨지 않습니다."),
-    "KR": ("정예 판정은 코스피 감사 코호트 30종목에서만 계산됩니다. 그 밖의 종목은 "
-           "판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
-    "KQ": ("정예 판정은 코스닥 감사 코호트 30종목에서만 계산됩니다. 그 밖의 종목은 "
-           "판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
+    "KR": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스피 30종목에서 계산합니다. "
+           "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
+    "KQ": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스닥 30종목에서 계산합니다. "
+           "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
 }
+
+# 상단 🧭 패널이 보여 주는 정예 등급. 표의 🟢 매수는 이 등급의 감사 코호트에서
+# 오늘 B+D+E 판정까지 통과한 종목이다(등급 자체는 연구용 과거 성적).
+ELITE_GRADE = "ELITE-S+UPC"
+ELITE_GRADE_LABEL = "정예 등급 ELITE-S+UPC"
 
 # bde_dashboard의 사유 코드 → 화면 문장. 순환 참조를 피하려고 값만 복사해 둔다.
 REASON_TEXT = {
@@ -107,6 +112,59 @@ def _age_days(bar_date, now=None):
     return (_today(now) - bar).days
 
 
+def _grade_stats(summary):
+    """감사 요약(`data/bde-latest.json`)의 정예 등급 성적을 코호트별로 뽑는다.
+
+    값이 없으면 그 코호트는 빼고, 추정해서 채우지 않는다.
+    """
+    cohorts = ((summary or {}).get("elite") or {}).get("cohorts") or {}
+    stats = {}
+    for cohort, block in cohorts.items():
+        scopes = (block or {}).get("scopes") or {}
+        stages = ((scopes.get("pooled_family") or {}).get("stages") or {})
+        entry = stages.get(ELITE_GRADE) or {}
+        dev = entry.get("development") or {}
+        val = entry.get("validation") or {}
+        if not dev.get("trades"):
+            continue
+        stats[cohort] = {"trades": int(dev.get("trades")),
+                         "win_rate_pct": dev.get("win_rate_pct"),
+                         "profit_factor": dev.get("profit_factor"),
+                         "validation_trades": val.get("trades") or 0,
+                         "validation_win_rate_pct": val.get("win_rate_pct")}
+    return stats
+
+
+def grade_line(stats):
+    """정예 등급의 코호트별·합산 과거 성적 한 줄. 숫자는 감사가 낸 값을 반올림만 한다."""
+    if not stats:
+        return ""
+    names = {"KOSPI": "코스피", "KOSDAQ": "코스닥"}
+
+    def pct(value):
+        return "—" if value is None else f"{float(value):.1f}%"
+
+    parts, validation = [], []
+    for cohort in ("KOSPI", "KOSDAQ"):
+        entry = stats.get(cohort)
+        if not entry:
+            continue
+        parts.append(f"{names[cohort]} {entry['trades']}건 {pct(entry.get('win_rate_pct'))}")
+        val_trades = entry.get("validation_trades") or 0
+        validation.append(f"{names[cohort]} "
+                          + (f"{val_trades}건 {pct(entry.get('validation_win_rate_pct'))}"
+                             if val_trades else "0건"))
+    if len(parts) > 1:
+        trades = sum(stats[name]["trades"] for name in ("KOSPI", "KOSDAQ") if stats.get(name))
+        wins = sum(round(stats[name]["trades"] * float(stats[name]["win_rate_pct"]) / 100.0)
+                   for name in ("KOSPI", "KOSDAQ")
+                   if stats.get(name) and stats[name].get("win_rate_pct") is not None)
+        if trades:
+            parts.append(f"합산 {trades}건 {100.0 * wins / trades:.1f}%")
+    return (ELITE_GRADE_LABEL + " 과거(개발구간): " + " · ".join(parts)
+            + " (검증: " + " · ".join(validation) + ")")
+
+
 def snapshot(live, summary=None, now=None):
     """상단 B+D+E 패널과 같은 파일에서 정예 통과 종목을 뽑는다.
 
@@ -115,7 +173,7 @@ def snapshot(live, summary=None, now=None):
     없는 값은 추정하지 않고 비워 둔다.
     """
     snap = {"status": "missing", "bar_date": _text((live or {}).get("signal_bar_date")),
-            "age_days": None, "fresh": False, "cohorts": {}}
+            "age_days": None, "fresh": False, "cohorts": {}, "grades": _grade_stats(summary)}
     if not isinstance(live, dict) or not live.get("cohorts"):
         return snap
     age = _age_days(snap["bar_date"], now)
@@ -242,7 +300,11 @@ def rule_text(snap, market):
                 + ")이 오래되어 🟢 매수를 잠갔습니다. 상단 🧭 패널에서 기준일을 확인하세요.")
     base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + 정예(B+D+E) 통과 종목입니다. "
             f"정예 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
-    return base + MARKET_NOTES.get(market, "")
+    base += MARKET_NOTES.get(market, "")
+    grade = grade_line(snap.get("grades") or {})
+    if grade:
+        base += " " + grade + ". 과거 성적은 미래 수익을 보장하지 않습니다."
+    return base
 
 
 def regressed_count(original, judged, badge_column=None):
