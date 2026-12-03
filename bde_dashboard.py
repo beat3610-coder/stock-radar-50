@@ -636,11 +636,15 @@ def render(st, summary, live=None):
                               "기준일": block.get("signal_bar_date"),
                               "원신호": block.get("raw_signal_n"),
                               "시장국면": (block.get("diagnostics") or {}).get("market_regime"),
-                              **{label: counts.get(label) for label in STAGE_ORDER}})
+                              **{label: counts.get(label) for label in STAGE_ORDER},
+                              "S+ 4조건": block.get("s_plus_n", "—"),
+                              "B+D+E+S+": block.get("s_plus_bde_n", "—")})
         if live_rows:
             st.dataframe(pd.DataFrame(live_rows), hide_index=True, use_container_width=True)
             st.caption(f'생성 {str(live.get("generated_at_kst", "—"))[:19]} · 기준일 '
-                       f'{live.get("signal_bar_date", "—")} · 원신호는 선택 변형 조건을 통과한 건수입니다.')
+                       f'{live.get("signal_bar_date", "—")} · 원신호는 선택 변형 조건을 통과한 건수입니다. '
+                       'S+ 4조건 = 60일 고점 -3% 이내 · 거래량 20일평균 2.0배 · 기관 5일 순매수>0 · RSI 50~68. '
+                       'B+D+E+S+ 칸이 표의 🟢 매수 후보 수입니다(옛 파일은 —).')
             bar = live.get("signal_bar_date")
             if bar:
                 try:
@@ -840,9 +844,10 @@ def render(st, summary, live=None):
                         f'PF {s_plus.get("profit_factor")}'
                         + (" (소표본)" if s_plus.get("small_sample") else ""))
             st.caption("정예 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
-                       "(+S등급은 RSI 50~68, W등급은 거래량 1.8배). UP 게이트 등급은 그 위에 "
+                       "(+S등급은 RSI 50~68, S+는 거래량 2.0배, W등급은 거래량 1.8배). UP 게이트 등급은 그 위에 "
                        "3방향 모형의 상승 확률 문턱을 더한 연구 가설입니다. 9열 표는 그대로 두고, "
-                       "표의 🟢 매수도 이 정예(B+D+E) 판정을 통과한 종목에만 표시합니다. "
+                       "표의 🟢 매수는 이 정예(B+D+E) 판정과 S+ 4조건(60일 고점 -3% 이내 · 거래량 2.0배 · "
+                       "기관 5일 순매수>0 · RSI 50~68)을 모두 통과한 종목에만 표시합니다. "
                        "연구용이며 실전 매수 승인이 아닙니다.")
 
     coverage = summary.get("coverage") or {}

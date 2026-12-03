@@ -1,4 +1,4 @@
-"""오늘 종가 기준 B+D+E 단계별 후보 판정 (연구용).
+"""오늘 종가 기준 B+D+E + S+ 단계별 후보 판정 (연구용).
 
 동결된 63종목 감사(`data/bde-latest.json`)에서 단계 정의·파라미터·선택 변형을 그대로
 읽어, 오늘 종가의 원신호가 A/B/B+D/C/D/B+D+E 각 단계에서 통과하는지·막히면 어떤
@@ -13,6 +13,9 @@
   필요하므로 2024-01-01부터 수집한다(감사는 2015-12-01부터).
 - 실적: `OPENDART_API_KEY`가 있으면 OpenDART, 없으면 E단계는 판정 보류(ABSTAIN)로
   기록한다. 보류는 탈락이 아니며, 화면도 그렇게 표시한다.
+- S+: `s_plus_pattern.py`(감사 `elite_filter_audit.elite_flags`와 같은 정의)로 신호일의
+  60일 고점 거리·거래량 20일 평균 배수·기관 5일 순매수·RSI를 재어 행의 `elite`에 남긴다.
+  표의 🟢 매수는 B+D+E를 통과하고 S+ 4조건까지 모두 참일 때만 뜨고, 결측은 미달로 본다.
 
 사용법:
   python live_screen.py                 # 오늘 종가로 전체 실행(캐시 재사용, 재실행 가능)
@@ -34,6 +37,7 @@ import pandas as pd
 
 import audit_63_fast as A
 import bde_dashboard as bd
+import s_plus_pattern
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
 from market_context import build_market_context
@@ -83,7 +87,8 @@ def _plan_levels(close, atr, variant):
     return stop, close + params["rr"] * (close - stop)
 
 
-def _row(ticker, cohort, strategy, idx, x, frame, context, gap, market_ret60, disclosure):
+def _row(ticker, cohort, strategy, idx, x, frame, context, gap, market_ret60, disclosure,
+         flow_frame=None):
     day = str(pd.Timestamp(x.index[idx]).date())
     row = x.iloc[idx]
     close = float(row.Close)
@@ -115,6 +120,8 @@ def _row(ticker, cohort, strategy, idx, x, frame, context, gap, market_ret60, di
         "market_ma200_gap_pct": (round(float(gap[day]), 2) if day in gap and np.isfinite(gap[day]) else None),
         "market_regime": features.get("market_regime"),
         "disclosure_data_available": available,
+        # S+ 정예 4조건(감사 elite_filter_audit.elite_flags와 같은 정의, 결측은 미달).
+        "elite": s_plus_pattern.measure_frame(x, idx, flow_frame),
         **disclosed,
     }
 
@@ -375,7 +382,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                         continue
                     try:
                         rows.append(_row(ticker, cohort, strategy, i, x, frame, context, gap,
-                                         market_ret60, disclosure))
+                                         market_ret60, disclosure, flow_frame=flow_frames.get(ticker)))
                     except Exception as exc:
                         _log(f"ROW_FAIL {ticker} {i} {exc}")
         cohort_rows[cohort] = {"symbols": len(cframes), "rows": rows,
@@ -424,11 +431,16 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                 if decision["accepted"]:
                     counts[name] = counts.get(name, 0) + 1
         today = [row for row in rows if row["signal_date"] == bar_date]
+        s_plus_rows = [row for row in today if (row.get("elite") or {}).get("s_plus") is True]
         output["cohorts"][cohort] = {
             "symbols": block["symbols"], "signal_bar_date": bar_date,
             "selected_label": label, "legacy_variant": block.get("variant"),
             "raw_signal_n": len(today),
             "counts_by_stage": counts,
+            # 표의 🟢 매수 후보 = B+D+E 통과 + S+ 4조건 통과(같은 신호일).
+            "s_plus_n": len(s_plus_rows),
+            "s_plus_bde_n": sum(1 for row in s_plus_rows
+                                if ((row.get("stages") or {}).get("B+D+E") or {}).get("accepted") is True),
             "today_signals": sorted(today, key=lambda r: (r["ticker"], r["strategy"])),
             "recent_signals": sorted(rows, key=lambda r: (r["signal_date"], r["ticker"]),
                                      reverse=True)[:20],

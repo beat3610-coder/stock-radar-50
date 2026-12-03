@@ -1,21 +1,26 @@
-"""종목별 분석 표의 🟢 매수를 정예(B+D+E) 통과 종목에만 남기는 화면 계층.
+"""종목별 분석 표의 🟢 매수를 정예(B+D+E + S+) 통과 종목에만 남기는 화면 계층.
 
 왜 필요한가
 - 표의 원신호(engine)는 1차 예선(점수·수급·손익비)만 통과해도 '매수 검토'가 된다.
   상단 `🧭 B+D+E 실전 필터`가 보여 주는 정예(과거 매수 승률 74%대)와 뜻이 달라,
   표의 🟢 매수를 74% 신호로 오해하게 만들었다(2026-12-03 사용자 지적).
-- 그래서 표의 🟢 매수는 **1차 예선 통과 + 정예(B+D+E) 통과**인 종목에만 남긴다.
-  정예 판정은 상단 패널과 같은 파일(`data/live-candidates-latest.json`)에서만 읽는다.
+- 1차 수정에서 🟢 매수를 B+D+E(과거 승률 51.6%)까지만 걸렀는데, 정예 패턴의 핵심인
+  S+ 4조건(60일 고점 -3% 이내 · 거래량 20일평균 2.0배 · 기관 5일 순매수>0 · RSI 50~68)이
+  빠져 있었다. 사용자 선택(2026-12-03)으로 S+까지 요구하도록 더 조였다.
+- 정예 판정은 상단 패널과 같은 파일(`data/live-candidates-latest.json`)에서만 읽는다.
   게이트를 여기서 다시 계산하지 않는 이유: 표와 상단이 서로 다른 말을 하면 안 되기 때문.
+  S+ 지표는 `live_screen.py`가 감사와 같은 정의(`s_plus_pattern.py`)로 계산해 파일에 남긴다.
 
 표시 규칙
-- 🟢 매수 = 1차 예선 통과 + 정예(B+D+E) 통과(같은 기준일).
-- 🟡 관심 = 1차 예선만 통과했거나, 정예 판정 대상이 아니거나, 정예 자료가 없음.
+- 🟢 매수 = 1차 예선 통과 + B+D+E 통과 + S+ 4조건 통과(같은 기준일).
+- 🟡 관심 = 1차 예선만 통과했거나, B+D+E는 통과했는데 S+가 미달·결측이거나,
+  정예 판정 대상이 아니거나, 정예 자료가 없음.
   (관심·관망·매도는 올리지 않는다. 이 계층은 '내리기'만 한다.)
-- 원신호는 `매매 판단 상세` 열과 CSV에 그대로 남고, 정예 사유는 `정예(B+D+E) 판정` 열에 적는다.
+- 원신호는 `매매 판단 상세` 열과 CSV에 그대로 남고, 정예 사유는 `정예(B+D+E+S+) 판정` 열에 적는다.
 
 안전 기본값
 - 정예 자료가 없거나(파일 없음) 기준일이 오래됐으면(3일 초과) 🟢 매수를 잠근다.
+- 생성 코드가 S+ 지표를 남기지 않은 파일(옛 형식)이면 S+ 결측으로 보고 🟢 매수를 주지 않는다.
 - RISK_OFF 등으로 정예 후보가 0건이면 통과 집합이 비어 어떤 종목에도 🟢 매수가 뜨지 않는다.
 """
 from __future__ import annotations
@@ -23,9 +28,10 @@ from __future__ import annotations
 import pandas as pd
 
 import signal_badge
+import s_plus_pattern
 
 ELITE_STAGE = "B+D+E"
-JUDGE_COLUMN = "정예(B+D+E) 판정"
+JUDGE_COLUMN = "정예(B+D+E+S+) 판정"
 PASSED = "통과"
 NOT_PASSED = "미통과"
 NOT_EVALUATED = "평가 대상 아님"
@@ -37,8 +43,8 @@ MARKET_COHORTS = {"KR": ("KOSPI", "TIGER_ETF"), "KQ": ("KOSDAQ",), "US": ()}
 MARKET_LABELS = {"KR": "코스피", "KQ": "코스닥", "US": "나스닥"}
 
 MARKET_NOTES = {
-    "US": ("정예(B+D+E)는 DART 공시·OpenDART 실적 게이트라 미국 종목에는 적용되지 않습니다. "
-           "그래서 나스닥 종목은 '평가 대상 아님'으로 두고, 나스닥 표에는 🟢 매수가 뜨지 않습니다."),
+    "US": ("정예(B+D+E+S+)는 한국 공시(D·E)와 외국인·기관 수급(S+)을 필요로 해 미국 종목에는 "
+           "적용되지 않습니다. 그래서 나스닥 종목은 '평가 대상 아님'으로 두고, 나스닥 표에는 🟢 매수가 뜨지 않습니다."),
     "KR": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스피 30종목에서 계산합니다. "
            "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
     "KQ": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스닥 30종목에서 계산합니다. "
@@ -46,9 +52,19 @@ MARKET_NOTES = {
 }
 
 # 상단 🧭 패널이 보여 주는 정예 등급. 표의 🟢 매수는 이 등급의 감사 코호트에서
-# 오늘 B+D+E 판정까지 통과한 종목이다(등급 자체는 연구용 과거 성적).
+# 오늘 B+D+E + S+ 판정까지 통과한 종목이다(등급 자체는 연구용 과거 성적).
 ELITE_GRADE = "ELITE-S+UPC"
 ELITE_GRADE_LABEL = "정예 등급 ELITE-S+UPC"
+
+# 표의 🟢 매수에 더하는 S+ 정예 패턴 4조건. 정의는 `s_plus_pattern.py`(=감사
+# `elite_filter_audit.elite_flags`의 elite_plus) 한 곳에서만 가져온다.
+S_PLUS_RULE_TEXT = s_plus_pattern.RULE_TEXT
+S_PLUS_GRADE = "ELITE+"          # 감사에서 B(시장국면) + S+ 4조건을 낸 등급
+S_PLUS_GRADE_LABEL = "S+ 정예 4조건(감사 ELITE+) 과거(개발구간)"
+S_PLUS_SCOPE_NAMES = {"single_variant": "단일전략", "pooled_family": "5패턴 합산"}
+# 단일전략 감사값이 이만큼은 돼야 그 코호트의 대표 수치로 쓴다(코스닥 단일 5건처럼 얇으면 5패턴).
+S_PLUS_SINGLE_MIN_TRADES = 20
+S_PLUS_MISSING_TEXT = "S+ 판정 자료 없음(옛 라이브 파일)"
 
 # bde_dashboard의 사유 코드 → 화면 문장. 순환 참조를 피하려고 값만 복사해 둔다.
 REASON_TEXT = {
@@ -165,6 +181,57 @@ def grade_line(stats):
             + " (검증: " + " · ".join(validation) + ")")
 
 
+def _s_plus_stats(summary):
+    """S+ 4조건(감사 ELITE+)의 코호트별 과거 성적을 뽑는다.
+
+    감사는 단일전략과 5패턴 합산을 따로 낸다. 단일전략 표본이 `S_PLUS_SINGLE_MIN_TRADES`
+    이상이면 그 값을, 아니면 5패턴 합산 값을 쓴다(어느 쪽도 없으면 그 코호트는 비운다).
+    값이 없으면 추정해서 채우지 않는다.
+    """
+    cohorts = ((summary or {}).get("elite") or {}).get("cohorts") or {}
+    stats = {}
+    for cohort, block in cohorts.items():
+        scopes = (block or {}).get("scopes") or {}
+        for scope in ("single_variant", "pooled_family"):
+            entry = ((scopes.get(scope) or {}).get("stages") or {}).get(S_PLUS_GRADE) or {}
+            dev = entry.get("development") or {}
+            if not dev.get("trades"):
+                continue
+            if scope == "single_variant" and int(dev["trades"]) < S_PLUS_SINGLE_MIN_TRADES:
+                continue
+            val = entry.get("validation") or {}
+            stats[cohort] = {"scope": scope, "scope_label": S_PLUS_SCOPE_NAMES[scope],
+                             "trades": int(dev["trades"]),
+                             "win_rate_pct": dev.get("win_rate_pct"),
+                             "validation_trades": val.get("trades") or 0,
+                             "validation_win_rate_pct": val.get("win_rate_pct")}
+            break
+    return stats
+
+
+def s_plus_grade_line(stats):
+    """S+ 4조건의 코호트별·과거 성적 한 줄. 숫자는 감사 값을 반올림만 한다."""
+    if not stats:
+        return ""
+    names = {"KOSPI": "코스피", "KOSDAQ": "코스닥"}
+
+    def pct(value):
+        return "—" if value is None else f"{float(value):.1f}%"
+
+    parts, validation = [], []
+    for cohort in ("KOSPI", "KOSDAQ"):
+        entry = stats.get(cohort)
+        if not entry:
+            continue
+        parts.append(f"{names[cohort]} {entry['trades']}건 {pct(entry.get('win_rate_pct'))}"
+                     f"({entry.get('scope_label')})")
+        trades = entry.get("validation_trades") or 0
+        validation.append(f"{names[cohort]} "
+                          + (f"{trades}건 {pct(entry.get('validation_win_rate_pct'))}" if trades else "0건"))
+    return (S_PLUS_GRADE_LABEL + ": " + " · ".join(parts)
+            + " (검증: " + " · ".join(validation) + ")")
+
+
 def snapshot(live, summary=None, now=None):
     """상단 B+D+E 패널과 같은 파일에서 정예 통과 종목을 뽑는다.
 
@@ -173,7 +240,8 @@ def snapshot(live, summary=None, now=None):
     없는 값은 추정하지 않고 비워 둔다.
     """
     snap = {"status": "missing", "bar_date": _text((live or {}).get("signal_bar_date")),
-            "age_days": None, "fresh": False, "cohorts": {}, "grades": _grade_stats(summary)}
+            "age_days": None, "fresh": False, "cohorts": {}, "grades": _grade_stats(summary),
+            "s_plus": _s_plus_stats(summary)}
     if not isinstance(live, dict) or not live.get("cohorts"):
         return snap
     age = _age_days(snap["bar_date"], now)
@@ -191,13 +259,21 @@ def snapshot(live, summary=None, now=None):
         passed, reasons = {}, {}
         for row in block.get("today_signals") or []:
             code = code_of((row or {}).get("ticker"))
-            if not code:
+            if not code or code in passed:
                 continue
             decision = ((row or {}).get("stages") or {}).get(ELITE_STAGE) or {}
-            if decision.get("accepted") is True:
-                passed[code] = (row or {}).get("name")
-            elif code not in passed:
+            if decision.get("accepted") is not True:
                 reasons[code] = decision.get("reason") or NO_SIGNAL_TEXT
+                continue
+            # B+D+E를 통과해도 S+ 4조건이 모두 참일 때만 통과. 결측(None)은 미달로 본다.
+            s_plus = (row or {}).get("elite")
+            if isinstance(s_plus, dict) and s_plus.get("s_plus") is True:
+                passed[code] = (row or {}).get("name")
+                reasons.pop(code, None)
+            elif isinstance(s_plus, dict):
+                reasons[code] = s_plus_pattern.failed_text(s_plus) or "S+ 조건 미달"
+            else:
+                reasons[code] = S_PLUS_MISSING_TEXT
         snap["cohorts"][cohort] = {
             "passed": passed, "reasons": reasons, "instruments": instruments,
             "bar_date": _text(block.get("signal_bar_date")),
@@ -291,16 +367,22 @@ def passed_count(snap, market, codes):
 def rule_text(snap, market):
     """표 위에 붙일 한 줄 규칙 설명. 왜 매수가 안 뜨는지도 여기서 말한다."""
     if (snap or {}).get("status") != "ok":
-        return ("🟢 매수는 정예(B+D+E) 통과 종목에만 표시합니다. 지금은 정예 판정 자료가 없어 "
-                "🟢 매수를 잠갔습니다(안전 기본값).")
+        return ("🟢 매수는 1차 예선 + B+D+E + S+ 정예 4조건을 모두 통과한 종목에만 표시합니다. "
+                "지금은 정예 판정 자료가 없어 🟢 매수를 잠갔습니다(안전 기본값).")
     if not snap.get("fresh"):
         age = snap.get("age_days")
-        return ("🟢 매수는 정예(B+D+E) 통과 종목에만 표시합니다. 정예 판정 기준일("
+        return ("🟢 매수는 1차 예선 + B+D+E + S+ 정예 4조건을 모두 통과한 종목에만 표시합니다. "
+                "정예 판정 기준일("
                 + _text(snap.get("bar_date")) + ", " + (f"{age}일 전" if age is not None else "경과 확인 불가")
                 + ")이 오래되어 🟢 매수를 잠갔습니다. 상단 🧭 패널에서 기준일을 확인하세요.")
-    base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + 정예(B+D+E) 통과 종목입니다. "
-            f"정예 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
+    base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + B+D+E + S+ 정예 4조건({S_PLUS_RULE_TEXT})을 "
+            f"모두 통과한 종목입니다. 정예 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
     base += MARKET_NOTES.get(market, "")
+    splus = s_plus_grade_line(snap.get("s_plus") or {})
+    if splus:
+        base += (" " + splus + ". 이 성적은 감사에서 B(시장국면) 위에 S+만 얹은 등급의 값이라, "
+                 "공시(D)·실적(E)까지 더한 표의 🟢 매수 조건은 이보다 더 좁습니다."
+                 "(그 조합은 감사에 별도 행이 없어 성적을 따로 주장하지 않습니다.)")
     grade = grade_line(snap.get("grades") or {})
     if grade:
         base += " " + grade + ". 과거 성적은 미래 수익을 보장하지 않습니다."

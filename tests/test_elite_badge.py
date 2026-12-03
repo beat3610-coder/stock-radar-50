@@ -1,20 +1,36 @@
-"""표의 🟢 매수를 정예(B+D+E) 통과 종목에만 남기는지 확인하는 테스트 (네트워크 없음)."""
+"""표의 🟢 매수를 정예(B+D+E + S+ 4조건) 통과 종목에만 남기는지 확인하는 테스트 (네트워크 없음)."""
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
 import elite_badge as e
+import s_plus_pattern as sp
 import signal_badge
 
 
-def _row(ticker, name, accepted=True, reason=None, bar="2026-12-02"):
-    return {"ticker": ticker, "name": name, "strategy": "trend_breakout",
-            "signal_date": bar, "close": 1000.0, "market_regime": "RISK_ON",
-            "stages": {"B": {"accepted": True, "reason": None},
-                       "B+D": {"accepted": True, "reason": None},
-                       "B+D+E": {"accepted": accepted, "reason": reason}}}
+S_PLUS_KEYS = ("near_high", "volume_strong", "inst_buy", "rsi_band")
+
+
+def _elite(s_plus=True, failed=()):
+    """라이브 파일의 `elite` 블록과 같은 모양(조건별 참·거짓 + 종합 판정)."""
+    flags = {key: key not in failed for key in S_PLUS_KEYS}
+    return {**flags, "s_plus": bool(s_plus) and not any(flags[key] is False for key in S_PLUS_KEYS),
+            "missing": []}
+
+
+def _row(ticker, name, accepted=True, reason=None, bar="2026-12-02", s_plus=True, failed=(),
+         with_elite_payload=True):
+    row = {"ticker": ticker, "name": name, "strategy": "trend_breakout",
+           "signal_date": bar, "close": 1000.0, "market_regime": "RISK_ON",
+           "stages": {"B": {"accepted": True, "reason": None},
+                      "B+D": {"accepted": True, "reason": None},
+                      "B+D+E": {"accepted": accepted, "reason": reason}}}
+    if with_elite_payload:
+        row["elite"] = _elite(s_plus=s_plus, failed=failed)
+    return row
 
 
 def _live(kospi_rows=(), kosdaq_rows=(), bar="2026-12-02"):
@@ -172,16 +188,33 @@ def test_real_repo_files_parse():
         assert block["passed"].keys() <= set(block["instruments"]) | set(block["reasons"]), cohort
 
 
+def _stage(trades, win, val_trades=0, val_win=None):
+    return {"development": {"trades": trades, "win_rate_pct": win},
+            "validation": {"trades": val_trades, "win_rate_pct": val_win}}
+
+
 def _elite_summary():
-    """감사 요약의 정예 등급 블록(코스피 31건 74.19% · 코스닥 11건 72.73%)."""
-    def stages(trades, win, val_trades, val_win):
-        return {"pooled_family": {"stages": {"ELITE-S+UPC": {
-            "development": {"trades": trades, "win_rate_pct": win},
-            "validation": {"trades": val_trades, "win_rate_pct": val_win}}}}}
+    """감사 요약의 정예 등급 블록(실제 data/bde-latest.json 값을 축약).
+
+    ELITE+ = S+ 4조건: 코스피 단일 26건 69.23%·5패턴 45건 66.67%,
+    코스닥 단일 5건 80.0%·5패턴 16건 68.75%.
+    ELITE-S+UPC: 코스피 31건 74.19%·코스닥 11건 72.73%.
+    """
+    def scopes(single, pooled):
+        return {"single_variant": {"label": "trend_breakout", "stages": single},
+                "pooled_family": {"label": "5패턴", "stages": pooled}}
+
     return {"cohorts": {"KOSPI": {"instruments": [{"ticker": "005930"}]},
                         "KOSDAQ": {"instruments": [{"ticker": "196170"}]}},
-            "elite": {"cohorts": {"KOSPI": {"scopes": stages(31, 74.19, 5, 80.0)},
-                                  "KOSDAQ": {"scopes": stages(11, 72.73, 0, None)}}}}
+            "elite": {"cohorts": {
+                "KOSPI": {"scopes": scopes(
+                    {"ELITE+": _stage(26, 69.23, 5, 80.0),
+                     "ELITE-S+UPC": _stage(21, 71.43, 5, 80.0)},
+                    {"ELITE+": _stage(45, 66.67, 5, 80.0),
+                     "ELITE-S+UPC": _stage(31, 74.19, 5, 80.0)})},
+                "KOSDAQ": {"scopes": scopes(
+                    {"ELITE+": _stage(5, 80.0), "ELITE-S+UPC": _stage(3, 66.67)},
+                    {"ELITE+": _stage(16, 68.75), "ELITE-S+UPC": _stage(11, 72.73)})}}}}
 
 
 def test_cohort_notes_name_both_cohorts_and_the_market():
@@ -220,3 +253,146 @@ def test_pool_line_sums_cohorts_and_flags_thin_kosdaq_validation():
     # 한 코호트만 있으면 합산을 만들지 않는다.
     only = {"cohorts": {"KOSPI": elite["cohorts"]["KOSPI"]}}
     assert bd.elite_pool_line(only) == ""
+
+
+# ── S+ 정예 4조건: 표의 🟢 매수는 B+D+E와 S+를 모두 통과해야 한다 ────────────────────────
+def _badges(judged):
+    return dict(zip(judged["코드"], judged[signal_badge.BADGE_COLUMN]))
+
+
+def test_bde_pass_without_s_plus_falls_back_to_watch_with_reason():
+    row = _row("005930", "삼성전자", s_plus=False, failed=("volume_strong", "rsi_band"))
+    snap = e.snapshot(_live([row]), _summary(), now="2026-12-03")
+    state, reason = e.verdict(snap, "KR", "005930")
+    assert state == e.NOT_PASSED
+    assert "S+ 조건 미달" in reason
+    assert "거래량 20일평균 2.0배" in reason and "RSI 50~68" in reason
+    assert "60일 고점" not in reason          # 통과한 조건은 사유에 넣지 않는다
+    judged = e.judge(_frames(), snap, "KR")
+    assert _badges(judged)["005930"] == signal_badge.WATCH
+    assert str(judged.loc[judged["코드"] == "005930", e.JUDGE_COLUMN].item()).startswith(e.NOT_PASSED)
+
+
+def test_bde_plus_s_plus_keeps_buy_badge():
+    row = _row("005930", "삼성전자", s_plus=True)
+    snap = e.snapshot(_live([row]), _summary(), now="2026-12-03")
+    assert e.verdict(snap, "KR", "005930")[0] == e.PASSED
+    assert _badges(e.judge(_frames(), snap, "KR"))["005930"] == signal_badge.BUY
+
+
+@pytest.mark.parametrize("failed_key", S_PLUS_KEYS)
+def test_each_s_plus_condition_alone_blocks_buy(failed_key):
+    row = _row("005930", "삼성전자", s_plus=True, failed=(failed_key,))
+    snap = e.snapshot(_live([row]), _summary(), now="2026-12-03")
+    state, reason = e.verdict(snap, "KR", "005930")
+    assert state == e.NOT_PASSED
+    label = dict(sp.CONDITIONS)[failed_key]
+    assert label in reason
+    assert _badges(e.judge(_frames(), snap, "KR"))["005930"] == signal_badge.WATCH
+
+
+def test_missing_s_plus_payload_locks_buy_badge():
+    """옛 라이브 파일(S+ 지표 없음)은 결측으로 보고 🟢 매수를 주지 않는다."""
+    row = _row("005930", "삼성전자", with_elite_payload=False)
+    snap = e.snapshot(_live([row]), _summary(), now="2026-12-03")
+    state, reason = e.verdict(snap, "KR", "005930")
+    assert state == e.NOT_PASSED and reason == e.S_PLUS_MISSING_TEXT
+    assert _badges(e.judge(_frames(), snap, "KR"))["005930"] == signal_badge.WATCH
+
+
+def test_s_plus_rule_text_names_four_conditions_and_grade_sizes():
+    snap = e.snapshot(_live(), _elite_summary(), now="2026-12-03")
+    line = e.rule_text(snap, "KR")
+    for token in ("60일 고점 -3% 이내", "거래량 20일평균 2.0배",
+                  "기관 5일 순매수>0", "RSI 50~68"):
+        assert token in line, token
+    assert "코스피 26건 69.2%(단일전략)" in line
+    assert "코스닥 16건 68.8%(5패턴 합산)" in line
+    assert "검증: 코스피 5건 80.0% · 코스닥 0건" in line
+    assert "합산 42건 73.8%" in line           # 그 위 등급 ELITE-S+UPC는 따로 구분
+    assert "더 좁습니다" in line
+
+
+def test_s_plus_stats_prefer_single_variant_but_fall_back_when_thin():
+    stats = e._s_plus_stats(_elite_summary())
+    assert stats["KOSPI"]["scope"] == "single_variant" and stats["KOSPI"]["trades"] == 26
+    # 코스닥 단일전략은 5건뿐이라 5패턴 합산(16건)을 쓴다.
+    assert stats["KOSDAQ"]["scope"] == "pooled_family" and stats["KOSDAQ"]["trades"] == 16
+
+
+def test_s_plus_line_is_silent_without_audit_evidence():
+    assert e.s_plus_grade_line({}) == ""
+    assert e.snapshot(_live(), {"cohorts": {}}, now="2026-12-03")["s_plus"] == {}
+    assert "S+ 정예 4조건(감사" not in e.rule_text(e.snapshot(_live(), {"cohorts": {}},
+                                                             now="2026-12-03"), "KR")
+
+
+def test_live_s_plus_matches_audit_definition():
+    """s_plus_pattern의 4조건이 감사 elite_filter_audit.elite_flags와 같은 판정을 낸다."""
+    import elite_filter_audit as audit
+    assert sp.NEAR_HIGH_MAX_PCT == audit.NEAR_HIGH_MAX_PCT
+    assert sp.VOLUME_RATIO_MIN == audit.VOLUME_RATIO_MIN
+    assert sp.VOLUME_RATIO_STRONG == audit.VOLUME_RATIO_STRONG
+    assert (sp.RSI_MIN, sp.RSI_MAX) == (audit.RSI_MIN, audit.RSI_MAX)
+    rng = np.random.default_rng(7)
+    for _ in range(200):
+        row = {"elite_dist_from_60d_high_pct": float(rng.uniform(-12, 0)),
+               "elite_volume_ratio": float(rng.uniform(0.5, 3.0)),
+               "flow_inst_5d_to_turnover": float(rng.uniform(-0.2, 0.2)),
+               "signal_rsi": float(rng.uniform(30, 85))}
+        live = sp.measure(dist_from_60d_high_pct=row["elite_dist_from_60d_high_pct"],
+                          volume_ratio=row["elite_volume_ratio"],
+                          inst_5d_to_turnover=row["flow_inst_5d_to_turnover"],
+                          rsi=row["signal_rsi"])
+        assert live["s_plus"] == audit.elite_flags(row)["elite_plus"]
+    # 결측은 양쪽 모두 미달(0으로 채우지 않는다).
+    assert sp.measure()["s_plus"] is False
+    assert audit.elite_flags({})["elite_plus"] is False
+
+
+def test_measure_frame_reads_signal_day_geometry_and_flow():
+    dates = pd.bdate_range("2026-06-01", periods=100)
+    close = np.full(100, 100.0)
+    close[-1] = 99.5                      # 60일 고점 대비 -0.5% (조건 안)
+    volume = np.full(100, 1000.0)
+    volume[-1] = 2500.0                   # 20일 평균의 2.5배
+    frame = pd.DataFrame({"Close": close, "Volume": volume, "RSI": np.full(100, 60.0)},
+                         index=dates)
+    flow = pd.DataFrame({"institution_net_shares": np.full(100, 500.0)}, index=dates)
+    elite = sp.measure_frame(frame, 99, flow)
+    assert elite["s_plus"] is True
+    assert elite["volume_ratio"] == pytest.approx(2.5)
+    assert elite["near_high"] is True and elite["inst_buy"] is True
+
+    # 수급 원천이 없으면 기관 조건은 결측 → S+ 불가.
+    no_flow = sp.measure_frame(frame, 99, None)
+    assert no_flow["inst_buy"] is False and no_flow["s_plus"] is False
+    assert "inst_buy" in no_flow["missing"]
+
+    # 거래량이 1.9배로 2.0배 미달이면 S+ 불가.
+    volume[-1] = 1900.0
+    weak = sp.measure_frame(pd.DataFrame({"Close": close, "Volume": volume,
+                                          "RSI": np.full(100, 60.0)}, index=dates), 99, flow)
+    assert weak["volume_strong"] is False and weak["s_plus"] is False
+    assert "거래량 20일평균 2.0배" in sp.failed_text(weak)
+
+
+def test_live_row_carries_s_plus_payload_for_today_signal():
+    import live_screen as ls
+    dates = pd.bdate_range("2026-01-01", periods=140)
+    close = np.linspace(80.0, 100.0, 140)
+    frame = pd.DataFrame({"Close": close, "High": close * 1.01,
+                          "Volume": np.r_[np.full(139, 1000.0), 2400.0]}, index=dates)
+    x = pd.DataFrame({"Close": close, "High": close * 1.01,
+                      "ATR": np.full(140, 2.0), "RSI": np.full(140, 60.0),
+                      "ADX": np.full(140, 25.0), "MA200": np.full(140, 90.0),
+                      "Volume": frame["Volume"]}, index=dates)
+    flow = pd.DataFrame({"institution_net_shares": np.full(140, 1000.0)}, index=dates)
+    row = ls._row("005930", "KOSPI", "trend_breakout", 139, x, frame, {"features": {}},
+                  {}, {}, {}, flow_frame=flow)
+    assert row["elite"]["s_plus"] is True
+    assert row["elite"]["volume_ratio"] == pytest.approx(2.4)
+    # flow_frame을 넘기지 않으면 기관 조건 결측으로 S+는 잠긴다.
+    no_flow = ls._row("005930", "KOSPI", "trend_breakout", 139, x, frame, {"features": {}},
+                      {}, {}, {})
+    assert no_flow["elite"]["s_plus"] is False
