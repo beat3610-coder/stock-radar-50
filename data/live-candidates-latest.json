@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-03 04:25:38.624427+09:00",
+ "generated_at_kst": "2026-12-04 11:52:39.948049+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -20,353 +20,851 @@
  "market_series": {
   "KOSPI": {
    "status": "ok",
-   "last_date": "2026-12-02",
+   "last_date": "2026-12-03",
    "source": "FinanceDataReader KS11"
   },
   "KOSDAQ": {
    "status": "ok",
-   "last_date": "2026-12-02",
+   "last_date": "2026-12-03",
    "source": "FinanceDataReader KQ11"
   },
   "SP500": {
-   "status": "ok",
-   "last_date": "2026-12-02",
+   "status": "cache",
+   "last_date": "2026-12-03",
    "source": "FinanceDataReader US500"
   },
   "SOX": {
-   "status": "ok",
-   "last_date": "2026-12-02",
+   "status": "cache",
+   "last_date": "2026-12-03",
    "source": "FinanceDataReader ^SOX"
   },
+  "QQQ": {
+   "status": "cache",
+   "last_date": "2026-12-03",
+   "source": "FinanceDataReader QQQ"
+  },
   "VIX": {
-   "status": "ok",
-   "last_date": "2026-12-02",
+   "status": "cache",
+   "last_date": "2026-12-03",
    "source": "FinanceDataReader ^VIX"
   },
   "USDKRW": {
-   "status": "ok",
-   "last_date": "2026-12-02",
+   "status": "cache",
+   "last_date": "2026-12-04",
    "source": "FinanceDataReader USD/KRW"
   }
  },
  "price_sources": {
   "005930": {
-   "source": "validated local OHLCV cache (2674 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2674
-  },
-  "000660": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "402340": {
-   "source": "validated local OHLCV cache (1226 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1226
-  },
-  "373220": {
-   "source": "validated local OHLCV cache (1184 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1184
-  },
-  "207940": {
-   "source": "validated local OHLCV cache (2467 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2467
-  },
-  "009150": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "105560": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "005380": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "068270": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "032830": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "028260": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "055550": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "000270": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "034730": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "086790": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "006400": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "012450": {
-   "source": "validated local OHLCV cache (2659 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2659
-  },
-  "012330": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "329180": {
-   "source": "validated local OHLCV cache (1272 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1272
-  },
-  "034020": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "035420": {
-   "source": "validated local OHLCV cache (2674 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2674
-  },
-  "316140": {
-   "source": "validated local OHLCV cache (1917 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1917
-  },
-  "000810": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "138040": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "011200": {
-   "source": "validated local OHLCV cache (2653 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2653
-  },
-  "066570": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "005490": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "033780": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "010120": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "015760": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "196170": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "247540": {
-   "source": "validated local OHLCV cache (1904 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1904
-  },
-  "086520": {
-   "source": "validated local OHLCV cache (2647 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2647
-  },
-  "277810": {
-   "source": "validated local OHLCV cache (1428 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1428
-  },
-  "036930": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "222800": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "039030": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
-  },
-  "028300": {
-   "source": "validated local OHLCV cache (2676 bars; through 2026-12-02)",
-   "last": "2026-12-02",
+   "source": "validated local OHLCV cache (2676 bars; through 2026-12-04)",
+   "last": "2026-12-04",
    "bars": 2676
   },
+  "000660": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "402340": {
+   "source": "validated local OHLCV cache (1228 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1228
+  },
+  "373220": {
+   "source": "validated local OHLCV cache (1186 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1186
+  },
+  "207940": {
+   "source": "validated local OHLCV cache (2469 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2469
+  },
+  "009150": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "105560": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "005380": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "068270": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "032830": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "028260": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "055550": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "000270": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "034730": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "086790": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "006400": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "012450": {
+   "source": "validated local OHLCV cache (2661 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2661
+  },
+  "012330": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "329180": {
+   "source": "validated local OHLCV cache (1274 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1274
+  },
+  "034020": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "035420": {
+   "source": "validated local OHLCV cache (2676 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2676
+  },
+  "316140": {
+   "source": "validated local OHLCV cache (1919 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1919
+  },
+  "000810": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "138040": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "011200": {
+   "source": "validated local OHLCV cache (2655 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2655
+  },
+  "066570": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "005490": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "033780": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "010120": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "015760": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "196170": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "247540": {
+   "source": "validated local OHLCV cache (1906 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1906
+  },
+  "086520": {
+   "source": "validated local OHLCV cache (2649 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2649
+  },
+  "277810": {
+   "source": "validated local OHLCV cache (1430 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1430
+  },
+  "036930": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "222800": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "039030": {
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
+  },
+  "028300": {
+   "source": "validated local OHLCV cache (2678 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2678
+  },
   "108490": {
-   "source": "validated local OHLCV cache (1989 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1989
+   "source": "validated local OHLCV cache (1991 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1991
   },
   "058470": {
-   "source": "validated local OHLCV cache (2666 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2666
+   "source": "validated local OHLCV cache (2668 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2668
   },
   "000250": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "240810": {
-   "source": "validated local OHLCV cache (2597 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2597
+   "source": "validated local OHLCV cache (2599 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2599
   },
   "403870": {
-   "source": "validated local OHLCV cache (1071 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1071
+   "source": "validated local OHLCV cache (1073 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1073
   },
   "214450": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "095340": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "031980": {
-   "source": "validated local OHLCV cache (2648 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2648
+   "source": "validated local OHLCV cache (2650 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2650
   },
   "145020": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "030530": {
-   "source": "validated local OHLCV cache (2654 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2654
+   "source": "validated local OHLCV cache (2656 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2656
   },
   "319660": {
-   "source": "validated local OHLCV cache (1858 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1858
+   "source": "validated local OHLCV cache (1860 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1860
   },
   "041510": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "010170": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "087010": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "298380": {
-   "source": "validated local OHLCV cache (1951 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1951
+   "source": "validated local OHLCV cache (1953 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1953
   },
   "131290": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "310210": {
-   "source": "validated local OHLCV cache (1086 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1086
+   "source": "validated local OHLCV cache (1088 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1088
   },
   "141080": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "140410": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "178320": {
-   "source": "validated local OHLCV cache (2370 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2370
+   "source": "validated local OHLCV cache (2372 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2372
   },
   "064760": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 2677
+   "source": "validated local OHLCV cache (2679 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 2679
   },
   "357780": {
-   "source": "validated local OHLCV cache (1549 bars; through 2026-12-02)",
-   "last": "2026-12-02",
-   "bars": 1549
+   "source": "validated local OHLCV cache (1551 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 1551
   },
   "472150": {
-   "source": "FinanceDataReader NAVER:472150 (723 bars)",
-   "last": "2026-12-02",
-   "bars": 723
+   "source": "validated local OHLCV cache (725 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 725
   },
   "0262B0": {
-   "source": "FinanceDataReader NAVER:0262B0 (17 bars)",
-   "last": "2026-12-02",
-   "bars": 17
+   "source": "validated local OHLCV cache (19 bars; through 2026-12-04)",
+   "last": "2026-12-04",
+   "bars": 19
   },
   "SOXL": {
-   "source": "FinanceDataReader SOXL (2746 bars)",
-   "last": "2026-12-02",
-   "bars": 2746
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ADBE": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AMD": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ABNB": {
+   "source": "validated local OHLCV cache (1502 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1502
+  },
+  "ALNY": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "GOOGL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AMZN": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AEP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AMGN": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ADI": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AAPL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AMAT": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "APP": {
+   "source": "validated local OHLCV cache (1417 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1417
+  },
+  "ARM": {
+   "source": "validated local OHLCV cache (809 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 809
+  },
+  "ASML": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ALAB": {
+   "source": "validated local OHLCV cache (680 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 680
+  },
+  "ADSK": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ADP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AXON": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "BKR": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "BKNG": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "AVGO": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CDNS": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CTAS": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CSCO": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CCEP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CMCSA": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CEG": {
+   "source": "validated local OHLCV cache (1224 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1224
+  },
+  "CPRT": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CRWV": {
+   "source": "validated local OHLCV cache (424 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 424
+  },
+  "COST": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "CRWD": {
+   "source": "validated local OHLCV cache (1881 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1881
+  },
+  "CSX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "DDOG": {
+   "source": "validated local OHLCV cache (1812 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1812
+  },
+  "DXCM": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "FANG": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "DASH": {
+   "source": "validated local OHLCV cache (1503 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1503
+  },
+  "EXC": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "FAST": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "FER": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "FTNT": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "GEHC": {
+   "source": "validated local OHLCV cache (995 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 995
+  },
+  "GILD": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "HON": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "IDXX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "INTC": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "INTU": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ISRG": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "KDP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "KLAC": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "LRCX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "LIN": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "LITE": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MAR": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MRVL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MELI": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "META": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MCHP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MU": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MSFT": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MSTR": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MDLZ": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MPWR": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MNST": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "NBIS": {
+   "source": "validated local OHLCV cache (532 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 532
+  },
+  "NFLX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "NVDA": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "NXPI": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ORLY": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ODFL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "PCAR": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "PLTR": {
+   "source": "validated local OHLCV cache (1552 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1552
+  },
+  "PANW": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "PAYX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "PYPL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "PDD": {
+   "source": "validated local OHLCV cache (2101 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2101
+  },
+  "PEP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "QCOM": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "REGN": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "RKLB": {
+   "source": "validated local OHLCV cache (1513 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 1513
+  },
+  "ROP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "ROST": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "SNDK": {
+   "source": "validated local OHLCV cache (454 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 454
+  },
+  "STX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "SHOP": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "SBUX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "SNPS": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TMUS": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TTWO": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TER": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TSLA": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TXN": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "TRI": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "VRTX": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "WMT": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "WDC": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "WDAY": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "XEL": {
+   "source": "validated local OHLCV cache (2747 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2747
+  },
+  "MRNA": {
+   "source": "validated local OHLCV cache (2008 bars; through 2026-12-03)",
+   "last": "2026-12-03",
+   "bars": 2008
   }
  },
- "price_errors": {},
+ "price_errors": {
+  "HONA": "STOOQ:HONA try 1: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 2: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 3: \"STOOQ:HONA\" is not implemented | HONA try 1: history too short: 120<250 | HON",
+  "SPCX": "STOOQ:SPCX try 1: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 2: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 3: \"STOOQ:SPCX\" is not implemented | SPCX try 1: history too short: 121<250 | SPC"
+ },
  "disclosure": {
   "requested": 60,
   "available": 60
@@ -375,8 +873,8 @@
   "requested": 60,
   "available": 60,
   "window_days": 90,
-  "window_start": "2026-09-03",
-  "window_end": "2026-12-02",
+  "window_start": "2026-09-05",
+  "window_end": "2026-12-04",
   "source": "Naver mobile stock trend API",
   "not_applicable": {
    "SOXL": "미국 상장 종목이라 국내 외국인·기관 수급 원천이 없습니다.",
@@ -389,7 +887,7 @@
  "cohorts": {
   "KOSPI": {
    "symbols": 30,
-   "signal_bar_date": "2026-12-02",
+   "signal_bar_date": "2026-12-04",
    "selected_label": "B+D+E",
    "legacy_variant": "trend_breakout",
    "raw_signal_n": 0,
@@ -401,41 +899,47 @@
     "D": 0,
     "B+D+E": 0
    },
+   "s_plus_n": 0,
+   "s_plus_bde_n": 0,
    "today_signals": [],
    "recent_signals": [],
    "diagnostics": {
     "symbols_checked": 30,
-    "market_regime": "RISK_OFF",
-    "flow_data_available_mean": 1.0,
-    "market_index_ma200_gap_pct": -17.92,
-    "market_volatility_ratio": 1.21,
-    "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.31,
-    "cohort_proxy_ma200_gap_pct": -9.8,
+    "market_regime": "NEUTRAL",
+    "flow_data_available_mean": 0.95,
+    "market_index_ma200_gap_pct": -15.35,
+    "market_volatility_ratio": 1.17,
+    "vix_expanding_percentile": 0.65,
+    "usdkrw_20d_change_pct": -2.89,
+    "cohort_proxy_ma200_gap_pct": -9.97,
     "condition_failures": {
-     "종가 > MA200": 26,
-     "PDI > MDI": 13,
+     "종가 > MA200": 25,
+     "PDI > MDI": 6,
      "MA200 20일 상승": 12,
-     "MA60 > MA200": 20,
-     "ATR/가격 0.6~7.5%": 4,
-     "ADX >= 18": 10,
-     "종가 <= MA20×1.08": 9
+     "MA60 > MA200": 21,
+     "ATR/가격 0.6~7.5%": 2,
+     "ADX >= 18": 12,
+     "종가 <= MA20×1.08": 10
     },
     "near_misses": [
      {
       "ticker": "068270",
-      "close": 222000.0,
-      "breakout_pct": -1.77,
-      "rsi": 65.1,
-      "adx": 23.4,
-      "volume_ratio": 0.76
+      "close": 217500.0,
+      "breakout_pct": -4.4,
+      "rsi": 59.0,
+      "adx": 22.4,
+      "volume_ratio": 0.42
      }
     ]
+   },
+   "research": {
+    "status": "not_covered",
+    "text": "코스피·코스닥은 B+D+E+S+ 정예 판정을 씁니다."
    }
   },
   "KOSDAQ": {
    "symbols": 30,
-   "signal_bar_date": "2026-12-02",
+   "signal_bar_date": "2026-12-04",
    "selected_label": "D",
    "legacy_variant": "trend_pullback_balanced",
    "raw_signal_n": 0,
@@ -447,32 +951,38 @@
     "D": 0,
     "B+D+E": 0
    },
+   "s_plus_n": 0,
+   "s_plus_bde_n": 0,
    "today_signals": [],
    "recent_signals": [],
    "diagnostics": {
     "symbols_checked": 30,
-    "market_regime": "RISK_OFF",
-    "flow_data_available_mean": 1.0,
-    "market_index_ma200_gap_pct": -21.6,
-    "market_volatility_ratio": 1.25,
-    "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.31,
-    "cohort_proxy_ma200_gap_pct": -25.48,
+    "market_regime": "NEUTRAL",
+    "flow_data_available_mean": 0.95,
+    "market_index_ma200_gap_pct": -18.89,
+    "market_volatility_ratio": 1.2,
+    "vix_expanding_percentile": 0.65,
+    "usdkrw_20d_change_pct": -2.89,
+    "cohort_proxy_ma200_gap_pct": -24.77,
     "condition_failures": {
-     "종가 > MA200": 22,
-     "PDI > MDI": 4,
+     "종가 > MA200": 23,
+     "PDI > MDI": 5,
      "MA200 20일 상승": 22,
-     "MA60 > MA200": 21,
-     "ATR/가격 0.6~7.5%": 23,
-     "ADX >= 18": 9,
-     "종가 <= MA20×1.08": 10
+     "MA60 > MA200": 22,
+     "ATR/가격 0.6~7.5%": 17,
+     "ADX >= 18": 13,
+     "종가 <= MA20×1.08": 12
     },
     "near_misses": []
+   },
+   "research": {
+    "status": "not_covered",
+    "text": "코스피·코스닥은 B+D+E+S+ 정예 판정을 씁니다."
    }
   },
   "TIGER_ETF": {
    "symbols": 2,
-   "signal_bar_date": "2026-12-02",
+   "signal_bar_date": "2026-12-04",
    "selected_label": "A",
    "legacy_variant": null,
    "raw_signal_n": 0,
@@ -484,17 +994,19 @@
     "D": 0,
     "B+D+E": 0
    },
+   "s_plus_n": 0,
+   "s_plus_bde_n": 0,
    "today_signals": [],
    "recent_signals": [],
    "diagnostics": {
     "symbols_checked": 1,
-    "market_regime": "RISK_OFF",
+    "market_regime": "NEUTRAL",
     "flow_data_available_mean": 0.0,
-    "market_index_ma200_gap_pct": -17.92,
-    "market_volatility_ratio": 1.21,
-    "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.31,
-    "cohort_proxy_ma200_gap_pct": -31.79,
+    "market_index_ma200_gap_pct": -15.35,
+    "market_volatility_ratio": 1.17,
+    "vix_expanding_percentile": 0.65,
+    "usdkrw_20d_change_pct": -2.89,
+    "cohort_proxy_ma200_gap_pct": -29.53,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 0,
@@ -505,11 +1017,15 @@
      "종가 <= MA20×1.08": 0
     },
     "near_misses": []
+   },
+   "research": {
+    "status": "표본 부족(기준 없음)",
+    "text": "TIGER 배당커버드콜액티브 — 2023-12-12 상장, 개발구간 눌림 신호 0건(분배금 조정주가 없음) / TIGER 200커버드콜액티브 — 2026-11-10 상장(18거래봉)으로 과거 검증 불가"
    }
   },
   "SOXL": {
    "symbols": 1,
-   "signal_bar_date": "2026-12-02",
+   "signal_bar_date": "2026-12-03",
    "selected_label": "A",
    "legacy_variant": null,
    "raw_signal_n": 0,
@@ -521,17 +1037,19 @@
     "D": 0,
     "B+D+E": 0
    },
+   "s_plus_n": 0,
+   "s_plus_bde_n": 0,
    "today_signals": [],
    "recent_signals": [],
    "diagnostics": {
     "symbols_checked": 1,
     "market_regime": "RISK_OFF",
     "flow_data_available_mean": 0.0,
-    "market_index_ma200_gap_pct": -9.79,
+    "market_index_ma200_gap_pct": -12.19,
     "market_volatility_ratio": 1.46,
-    "vix_expanding_percentile": 0.73,
-    "usdkrw_20d_change_pct": -1.31,
-    "cohort_proxy_ma200_gap_pct": -64.65,
+    "vix_expanding_percentile": 0.63,
+    "usdkrw_20d_change_pct": -1.08,
+    "cohort_proxy_ma200_gap_pct": -61.2,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 1,
@@ -542,13 +1060,636 @@
      "종가 <= MA20×1.08": 0
     },
     "near_misses": []
+   },
+   "research": {
+    "status": "표본 부족(기준 없음)",
+    "text": "SOXL — 3배 레버리지(ATR 5~7%)가 실행 손절 7% 상한에 걸려 검증 표본 0건"
    }
   }
  },
  "notes": [
   "OpenDART 키가 없어 E(실적) 단계는 판정 보류(ABSTAIN)입니다. 보류는 통과도 탈락도 아니며, B+D+E 판정을 확정하려면 키가 있는 환경에서 다시 실행해야 합니다.",
+  "나스닥100은 B+D+E 대신 연구 기준(DIP_deep_idxpb_band, 기대 승률 55% 안팎)으로 판정했습니다. TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)입니다.",
   "이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, 게이트 기준·종목·기간 상수는 감사와 동일합니다.",
   "연구용입니다. 실전 매수 승인이 아니며 주문 기능은 없습니다."
  ],
- "signal_bar_date": "2026-12-02"
+ "signal_bar_date": "2026-12-04",
+ "us_research": {
+  "status": "ok",
+  "cohort": "NASDAQ100",
+  "stage": "DIP_deep_idxpb_band",
+  "exit_spec": "swing2.0",
+  "index_ticker": "QQQ",
+  "index": {
+   "idx_gap200": -1.870588626872749,
+   "idx_ret20": -2.8600388342183924,
+   "idx_ret60": -6.163535978073664,
+   "idx_ma200_rising": 1.0,
+   "bar_date": "2026-12-03"
+  },
+  "counts": {
+   "미통과": 98
+  },
+  "verdicts": [
+   {
+    "ticker": "AAPL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ABNB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ADBE",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ADI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ADP",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ADSK",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AEP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ALAB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ALNY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AMAT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AMD",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AMGN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AMZN",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "APP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ARM",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ASML",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AVGO",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "AXON",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "BKNG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "BKR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CCEP",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CDNS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CEG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CMCSA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "COST",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CPRT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CRWD",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CRWV",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CSCO",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CSX",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "CTAS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "DASH",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "DDOG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "DXCM",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "EXC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "FANG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "FAST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "FER",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "FTNT",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "GEHC",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "GILD",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "GOOGL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "HON",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "IDXX",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "INTC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "INTU",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ISRG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "KDP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "KLAC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "LIN",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "LITE",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "LRCX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MAR",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MCHP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MDLZ",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MELI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "META",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MNST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MPWR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MRNA",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MRVL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MSFT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MSTR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "MU",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "NBIS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "NFLX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "NVDA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "NXPI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ODFL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ORLY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PANW",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PAYX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PCAR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PDD",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PEP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PLTR",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "PYPL",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "QCOM",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "REGN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "RKLB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ROP",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "ROST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "SBUX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "SHOP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "SNDK",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "SNPS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "STX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TER",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TMUS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TRI",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TSLA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TTWO",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "TXN",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "VRTX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "WDAY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "WDC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "WMT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   },
+   {
+    "ticker": "XEL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-03"
+   }
+  ],
+  "missing": [
+   {
+    "ticker": "HONA",
+    "reason": "STOOQ:HONA try 1: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 2: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 3"
+   },
+   {
+    "ticker": "SPCX",
+    "reason": "STOOQ:SPCX try 1: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 2: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 3"
+   }
+  ],
+  "note": "🟢 매수(연구)는 나스닥100 연구 기준(DIP_deep_idxpb_band · swing2.0) 통과 종목입니다. 기대 승률 55% 안팎입니다 — 개발 56.8%(74건) · 검증 54.5%(11건). 검증 표본이 30건 미만이라 계속 '연구'로만 표기합니다. 코스피·코스닥 정예(ELITE-S+UPC, 70%대)와 다른 기준이며 승률 수치를 섞지 않습니다."
+ }
 }
