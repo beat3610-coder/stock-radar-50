@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -568,6 +569,16 @@ def load_live(path="data/live-candidates-latest.json"):
     return load_summary(path) if Path(path).exists() else None
 
 
+def opendart_key_present():
+    """지금 이 프로세스(배포 환경)에 OpenDART 키가 연결돼 있는지.
+
+    감사 요약(`data/bde-latest.json`)은 키가 있던 실행에서 만들어질 수 있어
+    `coverage.earnings.key_present`가 참이어도, 지금 화면에서 오늘 실적(E)을
+    판정할 수 있는지는 이 환경변수로만 정해진다. 두 상태를 섞어 적지 않는다.
+    """
+    return bool(os.environ.get("OPENDART_API_KEY", "").strip())
+
+
 def summary_age_days(summary, now=None):
     stamp = (summary or {}).get("source", {}).get("report_created_utc")
     if not stamp:
@@ -707,9 +718,16 @@ def render(st, summary, live=None):
                               "시장국면": row.get("market_regime"),
                               "실적데이터": row.get("earnings_status")})
             st.dataframe(pd.DataFrame(table), hide_index=True, use_container_width=True)
-        if live.get("notes"):
-            for note in live["notes"]:
-                st.caption("· " + note)
+        key_now = opendart_key_present()
+        notes = live.get("notes") or []
+        if key_now and any("OpenDART 키가 없어" in str(n) for n in notes):
+            st.caption("지금 화면 환경에는 OpenDART 키가 연결되어 있습니다. 후보 파일의 '키가 없어 보류' 기록은 "
+                       "그 실행 때 값이므로, `python live_screen.py`로 다시 돌리면 실적(E)까지 판정합니다.")
+        for note in notes:
+            # OpenDART 키 상태는 아래 데이터 확보 현황의 한 줄로만 적는다(같은 말을 두 번 쓰지 않는다).
+            if "OpenDART 키" in str(note):
+                continue
+            st.caption("· " + note)
 
     st.markdown("**감사 기준 최근 신호 판정 (단계별 통과·차단)**")
     funnel = []
@@ -871,14 +889,29 @@ def render(st, summary, live=None):
                                           if cohort in ("KOSPI", "KOSDAQ") else "—")})
     if cover_rows:
         st.dataframe(pd.DataFrame(cover_rows), hide_index=True, use_container_width=True)
-        st.caption("ETF·해외종목(TIGER ETF·SOXL)은 공시·실적 필터 대상이 아닙니다.")
+        st.caption("ETF·해외종목(TIGER ETF·SOXL)은 공시·실적 필터 대상이 아닙니다. "
+                   "실적 종목 확보 수치는 감사 요약 값이며, 오늘 판정의 실적(E)은 아래 키 연결 상태를 따릅니다.")
     if slb:
         st.caption(f'SLB(공매도 잔고): {slb.get("backtest_status")} — {slb.get("reason")}')
-    if earnings:
-        st.caption("실적(E) 소스: " + str(earnings.get("source")) +
-                   f' · OpenDART 키 {("있음" if earnings.get("key_present") else "없음")}')
+    if earnings or live:
+        key_now = opendart_key_present()
+        audit_key = (earnings or {}).get("key_present")
+        if earnings:
+            source_text = "실적(E) 소스: " + str(earnings.get("source")) + " · "
+        else:
+            source_text = "실적(E): "
+        if key_now:
+            key_text = "OpenDART 키 연결됨 — 실적(E) 판정 가능"
+        else:
+            key_text = ("OpenDART 키 미연결 — 실적(E) 판정 보류(ABSTAIN). "
+                        "보류는 통과도 탈락도 아니며, 키가 연결된 환경에서 다시 실행하면 실적까지 판정합니다.")
+            if audit_key:
+                key_text += " 위 실적 확보 수치는 키가 있던 감사 실행 값입니다."
+        st.caption(source_text + key_text)
 
     for note in summary.get("notes") or []:
+        if "OpenDART 키" in str(note):
+            continue
         st.caption("· " + note)
     st.caption("원본: " + str((summary.get("source") or {}).get("audit_report", "data/audit-63-latest.json")))
 
