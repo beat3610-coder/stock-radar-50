@@ -260,7 +260,7 @@ def test_pool_line_sums_cohorts_and_flags_thin_kosdaq_validation():
                          "KOSDAQ": {"scopes": _elite_summary()["elite"]["cohorts"]["KOSDAQ"]["scopes"]}}}
     text = bd.elite_pool_line(elite)
     assert "개발 42건 73.8%" in text and "검증 5건 80.0%" in text
-    assert "코스닥 정예 검증 표본 0건" in text
+    assert "코스닥 검증 표본 0건" in text
     # 한 코호트만 있으면 합산을 만들지 않는다.
     only = {"cohorts": {"KOSPI": elite["cohorts"]["KOSPI"]}}
     assert bd.elite_pool_line(only) == ""

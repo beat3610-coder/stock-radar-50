@@ -16,7 +16,7 @@
 - 🟡 관심 = 1차 예선만 통과했거나, B+D+E는 통과했는데 S+가 미달·결측이거나,
   정예 판정 대상이 아니거나, 정예 자료가 없음.
   (관심·관망·매도는 올리지 않는다. 이 계층은 '내리기'만 한다.)
-- 원신호는 `매매 판단 상세` 열과 CSV에 그대로 남고, 정예 사유는 `정예(B+D+E+S+) 판정` 열에 적는다.
+- 원신호는 `매매 판단 상세` 열과 CSV에 그대로 남고, 판정 사유는 `B+D+E+S+ 판정` 열에 적는다.
 
 안전 기본값
 - 정예 자료가 없거나(파일 없음) 기준일이 오래됐으면(3일 초과) 🟢 매수를 잠근다.
@@ -32,7 +32,7 @@ import s_plus_pattern
 import us_research_badge
 
 ELITE_STAGE = "B+D+E"
-JUDGE_COLUMN = "정예(B+D+E+S+) 판정"
+JUDGE_COLUMN = "B+D+E+S+ 판정"
 PASSED = "통과"
 NOT_PASSED = "미통과"
 NOT_EVALUATED = "평가 대상 아님"
@@ -44,25 +44,25 @@ MARKET_COHORTS = {"KR": ("KOSPI", "TIGER_ETF"), "KQ": ("KOSDAQ",), "US": ()}
 MARKET_LABELS = {"KR": "코스피", "KQ": "코스닥", "US": "나스닥"}
 
 MARKET_NOTES = {
-    "US": ("코스피·코스닥 정예(B+D+E+S+, ELITE-S+UPC)는 한국 공시(D·E)와 외국인·기관 수급(S+)을 "
+    "US": ("코스피·코스닥의 🟢 매수 기준(B+D+E+S+, ELITE-S+UPC)은 한국 공시(D·E)와 외국인·기관 수급(S+)을 "
            "필요로 해 미국 종목에는 적용되지 않습니다. 나스닥 표는 대신 나스닥100 전용 연구 기준을 쓰고 "
-           "통과 종목에만 🟢 매수(연구)를 붙입니다(기대 승률 55% 안팎, 70% 정예와 다른 기준)."),
-    "KR": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스피 30종목에서 계산합니다. "
+           "통과 종목에만 🟢 매수(연구)를 붙입니다(기대 승률 55% 안팎, 코스피·코스닥 70%대 매수 기준과 다른 기준)."),
+    "KR": ("🟢 매수 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스피 30종목에서 계산합니다. "
            "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
-    "KQ": ("정예 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스닥 30종목에서 계산합니다. "
+    "KQ": ("🟢 매수 판정은 코스피 30 + 코스닥 30 감사 코호트(총 60종목) 가운데 코스닥 30종목에서 계산합니다. "
            "그 밖의 종목은 판정 대상이 아니라 🟢 매수로 올리지 않습니다."),
 }
 
 # 상단 🧭 패널이 보여 주는 정예 등급. 표의 🟢 매수는 이 등급의 감사 코호트에서
 # 오늘 B+D+E + S+ 판정까지 통과한 종목이다(등급 자체는 연구용 과거 성적).
 ELITE_GRADE = "ELITE-S+UPC"
-ELITE_GRADE_LABEL = "정예 등급 ELITE-S+UPC"
+ELITE_GRADE_LABEL = "매수 기준 등급 ELITE-S+UPC"
 
 # 표의 🟢 매수에 더하는 S+ 정예 패턴 4조건. 정의는 `s_plus_pattern.py`(=감사
 # `elite_filter_audit.elite_flags`의 elite_plus) 한 곳에서만 가져온다.
 S_PLUS_RULE_TEXT = s_plus_pattern.RULE_TEXT
 S_PLUS_GRADE = "ELITE+"          # 감사에서 B(시장국면) + S+ 4조건을 낸 등급
-S_PLUS_GRADE_LABEL = "S+ 정예 4조건(감사 ELITE+) 과거(개발구간)"
+S_PLUS_GRADE_LABEL = "S+ 4조건(감사 ELITE+) 과거(개발구간)"
 S_PLUS_SCOPE_NAMES = {"single_variant": "단일전략", "pooled_family": "5패턴 합산"}
 # 단일전략 감사값이 이만큼은 돼야 그 코호트의 대표 수치로 쓴다(코스닥 단일 5건처럼 얇으면 5패턴).
 S_PLUS_SINGLE_MIN_TRADES = 20
@@ -84,9 +84,9 @@ REASON_TEXT = {
     "STAGE_NOT_EVALUATED": "단계 미평가",
 }
 
-NO_SIGNAL_TEXT = "오늘 정예 신호 없음"
-OUTSIDE_TEXT = "정예 평가 코호트 밖"
-NO_DATA_TEXT = "정예 판정 자료 없음"
+NO_SIGNAL_TEXT = "오늘 매수 신호 없음"
+OUTSIDE_TEXT = "매수 평가 코호트 밖"
+NO_DATA_TEXT = "매수 판정 자료 없음"
 
 
 def _text(value):
@@ -296,11 +296,11 @@ def verdict(snap, market, code):
         return NOT_EVALUATED, NO_DATA_TEXT
     if not snap.get("fresh"):
         age = snap.get("age_days")
-        return NOT_EVALUATED, ("정예 판정 기준일이 " + (f"{age}일 전" if age is not None else "없음")
+        return NOT_EVALUATED, ("매수 판정 기준일이 " + (f"{age}일 전" if age is not None else "없음")
                                + "이라 잠금")
     cohorts = _cohorts_for(snap, market)
     if not cohorts:
-        return NOT_EVALUATED, "정예 판정 대상이 아닌 시장"
+        return NOT_EVALUATED, "매수 판정 대상이 아닌 시장"
     for block in cohorts:
         if code and code in block["passed"]:
             return PASSED, ""
@@ -381,16 +381,16 @@ def rule_text(snap, market):
     if market == "US":
         return us_research_badge.rule_text()
     if (snap or {}).get("status") != "ok":
-        return ("🟢 매수는 1차 예선 + B+D+E + S+ 정예 4조건을 모두 통과한 종목에만 표시합니다. "
-                "지금은 정예 판정 자료가 없어 🟢 매수를 잠갔습니다(안전 기본값).")
+        return ("🟢 매수는 1차 예선 + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
+                "지금은 매수 판정 자료가 없어 🟢 매수를 잠갔습니다(안전 기본값).")
     if not snap.get("fresh"):
         age = snap.get("age_days")
-        return ("🟢 매수는 1차 예선 + B+D+E + S+ 정예 4조건을 모두 통과한 종목에만 표시합니다. "
-                "정예 판정 기준일("
+        return ("🟢 매수는 1차 예선 + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
+                "매수 판정 기준일("
                 + _text(snap.get("bar_date")) + ", " + (f"{age}일 전" if age is not None else "경과 확인 불가")
                 + ")이 오래되어 🟢 매수를 잠갔습니다. 상단 🧭 패널에서 기준일을 확인하세요.")
-    base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + B+D+E + S+ 정예 4조건({S_PLUS_RULE_TEXT})을 "
-            f"모두 통과한 종목입니다. 정예 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
+    base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + B+D+E + S+ 4조건({S_PLUS_RULE_TEXT})을 "
+            f"모두 통과한 종목입니다. 판정 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
     base += MARKET_NOTES.get(market, "")
     splus = s_plus_grade_line(snap.get("s_plus") or {})
     if splus:

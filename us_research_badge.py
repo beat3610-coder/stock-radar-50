@@ -184,7 +184,7 @@ def rule_text():
     return (f"🟢 매수(연구)는 나스닥100 연구 기준({STAGE} · {EXIT_SPEC}) 통과 종목입니다. "
             f"{EXPECTED_WIN_TEXT}입니다 — 개발 {dev['win_rate_pct']}%({dev['trades']}건) · "
             f"검증 {val['win_rate_pct']}%({val['trades']}건). 검증 표본이 30건 미만이라 "
-            "계속 '연구'로만 표기합니다. 코스피·코스닥 정예(ELITE-S+UPC, 70%대)와 다른 기준이며 승률 수치를 섞지 않습니다.")
+            "계속 '연구'로만 표기합니다. 코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC, 70%대)과 다른 기준이며 승률 수치를 섞지 않습니다.")
 
 
 def no_baseline_note_for(code):
@@ -204,7 +204,7 @@ def cohort_status(cohort):
         return {"status": NO_BASELINE, "text": NO_BASELINE_TICKERS["SOXL"]}
     if cohort == "NASDAQ100":
         return {"status": "research", "text": rule_text()}
-    return {"status": "not_covered", "text": "코스피·코스닥은 B+D+E+S+ 정예 판정을 씁니다."}
+    return {"status": "not_covered", "text": "코스피·코스닥은 B+D+E+S+ 매수 판정을 씁니다."}
 
 
 def no_baseline_text(market):

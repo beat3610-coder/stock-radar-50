@@ -354,7 +354,7 @@ def elite_pool_line(elite):
     wins = sum(round(int(dev["trades"]) * float(dev["win_rate_pct"]) / 100.0)
                for _c, dev, _v in per if dev.get("win_rate_pct") is not None)
     val_trades = sum(int((val or {}).get("trades") or 0) for _c, _dev, val in per)
-    text = (f'코스피+코스닥 정예 합산: 개발 {trades}건 '
+    text = (f'코스피+코스닥 매수 기준 합산: 개발 {trades}건 '
             f'{100.0 * wins / trades:.1f}%')
     if val_trades:
         val_wins = sum(round(int(val["trades"]) * float(val["win_rate_pct"]) / 100.0)
@@ -363,7 +363,7 @@ def elite_pool_line(elite):
         text += f' · 검증 {val_trades}건 {100.0 * val_wins / val_trades:.1f}%'
     else:
         text += " · 검증 0건"
-    text += (" (코스닥 정예 검증 표본 0건이라 코스피보다 근거가 얇습니다)" if
+    text += (" (코스닥 검증 표본 0건이라 코스피보다 근거가 얇습니다)" if
              not any(int((val or {}).get("trades") or 0) for c, _dev, val in per if c == "KOSDAQ")
              else "")
     return text
@@ -804,7 +804,7 @@ def render(st, summary, live=None):
 
     elite = summary.get("elite") or {}
     if elite.get("status") == "RESEARCH_ONLY_NOT_LIVE_APPROVED" and elite.get("cohorts"):
-        with st.expander("🧪 정예(S/A) 필터 실험 — 같은 조건 과거 성적", expanded=False):
+        with st.expander("🧪 S/A 필터 실험 — 같은 조건 과거 성적", expanded=False):
             rows = []
             for cohort, block in (elite.get("cohorts") or {}).items():
                 scope = (block.get("scopes") or {}).get("pooled_family") or {}
@@ -861,10 +861,10 @@ def render(st, summary, live=None):
                         f'승률 {s_plus.get("win_rate_pct")}% · 거래당 {s_plus.get("mean_net_pct")}% · '
                         f'PF {s_plus.get("profit_factor")}'
                         + (" (소표본)" if s_plus.get("small_sample") else ""))
-            st.caption("정예 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
+            st.caption("매수 필터 조건: 60일 고점 -3% 이내 · 거래량 20일평균 1.2배 · 기관 5일 순매수>0 "
                        "(+S등급은 RSI 50~68, S+는 거래량 2.0배, W등급은 거래량 1.8배). UP 게이트 등급은 그 위에 "
                        "3방향 모형의 상승 확률 문턱을 더한 연구 가설입니다. 9열 표는 그대로 두고, "
-                       "표의 🟢 매수는 이 정예(B+D+E) 판정과 S+ 4조건(60일 고점 -3% 이내 · 거래량 2.0배 · "
+                       "표의 🟢 매수는 이 B+D+E 판정과 S+ 기준(60일 고점 -3% 이내 · 거래량 2.0배 · "
                        "기관 5일 순매수>0 · RSI 50~68)을 모두 통과한 종목에만 표시합니다. "
                        "연구용이며 실전 매수 승인이 아닙니다.")
 
