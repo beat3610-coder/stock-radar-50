@@ -14,7 +14,11 @@ import pandas as pd
 
 import universe
 import providers
+import us_live_quotes
 from streamlit.testing.v1 import AppTest
+
+# 미국장 실시간 조회는 네트워크를 쓰지 않는다(화면 검증은 시세 없음 경로로).
+us_live_quotes.fetch_quotes = lambda *args, **kwargs: us_live_quotes.empty_snapshot("test: 네트워크 없음")
 
 CORE = ["구분", "종목", "매매 판단", "종가", "1년 최고가", "1년 최저가",
         "전일대비 %", "통합 목표가", "손절 참고", "기대손익비(R)", "점수"]

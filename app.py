@@ -16,6 +16,7 @@ from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde
 import signal_badge
 import elite_badge
 import us_research_badge
+import us_live_quotes
 import direction3_dashboard as direction3_audit_dashboard
 
 import audit_runtime
@@ -73,6 +74,28 @@ st.warning(
     "최종 투자 판단은 이용자 본인이 해야 하며, 투자 결과에 따른 이익과 손실은 "
     "이용자 본인에게 귀속됩니다. 실제 주문 전 공식 시세와 관련 정보를 직접 확인하세요."
 )
+
+# 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
+# 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
+@st.cache_data(ttl=120,show_spinner=False)
+def us_live_snapshot():
+    try:return us_live_quotes.fetch_quotes()
+    except Exception as exc:return us_live_quotes.empty_snapshot(f"{type(exc).__name__}: {str(exc)[:120]}")
+
+@st.cache_data(ttl=90,show_spinner=False)
+def us_quotes_for(codes):
+    """연구 실시간 재계산에 쓸 종목 시세(종목 수를 제한해 가볍게 조회한다)."""
+    try:return us_live_quotes.fetch_quotes(list(codes))
+    except Exception as exc:return us_live_quotes.empty_snapshot(f"{type(exc).__name__}: {str(exc)[:120]}")
+
+def us_live_state():
+    try:return us_live_snapshot()
+    except Exception as exc:return us_live_quotes.empty_snapshot(f"{type(exc).__name__}: {str(exc)[:120]}")
+
+us_live=us_live_state()
+us_alert=us_live_quotes.night_alert(us_live.get("quotes"))
+# 🧭 B+D+E 실전 필터 바로 위: 미국 야간장이 -3% 이상 급락 중일 때만 뜨는 경고 배너.
+us_live_quotes.render_banner(st,us_alert)
 # B+D+E(위험국면 + 공시 + 실적) 최근 필터와 오늘의 후보. 값은 커밋된 감사 요약에서만 읽는다.
 # 패널은 접힌 채로 두고, 접힌 상태에서도 오늘 후보 수와 시장 국면이 한 줄로 보이게 한다.
 def bde_headline(live):
@@ -108,6 +131,11 @@ bde_live=load_bde_live()
 elite_snapshot=elite_badge.snapshot(bde_live,bde_summary)
 with st.expander("🧭 B+D+E 실전 필터 · 최근 후보"+bde_headline(bde_live),expanded=False):
     render_bde(st,bde_summary,bde_live)
+# 🇺🇸 미국장 실시간 시세 패널(접힘): 야간/장외 포함 최신 가격과 기준 시각(KST).
+try:
+    us_live_quotes.render_panel(st,us_live,us_alert)
+except Exception as exc:
+    st.caption(f"미국장 실시간 시세 패널을 그리지 못했습니다({type(exc).__name__}).")
 # Historical model research is displayed separately from live trade signals.
 # These are dated, already-inspected research windows, not independent forward tests.
 with st.expander("🔬 예측모델 개선 현황 · 2025~2026년 과거 검증", expanded=False):
@@ -838,6 +866,38 @@ def ranking_page(mkt):
             us_passed=sum(1 for x in checked if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.PASSED)
             us_nobase=sum(1 for x in checked if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.NO_BASELINE)
             st.caption(f"이 중 나스닥100 연구 기준 통과 {us_passed}개 · 표본 부족 {us_nobase}개 — 🟢 매수(연구)는 연구 기준을 통과한 종목에만 표시합니다(기대 승률 55% 안팎).")
+            # 연구 기준을 통과한 소수 종목만 야간·장외 가격으로 다시 계산한다(가벼운 조회·최대 12종목).
+            try:
+                live_codes=[x.get("코드") for x in checked
+                            if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.PASSED]
+                live_codes=[c for c in live_codes if c and c not in us_research_badge.NO_BASELINE_TICKERS]
+                # 통과 종목이 적으면 점수 상위 미통과 종목까지 채워, 야간 가격으로 조건이 바뀌는지 본다(최대 12).
+                room=max(0,us_live_quotes.MAX_RESEARCH_CODES-len(live_codes))
+                if room:
+                    near=sorted([x for x in checked
+                                 if x.get(us_research_badge.STATE_COLUMN)==us_research_badge.FAILED
+                                 and x.get("코드") not in live_codes],
+                                key=lambda x:(float(x.get("점수")) if isinstance(x.get("점수"),(int,float)) else 0.0),
+                                reverse=True)[:room]
+                    live_codes+= [x.get("코드") for x in near if x.get("코드")]
+                if live_codes:
+                    live_snap=us_quotes_for(tuple(live_codes+["QQQ"]))
+                    live_stocks={}
+                    for code in live_codes:
+                        try:live_stocks[code]=priced(code,"US")[0]
+                        except Exception:live_stocks[code]=None
+                    live_idx=us_live_quotes.live_index_row((live_snap.get("quotes") or {}).get("QQQ"))
+                    live_rows=us_live_quotes.research_rows(live_codes,stocks=live_stocks,
+                                                           quotes=live_snap.get("quotes"),idx_row=live_idx)
+                    note=("실시간 시세 조회 실패 — 확정 일봉 기준만 유효합니다." if live_snap.get("error") else
+                          ("기준 시각 "+str(live_snap.get("as_of_kst"))+" KST · QQQ 야간 재계산 반영 · 대상 "+str(len(live_codes))+"종목(통과 우선)"
+                           if live_snap.get("as_of_kst") else
+                           "야간 체결이 없어 직전 정규장 종가로 다시 계산했습니다."))
+                    us_live_quotes.render_research_live(st,live_rows,note=note)
+                else:
+                    st.caption("🕒 나스닥100 연구 기준 실시간 재계산 — 이번 묶음에 다시 계산할 종목이 없습니다.")
+            except Exception as exc:
+                st.caption(f"🕒 나스닥100 연구 실시간 재계산을 건너뛰었습니다({type(exc).__name__}).")
         else:
             st.caption(f"이 중 B+D+E + S+ 정예 4조건 통과 {elite_passed}개 — 🟢 매수는 B+D+E와 S+ 정예 4조건을 모두 통과한 종목에만 표시합니다.")
         if approved==0:

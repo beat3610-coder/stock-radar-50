@@ -5,7 +5,11 @@ import numpy as np
 import pandas as pd
 import universe
 import providers
+import us_live_quotes
 from streamlit.testing.v1 import AppTest
+
+# 미국장 실시간 조회는 네트워크를 쓰지 않는다(화면 전환 검증만).
+us_live_quotes.fetch_quotes = lambda *args, **kwargs: us_live_quotes.empty_snapshot("test: 네트워크 없음")
 
 def fake_universe():
     return {
