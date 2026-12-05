@@ -1,33 +1,33 @@
 {
-  "time": "2026-12-05T09:34:07.565325+00:00",
+  "time": "2026-12-05T11:18:22.044048+00:00",
   "kosdaq": {
     "count": 100,
-    "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-05 / research-only snapshot (not PIT)",
+    "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-05 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (스냅샷 2026-12-05)",
     "sample": [
       [
         "196170",
         "알테오젠",
-        "업종 확인 불가"
+        "생물공학"
       ],
       [
         "277810",
         "레인보우로보틱스",
-        "업종 확인 불가"
+        "기계"
       ],
       [
         "247540",
         "에코프로비엠",
-        "업종 확인 불가"
+        "전기제품"
       ],
       [
         "086520",
         "에코프로",
-        "업종 확인 불가"
+        "화학"
       ],
       [
         "036930",
         "주성엔지니어링",
-        "업종 확인 불가"
+        "반도체와반도체장비"
       ]
     ]
   },
