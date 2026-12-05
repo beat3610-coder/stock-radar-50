@@ -12,7 +12,10 @@
   S+ 지표는 `live_screen.py`가 감사와 같은 정의(`s_plus_pattern.py`)로 계산해 파일에 남긴다.
 
 표시 규칙
-- 🟢 매수 = 1차 예선 통과 + B+D+E 통과 + S+ 4조건 통과(같은 기준일).
+- 원신호(1차 예선)는 2026-12-05부터 단일 전략이 아니라 **5패턴 합산**(고점 돌파형·눌림목
+  반등형·MACD 재상승형·눌림목 균형형·MACD 균형형) 중 하나를 통과한 종목이다. 이 파일은
+  그 판정을 다시 계산하지 않고 `data/live-candidates-latest.json`의 결과만 읽는다.
+- 🟢 매수 = 5패턴 합산 원신호 + B+D+E 통과 + S+ 4조건 통과(같은 기준일).
 - 🟡 관심 = 1차 예선만 통과했거나, B+D+E는 통과했는데 S+가 미달·결측이거나,
   정예 판정 대상이 아니거나, 정예 자료가 없음.
   (관심·관망·매도는 올리지 않는다. 이 계층은 '내리기'만 한다.)
@@ -48,10 +51,12 @@ MARKET_NOTES = {
            "필요로 해 미국 종목에는 적용되지 않습니다. 나스닥 표는 대신 나스닥100 전용 연구 기준을 쓰고 "
            "통과 종목에만 🟢 매수(연구)를 붙입니다(기대 승률 55% 안팎, 코스피·코스닥 70%대 매수 기준과 다른 기준)."),
     "KR": ("🟢 매수 판정은 라이브 검사 대상 코스피 100종목의 오늘 종가 신호에서 계산합니다. "
-           "오늘 신호가 없거나 B+D+E·S+ 4조건을 못 넘으면 🟢 매수로 올리지 않습니다. "
+           "원신호는 5패턴 합산(고점 돌파·눌림목 반등·MACD 재상승 + 눌림목/MACD 균형형) 중 하나를 통과한 "
+           "종목이고, 오늘 신호가 없거나 B+D+E·S+ 4조건을 못 넘으면 🟢 매수로 올리지 않습니다. "
            "과거 성적의 감사 표본은 코스피 30종목입니다."),
     "KQ": ("🟢 매수 판정은 라이브 검사 대상 코스닥 100종목의 오늘 종가 신호에서 계산합니다. "
-           "오늘 신호가 없거나 B+D+E·S+ 4조건을 못 넘으면 🟢 매수로 올리지 않습니다. "
+           "원신호는 5패턴 합산(고점 돌파·눌림목 반등·MACD 재상승 + 눌림목/MACD 균형형) 중 하나를 통과한 "
+           "종목이고, 오늘 신호가 없거나 B+D+E·S+ 4조건을 못 넘으면 🟢 매수로 올리지 않습니다. "
            "과거 성적의 감사 표본은 코스닥 30종목입니다."),
 }
 
@@ -64,10 +69,11 @@ ELITE_GRADE_LABEL = "매수 기준 등급 ELITE-S+UPC"
 # `elite_filter_audit.elite_flags`의 elite_plus) 한 곳에서만 가져온다.
 S_PLUS_RULE_TEXT = s_plus_pattern.RULE_TEXT
 S_PLUS_GRADE = "ELITE+"          # 감사에서 B(시장국면) + S+ 4조건을 낸 등급
-S_PLUS_GRADE_LABEL = "S+ 4조건(감사 ELITE+) 과거(개발구간)"
+S_PLUS_GRADE_LABEL = "S+ 4조건(감사 ELITE+, 5패턴 합산 기준) 과거(개발구간)"
 S_PLUS_SCOPE_NAMES = {"single_variant": "단일전략", "pooled_family": "5패턴 합산"}
-# 단일전략 감사값이 이만큼은 돼야 그 코호트의 대표 수치로 쓴다(코스닥 단일 5건처럼 얇으면 5패턴).
-S_PLUS_SINGLE_MIN_TRADES = 20
+# 라이브 원신호가 2026-12-05부터 5패턴 합산으로 바뀌었으므로, 과거 성적도 같은
+# pooled_family를 먼저 쓴다(없으면 단일전략으로 대체).
+S_PLUS_SCOPE_ORDER = ("pooled_family", "single_variant")
 S_PLUS_MISSING_TEXT = "S+ 판정 자료 없음(옛 라이브 파일)"
 
 # bde_dashboard의 사유 코드 → 화면 문장. 순환 참조를 피하려고 값만 복사해 둔다.
@@ -188,20 +194,18 @@ def grade_line(stats):
 def _s_plus_stats(summary):
     """S+ 4조건(감사 ELITE+)의 코호트별 과거 성적을 뽑는다.
 
-    감사는 단일전략과 5패턴 합산을 따로 낸다. 단일전략 표본이 `S_PLUS_SINGLE_MIN_TRADES`
-    이상이면 그 값을, 아니면 5패턴 합산 값을 쓴다(어느 쪽도 없으면 그 코호트는 비운다).
+    라이브 원신호가 5패턴 합산이므로 감사의 pooled_family(5패턴 합산)를 먼저 쓴다.
+    그 값이 없으면 단일전략으로 대체하고, 어느 쪽도 없으면 그 코호트는 비운다.
     값이 없으면 추정해서 채우지 않는다.
     """
     cohorts = ((summary or {}).get("elite") or {}).get("cohorts") or {}
     stats = {}
     for cohort, block in cohorts.items():
         scopes = (block or {}).get("scopes") or {}
-        for scope in ("single_variant", "pooled_family"):
+        for scope in S_PLUS_SCOPE_ORDER:
             entry = ((scopes.get(scope) or {}).get("stages") or {}).get(S_PLUS_GRADE) or {}
             dev = entry.get("development") or {}
             if not dev.get("trades"):
-                continue
-            if scope == "single_variant" and int(dev["trades"]) < S_PLUS_SINGLE_MIN_TRADES:
                 continue
             val = entry.get("validation") or {}
             stats[cohort] = {"scope": scope, "scope_label": S_PLUS_SCOPE_NAMES[scope],
@@ -383,16 +387,18 @@ def rule_text(snap, market):
     if market == "US":
         return us_research_badge.rule_text()
     if (snap or {}).get("status") != "ok":
-        return ("🟢 매수는 1차 예선 + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
+        return ("🟢 매수는 1차 예선(5패턴 합산) + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
                 "지금은 매수 판정 자료가 없어 🟢 매수를 잠갔습니다(안전 기본값).")
     if not snap.get("fresh"):
         age = snap.get("age_days")
-        return ("🟢 매수는 1차 예선 + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
+        return ("🟢 매수는 1차 예선(5패턴 합산) + B+D+E + S+ 4조건을 모두 통과한 종목에만 표시합니다. "
                 "매수 판정 기준일("
                 + _text(snap.get("bar_date")) + ", " + (f"{age}일 전" if age is not None else "경과 확인 불가")
                 + ")이 오래되어 🟢 매수를 잠갔습니다. 상단 🧭 패널에서 기준일을 확인하세요.")
-    base = (f"🟢 매수 = 1차 예선(점수·수급·손익비) + B+D+E + S+ 4조건({S_PLUS_RULE_TEXT})을 "
-            f"모두 통과한 종목입니다. 판정 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
+    base = (f"🟢 매수 = 1차 예선(5패턴 합산 중 하나) + B+D+E + S+ 4조건({S_PLUS_RULE_TEXT})을 "
+            f"모두 통과한 종목입니다. 1차 예선은 고점 돌파·눌림목 반등·MACD 재상승·눌림목 균형·"
+            f"MACD 균형 5가지 진입 패턴 중 하나라도 통과하면 됩니다. "
+            f"판정 기준일 {_text(snap.get('bar_date'))}(상단 🧭 B+D+E 필터와 같은 파일). ")
     base += MARKET_NOTES.get(market, "")
     splus = s_plus_grade_line(snap.get("s_plus") or {})
     if splus:

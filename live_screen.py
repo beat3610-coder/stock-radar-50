@@ -13,6 +13,11 @@
   필요하므로 2024-01-01부터 수집한다(감사는 2015-12-01부터).
 - 실적: `OPENDART_API_KEY`가 있으면 OpenDART, 없으면 E단계는 판정 보류(ABSTAIN)로
   기록한다. 보류는 탈락이 아니며, 화면도 그렇게 표시한다.
+- 원신호: 감사·검증(`elite_filter_audit`의 pooled_family, 2026-12-05 200종목 점검)과 같은
+  **5가지 진입 패턴**(고점 돌파형·눌림목 반등형·MACD 재상승형·눌림목 균형형·MACD 균형형)의
+  합집합(union)을 쓴다. 5패턴 중 하나라도 통과한 종목을 후보로 올리고, 같은 종목·같은 날에
+  여러 패턴이 겹치면 한 줄로 합쳐 패턴 이름만 모두 남긴다(사용자 승인 2026-12-05).
+  단일 `legacy_variant`만 보던 2026-12-03 이전 동작은 더 이상 라이브 판정에 쓰지 않는다.
 - S+: `s_plus_pattern.py`(감사 `elite_filter_audit.elite_flags`와 같은 정의)로 신호일의
   60일 고점 거리·거래량 20일 평균 배수·기관 5일 순매수·RSI를 재어 행의 `elite`에 남긴다.
   표의 🟢 매수는 B+D+E를 통과하고 S+ 4조건까지 모두 참일 때만 뜨고, 결측은 미달로 본다.
@@ -55,6 +60,21 @@ OUT_PATH = Path("data/live-candidates-latest.json")
 MARKET = {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
 # 라이브 후보 생성 대상: 앱 본화면과 같은 코스피 100·코스닥 100.
 LIVE_UNIVERSE_COHORTS = ("KOSPI", "KOSDAQ")
+# 라이브 원신호 = 감사 pooled_family(5패턴 합산)와 같은 진입 패턴 합집합.
+# 2026-12-05 사용자 승인: 단일 legacy_variant 대신 5패턴 중 하나를 통과하면 후보로 올린다.
+# 순서는 `strategy_lab.PARAMS` 정의 순서이며, 같은 종목·날에 여러 패턴이 겹치면
+# 앞선 패턴을 대표(손절·목표 산정용)로 쓰고 나머지는 `patterns`에 모두 남긴다.
+LIVE_PATTERN_ORDER = ("trend_breakout", "trend_pullback", "momentum_reentry",
+                      "trend_pullback_balanced", "momentum_reentry_balanced")
+LIVE_PATTERNS = tuple(name for name in LIVE_PATTERN_ORDER if name in PARAMS)
+PATTERN_LABELS = {
+    "trend_breakout": "고점 돌파형",
+    "trend_pullback": "눌림목 반등형",
+    "momentum_reentry": "MACD 재상승형",
+    "trend_pullback_balanced": "눌림목 균형형",
+    "momentum_reentry_balanced": "MACD 균형형",
+}
+LIVE_PATTERN_SCOPE = "5패턴 합산"
 LIVE_UNIVERSE_MIN_SYMBOLS = 100
 RECENT_BARS = 12
 LOOKBACK = 220
@@ -136,7 +156,7 @@ def _plan_levels(close, atr, variant):
 
 
 def _row(ticker, cohort, strategy, idx, x, frame, context, gap, market_ret60, disclosure,
-         flow_frame=None):
+         flow_frame=None, patterns=None):
     day = str(pd.Timestamp(x.index[idx]).date())
     row = x.iloc[idx]
     close = float(row.Close)
@@ -151,8 +171,11 @@ def _row(ticker, cohort, strategy, idx, x, frame, context, gap, market_ret60, di
                                                available=available)
     market60 = market_ret60.get(day)
     stop, take = _plan_levels(close, atr, strategy)
+    matched = list(patterns or [strategy])
     return {
         "ticker": ticker, "cohort": cohort, "strategy": strategy, "signal_date": day,
+        "patterns": matched,
+        "pattern_label": " · ".join(PATTERN_LABELS.get(name, name) for name in matched),
         "close": round(close, 2), "atr": round(atr, 2),
         "atr_pct": round(100 * atr / close, 2),
         "rsi": None if not np.isfinite(float(row.RSI)) else round(float(row.RSI), 2),
@@ -444,6 +467,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             continue
         cframes = {t: frames[t] for t in present}
         variant = cohorts[cohort].get("legacy_variant")
+        patterns = LIVE_PATTERNS or tuple(PARAMS)
         candidates = []
         bar_dates = []
         for ticker, frame in cframes.items():
@@ -460,21 +484,26 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                 if not (np.isfinite(float(row.Close)) and np.isfinite(float(row.ATR)) and float(row.ATR) > 0):
                     continue
                 prior_high = float(x.High.iloc[i - 20:i].max())
-                for strategy in PARAMS:
+                matched = []
+                for strategy in patterns:
                     try:
                         if not qualifying(row, prev, MARKET[cohort], strategy, prior_high):
                             continue
                     except Exception:
                         continue
-                    if variant and strategy != variant:
-                        continue
-                    ticker_candidates.append({"ticker": ticker, "cohort": cohort,
-                                              "strategy": strategy, "idx": i})
+                    matched.append(strategy)
+                if not matched:
+                    continue
+                # 같은 종목·같은 날의 패턴들은 한 건으로 합친다(종목 단위 판정).
+                # 손절·목표는 대표 패턴(첫 번째)의 params로만 계산한다.
+                ticker_candidates.append({"ticker": ticker, "cohort": cohort,
+                                          "strategy": matched[0], "patterns": matched, "idx": i})
             if ticker_candidates:
                 signal_days[ticker] = days
                 candidates.extend(ticker_candidates)
         cohort_candidates[cohort] = {"symbols": len(cframes), "cframes": cframes,
                                      "candidates": candidates, "variant": variant,
+                                     "patterns": list(patterns),
                                      "bar_date": max(bar_dates) if bar_dates else None}
 
     # 2단계: 신호 후보가 나온 국내 종목만 공시를 조회한다.
@@ -513,11 +542,13 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             try:
                 rows.append(_row(ticker, cohort, candidate["strategy"], i, computed[ticker],
                                  cframes[ticker], context, gap, market_ret60, disclosure,
-                                 flow_frame=flow_frames.get(ticker)))
+                                 flow_frame=flow_frames.get(ticker),
+                                 patterns=candidate.get("patterns")))
             except Exception as exc:
                 _log(f"ROW_FAIL {ticker} {i} {exc}")
         cohort_rows[cohort] = {"symbols": block["symbols"], "rows": rows,
                                "bar_date": block["bar_date"], "variant": block["variant"],
+                               "patterns": block.get("patterns"),
                                "diagnostics": _cohort_diagnostics(cframes, context, gap,
                                                                  block["bar_date"])}
     earnings, earnings_diag = _earnings_block(
@@ -538,6 +569,10 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                                      "symbols": {name: len(block["instruments"])
                                                  for name, block in cohorts.items()}},
                         "price_source": "FinanceDataReader → NAVER via providers.get_historical_prices",
+                        "entry_patterns": {"scope": LIVE_PATTERN_SCOPE,
+                                           "patterns": list(LIVE_PATTERNS),
+                                           "labels": {name: PATTERN_LABELS.get(name, name)
+                                                      for name in LIVE_PATTERNS}},
                         "flow_source": "NAVER mobile stock trend API via providers.get_historical_investor_flows",
                         "disclosure_window_start": DISCLOSURE_START,
                         "sample_start": config["sample_start"],
@@ -568,6 +603,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         output["cohorts"][cohort] = {
             "symbols": block["symbols"], "signal_bar_date": bar_date,
             "selected_label": label, "legacy_variant": block.get("variant"),
+            "pattern_scope": LIVE_PATTERN_SCOPE,
+            "patterns": block.get("patterns") or list(LIVE_PATTERNS),
             "raw_signal_n": len(today),
             "counts_by_stage": counts,
             # 표의 🟢 매수 후보 = B+D+E 통과 + S+ 4조건 통과(같은 신호일).
@@ -575,7 +612,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             "s_plus_bde_n": sum(1 for row in s_plus_rows
                                 if ((row.get("stages") or {}).get("B+D+E") or {}).get("accepted") is True),
             "today_signals": sorted(today, key=lambda r: (r["ticker"], r["strategy"])),
-            "recent_signals": sorted(rows, key=lambda r: (r["signal_date"], r["ticker"]),
+            "recent_signals": sorted(rows, key=lambda r: (r["signal_date"], r["ticker"],
+                                                          r["strategy"]),
                                      reverse=True)[:20],
             "diagnostics": block.get("diagnostics"),
         }
@@ -602,6 +640,11 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     output["notes"].append("이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, "
                            "게이트 기준·기간 상수는 감사와 동일합니다. 감사 표본(63종목)과 달리 "
                            "검사 대상만 앱 본화면과 같은 코스피 100·코스닥 100으로 넓혔습니다.")
+    output["notes"].append(
+        "원신호는 단일 전략이 아니라 5패턴 합산(고점 돌파형·눌림목 반등형·MACD 재상승형·"
+        "눌림목 균형형·MACD 균형형) 중 하나라도 통과한 종목이며, 같은 종목·같은 날에 "
+        "여러 패턴이 겹치면 한 줄로 합쳐 패턴 이름만 모두 적었습니다. B+D+E·S+ 4조건 "
+        "판정 기준은 패턴과 무관하게 종목·신호일 단위로 동일합니다.")
     if disclosure_diag["requested"]:
         output["notes"].append(
             f"공시·실적은 검사 200종목 중 원신호(진입 패턴)가 나온 {disclosure_diag['requested']}종목만 "

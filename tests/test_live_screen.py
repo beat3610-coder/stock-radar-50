@@ -325,6 +325,70 @@ def _us_frames():
                          "Close": close, "Volume": 1000.0}, index=index)
 
 
+# --------------------------------------------------------------------------- #
+# 5패턴 합산 라이브 확대 (2026-12-05)
+# --------------------------------------------------------------------------- #
+def _run_with_qualifying(tmp_path, monkeypatch, predicate):
+    summary = tmp_path / "bde-latest.json"
+    summary.write_text(json.dumps(_summary()), encoding="utf-8")
+    price = _price_frame()
+    rows = _universe_rows(1)
+    monkeypatch.setattr(ls, "get_market_series_bundle", lambda **kwargs: ({}, {}))
+    monkeypatch.setattr(ls, "get_historical_prices",
+                        lambda ticker, market, **kwargs: (price, "test prices"))
+    monkeypatch.setattr(ls, "get_historical_investor_flows",
+                        lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
+    monkeypatch.setattr(ls, "get_company_disclosures",
+                        lambda *args, **kwargs: {"records": [], "diagnostics": {"available": False}})
+    monkeypatch.setattr(ls, "LIVE_UNIVERSE_MIN_SYMBOLS", 1)
+    monkeypatch.setattr(ls, "live_universe", lambda: (rows, {}))
+    monkeypatch.setattr(ls, "qualifying", predicate)
+    return ls.run(summary_path=summary, out_path=tmp_path / "live.json")
+
+
+def test_candidate_uses_five_pattern_union_not_the_legacy_variant(tmp_path, monkeypatch):
+    """감사 요약의 legacy_variant(trend_breakout)만 보지 않고 5패턴 중 하나면 후보가 된다."""
+    output = _run_with_qualifying(
+        tmp_path, monkeypatch,
+        lambda row, prev, market, strategy, prior_high: strategy == "momentum_reentry")
+    block = output["cohorts"]["KOSPI"]
+    assert block["legacy_variant"] == "trend_breakout"          # 요약 값은 기록만 한다
+    assert block["pattern_scope"] == "5패턴 합산"
+    assert block["patterns"] == list(ls.LIVE_PATTERNS)
+    assert len(ls.LIVE_PATTERNS) == 5
+    today = block["today_signals"]
+    assert [row["ticker"] for row in today] == ["000001"]
+    assert today[0]["strategy"] == "momentum_reentry"
+    assert today[0]["patterns"] == ["momentum_reentry"]
+    assert today[0]["pattern_label"] == "MACD 재상승형"
+
+
+def test_overlapping_patterns_on_one_day_collapse_to_one_candidate(tmp_path, monkeypatch):
+    """같은 종목·같은 날에 패턴이 겹치면 한 건으로 합치고 패턴 이름을 모두 남긴다."""
+    wanted = {"trend_breakout", "momentum_reentry"}
+    output = _run_with_qualifying(
+        tmp_path, monkeypatch,
+        lambda row, prev, market, strategy, prior_high: strategy in wanted)
+    today = output["cohorts"]["KOSPI"]["today_signals"]
+    assert len(today) == 1
+    assert today[0]["patterns"] == ["trend_breakout", "momentum_reentry"]
+    assert today[0]["strategy"] == "trend_breakout"
+    assert today[0]["pattern_label"] == "고점 돌파형 · MACD 재상승형"
+    # B+D+E·S+ 판정은 종목·신호일 단위라 패턴이 겹쳐도 한 번만 센다.
+    assert output["cohorts"]["KOSPI"]["raw_signal_n"] == 1
+
+
+def test_live_output_notes_and_basis_name_the_five_pattern_scope(tmp_path, monkeypatch):
+    output = _run_with_qualifying(
+        tmp_path, monkeypatch,
+        lambda row, prev, market, strategy, prior_high: strategy == "trend_pullback")
+    basis = output["basis"]["entry_patterns"]
+    assert basis["scope"] == "5패턴 합산"
+    assert basis["patterns"] == list(ls.LIVE_PATTERNS)
+    assert basis["labels"]["trend_pullback"] == "눌림목 반등형"
+    assert any("5패턴 합산" in note for note in output["notes"])
+
+
 def test_us_research_block_counts_states_and_records_missing(monkeypatch):
     import us_research_badge as u
     frames = {"AAPL": _us_frames(), "MSFT": _us_frames()}
