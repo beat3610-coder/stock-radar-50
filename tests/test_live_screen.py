@@ -254,6 +254,34 @@ def test_live_run_records_the_expanded_universe_in_basis(tmp_path, monkeypatch):
     assert output["cohorts"]["KOSPI"]["symbols"] == 1
 
 
+def test_live_run_asks_for_disclosures_only_for_signal_candidates(tmp_path, monkeypatch):
+    summary = tmp_path / "bde-latest.json"
+    summary.write_text(json.dumps(_summary()), encoding="utf-8")
+    price = _price_frame()
+    rows = _universe_rows(1)
+    asked = []
+    monkeypatch.setattr(ls, "get_market_series_bundle", lambda **kwargs: ({}, {}))
+    monkeypatch.setattr(ls, "get_historical_prices", lambda ticker, market, **kwargs: (price, "test prices"))
+    monkeypatch.setattr(ls, "get_historical_investor_flows",
+                        lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
+    monkeypatch.setattr(ls, "get_company_disclosures",
+                        lambda ticker, name, **kwargs: asked.append(ticker) or {
+                            "records": [], "diagnostics": {"available": False}})
+    monkeypatch.setattr(ls, "LIVE_UNIVERSE_MIN_SYMBOLS", 1)
+    monkeypatch.setattr(ls, "live_universe", lambda: (rows, {}))
+
+    # 원신호가 없으면 공시 조회도 없다(200종목 전수 DART 요청 방지).
+    monkeypatch.setattr(ls, "qualifying", lambda *args, **kwargs: False)
+    output = ls.run(summary_path=summary, out_path=tmp_path / "none.json")
+    assert asked == [] and output["disclosure"]["requested"] == 0
+
+    # 원신호가 나온 종목만 공시를 조회한다.
+    monkeypatch.setattr(ls, "qualifying", lambda *args, **kwargs: True)
+    output = ls.run(summary_path=summary, out_path=tmp_path / "some.json")
+    assert sorted(asked) == sorted([rows["KOSPI"][0]["ticker"], rows["KOSDAQ"][0]["ticker"]])
+    assert output["disclosure"]["requested"] == 2
+
+
 def test_live_run_passes_market_flows_instead_of_an_empty_dictionary(tmp_path, monkeypatch):
     summary = tmp_path / "bde-latest.json"
     summary.write_text(json.dumps(_summary()), encoding="utf-8")

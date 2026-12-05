@@ -418,18 +418,6 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                 _log(f"PRICE_FAIL {cohort} {ticker} {exc}")
     korean = [t for c in ("KOSPI", "KOSDAQ") if c in tickers_by_cohort
               for t in tickers_by_cohort[c] if t in frames]
-    disclosure, disclosure_diag = {}, {"requested": len(korean), "available": 0, "errors": []}
-    for ticker in korean:
-        try:
-            record = get_company_disclosures(ticker, names.get(ticker) or ticker,
-                                             start_date=DISCLOSURE_START)
-            disclosure[ticker] = record
-            if record.get("records"):
-                disclosure_diag["available"] += 1
-        except Exception as exc:
-            disclosure_diag["errors"].append({"ticker": ticker, "error": str(exc)[:160]})
-            _log(f"DISC_FAIL {ticker} {exc}")
-    _log(f"DISC {json.dumps({k: v for k, v in disclosure_diag.items() if k != 'errors'}, ensure_ascii=False)}")
 
     _log("FLOW FETCH")
     flow_frames, flow_diag = _collect_flow_frames({t: frames[t] for t in korean})
@@ -444,19 +432,19 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             {t: "ETF는 공개 투자자별 수급 집계 대상이 아님(감사 수집 대상에서도 제외)."
              for t in etf_flow_tickers})
 
+    # 1단계: 원신호(진입 패턴) 후보만 골라 둔다. 200종목을 매일 검사하면서 공시·실적을
+    # 모든 종목에 대해 받아오면 DART 요청이 200배가 되므로, 게이트 입력이 필요한
+    # 신호 후보 종목만 2단계에서 조회한다. 판정 기준·값은 행마다 동일하다.
     signal_days = {}
-    cohort_rows = {}
+    cohort_candidates = {}
     for cohort, tickers in tickers_by_cohort.items():
         present = [t for t in tickers if t in frames]
         if not present:
-            cohort_rows[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0}
+            cohort_candidates[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0}
             continue
         cframes = {t: frames[t] for t in present}
-        cohort_flows = {t: flow_frames[t] for t in cframes if t in flow_frames}
-        context = build_market_context(cframes, macro, cohort, cohort_flows)
-        breadth, gap, market_ret60 = A._make_cohort_context(cframes)
         variant = cohorts[cohort].get("legacy_variant")
-        rows = []
+        candidates = []
         bar_dates = []
         for ticker, frame in cframes.items():
             x = compute(frame)
@@ -466,7 +454,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             bar_dates.append(str(pd.Timestamp(x.index[last]).date()))
             start = max(LOOKBACK, last - recent_bars + 1)
             days = [str(pd.Timestamp(x.index[i]).date()) for i in range(start, last + 1)]
-            signal_days[ticker] = days
+            ticker_candidates = []
             for i in range(start, last + 1):
                 row, prev = x.iloc[i], x.iloc[i - 1]
                 if not (np.isfinite(float(row.Close)) and np.isfinite(float(row.ATR)) and float(row.ATR) > 0):
@@ -480,16 +468,58 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                         continue
                     if variant and strategy != variant:
                         continue
-                    try:
-                        rows.append(_row(ticker, cohort, strategy, i, x, frame, context, gap,
-                                         market_ret60, disclosure, flow_frame=flow_frames.get(ticker)))
-                    except Exception as exc:
-                        _log(f"ROW_FAIL {ticker} {i} {exc}")
-        cohort_rows[cohort] = {"symbols": len(cframes), "rows": rows,
-                               "bar_date": max(bar_dates) if bar_dates else None,
-                               "variant": variant,
+                    ticker_candidates.append({"ticker": ticker, "cohort": cohort,
+                                              "strategy": strategy, "idx": i})
+            if ticker_candidates:
+                signal_days[ticker] = days
+                candidates.extend(ticker_candidates)
+        cohort_candidates[cohort] = {"symbols": len(cframes), "cframes": cframes,
+                                     "candidates": candidates, "variant": variant,
+                                     "bar_date": max(bar_dates) if bar_dates else None}
+
+    # 2단계: 신호 후보가 나온 국내 종목만 공시를 조회한다.
+    disclosure_tickers = sorted({c["ticker"] for cohort in ("KOSPI", "KOSDAQ")
+                                 for c in (cohort_candidates.get(cohort) or {}).get("candidates", [])})
+    disclosure, disclosure_diag = {}, {"requested": len(disclosure_tickers), "available": 0,
+                                       "scope": "신호 후보 종목만 조회", "errors": []}
+    for ticker in disclosure_tickers:
+        try:
+            record = get_company_disclosures(ticker, names.get(ticker) or ticker,
+                                             start_date=DISCLOSURE_START)
+            disclosure[ticker] = record
+            if record.get("records"):
+                disclosure_diag["available"] += 1
+        except Exception as exc:
+            disclosure_diag["errors"].append({"ticker": ticker, "error": str(exc)[:160]})
+            _log(f"DISC_FAIL {ticker} {exc}")
+    _log(f"DISC {json.dumps({k: v for k, v in disclosure_diag.items() if k != 'errors'}, ensure_ascii=False)}")
+
+    # 3단계: 후보 행을 판정 행으로 만든다(게이트 파라미터는 감사 요약 그대로).
+    cohort_rows = {}
+    for cohort, block in cohort_candidates.items():
+        if "candidates" not in block:
+            cohort_rows[cohort] = block
+            continue
+        cframes = block["cframes"]
+        cohort_flows = {t: flow_frames[t] for t in cframes if t in flow_frames}
+        context = build_market_context(cframes, macro, cohort, cohort_flows)
+        breadth, gap, market_ret60 = A._make_cohort_context(cframes)
+        rows = []
+        computed = {}
+        for candidate in block["candidates"]:
+            ticker, i = candidate["ticker"], candidate["idx"]
+            if ticker not in computed:
+                computed[ticker] = compute(cframes[ticker])
+            try:
+                rows.append(_row(ticker, cohort, candidate["strategy"], i, computed[ticker],
+                                 cframes[ticker], context, gap, market_ret60, disclosure,
+                                 flow_frame=flow_frames.get(ticker)))
+            except Exception as exc:
+                _log(f"ROW_FAIL {ticker} {i} {exc}")
+        cohort_rows[cohort] = {"symbols": block["symbols"], "rows": rows,
+                               "bar_date": block["bar_date"], "variant": block["variant"],
                                "diagnostics": _cohort_diagnostics(cframes, context, gap,
-                                                                 max(bar_dates) if bar_dates else None)}
+                                                                 block["bar_date"])}
     earnings, earnings_diag = _earnings_block(
         [t for t in frames if t in signal_days], signal_days)
     for row in (r for block in cohort_rows.values() for r in block.get("rows", [])):
@@ -572,6 +602,10 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     output["notes"].append("이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, "
                            "게이트 기준·기간 상수는 감사와 동일합니다. 감사 표본(63종목)과 달리 "
                            "검사 대상만 앱 본화면과 같은 코스피 100·코스닥 100으로 넓혔습니다.")
+    if disclosure_diag["requested"]:
+        output["notes"].append(
+            f"공시·실적은 검사 200종목 중 원신호(진입 패턴)가 나온 {disclosure_diag['requested']}종목만 "
+            "조회했습니다. 신호가 없는 종목은 게이트 입력이 필요하지 않아 조회하지 않았습니다.")
     if flow_diag["requested"] and flow_diag["available"] < flow_diag["requested"]:
         output["notes"].append(
             f"외국인·기관 수급을 {flow_diag['available']}/{flow_diag['requested']}종목만 불러왔습니다. "
