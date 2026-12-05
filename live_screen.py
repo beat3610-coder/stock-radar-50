@@ -16,6 +16,10 @@
 - S+: `s_plus_pattern.py`(감사 `elite_filter_audit.elite_flags`와 같은 정의)로 신호일의
   60일 고점 거리·거래량 20일 평균 배수·기관 5일 순매수·RSI를 재어 행의 `elite`에 남긴다.
   표의 🟢 매수는 B+D+E를 통과하고 S+ 4조건까지 모두 참일 때만 뜨고, 결측은 미달로 본다.
+- 검사 대상: 게이트(단계 정의·파라미터·기간 상수)는 감사 요약에서 그대로 읽되, 검사할
+  종목은 앱 본화면과 같은 `universe.get_universe()`의 코스피 100·코스닥 100이다
+  (TIGER ETF·SOXL은 기존처럼 별도 코호트). 100종목을 확인하지 못하면 30종목으로
+  조용히 되돌리지 않고 멈춘다.
 
 사용법:
   python live_screen.py                 # 오늘 종가로 전체 실행(캐시 재사용, 재실행 가능)
@@ -49,6 +53,9 @@ from strategy_lab import PARAMS, qualifying
 SUMMARY_PATH = Path("data/bde-latest.json")
 OUT_PATH = Path("data/live-candidates-latest.json")
 MARKET = {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
+# 라이브 후보 생성 대상: 앱 본화면과 같은 코스피 100·코스닥 100.
+LIVE_UNIVERSE_COHORTS = ("KOSPI", "KOSDAQ")
+LIVE_UNIVERSE_MIN_SYMBOLS = 100
 RECENT_BARS = 12
 LOOKBACK = 220
 DISCLOSURE_START = "2024-01-01"
@@ -79,6 +86,46 @@ def load_config(summary_path=SUMMARY_PATH):
             "instruments": block.get("instruments") or [],
         }
     return config
+
+
+def live_universe():
+    """앱 본화면과 같은 코스피 100·코스닥 100 종목 목록을 만든다.
+
+    `universe.get_universe()`는 시총 상위 100종목에 필수 ETF(TIGER 2종)를 덧붙이므로,
+    ETF는 기존 TIGER_ETF 코호트에 그대로 두고 여기서는 빼서 코스피 일반주 100개를 쓴다.
+    """
+    from universe import MANDATORY_KR, get_universe
+    data = get_universe(include_us=False)
+    etf_codes = {code for code, _, _ in MANDATORY_KR}
+    rows = {
+        "KOSPI": [{"ticker": code, "name": name}
+                  for code, name, _, _ in (data.get("KR") or []) if code not in etf_codes],
+        "KOSDAQ": [{"ticker": code, "name": name}
+                   for code, name, _, _ in (data.get("KQ") or [])],
+    }
+    source = {"KOSPI": data.get("KR_source"), "KOSDAQ": data.get("KQ_source"),
+              "resolved_on": str(pd.Timestamp.now(tz="Asia/Seoul").date())}
+    return rows, source
+
+
+def apply_live_universe(config, rows=None, source=None):
+    """검사 대상 종목만 코스피 100·코스닥 100으로 넓힌다.
+
+    단계 정의·게이트 파라미터·선택 변형은 요약(`bde-latest.json`)에서 읽은 값을 그대로
+    두고 종목 목록만 바꾼다. 100종목을 확보하지 못하면 기존 30종목으로 되돌리지 않고
+    멈춰서, 화면이 좁은 유니버스를 100종목 결과로 오해하지 않게 한다.
+    """
+    if rows is None:
+        rows, source = live_universe()
+    for cohort in LIVE_UNIVERSE_COHORTS:
+        instruments = [dict(row) for row in (rows.get(cohort) or [])]
+        if len(instruments) < LIVE_UNIVERSE_MIN_SYMBOLS:
+            raise SystemExit(f"{cohort} 라이브 검사 대상이 {len(instruments)}종목뿐입니다. "
+                             f"코스피 100·코스닥 100({LIVE_UNIVERSE_MIN_SYMBOLS}종목)을 확인하지 "
+                             "못하면 기존 30종목으로 줄이지 않고 멈춥니다.")
+        config["cohorts"].setdefault(cohort, {})
+        config["cohorts"][cohort]["instruments"] = instruments
+    return source or {}
 
 
 def _plan_levels(close, atr, variant):
@@ -342,6 +389,9 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
 def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RECENT_BARS,
         us_research=False):
     config = load_config(summary_path)
+    universe_source = apply_live_universe(config)
+    _log("UNIVERSE " + json.dumps({c: len(config["cohorts"].get(c, {}).get("instruments") or [])
+                                    for c in config["cohorts"]}, ensure_ascii=False))
     cohorts = {name: block for name, block in config["cohorts"].items() if block.get("instruments")}
     tickers_by_cohort = {name: [row["ticker"] for row in block["instruments"]]
                          for name, block in cohorts.items()}
@@ -454,6 +504,9 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
               "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
               "basis": {"source_summary": str(summary_path),
                         "source_report_created_utc": (bd.load_summary(summary_path) or {}).get("source", {}).get("report_created_utc"),
+                        "universe": {"source": universe_source,
+                                     "symbols": {name: len(block["instruments"])
+                                                 for name, block in cohorts.items()}},
                         "price_source": "FinanceDataReader → NAVER via providers.get_historical_prices",
                         "flow_source": "NAVER mobile stock trend API via providers.get_historical_investor_flows",
                         "disclosure_window_start": DISCLOSURE_START,
@@ -517,7 +570,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             "나스닥100은 B+D+E 대신 연구 기준(" + us_research_badge.STAGE + ", 기대 승률 55% 안팎)으로 판정했습니다. "
             "TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)입니다.")
     output["notes"].append("이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, "
-                           "게이트 기준·종목·기간 상수는 감사와 동일합니다.")
+                           "게이트 기준·기간 상수는 감사와 동일합니다. 감사 표본(63종목)과 달리 "
+                           "검사 대상만 앱 본화면과 같은 코스피 100·코스닥 100으로 넓혔습니다.")
     if flow_diag["requested"] and flow_diag["available"] < flow_diag["requested"]:
         output["notes"].append(
             f"외국인·기관 수급을 {flow_diag['available']}/{flow_diag['requested']}종목만 불러왔습니다. "
