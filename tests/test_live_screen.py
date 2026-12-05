@@ -123,6 +123,58 @@ def test_market_cohort_mapping_matches_the_audit():
     assert ls.MARKET == {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
 
 
+# --------------------------------------------------------------------------- #
+# 라이브 검사 대상: 코스피 100 · 코스닥 100
+# --------------------------------------------------------------------------- #
+def _universe_rows(n=100):
+    return {"KOSPI": [{"ticker": f"{i:06d}", "name": f"코스피{i}"} for i in range(1, n + 1)],
+            "KOSDAQ": [{"ticker": f"{i:06d}", "name": f"코스닥{i}"} for i in range(n + 1, 2 * n + 1)]}
+
+
+def test_apply_live_universe_swaps_in_top100_and_keeps_gate_parameters(tmp_path):
+    path = tmp_path / "bde-latest.json"
+    path.write_text(json.dumps(_summary()), encoding="utf-8")
+    config = ls.load_config(path)
+    before = json.loads(json.dumps(config, default=str))
+    source = ls.apply_live_universe(config, rows=_universe_rows(), source={"KOSPI": "x"})
+    assert source == {"KOSPI": "x"}
+    assert [row["ticker"] for row in config["cohorts"]["KOSPI"]["instruments"]] == [f"{i:06d}" for i in range(1, 101)]
+    assert len(config["cohorts"]["KOSDAQ"]["instruments"]) == 100
+    # 게이트 파라미터·단계 정의·종목명 이외 정보는 감사 요약 그대로다.
+    assert config["cohorts"]["KOSPI"]["stage_params"] == before["cohorts"]["KOSPI"]["stage_params"]
+    assert config["cohorts"]["KOSPI"]["selected_label"] == before["cohorts"]["KOSPI"]["selected_label"]
+    assert config["cohorts"]["KOSPI"]["legacy_variant"] == before["cohorts"]["KOSPI"]["legacy_variant"]
+
+
+def test_apply_live_universe_stops_instead_of_shrinking_to_63(tmp_path):
+    path = tmp_path / "bde-latest.json"
+    path.write_text(json.dumps(_summary()), encoding="utf-8")
+    config = ls.load_config(path)
+    rows = _universe_rows()
+    rows["KOSDAQ"] = rows["KOSDAQ"][:99]
+    with pytest.raises(SystemExit):
+        ls.apply_live_universe(config, rows=rows)
+
+
+def test_live_universe_drops_mandatory_etfs_from_the_kospi_bucket(monkeypatch):
+    import universe as u
+    rows = [("005930", "삼성전자", "KR", "업종"), ("018260", "삼성에스디에스", "KR", "업종")] + [
+        (f"{i:06d}", f"종목{i}", "KR", "업종") for i in range(1000, 1098)]
+    rows += [("472150", "TIGER 배당커버드콜액티브", "KR", "ETF"),
+             ("0262B0", "TIGER 200커버드콜액티브", "KR", "ETF")]
+    monkeypatch.setattr(u, "get_universe", lambda include_us=True: {
+        "KR": rows, "KQ": [(f"{i:06d}", f"코스닥{i}", "KQ", "업종") for i in range(2000, 2100)],
+        "KR_source": "코스피 시총순", "KQ_source": "코스닥 시총순",
+        "KR_error": None, "KQ_error": None})
+    universe_rows, source = ls.live_universe()
+    assert len(universe_rows["KOSPI"]) == 100
+    assert len(universe_rows["KOSDAQ"]) == 100
+    assert {(row["ticker"] for row in universe_rows["KOSPI"])}.isdisjoint({"472150", "0262B0"})
+    assert "018260" in {row["ticker"] for row in universe_rows["KOSPI"]}
+    assert source["KOSPI"] == "코스피 시총순" and source["KOSDAQ"] == "코스닥 시총순"
+    assert source["resolved_on"] == str(pd.Timestamp.now(tz="Asia/Seoul").date())
+
+
 def _price_frame(periods=300, end="2026-12-01", seed=3):
     rng = np.random.default_rng(seed)
     dates = pd.bdate_range(end=end, periods=periods)
@@ -181,6 +233,55 @@ def test_collect_flow_frames_fails_open_and_leaves_flow_features_missing():
     assert not np.isfinite(row["foreign_flow_20d_to_turnover"])
 
 
+def test_live_run_records_the_expanded_universe_in_basis(tmp_path, monkeypatch):
+    summary = tmp_path / "bde-latest.json"
+    summary.write_text(json.dumps(_summary()), encoding="utf-8")
+    price = _price_frame()
+    rows = _universe_rows(1)
+    monkeypatch.setattr(ls, "get_market_series_bundle", lambda **kwargs: ({}, {}))
+    monkeypatch.setattr(ls, "get_historical_prices", lambda ticker, market, **kwargs: (price, "test prices"))
+    monkeypatch.setattr(ls, "get_company_disclosures",
+                        lambda *args, **kwargs: {"records": [], "diagnostics": {"available": False}})
+    monkeypatch.setattr(ls, "get_historical_investor_flows",
+                        lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
+    # 실제 apply_live_universe 경로를 쓰되, 테스트 표본은 1종목이면 충분하다.
+    monkeypatch.setattr(ls, "LIVE_UNIVERSE_MIN_SYMBOLS", 1)
+    monkeypatch.setattr(ls, "live_universe", lambda: (rows, {"KOSPI": "test universe"}))
+
+    out = tmp_path / "live.json"
+    output = ls.run(summary_path=summary, out_path=out)
+    assert output["basis"]["universe"]["symbols"]["KOSPI"] == 1
+    assert output["cohorts"]["KOSPI"]["symbols"] == 1
+
+
+def test_live_run_asks_for_disclosures_only_for_signal_candidates(tmp_path, monkeypatch):
+    summary = tmp_path / "bde-latest.json"
+    summary.write_text(json.dumps(_summary()), encoding="utf-8")
+    price = _price_frame()
+    rows = _universe_rows(1)
+    asked = []
+    monkeypatch.setattr(ls, "get_market_series_bundle", lambda **kwargs: ({}, {}))
+    monkeypatch.setattr(ls, "get_historical_prices", lambda ticker, market, **kwargs: (price, "test prices"))
+    monkeypatch.setattr(ls, "get_historical_investor_flows",
+                        lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
+    monkeypatch.setattr(ls, "get_company_disclosures",
+                        lambda ticker, name, **kwargs: asked.append(ticker) or {
+                            "records": [], "diagnostics": {"available": False}})
+    monkeypatch.setattr(ls, "LIVE_UNIVERSE_MIN_SYMBOLS", 1)
+    monkeypatch.setattr(ls, "live_universe", lambda: (rows, {}))
+
+    # 원신호가 없으면 공시 조회도 없다(200종목 전수 DART 요청 방지).
+    monkeypatch.setattr(ls, "qualifying", lambda *args, **kwargs: False)
+    output = ls.run(summary_path=summary, out_path=tmp_path / "none.json")
+    assert asked == [] and output["disclosure"]["requested"] == 0
+
+    # 원신호가 나온 종목만 공시를 조회한다.
+    monkeypatch.setattr(ls, "qualifying", lambda *args, **kwargs: True)
+    output = ls.run(summary_path=summary, out_path=tmp_path / "some.json")
+    assert sorted(asked) == sorted([rows["KOSPI"][0]["ticker"], rows["KOSDAQ"][0]["ticker"]])
+    assert output["disclosure"]["requested"] == 2
+
+
 def test_live_run_passes_market_flows_instead_of_an_empty_dictionary(tmp_path, monkeypatch):
     summary = tmp_path / "bde-latest.json"
     summary.write_text(json.dumps(_summary()), encoding="utf-8")
@@ -200,6 +301,7 @@ def test_live_run_passes_market_flows_instead_of_an_empty_dictionary(tmp_path, m
     monkeypatch.setattr(ls, "get_historical_investor_flows",
                         lambda ticker, *, start_date, **kwargs: (_flow_frame(price), "test flows"))
     monkeypatch.setattr(ls, "build_market_context", spy)
+    monkeypatch.setattr(ls, "apply_live_universe", lambda config, rows=None, source=None: {})
 
     out = tmp_path / "live.json"
     output = ls.run(summary_path=summary, out_path=out)
