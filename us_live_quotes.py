@@ -56,7 +56,7 @@ FRESH_MINUTES = 45          # 이보다 오래된 체결은 '진행 중'이 아�
 SESSION_GAP_MINUTES = 30    # 세션이 끊긴 것으로 보는 봉 간격
 MAX_RESEARCH_CODES = 12     # 실시간 재계산에 쓸 종목 상한(가벼운 조회 유지)
 DOWNLOAD_TIMEOUT_SECONDS = 12
-TOTAL_TIMEOUT_SECONDS = 25
+TOTAL_TIMEOUT_SECONDS = 20
 
 QUOTE_SOURCE = "Yahoo Finance (yfinance 1분봉 · 프리/애프터 포함)"
 
