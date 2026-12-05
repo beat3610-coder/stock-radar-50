@@ -5,6 +5,8 @@ Constituent feeds can fail: caller must show source/fallback and never silently 
 import pandas as pd
 import datetime as dt
 
+import sectors
+
 MANDATORY_KR=[("472150","TIGER 배당커버드콜액티브","필수 ETF"),
               ("0262B0","TIGER 200커버드콜액티브","필수 ETF")]
 MANDATORY_US=[("SOXL","SOXL","필수 3배 레버리지 ETF")]
@@ -337,6 +339,12 @@ def get_universe(include_us=True):
         # Keep the validated Nasdaq-100 constituent order. FDR's full NASDAQ
         # listing performs a thousands-symbol scrape and can stall this audit;
         # it is unnecessary when the requested sample is the 100 constituents.
+    # 업종: 종목 구성 1순위(네이버 API)에는 업종이 없으므로, 네이버 증권 업종분류
+    # 스냅샷(data/kr_sectors.json) → 실시간 네이버 조회 순으로 채운다. 추측 금지.
+    kr, kr_sector_note = sectors.enrich_rows(kr)
+    kr_source += kr_sector_note
+    kq, kq_sector_note = sectors.enrich_rows(kq)
+    kq_source += kq_sector_note
     kr_codes={code for code,_,_ in kr}
     us_codes={code for code,_,_ in us}
     # In the event a mandatory instrument qualifies for the index, do not duplicate.

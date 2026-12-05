@@ -612,7 +612,9 @@ def render(st, summary, live=None):
     import pandas as pd
 
     st.subheader("🧭 B+D+E 실전 필터 · 최근 후보")
-    st.caption("B(DART 공시) + RISK_OFF 하드게이트 + E(OpenDART 실적). 연구용이며 실전 매수 승인이 아닙니다.")
+    st.caption("B(DART 공시) + RISK_OFF 하드게이트 + E(OpenDART 실적). 원신호는 5패턴 합산"
+               "(고점 돌파·눌림목 반등·MACD 재상승 + 눌림목/MACD 균형형) 중 하나를 통과한 종목입니다. "
+               "연구용이며 실전 매수 승인이 아닙니다.")
     if not summary:
         st.info("B+D+E 요약 파일이 없습니다. `python bde_dashboard.py <audit-63-latest.json>`로 생성하세요.")
         return
@@ -639,7 +641,7 @@ def render(st, summary, live=None):
                    + ". 그래서 화면은 마지막으로 실제 평가된 결과를 보여줍니다.")
 
     if live:
-        st.markdown("**오늘의 후보 단계별 통과 수**")
+        st.markdown("**오늘의 후보 단계별 통과 수 (5패턴 합산 기준)**")
         live_rows = []
         for cohort, block in (live.get("cohorts") or {}).items():
             counts = block.get("counts_by_stage") or {}
@@ -653,7 +655,9 @@ def render(st, summary, live=None):
         if live_rows:
             st.dataframe(pd.DataFrame(live_rows), hide_index=True, use_container_width=True)
             st.caption(f'생성 {str(live.get("generated_at_kst", "—"))[:19]} · 기준일 '
-                       f'{live.get("signal_bar_date", "—")} · 원신호는 선택 변형 조건을 통과한 건수입니다. '
+                       f'{live.get("signal_bar_date", "—")} · 원신호는 5패턴 합산(고점 돌파·눌림목 반등·'
+                       'MACD 재상승 + 눌림목/MACD 균형형) 중 하나를 통과한 종목 수입니다. '
+                       '같은 종목·같은 날에 여러 패턴이 겹치면 한 건으로 셉니다. '
                        'S+ 4조건 = 60일 고점 -3% 이내 · 거래량 20일평균 2.0배 · 기관 5일 순매수>0 · RSI 50~68. '
                        'B+D+E+S+ 칸이 표의 🟢 매수 후보 수입니다(옛 파일은 —).')
             bar = live.get("signal_bar_date")
@@ -710,7 +714,8 @@ def render(st, summary, live=None):
                 selected = (row.get("stages") or {}).get(block.get("selected_label") or "") or {}
                 table.append({"시장": COHORT_LABELS.get(cohort, cohort),
                               "종목": f'{row.get("name") or ""} ({row.get("ticker")})',
-                              "전략": row.get("strategy"), "종가": row.get("close"),
+                              "패턴": row.get("pattern_label") or row.get("strategy"),
+                              "종가": row.get("close"),
                               "신호일": row.get("signal_date"),
                               "선택 단계": block.get("selected_label"),
                               "판정": ("통과" if selected.get("accepted") else

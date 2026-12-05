@@ -319,18 +319,24 @@ def test_s_plus_rule_text_names_four_conditions_and_grade_sizes():
     for token in ("60일 고점 -3% 이내", "거래량 20일평균 2.0배",
                   "기관 5일 순매수>0", "RSI 50~68"):
         assert token in line, token
-    assert "코스피 26건 69.2%(단일전략)" in line
+    assert "코스피 45건 66.7%(5패턴 합산)" in line
     assert "코스닥 16건 68.8%(5패턴 합산)" in line
     assert "검증: 코스피 5건 80.0% · 코스닥 0건" in line
     assert "합산 42건 73.8%" in line           # 그 위 등급 ELITE-S+UPC는 따로 구분
     assert "더 좁습니다" in line
 
 
-def test_s_plus_stats_prefer_single_variant_but_fall_back_when_thin():
+def test_s_plus_stats_use_the_five_pattern_pooled_scope():
+    """라이브 원신호가 5패턴 합산이므로 과거 성적도 같은 pooled_family를 쓴다."""
     stats = e._s_plus_stats(_elite_summary())
-    assert stats["KOSPI"]["scope"] == "single_variant" and stats["KOSPI"]["trades"] == 26
-    # 코스닥 단일전략은 5건뿐이라 5패턴 합산(16건)을 쓴다.
+    assert stats["KOSPI"]["scope"] == "pooled_family" and stats["KOSPI"]["trades"] == 45
     assert stats["KOSDAQ"]["scope"] == "pooled_family" and stats["KOSDAQ"]["trades"] == 16
+    # 5패턴 값이 없으면 단일전략으로 대체한다(추정하지 않음).
+    only_single = {"elite": {"cohorts": {"KOSPI": {
+        "scopes": _elite_summary()["elite"]["cohorts"]["KOSPI"]["scopes"]}}}}
+    only_single["elite"]["cohorts"]["KOSPI"]["scopes"].pop("pooled_family")
+    fallback = e._s_plus_stats(only_single)
+    assert fallback["KOSPI"]["scope"] == "single_variant" and fallback["KOSPI"]["trades"] == 26
 
 
 def test_s_plus_line_is_silent_without_audit_evidence():
