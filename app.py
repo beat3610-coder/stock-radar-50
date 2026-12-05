@@ -4,7 +4,6 @@ from access_control import enforce_access, access_mode
 from trade_plan import position_sizing
 from signal_playbook import playbook
 from position_decision import position_review
-from certification import assess
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
@@ -17,7 +16,6 @@ import signal_badge
 import elite_badge
 import us_research_badge
 import us_live_quotes
-import direction3_dashboard as direction3_audit_dashboard
 
 import audit_runtime
 audit_runtime.ensure_started()
@@ -67,13 +65,8 @@ st.set_page_config(page_title="STOCK RADAR | 투자분석",page_icon="📈",layo
 enforce_access(st)
 st.markdown("<style>.block-container{padding-top:1.4rem;max-width:1560px}.stMetric{padding:12px;border:1px solid #64748b44;border-radius:12px}</style>",unsafe_allow_html=True)
 st.title("📈 STOCK RADAR")
-st.error("⚠️ 현재 전략은 독립 수익 검증 미통과 상태입니다. 표시되는 매수 후보는 연구용이며 실전 매수 권고가 아닙니다.")
-st.warning(
-    "투자 유의사항: 본 사이트의 모든 정보·분석·확률·목표가·손절가는 "
-    "투자 참고 및 연구용이며, 투자 권유·자문 또는 수익 보장이 아닙니다. "
-    "최종 투자 판단은 이용자 본인이 해야 하며, 투자 결과에 따른 이익과 손실은 "
-    "이용자 본인에게 귀속됩니다. 실제 주문 전 공식 시세와 관련 정보를 직접 확인하세요."
-)
+st.caption("⚠️ 투자 참고용 연구 화면입니다 — 매수 후보는 독립 수익 검증을 통과하지 않았고, "
+           "투자 권유·수익 보장이 아닙니다. 최종 판단과 손익은 본인에게 있으며 실제 주문 전 공식 시세를 확인하세요.")
 
 # 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
 # 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
@@ -136,463 +129,13 @@ try:
     us_live_quotes.render_panel(st,us_live,us_alert)
 except Exception as exc:
     st.caption(f"미국장 실시간 시세 패널을 그리지 못했습니다({type(exc).__name__}).")
-# Historical model research is displayed separately from live trade signals.
-# These are dated, already-inspected research windows, not independent forward tests.
-with st.expander("🔬 예측모델 개선 현황 · 2025~2026년 과거 검증", expanded=False):
-    st.caption("연구 기준: 10거래일 뒤 +3% 초과 상승 / -3% 미만 하락 / 그 외 횡보. "
-               "과거 표본은 서로 겹칠 수 있으며 현재 상장 종목 기준 생존편향이 있습니다.")
-    st.info("연구용 코드가 배포되더라도 종목별 화면의 실제 매수 확률이 이 모델로 자동 변경되지는 않습니다. "
-            "미래 독립 검증과 거래비용 반영 수익성 검증을 통과하기 전까지 실전 매수 신호로 사용하지 마세요.")
-    research = [
-        {"시장": "코스피", "평가연도": "2025", "비교 표본": 11422,
-         "분기 재학습 적중률 차이(%p)": 2.88, "Brier 변화": -0.004275},
-        {"시장": "코스피", "평가연도": "2026", "비교 표본": 9591,
-         "분기 재학습 적중률 차이(%p)": -2.91, "Brier 변화": 0.009895},
-        {"시장": "코스닥", "평가연도": "2025", "비교 표본": 11293,
-         "분기 재학습 적중률 차이(%p)": 1.13, "Brier 변화": -0.001684},
-        {"시장": "코스닥", "평가연도": "2026", "비교 표본": 9396,
-         "분기 재학습 적중률 차이(%p)": 4.08, "Brier 변화": -0.011201},
-    ]
-    st.dataframe(pd.DataFrame(research), hide_index=True, use_container_width=True)
-    st.caption("기존 고정 학습 모델 대비 분기별 재학습 모델의 동일 표본 과거 성능 차이. "
-               "적중률은 상승·하락·횡보 3방향 분류 정확도이며 매매 승률이 아닙니다. "
-               "Brier 점수는 낮을수록 좋습니다. 2026-11-16 실행 기록 기준.")
-    st.markdown("[🔍 연구 백테스트 실행 기록](https://github.com/beat3610-coder/stock-radar-50/actions/runs/43867675977)")
-    st.warning("현재 판정: 코스닥은 두 연도에서 Brier 개선, 코스피는 2026년에 성능 악화. "
-               "어느 시장도 실전·판매용 예측 성능을 인증받지 않았습니다.")
-
-readiness_path=Path("data/live-readiness-summary.json")
-if readiness_path.exists():
-    try:
-        readiness=json.loads(readiness_path.read_text(encoding="utf-8"))
-        if readiness.get("release_status")!="LIVE_APPROVED":
-            st.warning("실전 투자 검증: 미승인 · 계좌 손익·최대낙폭·신뢰도 기준을 충족하지 못했습니다.")
-        with st.expander(f"🧪 실전 투자 합격 검증표 · 실제 계좌 시뮬레이션 결과 — {readiness.get('release_status') or '확인 필요'}",expanded=False):
-            st.caption("이 자료는 과거 일봉으로 산정한 가상 계좌 결과입니다. 실제 증권사 체결 내역이 아닙니다.")
-            details=[]
-            for k,name in (("KR","코스피"),("KQ","코스닥"),("US","나스닥")):
-                row=readiness.get("markets",{}).get(k,{})
-                p=row.get("portfolio_base",{})
-                stress=row.get("portfolio_stress",{})
-                details.append({"시장":name,"가격자료":f'{row.get("loaded","—")}/{row.get("requested","—")}',
-                    "검증 거래 수":row.get("holdout_trades"),"검증 승률 %":row.get("holdout_win_rate_pct"),
-                    "거래당 순손익 %":row.get("holdout_mean_net_pct"),
-                    "계좌 누적수익 %":p.get("total_return_pct"),
-                    "계좌 최대낙폭 %":p.get("max_drawdown_pct"),
-                    "거래비용 2배 수익 %":stress.get("total_return_pct")})
-            st.dataframe(pd.DataFrame(details).fillna("—"),hide_index=True,use_container_width=True)
-            st.error("실전 합격: 미통과 · 더 많은 독립 표본과 실제 미래 모의매매 기록이 필요합니다.")
-    except Exception as ex:
-        st.warning("검증표 파일 읽기 오류: "+str(ex)[:120])
-
-
-# Recalculate certification from underlying metrics. Never trust an editable
-# report's textual release_status as proof of approval.
-def _certification_view():
-    lab_path=Path("data/strategy-lab-latest.json")
-    if not lab_path.exists():
-        st.error("판매·실전 인증: 미승인 — 300종목 검증 보고서가 없습니다.")
-        return
-    try:
-        report=json.loads(lab_path.read_text(encoding="utf-8"))
-        paper_path=Path("data/forward-paper-evidence.json")
-        paper=json.loads(paper_path.read_text(encoding="utf-8")) if paper_path.exists() else {}
-        verdict=assess(report,paper=paper)
-        if verdict["status"]=="LIVE_APPROVED":
-            st.success("실전·판매 검증 승인 — 근거 자료의 유효성 및 이용권한을 추가 확인하세요.")
-        else:
-            st.error("실전·판매 검증 미승인 | 통과하지 못한 기준 "+str(len(verdict["reasons"]))+"개")
-        with st.expander(f"🔍 독립 검증·판매 적합성 자동 판정 상세 — 미충족 {len(verdict['reasons'])}개",expanded=False):
-            st.caption("과거 개발 과정에서 이미 확인한 평가구간은 신규 독립 검증으로 인정하지 않습니다.")
-            st.dataframe(pd.DataFrame([{"미충족 기준":reason} for reason in verdict["reasons"]]),
-                         hide_index=True,use_container_width=True)
-            st.caption("실전 승인과 유료 판매 개시에는 검증된 미래 모의매매·합법적 시세 사용·결제/법적 요건이 모두 필요합니다.")
-    except Exception as exc:
-        st.error("인증 계산 오류 — 기본 상태는 미승인: "+str(exc)[:150])
-
-_certification_view()
-
-strategy_report=Path("data/strategy-lab-latest.json")
-if strategy_report.exists():
-    try:
-        lab=json.loads(strategy_report.read_text(encoding="utf-8"))
-        with st.expander("🧪 3회 확률 개선 연구 · 동일 표본 검증", expanded=False):
-            rows=[]
-            for market_code, market_name in (("KR","코스피"),("KQ","코스닥"),("US","나스닥")):
-                model=(lab.get("markets",{}).get(market_code,{}) or {}).get("three_round_probability") or {}
-                for key,label in (("baseline","기존 확률 기준"),("round1","1차 최근 승률"),("round2","2차 시장 국면"),("round3","3차 오차 기반 앙상블")):
-                    info=(model.get("rounds") or {}).get(key) or {}
-                    test=((model.get("by_window") or {}).get("diagnostic") or {}).get(key) or {}
-                    trades=test.get("fixed_55pct_trades") or {}
-                    rows.append({"시장":market_name,"모델":label,
-                        "진단 표본":test.get("n"),"진단 Brier(낮을수록 좋음)":test.get("brier"),
-                        "55% 이상 신호수":trades.get("n"),
-                        "해당 신호 승률(%)":trades.get("win_pct"),
-                        "거래당 순손익(%)":trades.get("mean_net_pct"),
-                        "전체기간 Brier":info.get("brier")})
-            if any(r["진단 표본"] is not None for r in rows):
-                st.dataframe(pd.DataFrame(rows).fillna("검증 전"),hide_index=True,use_container_width=True)
-            else:
-                st.info("3회 비교 백테스트 결과가 아직 생성되지 않았습니다. 검증 전 수익률이나 예측 정확도를 표시하지 않습니다.")
-            st.warning("학습·검증·진단 구간은 이미 과거 개발 과정에서 노출된 자료입니다. 진단 기간의 우수한 모델을 자동으로 실전 채택하지 않습니다.")
-        with st.expander("🎯 매수 성공률 60% 목표 · 국면별 실측 검증", expanded=False):
-            records=[]
-            for m,label in (("KR","코스피"),("KQ","코스닥"),("US","나스닥")):
-                result=(lab.get("markets",{}).get(m,{}) or {}).get("target60_regime") or {}
-                chosen=result.get("selected_policy")
-                for period,period_label in (("train","학습"),("validation","검증"),("diagnostic","과거 진단")):
-                    info=((result.get("by_policy") or {}).get(chosen or "base") or {}).get(period) or {}
-                    records.append({"시장":label,"기간":period_label,
-                        "선택 정책":chosen or "선택 실패",
-                        "매수 건수":info.get("n"),
-                        "매수 성공률(%)":info.get("win_pct"),
-                        "거래당 순손익(%)":info.get("mean_net_pct"),
-                        "매수 비중(%)":info.get("coverage_pct"),
-                        "연구 판정":result.get("status","검증 전")})
-            if any(row["매수 성공률(%)"] is not None for row in records):
-                st.dataframe(pd.DataFrame(records).fillna("미산정"),hide_index=True,use_container_width=True)
-            else:
-                st.info("60% 모델의 실제 역사적 성능 평가 결과가 없습니다.")
-            st.caption("과거 진단기간 수치로 모델을 선택하지 않으며, 수익률 개선이 확인되기 전까지 운영 매수 신호는 유지됩니다.")
-        with st.expander("📊 시장별 매매전략 비교 · 100종목 역사적 평가",expanded=False):
-            st.caption("고점 돌파·눌림목 반등·MACD 재상승 전략을 과거 자료에서 개발·검증·평가로 나누어 비교합니다. 이미 검토한 과거 기간이므로 실전 독립 검증은 아닙니다.")
-            table=[]
-            names={"KR":"코스피","KQ":"코스닥","US":"나스닥"}
-            for key,name in names.items():
-                data_m=lab.get("markets",{}).get(key,{})
-                tested=data_m.get("holdout_selected_metrics") or {}
-                port=data_m.get("portfolio") or {}
-                table.append({"시장":name,"시세 확인":f'{data_m.get("loaded","—")}/{data_m.get("requested","—")}',
-                    "학습 선택":data_m.get("training_selected") or "없음",
-                    "검증 통과":("예" if data_m.get("validation_accepted") else "아니오"),
-                    "평가 거래수":tested.get("trades"),"평가 승률 %":tested.get("win_rate_pct"),
-                    "거래당 순손익 %":tested.get("mean_net_pct"),
-                    "가상 계좌 수익 %":port.get("total_return_pct")})
-            st.dataframe(pd.DataFrame(table).fillna("—"),hide_index=True,use_container_width=True)
-            diagnostics=[]
-            for market_key,market_name in names.items():
-                d=(lab.get("markets",{}).get(market_key,{}) or {}).get("loss_diagnosis") or {}
-                if not d:continue
-                diagnostics.append({
-                    "시장":market_name,
-                    "손실 거래":d.get("losing_trades"),
-                    "전체 거래":d.get("completed_trades"),
-                    "손절 사유별 건수":str(d.get("loss_exit_reason_counts") or {}),
-                    "학습→평가 승률 변화(%p)":d.get("train_to_holdout_win_rate_change_pp")
-                })
-            if diagnostics:
-                st.markdown("**손실 원인 진단: 손절·목표가·기간 종료별 손실 빈도**")
-                st.dataframe(pd.DataFrame(diagnostics).fillna("—"),hide_index=True,use_container_width=True)
-            else:
-                st.caption("손실 원인별 거래 기록은 수정된 전략 백테스트 실행 후 표시됩니다.")
-            st.warning("과거 전략 비교는 실전 수익 증빙이 아닙니다. 모든 시장의 실전 매수 승인은 차단되어 있습니다.")
-    except Exception as exc:
-        st.warning("전략 비교 보고서 조회 오류: "+str(exc)[:120])
-
-
-# Verification, approval, and ongoing learning monitor
-# 최신 3방향 모델(63종목 감사) — 병합된 게이트(PR #21 국면·추세, PR #26 축소배율, PR #27 기저율)가
-# 실제로 걸린 결정의 감사 수치를 보여 준다. 매시간 진화하는 롤링 모델과는 다른 모델이라 따로 표시한다.
-d3_audit=direction3_audit_dashboard.load_summary()
-d3_audit_headline=direction3_audit_dashboard.headline(d3_audit)
-GATE_THRESHOLD_LABELS={"state":"기준","ma200_gap_max_pct":"지수 200일선 갭 상한 %",
-  "drawdown_120_min_pct":"120일 낙폭 하한 %","index_return_20d_max_pct":"지수 20일 수익률 상한 %",
-  "target":"목표 방향"}
-GATE_THRESHOLD_VALUES={"index":"코호트 지수","DOWN":"하락","UP":"상승","SIDEWAYS":"횡보"}
-with st.expander("🛠️ 검증·승인·지속학습 센터"
-                 +(f" — 최신 3방향 모델 {d3_audit_headline}" if d3_audit_headline else ""),expanded=False):
-    st.caption("기존 Render 서비스의 커밋된 보고서에서 실제 수치를 읽습니다. 이미 열람한 과거 평가기간은 신규 독립 검증으로 보지 않습니다.")
-    st.markdown("**🎯 최신 3방향 모델 · 63종목 감사 (코스피 30 · 코스닥 30 · TIGER ETF 2 · SOXL 1)**")
-    if not d3_audit:
-        st.info("3방향 감사 요약(`data/direction3-audit-latest.json`)이 없습니다. "
-                "`python direction3_dashboard.py <audit-63-latest.json>`로 생성합니다.")
-    else:
-        d3_source=d3_audit.get("source") or {}
-        d3_age=direction3_audit_dashboard.summary_age_days(d3_audit)
-        m1,m2,m3=st.columns(3)
-        for column,cohort,name in ((m1,"KOSPI","코스피"),(m2,"KOSDAQ","코스닥")):
-            block=(d3_audit.get("cohorts") or {}).get(cohort) or {}
-            diagnostic=(block.get("periods") or {}).get("diagnostic") or {}
-            deltas=diagnostic.get("stage_deltas_pp") or {}
-            delta=deltas.get("down_timing_minus_prior_stage") or deltas.get("regime_gate_minus_ungated")
-            accuracy=diagnostic.get("accuracy_pct")
-            column.metric(f"{name} 진단 3방향 정확도",
-                          f"{accuracy:.2f}%" if accuracy is not None else "—",
-                          f"{delta:+.2f}%p (게이트 적용 전 대비)" if delta else "게이트 변화 없음")
-        m3.metric("감사 보고서 기준",str(d3_source.get("report_created_utc") or "—")[:10]
-                  +(f" · {d3_age:.1f}일 전" if d3_age is not None else ""))
-        d3_rows=[]
-        for cohort,name in (("KOSPI","코스피"),("KOSDAQ","코스닥")):
-            block=(d3_audit.get("cohorts") or {}).get(cohort) or {}
-            for period,label in (("development","개발"),("validation","검증"),("diagnostic","진단")):
-                stats=(block.get("periods") or {}).get(period) or {}
-                if not stats: continue
-                shares=stats.get("predicted_share_pct") or {}
-                down=(stats.get("class_metrics") or {}).get("DOWN") or {}
-                d3_rows.append({"시장":name,"구간":label,"표본":stats.get("evaluation_rows_n"),
-                  "3방향 정확도 %":stats.get("accuracy_pct"),
-                  "최빈클래스 기준 %":stats.get("majority_class_baseline_accuracy_pct"),
-                  "기준 대비 %p":stats.get("accuracy_delta_vs_majority_pp"),
-                  "표준오차 %p":stats.get("accuracy_standard_error_pp"),
-                  "Brier":stats.get("multiclass_brier"),"기준 Brier":stats.get("prior_brier"),
-                  "하락 재현 %":down.get("recall_pct"),"하락 정밀 %":down.get("precision_pct"),
-                  "예측분포 하락/횡보/상승 %":f"{shares.get('DOWN','—')}/{shares.get('SIDEWAYS','—')}/{shares.get('UP','—')}"})
-        if d3_rows:
-            st.dataframe(pd.DataFrame(d3_rows).fillna("—"),hide_index=True,use_container_width=True)
-            st.caption("정확도는 상승·하락·횡보 3방향 분류 적중률이며 매수 승률이 아닙니다. "
-                       "게이트는 확률을 바꾸지 않고 결정만 바꾸므로 Brier·확률 지표는 직전 단계와 같습니다.")
-        d3_gate_rows=[]
-        for cohort,name in (("KOSPI","코스피"),("KOSDAQ","코스닥")):
-            cal=((d3_audit.get("cohorts") or {}).get(cohort) or {}).get("calibration") or {}
-            scale=cal.get("prediction_scale") or {}
-            regime=cal.get("regime_gate") or {}
-            gate=cal.get("down_timing_gate") or {}
-            if scale.get("adopted"):
-                scale_text=f"적용 {scale.get('value'):g} · 개발 Brier {scale.get('development_brier_gain')} 개선"
-            else:
-                scale_text="미적용"
-            if regime.get("mode") not in (None,"none"):
-                thresholds=regime.get("thresholds") or {}
-                regime_text="적용 · "+", ".join(
-                    f"{GATE_THRESHOLD_LABELS.get(k,k)} {GATE_THRESHOLD_VALUES.get(v,v)}"
-                    for k,v in thresholds.items())
-            else:
-                regime_text="미적용"+(f" · {regime.get('reason_text')}" if regime.get("reason_text") else "")
-            if gate.get("mode")=="base_rate_rank":
-                gate_text=(f"적용 · 하한 {gate.get('min_base_rate')} · 상한 {gate.get('target_share_cap')}"
-                           f" · 반감기 {gate.get('reference_half_life_days')}일")
-            else:
-                gate_text="미적용"+(f" · {gate.get('reason_text')}" if gate.get("reason_text") else "")
-            d3_gate_rows.append({"시장":name,"PR #26 코스피 축소배율":scale_text,
-                                 "PR #21 국면·추세 게이트":regime_text,
-                                 "PR #27 기저율 DOWN 게이트":gate_text})
-        if d3_gate_rows:
-            st.dataframe(pd.DataFrame(d3_gate_rows),hide_index=True,use_container_width=True)
-            st.caption("게이트 적합은 개발 구간에서만 하고 검증·진단에는 그대로 적용합니다. "
-                       "개발 구간에서 이득이 없으면 스스로 꺼집니다(자동 거부).")
-        for note in d3_audit.get("notes") or []:
-            st.caption("· "+note)
-        if d3_age is not None and d3_age>direction3_audit_dashboard.STALE_AFTER_DAYS:
-            st.warning(f"3방향 감사 요약이 {d3_age:.0f}일 지났습니다. 새 63종목 감사로 다시 생성하기 전까지는 이전 수치입니다.")
-        st.caption("감사 실행 "+str(d3_source.get("run_id") or "—")+" · 커밋 "+str(d3_source.get("head") or "—")[:7]+
-                   " · 아래 롤링 표는 매시간 진화하는 별도 모델(10거래일·±3% 기준)입니다.")
-    lab={}
-    try: lab=json.loads(Path("data/strategy-lab-latest.json").read_text(encoding="utf-8"))
-    except Exception: pass
-    rolling={}
-    try: rolling=json.loads(Path("data/direction3-rolling-latest.json").read_text(encoding="utf-8"))
-    except Exception: pass
-    online={}
-    online_files=sorted(Path("data").glob("online-adaptive-average-probability-300-*.json"))
-    if online_files:
-        try: online=json.loads(online_files[-1].read_text(encoding="utf-8"))
-        except Exception: pass
-    c1,c2,c3=st.columns(3)
-    learning_target=rolling.get("target_buy_success_pct",50) if rolling else 50
-    c1.metric("현재 학습 목표",f"{learning_target:g}%","순손익 > 0 · 손익비 ≥ 1.1")
-    c2.metric("최신 온라인 학습 결과",str(online.get("created_utc","확인 필요"))[:10])
-    c3.metric("실전·유료 승인","차단","독립 검증 및 운영 요건 미충족")
-    st.warning(f"{learning_target:g}%는 승률만으로 합격하지 않습니다. 비용 반영 평균 순손익 양수, 손익비 1.1 이상, 진단거래 300건 이상, 신호 coverage 10% 이상을 모두 충족해야 합니다.")
-    with st.expander("📚 저작권 안전 오픈소스 참고 범위",expanded=False):
-        st.markdown("""
-- **TA-Lib (BSD-3-Clause):** Wilder RSI·ATR·ADX의 공개 수학식 동작을 독립 구현
-- **ta (MIT):** CMF·Donchian·ROC·볼린저 폭 지표 목록과 공개 정의 참고
-- **QuantConnect LEAN (Apache-2.0)·Microsoft Qlib (MIT):** 지표·체결·평가 분리와 챌린저 비교 구조만 참고
-- 타사 코드를 그대로 복사하지 않으며 출처 불명, GPL/AGPL 직접 결합, 유료 사이트 역공학, 사용 허가 없는 TradingView 사용자 스크립트는 제외합니다.
-
-새 지표는 기존 수식을 자동 대체하지 않습니다. 검증구간에서 비용 후 순수익·손익비·표본·coverage를 통과하고, 이후 진단구간에서도 개선될 때만 후보로 기록합니다.
-""")
-    names={"KR":"코스피","KQ":"코스닥","US":"나스닥"}
-    results=[]
-    for key,name in names.items():
-        m=(lab.get("markets") or {}).get(key,{})
-        x=m.get("holdout_selected_metrics") or {}
-        p=m.get("portfolio") or {}
-        results.append({"시장":name,"시세 종목수":f'{m.get("loaded","—")}/{m.get("requested","—")}',
-          "기존 전략":m.get("training_selected") or "선정 없음","평가 매매":x.get("trades","확인 필요"),
-          "승률(%)":x.get("win_rate_pct","확인 필요"),"거래당 순손익(%)":x.get("mean_net_pct","확인 필요"),
-          "손익비":x.get("profit_factor","확인 필요"),"계좌 수익률(%)":p.get("total_return_pct","확인 필요"),
-          "최대낙폭(%)":p.get("max_drawdown_pct","확인 필요"),"실전승인":"아니오"})
-    st.markdown("**기존 시장별 결과 — 임의 변경 없음**")
-    st.dataframe(pd.DataFrame(results),hide_index=True,use_container_width=True)
-    st.caption("100종목씩 과거 일봉을 평가한 보고서 기준: 코스피 34.92%(63건), 코스닥 26.67%(30건), 나스닥 0건. 이미 열람된 역사적 진단값입니다.")
-    if rolling:
-        st.markdown("**최근 순차학습 결과(매시간 진화 모델 · 10거래일·±3% 기준) — 위 63종목 감사 모델과 별개**")
-        g1,g2,g3=st.columns(3)
-        kr_rolling=((rolling.get("markets") or {}).get("KR") or {})
-        g1.metric("누적 수식 세대",rolling.get("learning_generation","확인 필요"))
-        g2.metric("방향 후보/시장",(kr_rolling.get("tuning") or {}).get("candidate_count","확인 필요"))
-        buy_tuning=((kr_rolling.get("buy_success") or {}).get("tuning") or {})
-        g3.metric("매수확률 후보/시장",buy_tuning.get("candidate_count","확인 필요"))
-        st.caption(f"평가 기준일 {rolling.get('evaluation_as_of','확인 필요')} · 학습세대 {rolling.get('learning_generation','확인 필요')} · 매시간 새 수식 변이 탐색 · 전체 과거를 반기별 순차 비교 · 실전 승인 아님")
-        candidate_rows=[]
-        rolling_rows=[]
-        for key,name in names.items():
-            m=(rolling.get("markets") or {}).get(key,{})
-            d=(m.get("windows") or {}).get("diagnostic") or {}
-            b=(((m.get("buy_success") or {}).get("windows") or {}).get("diagnostic") or {})
-            adaptive=m.get("adaptive_plans") or {}
-            p=((adaptive.get("windows") or {}).get("diagnostic") or {})
-            selective=adaptive.get("selective_challenger") or {}
-            sp=((selective.get("windows") or {}).get("diagnostic") or {})
-            dt=m.get("tuning") or {}
-            bt=(m.get("buy_success") or {}).get("tuning") or {}
-            dc=dt.get("chosen") or {}
-            bc=bt.get("chosen") or {}
-            rolling_rows.append({"시장":name,"선택 방향식":dc.get("name","확인 필요"),
-              "선택 매수확률식":bc.get("name","확인 필요"),"방향 표본":d.get("total","확인 필요"),
-              "방향 전체정확도(%)":d.get("accuracy_pct","확인 필요"),
-              "방향 Brier / 기준":f"{d.get('multiclass_brier','—')} / {d.get('prior_brier','—')}",
-              "매수 성공 표본":b.get("count","확인 필요"),
-              "매수 실제 성공률(%)":b.get("actual_success_pct","확인 필요"),
-              "매수 예측확률 평균(%)":b.get("mean_predicted_success_pct","확인 필요"),
-              "매수 평균 순손익(%)":b.get("mean_net_pct","확인 필요"),
-              "전체신호 청산 승률(%)":p.get("actual_win_pct","확인 필요"),
-              "선별 거래":sp.get("trades","확인 필요"),
-              "선별 coverage(%)":sp.get("coverage_pct","확인 필요"),
-              "선별 승률(%)":sp.get("actual_win_pct","확인 필요"),
-              "선별 순손익(%)":sp.get("mean_net_pct","확인 필요"),
-              "선별 손익비":sp.get("profit_factor","확인 필요"),
-              f"{learning_target:g}% 품질목표":("달성" if (((rolling.get("target_quality_status") or rolling.get("target_50_status") or {}).get(key) or {}).get("reached")) else "미달")})
-            for model_name, tuning in (("방향",dt),("매수확률",bt)):
-                for item in tuning.get("candidates") or []:
-                    c=item.get("candidate") or {}
-                    candidate_rows.append({"시장":name,"모델":model_name,"후보":c.get("name"),
-                      "학습률":c.get("learning_rate"),"정규화":c.get("l2"),"기준혼합":c.get("prior_mix"),"횡보가중치":c.get("sideways_weight"),
-                      "전기간 Macro F1(%)":item.get("whole_history_macro_f1_pct"),
-                      "최악기간 Macro F1(%)":item.get("worst_period_macro_f1_pct"),
-                      "전기간 정확도(%)":item.get("whole_history_accuracy_pct"),
-                      "전기간 Brier":item.get("whole_history_brier"),
-                      "최악기간 Brier":item.get("worst_period_brier"),
-                      "확률보정 오차(%p)":item.get("whole_history_calibration_gap_pp"),
-                      "분석 기간수":item.get("period_count"),
-                      "검증 Macro F1(%)":item.get("validation_macro_f1_pct"),
-                      "검증 정확도(%)":item.get("validation_accuracy_pct"),
-                      "검증 Brier":item.get("validation_brier"),"기준 Brier":item.get("validation_baseline_brier"),
-                      "검증 표본":item.get("validation_samples")})
-        st.dataframe(pd.DataFrame(rolling_rows),hide_index=True,use_container_width=True)
-
-        st.markdown("**시장국면별 3방향 예측 모델 — 기존 모델과 동일 표본 비교**")
-        regime_rows=[]
-        for key,name in names.items():
-            current=(rolling.get("markets") or {}).get(key) or {}
-            challenger=current.get("regime_challenger") or {}
-            compare=(challenger.get("comparison") or {}).get("diagnostic") or {}
-            fresh=((rolling.get("training_health") or {}).get(key) or {}).get("fresh_training")
-            if fresh is None:
-                fresh=(current.get("learning_attempt_status")!="RETAINED_PREVIOUS_DATA_FAILURE"
-                       and (current.get("latest_attempt_loaded",current.get("loaded",0)) or 0)>=100)
-            regime_rows.append({
-                "시장":name,
-                "이번 실행 신규학습":("확인" if fresh else "실패·과거결과 보존"),
-                "진단 동일표본":compare.get("paired_samples","미검증"),
-                "기존 Macro F1(%)":compare.get("pooled_macro_f1_pct"),
-                "국면모델 Macro F1(%)":compare.get("regime_macro_f1_pct"),
-                "기존 Brier":compare.get("pooled_brier"),
-                "국면모델 Brier":compare.get("regime_brier"),
-                "국면모델 정확도(%)":compare.get("regime_accuracy_pct"),
-                "결과":"비교 완료·실전 미승인" if compare else "신규 비교 전"})
-        st.dataframe(pd.DataFrame(regime_rows),hide_index=True,use_container_width=True)
-        st.caption("상승·하락·횡보를 각각 평가합니다. 이전 우승 수식을 자동 교체하지 않으며, "
-                   "전 기간에 반복 노출된 과거 자료는 독립 검증으로 인정하지 않습니다.")
-
-        if candidate_rows:
-            cf=pd.DataFrame(candidate_rows)
-            markets_filter=st.multiselect("수식 후보 비교 시장",list(names.values()),default=list(names.values()),key="sr50_tuning_market")
-            cf=cf[cf["시장"].isin(markets_filter)]
-            search=st.text_input("후보 수식 검색",key="sr50_tuning_search")
-            if search:
-                cf=cf[cf.astype(str).apply(lambda col:col.str.contains(search,case=False,regex=False)).any(axis=1)]
-            st.dataframe(cf,hide_index=True,use_container_width=True,height=340)
-        st.warning("매 실행마다 이전 최적식 주변에 새 변이 수식을 만들고, 완료된 전체 과거를 반기별로 순차 학습·비교합니다. 모든 과거기간을 수식 선택에 사용하므로 표시 성과는 연구 적합도이며 실전 성공률 보장이 아닙니다.")
-    if online:
-        st.markdown("**온라인 순차학습 성능: 학습·검증·이미 확인된 진단 구간**")
-        summary=[]; policies=[]
-        for key,name in names.items():
-            m=(online.get("markets") or {}).get(key,{})
-            scoring=m.get("scoring") or {}
-            q=scoring.get("probability_quality") or {}
-            d=(scoring.get("by_window") or {}).get("diagnostic") or {}
-            summary.append({"시장":name,"학습 후보":scoring.get("population","확인 필요"),
-              "진단 거래":d.get("count","확인 필요"),"진단 실제 승률(%)":d.get("actual_win_rate_pct","확인 필요"),
-              "평균 예측확률(%)":d.get("average_adaptive_predicted_win_pct","확인 필요"),
-              "Brier 모델":q.get("brier_model","확인 필요"),"Brier 기준":q.get("brier_market_baseline","확인 필요"),
-              "확률모델이 기준보다 나음":("예" if q.get("brier_model") is not None and q.get("brier_market_baseline") is not None and q.get("brier_model")<q.get("brier_market_baseline") else "아니오/확인 필요")})
-            for policy,v in (m.get("policies") or {}).items():
-                for window in ("train","validation","diagnostic"):
-                    a=v.get(window) or {}
-                    policies.append({"시장":name,"모델":policy,"구간":window,"거래수":a.get("trades","확인 필요"),
-                      "승률(%)":a.get("win_rate_pct","확인 필요"),"거래당 순손익(%)":a.get("mean_net_pct","확인 필요"),
-                      "손익비":a.get("profit_factor","확인 필요"),"최대낙폭(%)":a.get("max_drawdown_pct","확인 필요")})
-        st.dataframe(pd.DataFrame(summary),hide_index=True,use_container_width=True)
-        st.caption("Brier는 낮을수록 확률예측 오차가 작습니다. 예측확률과 실제 승률은 별도 지표입니다.")
-        pdf=pd.DataFrame(policies)
-        q=st.text_input("모델·시장·구간 검색",key="sr50_policy_search")
-        mf=st.multiselect("시장",list(names.values()),default=list(names.values()),key="sr50_policy_market")
-        if not pdf.empty:
-            pdf=pdf[pdf["시장"].isin(mf)]
-            if q: pdf=pdf[pdf.astype(str).apply(lambda col:col.str.contains(q,case=False,regex=False)).any(axis=1)]
-            st.dataframe(pdf,hide_index=True,use_container_width=True,height=360)
-    else: st.info("온라인 학습 보고서 없음 · 확인되지 않은 값은 추정하지 않습니다.")
-    st.markdown("**종목별 최신 데이터 확인**")
-    vp=Path("data/verification.json")
-    if vp.exists():
-        try:
-            snap=json.loads(vp.read_text(encoding="utf-8")); df=pd.DataFrame(snap.get("rows") or [])
-            if not df.empty:
-                a,b=st.columns([2,1]); q=a.text_input("종목명·코드 검색",key="sr50_symbol_q")
-                mf=b.multiselect("시장 필터",["KR","KQ","US"],default=["KR","KQ","US"],key="sr50_symbol_market")
-                df=df[df["market"].isin(mf)]
-                if q: df=df[df.astype(str).apply(lambda col:col.str.contains(q,case=False,regex=False)).any(axis=1)]
-                st.dataframe(df,hide_index=True,use_container_width=True,height=300)
-                st.caption(f'스냅샷 기준 {snap.get("checked_at_utc","확인 필요")} · 장기 종목별 거래이력은 아닙니다.')
-        except Exception as exc: st.warning("종목자료 확인 오류: "+str(exc)[:120])
-    checks=[
-      ["데이터","시장별 100종목 과거 평가","충족","보고서에 각 시장 100/100 기록"],
-      ["데이터","과거 시점 구성종목 복원","미충족","현재 구성 종목 소급에 따른 생존편향 가능"],
-      ["데이터","상장폐지·합병·거래정지 포함","미충족","이력 복원 증거 없음"],
-      ["검증","새 독립 미래 holdout","미충족","기존 과거 평가기간 열람됨"],
-      ["검증","최소 100개 독립 평가 거래/시장","미충족","63 / 30 / 0건"],
-      ["전략","수식 버전 동결·변경 전후 재현","부분 충족","Git·보고서 존재; 신규 holdout 필요"],
-      ["데이터","시세 라이선스·재배포 권리","확인 필요","공식 계약 증거 없음"],
-      ["체결","실시간 체결·슬리피지·세금","미충족","일봉 모델과 가정 비용; 실제 항목 분리 미확인"],
-      ["기능","자동 주문","미구현","주문제출 기능 없음"],
-      ["서비스","회원·결제·환불 운영","미충족","접근제어는 있으나 결제 미연결"],
-      ["감사","변경·승인 로그","부분 충족","Git·CI 보고서; 불변 외부 감사로그는 아님"],
-      ["법적","유료 판매 법률 검토","확인 필요","검토 자료 없음"],
-      ["운영","장애·백업·개인정보 처리","확인 필요","운영 증거 확인 필요"]]
-    st.markdown("**실전 사용·유료 출시 체크리스트**")
-    cf=pd.DataFrame(checks,columns=["영역","요건","상태","근거·미확인 사유"])
-    q=st.text_input("요건 검색",key="sr50_check_q")
-    statuses=st.multiselect("상태 필터",list(cf["상태"].unique()),default=list(cf["상태"].unique()),key="sr50_check_status")
-    cf=cf[cf["상태"].isin(statuses)]
-    if q: cf=cf[cf.astype(str).apply(lambda col:col.str.contains(q,case=False,regex=False)).any(axis=1)]
-    st.dataframe(cf,hide_index=True,use_container_width=True)
-    tasks=pd.DataFrame([
-      ["P0","미사용 미래기간으로 시장별 walk-forward 재실행","검증","대기"],
-      ["P0","과거 구성종목·상장폐지·합병 이력 확보","데이터","대기"],
-      ["P0","미래 모의매매를 90일·60건 이상 자동 기록","실전검증","대기"],
-      ["P0","확률구간별 승률·Brier·순손익을 시장별 비교","모델","진행"],
-      ["P1","실제 수수료·세금·슬리피지·체결지연 반영","체결","대기"],
-      ["P1","전략·자료·결과 버전과 commit hash 고정","감사","부분"],
-      ["P1","시세권리·회원결제·법률·환불 요건 검토","출시","대기"]
-    ],columns=["우선순위","다음 수정 과제","영역","상태"])
-    tq=st.text_input("과제 검색",key="sr50_task_q")
-    pr=st.multiselect("우선순위 필터",["P0","P1"],default=["P0","P1"],key="sr50_task_priority")
-    tasks=tasks[tasks["우선순위"].isin(pr)]
-    if tq: tasks=tasks[tasks.astype(str).apply(lambda col:col.str.contains(tq,case=False,regex=False)).any(axis=1)]
-    st.dataframe(tasks,hide_index=True,use_container_width=True)
-
-if access_mode()!="private":
-    st.caption("공개 베타 · 비상업용 평가 버전 | 공식 시세 라이선스·결제·회원 운영 미연결")
-else:
-    st.caption("접근 인증 적용 · 초대 회원 전용 | 결제 상태는 외부 운영자가 별도로 관리")
+# 옛 연구·검증 패널 7개(예측모델 개선 현황 · 실전 합격 검증표 · 독립 검증 판정 ·
+# 3회 확률 연구 · 60% 목표 · 시장별 전략 비교 · 검증 승인 센터)는 2026-12-05 첫 화면 정리에서 제거했다.
+# 감사 근거는 🧭 B+D+E 패널 안에 그대로 남아 있고, audit_runtime·감사 파일은 백그라운드에서 계속 돈다.
+if access_mode()=="private":
     with st.sidebar:
         st.caption("로그인 계정: "+str(st.user.get("email") or "—"))
         st.button("로그아웃",on_click=st.logout,key="logout")
-st.caption("🇰🇷 코스피 시총 100 + TIGER ETF 2개 | 🇰🇷 코스닥 시총 100 | 🇺🇸 Nasdaq-100 기업 100 + SOXL | 종가 기준 분석")
-st.caption("매매 계획 중심: 1차·2차 익절 참고, 손절 참고, 위험폭과 손익비를 함께 확인합니다. "
-           "익절가는 과거 가격 경로의 통계값이며 미래 수익 보장이나 확정 목표가가 아닙니다. 실제 주문 전에 공식 시세를 확인하세요.")
 
 @st.cache_data(ttl=86400,show_spinner=False)
 def universe():return get_universe()
@@ -744,8 +287,7 @@ def fmt(v,market="KR"):
 
 with st.sidebar:
     st.header("조회 설정")
-    st.info("코스피 100 + 코스닥 100 + 나스닥100을 시장별로 분석합니다. 필수 ETF 3개는 기존 시장에 추가됩니다.")
-    st.caption("시장 전환은 메인 화면의 시장 선택 버튼으로 합니다. 결과표와 상세 차트가 함께 전환됩니다.")
+    st.caption("🇰🇷 코스피 100 + TIGER ETF 2종 · 🇰🇷 코스닥 100 · 🇺🇸 나스닥100 + SOXL | 종가 기준 분석")
     if st.button("🔄 종목·시세 갱신",use_container_width=True):
         st.cache_data.clear()
         for k in list(st.session_state):
@@ -754,23 +296,19 @@ with st.sidebar:
     with_flow=st.checkbox("국내 외국인·기관 순매수 포함(조회가 느릴 수 있음)",value=True)
     st.caption("수급 조회가 실패해도 기술점수(80점 만점)를 100점으로 환산해 표시합니다. 점수 기준 열에서 기술환산과 종합을 구분합니다.")
     st.caption("국내 수급 데이터 출처: K-Export Stars의 KIS 기반 파생 집계, CC BY 4.0 (기준일·조회 결과 확인 후 반영).")
-    st.caption("서버 데이터 캐시: 시세 6시간, 종목 구성 24시간. 원격 무료 서버 첫 접속은 느릴 수 있습니다.")
     st.warning("자동매매 없음 · 점수는 사전 검증되지 않은 참고 규칙입니다.")
 
-MARKET_LABELS={"KR":"🇰🇷 코스피 100 + TIGER 2개","KQ":"🇰🇷 코스닥 100","US":"🇺🇸 나스닥100 + SOXL"}
+MARKET_LABELS={"KR":"🇰🇷 코스피 100 + TIGER ETF","KQ":"🇰🇷 코스닥 100","US":"🇺🇸 나스닥100 + SOXL"}
 active=st.segmented_control("분석할 시장 선택",options=list(MARKET_LABELS),
     default="KR",format_func=lambda key:MARKET_LABELS[key],
     selection_mode="single",key="active_market")
 if active is None:active="KR"
-st.caption("현재 선택: "+MARKET_LABELS[active]+" — 결과표·상세 차트·시장별 수급 조회 대상에 함께 적용")
 if active=="US":
     st.info("🇺🇸 나스닥100 표의 🟢 매수(연구)는 나스닥100 전용 연구 기준(기대 승률 55% 안팎 · 개발 56.8% · 검증 54.5% 11건)으로 판정합니다. "
-            "코스피·코스닥 정예(ELITE-S+UPC 70%대)와 다른 기준이며 수치를 섞지 않습니다. "
+            "코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC 70%대)과 다른 기준이며 수치를 섞지 않습니다. "
             "TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)으로 두었습니다.")
 entries=listing[active]
-st.caption("국내 구성 출처: "+listing["KR_source"])
-st.caption("코스닥 구성 출처: "+listing["KQ_source"])
-st.caption("미국 구성 출처: "+listing["US_source"])
+st.caption("구성 출처 — 코스피: "+listing["KR_source"]+" · 코스닥: "+listing["KQ_source"]+" · 미국: "+listing["US_source"])
 if listing["KR_error"]:
     st.warning("코스피 시총 상위 100종목 목록을 조회하지 못했습니다. 필수 ETF 2개만 표시합니다. 임의 종목을 100개로 채우지 않습니다. 오류: "+listing["KR_error"][:230])
 
@@ -791,7 +329,8 @@ def ranking_page(mkt):
         st.error("현재 종목 목록을 조회할 수 없습니다.")
         return
     st.subheader("코스피 시총 100 + TIGER ETF 2종" if mkt=="KR" else "코스닥 시총 상위 100" if mkt=="KQ" else "Nasdaq-100 기업 100 + SOXL")
-    st.caption("코스피 TIGER 2종 / 미국 SOXL 고정, 코스닥 100은 시총순. 나머지도 시장별 시총순 조회(나스닥 데이터 실패 시 예외). 50종목씩 분석합니다.")
+    st.caption("코스피 TIGER 2종 / 미국 SOXL 고정, 코스닥 100은 시총순. 나머지도 시장별 시총순 조회(나스닥 데이터 실패 시 예외). 50종목씩 분석합니다. "
+               "상장 초기로 가격이력(250거래봉)이 짧은 종목은 분석에서 제외됩니다(예: 0262B0).")
     mandatories={"472150","0262B0"} if mkt=="KR" else {"SOXL"} if mkt=="US" else set()
     # The universe is pre-ranked by exchange market cap. Keep this stable order.
     ordered=[t for t in items if t[0] in mandatories]+[t for t in items if t[0] not in mandatories]
@@ -899,7 +438,7 @@ def ranking_page(mkt):
             except Exception as exc:
                 st.caption(f"🕒 나스닥100 연구 실시간 재계산을 건너뛰었습니다({type(exc).__name__}).")
         else:
-            st.caption(f"이 중 B+D+E + S+ 정예 4조건 통과 {elite_passed}개 — 🟢 매수는 B+D+E와 S+ 정예 4조건을 모두 통과한 종목에만 표시합니다.")
+            st.caption(f"이 중 B+D+E + S+ 4조건 통과 {elite_passed}개 — 🟢 매수는 B+D+E와 S+ 4조건을 모두 통과한 종목에만 표시합니다.")
         if approved==0:
             st.info("1차 예선 매수 신호 0개는 매수할 주식이 없다는 뜻이 아닙니다. "
                     "수급 미확인 시에는 기술적 매수 후보로 분류하고, 과거 10거래일 경로·손절 위험으로 추가 유보될 수 있습니다. "
@@ -1002,7 +541,7 @@ def ranking_page(mkt):
         st.caption(f"매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
                    f"1차 예선만 통과해 이번 묶음에서 🟡 관심으로 내린 종목은 "
                    f"{elite_badge.regressed_count(raw_badge_view,gated_view)}개이고, "
-                   "사유는 '정예(B+D+E+S+) 판정' 열(상세 펼침)과 CSV에 적었습니다. "
+                   "사유는 'B+D+E+S+ 판정' 열(상세 펼침)과 CSV에 적었습니다. "
                    "원문 판단과 유보 사유는 '매매 판단 상세' 열(상세 펼침)과 CSV에 그대로 남습니다.")
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
@@ -1210,10 +749,10 @@ with detail_tab:
                 # 표와 같은 기준: 1차 예선 매수 신호라도 B+D+E·S+ 정예 4조건을 통과하지 못하면 표에는 🟡 관심으로 뜹니다.
                 if mkt=="US":
                     us_info=us_research_badge.classify(data,us_index_row(),code)
-                    st.caption("표의 🟢 매수(연구) 기준: "+us_info["label"]+" — 나스닥100 연구 기준(기대 승률 55% 안팎, 70% 정예와 별개).")
+                    st.caption("표의 🟢 매수(연구) 기준: "+us_info["label"]+" — 나스닥100 연구 기준(기대 승률 55% 안팎, 70% 매수 기준 ELITE-S+UPC와 별개).")
                 elite_state,elite_reason=elite_badge.verdict(elite_snapshot,mkt,code)
                 if mkt!="US" and signal_badge.stage_of(r["signal"])==signal_badge.BUY and elite_state!=elite_badge.PASSED:
-                    st.caption(f"표의 🟢 매수 기준: 정예(B+D+E+S+) 판정 '{elite_state}'"
+                    st.caption(f"표의 🟢 매수 기준: B+D+E+S+ 판정 '{elite_state}'"
                                + (f" ({elite_reason})" if elite_reason else "")
                                + " — 그래서 종목별 표에는 🟡 관심으로 표시됩니다(1차 예선은 통과).")
                 if r["technical_signal_before_gate"]!=r["signal"]:
@@ -1379,21 +918,21 @@ with guide_tab:
 - **ETF 주의:** SOXL의 3배 레버리지와 TIGER 커버드콜 ETF의 분배금·분배락은 저항 목표 산식에 반영되지 않습니다.
 
 **🟢 매수 표시 기준 (2026-12-03 강화)**
-- 🟢 매수는 1차 예선(점수·수급·손익비) + **B+D+E**(RISK_OFF 하드게이트·DART 공시·OpenDART 실적) + **S+ 정예 4조건**을 모두 통과한 종목에만 표시합니다. S+ 4조건 = ① 종가가 60거래일 최고가 대비 -3% 이내 ② 거래량이 직전 20거래일 평균의 2.0배 이상 ③ 기관 5거래일 순매수 > 0(거래대금 대비) ④ RSI(14) 50~68. 하나라도 미달이거나 지표가 결측이면 🟢 매수를 주지 않습니다.
-- S+ 4조건은 상단 정예 필터가 쓰는 감사 `elite_filter_audit.elite_flags`의 `elite_plus`(S+)와 같은 정의이고, 라이브 값은 같은 규칙(`s_plus_pattern.py`)으로 매일 종가에서 계산합니다.
+- 🟢 매수는 1차 예선(점수·수급·손익비) + **B+D+E**(RISK_OFF 하드게이트·DART 공시·OpenDART 실적) + **S+ 4조건**을 모두 통과한 종목에만 표시합니다. S+ 4조건 = ① 종가가 60거래일 최고가 대비 -3% 이내 ② 거래량이 직전 20거래일 평균의 2.0배 이상 ③ 기관 5거래일 순매수 > 0(거래대금 대비) ④ RSI(14) 50~68. 하나라도 미달이거나 지표가 결측이면 🟢 매수를 주지 않습니다.
+- S+ 4조건은 상단 B+D+E 필터가 쓰는 감사 `elite_filter_audit.elite_flags`의 `elite_plus`(S+)와 같은 정의이고, 라이브 값은 같은 규칙(`s_plus_pattern.py`)으로 매일 종가에서 계산합니다.
 - 단계별 과거 성적(감사 2026-12-01, 개발구간): **B+D+E만 통과**는 코스피 31건 51.6%·코스닥은 채택 거래 0건이었습니다. **S+ 4조건**(감사 `ELITE+`)은 코스피 26건 69.2%(단일전략)·코스닥 16건 68.8%(5패턴 합산), 검증은 코스피 5건 80.0%·코스닥 0건입니다. 참고로 코스피 5패턴 합산은 45건 66.7%, 코스닥 단일전략은 5건 80.0%입니다(표본이 얇아 참고용).
 - 위 69%대는 감사에서 **B(시장국면) 위에 S+만 얹은 등급**의 값입니다. 표의 🟢 매수는 여기에 공시(D)·실적(E)까지 더한 더 좁은 집합이라, 69%대를 표의 조건 그대로의 승률로 읽으면 안 됩니다(그 조합은 감사에 별도 행이 없어 성적을 따로 주장하지 않습니다).
-- 상단에 안내한 과거 매수 승률 74%대는 그 위 등급인 `ELITE-S+UPC`(S+ + 3방향 상승확률 게이트)의 **개발구간** 성적입니다: 코스피 31건 74.2%·검증 5건 80.0%, 코스닥 11건 72.7%·검증 0건, 코스피+코스닥 합산 42건 73.8%.
-- 1차 예선만 통과했거나 S+가 미달인 종목은 🟡 관심으로 내리고, 원문 신호(예: 매수 검토)는 '매매 판단 상세' 열과 CSV에 그대로 남깁니다. 왜 내렸는지는 '정예(B+D+E+S+) 판정' 열에 적습니다(예: 시장 위험국면·공시·실적 미달, S+ 조건 미달(거래량 20일평균 2.0배 · RSI 50~68), 정예 신호 없음).
-- 정예 판정은 코스피·코스닥 각 30종목 감사 코호트에서만 계산되며 나스닥 종목에는 적용되지 않습니다(한국 공시·실적·수급 필요). 나스닥은 아래 별도 연구 기준을 씁니다.
+- 참고로 과거 매수 승률 74%대는 그 위 등급인 `ELITE-S+UPC`(S+ + 3방향 상승확률 게이트)의 **개발구간** 성적입니다: 코스피 31건 74.2%·검증 5건 80.0%, 코스닥 11건 72.7%·검증 0건, 코스피+코스닥 합산 42건 73.8%.
+- 1차 예선만 통과했거나 S+가 미달인 종목은 🟡 관심으로 내리고, 원문 신호(예: 매수 검토)는 '매매 판단 상세' 열과 CSV에 그대로 남깁니다. 왜 내렸는지는 'B+D+E+S+ 판정' 열에 적습니다(예: 시장 위험국면·공시·실적 미달, S+ 조건 미달(거래량 20일평균 2.0배 · RSI 50~68), 매수 신호 없음).
+- 🟢 매수 판정은 라이브 검사 대상(코스피 100 · 코스닥 100)의 오늘 종가 신호에서 계산하며 나스닥 종목에는 적용되지 않습니다(한국 공시·실적·수급 필요). 과거 성적의 감사 표본은 코스피·코스닥 각 30종목입니다. 나스닥은 아래 별도 연구 기준을 씁니다.
 
 **🟢 매수(연구) 표시 기준 (나스닥100, 2026-12-03 추가)**
-- 나스닥100은 공시(D)·실적(E)·국내 수급(S+)이 없어 코스피·코스닥 정예를 쓸 수 없습니다. 대신 `us_etf_elite_audit.py`가 **개발구간(2016-01~2025-11)만 보고** 고른 눌림 규칙 `DIP_deep_idxpb_band`를 씁니다: 상승추세(종가>200일선, 60일선>200일선, 200일선 20일 상승, PDI>MDI) 안에서 종가가 20일선 아래 1.5~4% 눌렸다가(RSI≤55, 60일선 위) 전일 대비 반등하고, **QQQ가 200일선 위이면서 20일 수익률이 마이너스(지수 자체 조정)**일 때 다음 시가 매수합니다. 청산은 2.0R 목표·1.8 ATR 손절·최대 10거래일(`swing2.0`)입니다.
-- 기대 성적: **개발 56.8%(74건, PF 1.38) · 검증 54.5%(11건) · 2026 진단 66.7%(6건)**. 검증 표본이 30건 미만이라 계속 '연구'로만 표기하며, **70% 정예(ELITE-S+UPC)와 숫자를 섞지 않습니다.** 4,096개 조건 조합을 훑은 선택 편향, 오늘의 나스닥100 구성종목 기준 생존편향, 거래가 27개월에 몰리는 국면 편중이 있습니다.
+- 나스닥100은 공시(D)·실적(E)·국내 수급(S+)이 없어 코스피·코스닥 매수 기준을 쓸 수 없습니다. 대신 `us_etf_elite_audit.py`가 **개발구간(2016-01~2025-11)만 보고** 고른 눌림 규칙 `DIP_deep_idxpb_band`를 씁니다: 상승추세(종가>200일선, 60일선>200일선, 200일선 20일 상승, PDI>MDI) 안에서 종가가 20일선 아래 1.5~4% 눌렸다가(RSI≤55, 60일선 위) 전일 대비 반등하고, **QQQ가 200일선 위이면서 20일 수익률이 마이너스(지수 자체 조정)**일 때 다음 시가 매수합니다. 청산은 2.0R 목표·1.8 ATR 손절·최대 10거래일(`swing2.0`)입니다.
+- 기대 성적: **개발 56.8%(74건, PF 1.38) · 검증 54.5%(11건) · 2026 진단 66.7%(6건)**. 검증 표본이 30건 미만이라 계속 '연구'로만 표기하며, **70% 매수 기준(ELITE-S+UPC)과 숫자를 섞지 않습니다.** 4,096개 조건 조합을 훑은 선택 편향, 오늘의 나스닥100 구성종목 기준 생존편향, 거래가 27개월에 몰리는 국면 편중이 있습니다.
 - 원신호가 🔴 매도이거나 '시세 미검증·매수 보류'처럼 가격 확인이 안 된 행은 연구 기준을 통과해도 🟢 매수(연구)로 올리지 않습니다. 나머지 행은 기준 통과 시 🟢 매수(연구), 미통과 시 원신호가 🟢 매수였으면 🟡 관심으로 내리고 사유를 '나스닥100 연구 판정' 열에 적습니다.
 - **TIGER 커버드콜 ETF 2종(472150·0262B0)과 SOXL은 표본 부족(기준 없음)**입니다. 472150은 2023-12-12 상장으로 개발구간 눌림 신호가 0건, 0262B0은 2026-11-10 상장(18봉)으로 검증 불가, SOXL은 3배 레버리지(ATR 5~7%)가 실행 손절 7% 상한에 걸려 개발 25~26건·검증 0건입니다. 이 종목들에는 🟢 매수(연구)가 뜨지 않습니다.
 - 이 기준도 **연구용**이며 실전 매수 승인이 아닙니다. 2026 구간은 이미 여러 라운드에서 열람한 과거 자료입니다.
-- RISK_OFF(지수 200일선 아래) 같은 시장 위험국면에서는 정예 후보가 0건이라 어떤 종목에도 🟢 매수가 뜨지 않습니다. 이는 고장이 아니라 쉬라는 신호입니다.
+- RISK_OFF(지수 200일선 아래) 같은 시장 위험국면에서는 매수 후보가 0건이라 어떤 종목에도 🟢 매수가 뜨지 않습니다. 이는 고장이 아니라 쉬라는 신호입니다.
 
 **시세 품질:** 동일 거래일 종가를 Yahoo 보조 시세와 대조하고 0.5% 초과 차이는 참고 경고로 표시합니다. **2% 초과 차이만 신규 매수 신호를 유보**합니다. 무료 시세는 공식 KRX 확정 종가와 대조하지 않았으며 OHLCV 전체의 정확성을 보증하지 않습니다. 실제 주문 전 증권사 종가·거래일을 확인하세요.
 

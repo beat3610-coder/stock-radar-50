@@ -229,11 +229,13 @@ def _elite_summary():
 
 
 def test_cohort_notes_name_both_cohorts_and_the_market():
-    """코스피·코스닥 모두 감사 코호트로 판정하고, 시장별로 자기 코호트를 말한다."""
+    """라이브 검사 대상(코스피 100·코스닥 100)으로 판정하고, 시장별로 자기 코호트를 말한다."""
     snap = e.snapshot(_live(), _summary(), now="2026-12-03")
     kr, kq = e.rule_text(snap, "KR"), e.rule_text(snap, "KQ")
-    assert "코스피 30 + 코스닥 30" in kr and "코스피 30종목에서" in kr
-    assert "코스피 30 + 코스닥 30" in kq and "코스닥 30종목에서" in kq
+    assert "코스피 100종목" in kr and "감사 표본은 코스피 30종목" in kr
+    assert "코스닥 100종목" in kq and "감사 표본은 코스닥 30종목" in kq
+    # 200종목 화면에 남으면 안 되는 60종목 기준 문구.
+    assert "60종목" not in kr and "60종목" not in kq
 
 
 def test_grade_line_pools_kospi_and_kosdaq_elite():
@@ -260,7 +262,7 @@ def test_pool_line_sums_cohorts_and_flags_thin_kosdaq_validation():
                          "KOSDAQ": {"scopes": _elite_summary()["elite"]["cohorts"]["KOSDAQ"]["scopes"]}}}
     text = bd.elite_pool_line(elite)
     assert "개발 42건 73.8%" in text and "검증 5건 80.0%" in text
-    assert "코스닥 정예 검증 표본 0건" in text
+    assert "코스닥 검증 표본 0건" in text
     # 한 코호트만 있으면 합산을 만들지 않는다.
     only = {"cohorts": {"KOSPI": elite["cohorts"]["KOSPI"]}}
     assert bd.elite_pool_line(only) == ""

@@ -15,16 +15,10 @@
   ],
   "collapsed_research_panels": [
     "🧭 B+D+E 실전 필터 · 최근 후보",
-    "🔬 예측모델 개선 현황",
-    "🧪 실전 투자 합격 검증표",
-    "🔍 독립 검증·판매 적합성",
-    "🧪 3회 확률 개선 연구",
-    "🎯 매수 성공률 60% 목표",
-    "📊 시장별 매매전략 비교",
-    "🛠️ 검증·승인·지속학습 센터"
+    "🇺🇸 미국장 실시간 시세"
   ],
-  "bde_headline": "🧭 B+D+E 실전 필터 · 최근 후보 — 오늘 B+D+E 후보 0건 | 시장국면 RISK_OFF | 기준일 2026-12-02",
+  "bde_headline": "🧭 B+D+E 실전 필터 · 최근 후보 — 오늘 B+D+E 후보 0건 | 시장국면 코스피 NEUTRAL · 코스닥 NEUTRAL · TIGER NEUTRAL · SOXL RISK_OFF | 기준일 2026-12-04",
   "default_columns": 11,
-  "expanded_columns": 76,
-  "internal_row_columns": 74
+  "expanded_columns": 78,
+  "internal_row_columns": 76
 }

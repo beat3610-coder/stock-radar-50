@@ -3,7 +3,8 @@
 지키려는 것:
   1. 결과표·후보표의 기본 표시는 핵심 11개 열(현재가 기준 1년 최고·최저 포함)뿐이고, 나머지 진단 열은 기본으로 숨는다.
   2. 숨긴 열은 체크박스로만 펼치고, 계산·CSV용 내부 데이터(74개 열)는 그대로 남는다.
-  3. 상단 연구·검증 패널은 접힌 채로 뜨고, B+D+E 패널은 접힌 상태에서도
+  3. 첫 화면은 제목 → 투자 참고 1줄 → B+D+E 패널 → 미국장 실시간 시세 → 시장 선택 순서이고,
+     옛 연구·판매 적합성 패널 7개는 화면에 남지 않는다. B+D+E 패널은 접힌 상태에서도
      오늘 후보 수와 시장 국면을 한 줄로 보여준다.
 """
 import json
@@ -48,18 +49,58 @@ def tables_with_core(state):
 at = AppTest.from_file("app.py", default_timeout=40).run()
 assert not at.exception, [str(x.message) for x in at.exception]
 
-# 3) 상단 연구·검증 패널은 모두 접힌 상태로 시작한다.
-research_panels = ["🧭 B+D+E 실전 필터 · 최근 후보", "🔬 예측모델 개선 현황",
-                   "🧪 실전 투자 합격 검증표", "🔍 독립 검증·판매 적합성",
-                   "🧪 3회 확률 개선 연구", "🎯 매수 성공률 60% 목표",
-                   "📊 시장별 매매전략 비교", "🛠️ 검증·승인·지속학습 센터"]
+# 3) 첫 화면 패널은 B+D+E 하나만 남고, 접힌 상태로 시작한다.
+first_screen_panels = ["🧭 B+D+E 실전 필터 · 최근 후보", "🇺🇸 미국장 실시간 시세"]
 open_panels = []
-for panel in research_panels:
+for panel in first_screen_panels:
     matches = [e for e in at.expander if e.label.startswith(panel)]
     assert len(matches) == 1, (panel, [e.label for e in at.expander])
     if getattr(matches[0].proto, "expanded", False):
         open_panels.append(panel)
 assert not open_panels, open_panels
+
+# 옛 연구·판매 적합성 패널 7개는 첫 화면에서 사라졌다(2026-12-05 정리).
+removed_panels = ["🔬 예측모델 개선 현황", "🧪 실전 투자 합격 검증표",
+                  "🔍 독립 검증·판매 적합성", "🧪 3회 확률 개선 연구",
+                  "🎯 매수 성공률 60% 목표", "📊 시장별 매매전략 비교",
+                  "🛠️ 검증·승인·지속학습 센터"]
+leftover = [label for label in (e.label for e in at.expander)
+            if any(label.startswith(panel) for panel in removed_panels)]
+assert not leftover, leftover
+
+# 상단 경고 박스 4개는 투자 참고 1줄로 압축했다(경고·오류 박스 없이 캡션 한 줄).
+assert not [e.value for e in at.error if "독립 수익 검증" in str(e.value)]
+assert not [e.value for e in at.warning if "투자 유의사항" in str(e.value)]
+assert not [e.value for e in at.warning if "실전 투자 검증" in str(e.value)]
+notice = [e.value for e in at.caption if "투자 참고용" in str(e.value)]
+assert len(notice) == 1, [e.value for e in at.caption][:5]
+
+# 첫 화면 순서: 제목 → 투자 참고 1줄 → B+D+E → 미국장 실시간 시세 → 시장 선택.
+blocks = list(at.main)
+def _index_of(predicate, what):
+    hits = [i for i, block in enumerate(blocks) if predicate(block)]
+    assert hits, what
+    return hits[0]
+title_i = _index_of(lambda b: getattr(b, "type", "") == "title"
+                     and "STOCK RADAR" in str(getattr(b, "value", "")), "제목 없음")
+notice_i = _index_of(lambda b: getattr(b, "type", "") == "caption"
+                     and "투자 참고용" in str(getattr(b, "value", "")), "참고 1줄 없음")
+bde_i = _index_of(lambda b: "B+D+E 실전 필터" in str(getattr(b, "label", "")), "B+D+E 패널 없음")
+us_i = _index_of(lambda b: "미국장 실시간 시세" in str(getattr(b, "label", "")), "미국장 패널 없음")
+market_i = _index_of(lambda b: "분석할 시장 선택" in str(getattr(b, "label", "")), "시장 선택 없음")
+assert title_i < notice_i < bde_i < us_i < market_i, (title_i, notice_i, bde_i, us_i, market_i)
+
+# 개인용 화면에 맞지 않는 공개 베타·결제 미연결 안내와 옛 종목 수 문구는 없다.
+assert not [e.value for e in at.caption if "공개 베타" in str(e.value)]
+assert not [e.value for e in at.caption if "TIGER ETF 2개" in str(e.value)]
+
+# OpenDART 상태는 지금 환경 기준 한 줄로만 적는다(요약의 '키 있음'과 '키 없어 보류'가 동시에 뜨지 않는다).
+import os
+key_captions = [str(e.value) for e in at.caption if "OpenDART 키" in str(e.value)]
+assert len(key_captions) == 1, key_captions
+assert "키 있음" not in key_captions[0], key_captions[0]
+if not os.environ.get("OPENDART_API_KEY", "").strip():
+    assert "미연결" in key_captions[0] and "판정 보류" in key_captions[0], key_captions[0]
 
 # B+D+E 패널은 접힌 채로도 오늘 후보 수·시장 국면을 한 줄로 보여준다.
 bde = [e for e in at.expander if e.label.startswith("🧭 B+D+E")][0].label
@@ -139,7 +180,7 @@ assert len(first_row) > 60, len(first_row)
 
 Path("data").mkdir(exist_ok=True)
 result = {"success": True, "core_columns": CORE,
-          "collapsed_research_panels": research_panels,
+          "collapsed_research_panels": first_screen_panels,
           "bde_headline": bde,
           "default_columns": len(CORE),
           "expanded_columns": len(expanded[0].columns),
