@@ -138,11 +138,12 @@ def _price_features(frame):
 def _flow_features(price_frame,flow_frame):
     if flow_frame is None or flow_frame.empty:
         out=pd.DataFrame(index=price_frame.index)
-        for label in ("foreign","institution"):
+        for label in ("foreign","institution","other_corporate"):
             out[f"{label}_flow_5d_to_turnover"]=np.nan
             out[f"{label}_flow_20d_to_turnover"]=np.nan
             out[f"{label}_buy_streak"]=np.nan
         out["flow_direction_agreement"]=np.nan
+        out["other_corporate_data_available"]=0.0
         out["flow_data_available"]=0.0
         return out
     flow=flow_frame.copy()
@@ -150,7 +151,7 @@ def _flow_features(price_frame,flow_frame):
     if flow_index.tz is not None:flow_index=flow_index.tz_localize(None)
     flow.index=flow_index.normalize()
     flow=flow[~flow.index.duplicated(keep="last")].sort_index()
-    for key in ("foreign_net_shares","institution_net_shares"):
+    for key in ("foreign_net_shares","institution_net_shares","other_corporate_net_shares"):
         if key not in flow:flow[key]=np.nan
     close=pd.to_numeric(price_frame.Close,errors="coerce")
     turnover=(close*pd.to_numeric(price_frame.get("Volume",0),errors="coerce").fillna(0))
@@ -160,7 +161,7 @@ def _flow_features(price_frame,flow_frame):
     data=flow.reindex(price_frame.index)
     observed=data[["foreign_net_shares","institution_net_shares"]].notna().any(axis=1)
     out={}
-    for label,key in (("foreign","foreign_net_shares"),("institution","institution_net_shares")):
+    for label,key in (("foreign","foreign_net_shares"),("institution","institution_net_shares"),("other_corporate","other_corporate_net_shares")):
         shares=pd.to_numeric(data.get(key,pd.Series(np.nan,index=price_frame.index)),errors="coerce")
         value=shares*close
         out[f"{label}_flow_5d_to_turnover"]=value.rolling(5,min_periods=5).sum()/avg_turnover
@@ -178,6 +179,7 @@ def _flow_features(price_frame,flow_frame):
     both=inst20.notna()&foreign20.notna()
     agreement=np.sign(inst20)*np.sign(foreign20)
     out["flow_direction_agreement"]=agreement.where(both,np.nan)
+    out["other_corporate_data_available"]=data["other_corporate_net_shares"].notna().rolling(20,min_periods=1).mean()
     out["flow_data_available"]=observed.rolling(20,min_periods=1).mean().fillna(0.0)
     return pd.DataFrame(out,index=price_frame.index)
 
