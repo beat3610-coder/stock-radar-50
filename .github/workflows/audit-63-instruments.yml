@@ -61,6 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
+      OTHER_CORPORATE_RESEARCH: ${{ (github.head_ref == 'feature/other-corporate-flow' || github.ref_name == 'feature/other-corporate-flow') && '1' || '0' }}
       OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
       DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
       OPENDART_WARMUP_WORKERS: "4"
