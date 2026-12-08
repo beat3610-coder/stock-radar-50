@@ -10,7 +10,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from universe import get_universe
 from engine import compute,evaluate
-from providers import get_prices,get_flows,verify_recent_close
+from providers import get_prices,get_flows,verify_recent_close,get_other_corporate_summary
 from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
 import signal_badge
 import elite_badge
@@ -872,7 +872,7 @@ with detail_tab:
     else:st.error("이 시장의 목록 데이터가 없습니다.")
 
 with flow_tab:
-    st.subheader("국내 기관·외국인 순매수")
+    st.subheader("국내 기관·외국인·기타법인 순매수")
     kr_entries=listing[active] if active in ("KR","KQ") else []
     if active=="US":
         st.info("미국 시장은 국내식 외국인·기관 순매수 집계를 적용하지 않습니다. 코스피 또는 코스닥을 선택하세요.")
@@ -888,6 +888,12 @@ with flow_tab:
                 flow_df=pd.DataFrame([{"구분":investor,**stats} for investor,stats in result.items() if investor in ("기관","외국인")])
                 flow_cols={col:"{:,.0f}" for col in ("1일","5일","20일","연속 순매수일") if col in flow_df.columns}
                 st.dataframe(flow_df.style.format(flow_cols,na_rep="—"),hide_index=True,use_container_width=True)
+                try:
+                    corporate=get_other_corporate_summary(code,str(data.index[-1].date()))
+                    st.caption("기타법인 KRX 순매수 주수 · 기준일 "+corporate.pop("date"))
+                    st.dataframe(pd.DataFrame([{"구분":"기타법인",**corporate}]).style.format(flow_cols,na_rep="—"),hide_index=True,use_container_width=True)
+                except Exception:
+                    st.info("기타법인 수급 미확인 (0으로 간주하지 않음). 기존 매수 점수에는 미반영.")
             except Exception as e:st.error(f"공개 수급 자료 조회 불가: {e}")
     elif active!="US":st.warning("이 국내 시장의 종목 구성을 조회하지 못했습니다.")
 
