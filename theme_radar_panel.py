@@ -127,6 +127,9 @@ def render(st) -> None:
     live, live_source = load_payload("theme-radar-latest.json")
 
     pre_items = (pre or {}).get("items") or []
+    if st.session_state.get("theme_radar_live"):
+        live = st.session_state["theme_radar_live"]
+        live_source = "방금 스캔"
     a_rows = (live or {}).get("A") or []
     b_rows = (live or {}).get("B") or []
 
@@ -176,20 +179,17 @@ def render(st) -> None:
         try:
             with st.spinner("현재 시세로 스캔 중…"):
                 import theme_radar
-                fresh = theme_radar.scan_now(write=False)
-            st.session_state["theme_radar_live"] = fresh
-            live = fresh
-            a_rows = fresh.get("A") or []
-            b_rows = fresh.get("B") or []
-            scanned = str(fresh.get("scanned_at") or "")
-            live_source = "방금 스캔"
+                st.session_state["theme_radar_live"] = theme_radar.scan_now(write=False)
+            # 헤더 지표·표 머리글까지 새 스캔 기준으로 다시 그린다.
+            st.rerun()
         except Exception as exc:  # noqa: BLE001 - 화면은 절대 멈추지 않는다
             st.error(f"스캔 실패({type(exc).__name__}). 잠시 뒤 다시 시도하거나 09:25 자동 스캔 결과를 보세요.")
     if st.session_state.get("theme_radar_live"):
         live = st.session_state["theme_radar_live"]
+        scanned = str(live.get("scanned_at") or scanned)
         a_rows = live.get("A") or []
         b_rows = live.get("B") or []
-        scanned = str(live.get("scanned_at") or scanned)
+        live_source = "방금 스캔"
 
     today = datetime.now(KST).date().isoformat()
     if scanned and scanned[:10] != today:
