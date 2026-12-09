@@ -16,6 +16,7 @@ import signal_badge
 import elite_badge
 import us_research_badge
 import us_live_quotes
+import theme_radar_panel
 
 import audit_runtime
 audit_runtime.ensure_started()
@@ -321,7 +322,7 @@ summaryB.metric("코스닥 상위 기업 수",listing["KQ_index_count"])
 summaryC.metric("나스닥100 기업 수",listing["US_index_count"])
 summaryD.metric("필수 별도 상품",3)
 
-ranking_tab,candidate_tab,detail_tab,flow_tab,guide_tab=st.tabs(["📋 선택 시장 분석","🔎 투자 후보 탐색","📊 상세 차트","🏦 국내 수급","ℹ️ 분석 기준"])
+ranking_tab,candidate_tab,detail_tab,flow_tab,guide_tab,theme_tab=st.tabs(["📋 선택 시장 분석","🔎 투자 후보 탐색","📊 상세 차트","🏦 국내 수급","ℹ️ 분석 기준","🔥 테마·급등 레이더"])
 
 def ranking_page(mkt):
     items=listing[mkt]
@@ -1035,3 +1036,9 @@ with guide_tab:
             st.warning("이 제한적 진단에서 통합 목표가·매수판단의 우수성은 입증되지 않았습니다. 실제 주문 전 공식 확정 시세를 따로 대조해야 합니다.")
         else:
             st.info("자동 진단 파일이 생성되지 않아 검증 결과를 표시할 수 없습니다.")
+
+with theme_tab:
+    # 🔥 테마·급등 레이더: 기존 🟢 매수 모델과 분리된 별도 탭·별도 데이터 파일.
+    # 렌더 실패가 앱 전체를 멈추지 않도록 여기서만 예외를 잡는다.
+    try:theme_radar_panel.render(st)
+    except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
