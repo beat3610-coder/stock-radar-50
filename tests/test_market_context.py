@@ -50,6 +50,19 @@ class MarketContextTests(unittest.TestCase):
         pd.testing.assert_series_equal(values["foreign_flow_5d_to_turnover"].iloc[:-1],
             unchanged_before["foreign_flow_5d_to_turnover"].iloc[:-1])
 
+    def test_other_corporate_flow_missing_and_future_invariance(self):
+        dates=pd.bdate_range("2025-01-01",periods=45);prices=self.frame(dates)
+        flows=pd.DataFrame({"other_corporate_net_shares":np.r_[np.full(20,np.nan),np.full(25,100.)]},index=dates)
+        values=_flow_features(prices,flows)
+        self.assertTrue(values["other_corporate_flow_20d_to_turnover"].iloc[:39].isna().all())
+        self.assertGreater(values["other_corporate_flow_20d_to_turnover"].iloc[-1],0)
+        self.assertEqual(values["other_corporate_buy_streak"].iloc[-1],25)
+        self.assertEqual(values["other_corporate_data_available"].iloc[-1],1)
+        changed=flows.copy();changed.iloc[-1,0]=-1000
+        pd.testing.assert_frame_equal(values.iloc[:-1],_flow_features(prices,changed).iloc[:-1])
+        missing=_flow_features(prices,None)
+        self.assertTrue(missing["other_corporate_buy_streak"].isna().all())
+
     def test_cross_section_ranks_exclude_unlisted_rows_and_report_counts(self):
         dates=pd.bdate_range("2024-01-01",periods=80)
         frames={"A":self.frame(dates),"B":self.frame(dates[20:],offset=10)}

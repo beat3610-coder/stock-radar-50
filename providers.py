@@ -367,6 +367,14 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None,m
     if frame.empty:
         logging.getLogger("stock_radar.flows").error("Naver historical investor flow unavailable %s: %s",code,diagnostics)
         raise HistoricalFlowError("Naver mobile API returned no usable investor-flow rows: "+" | ".join(failures or attempts[-3:] or ["empty range/cache"]),diagnostics)
+    if os.environ.get("OTHER_CORPORATE_RESEARCH")=="1":
+        try:
+            frame=frame.join(get_other_corporate_history(code,start,end),how="left")
+            diagnostics["other_corporate_rows"]=int(frame["other_corporate_net_shares"].notna().sum())
+        except Exception as exc:
+            frame["other_corporate_net_shares"]=float("nan")
+            diagnostics["other_corporate_error"]=str(exc)[:200]
+        frame.attrs["collection_diagnostics"]=diagnostics
     return frame,"Naver mobile stock trend API (foreign/institution net-buy shares)"
 
 
@@ -477,6 +485,35 @@ def _get_naver_flows(code):
         raise ValueError("네이버 20거래일 조회 실패 ["+"; ".join(diagnostics)+"]")
     frame=pd.DataFrame(rows,columns=["date","기관","외국인"]).drop_duplicates("date").set_index("date")
     return _summarize_flow(frame,"기관","외국인","네이버 증권 일별 순매매 주수")
+
+def get_other_corporate_history(code, start_date, end_date):
+    """Explicit KRX net-buy shares only; never infer from partial investor totals."""
+    from pykrx import stock
+    start=pd.Timestamp(start_date).strftime("%Y%m%d")
+    end=pd.Timestamp(end_date).strftime("%Y%m%d")
+    data=stock.get_market_trading_volume_by_date(start,end,str(code).zfill(6),on="순매수")
+    if data is None or data.empty or "기타법인" not in data.columns:
+        raise ValueError("KRX 기타법인 순매수 주수 미확인")
+    series=pd.to_numeric(data["기타법인"],errors="coerce")
+    series.index=pd.DatetimeIndex(pd.to_datetime(series.index)).normalize()
+    series=series[~series.index.duplicated(keep="last")].sort_index()
+    series=series.loc[str(pd.Timestamp(start_date).date()):str(pd.Timestamp(end_date).date())]
+    if not series.notna().any():raise ValueError("KRX 기타법인 유효 수급 없음")
+    return series.rename("other_corporate_net_shares")
+
+def get_other_corporate_summary(code,end_date):
+    series=get_other_corporate_history(code,pd.Timestamp(end_date)-pd.Timedelta(days=95),end_date)
+    if len(series)<20 or series.tail(20).isna().any():
+        raise ValueError("기타법인 최근 20거래일 자료 부족")
+    gap=(pd.Timestamp(end_date).normalize()-series.index[-1]).days
+    if not 0<=gap<=7:raise ValueError("기타법인 수급 기준일 불일치")
+    streak=0
+    for v in series.iloc[::-1]:
+        if pd.isna(v) or v<=0:break
+        streak+=1
+    return {"date":str(series.index[-1].date()),"1일":int(series.iloc[-1]),
+            "5일":int(series.tail(5).sum()),"20일":int(series.tail(20).sum()),
+            "연속 순매수일":streak}
 
 def _get_krx_flows(code,end_date):
     from pykrx import stock

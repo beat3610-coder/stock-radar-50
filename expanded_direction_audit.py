@@ -213,6 +213,10 @@ RELATIVE_FEATURES=("excess_return_20d_pct","excess_return_60d_pct","excess_retur
 FLOW_FEATURES=("foreign_flow_5d_to_turnover","foreign_flow_20d_to_turnover",
  "institution_flow_5d_to_turnover","institution_flow_20d_to_turnover","foreign_buy_streak",
  "institution_buy_streak","flow_direction_agreement","flow_data_available")
+OTHER_CORPORATE_FEATURES=("other_corporate_flow_5d_to_turnover","other_corporate_flow_20d_to_turnover",
+ "other_corporate_buy_streak","other_corporate_data_available")
+if os.environ.get("OTHER_CORPORATE_RESEARCH")=="1":
+    FLOW_FEATURES+=OTHER_CORPORATE_FEATURES
 FEATURES=BASE_FEATURES+MACRO_FEATURES+RELATIVE_FEATURES+FLOW_FEATURES
 CENTERS={"ret5":0,"ret20":0,"ret60":0,"ret120":0,"atr_pct":3,"vol20_pct":3,
  "rsi":50,"ma20_gap":0,"ma60_gap":0,"ma200_gap":0,"turnover_ratio":1,
@@ -240,6 +244,9 @@ SCALES={"ret5":10,"ret20":20,"ret60":35,"ret120":55,"atr_pct":3,"vol20_pct":5,
  "foreign_flow_5d_to_turnover":2,"foreign_flow_20d_to_turnover":4,
  "institution_flow_5d_to_turnover":2,"institution_flow_20d_to_turnover":4,
  "foreign_buy_streak":10,"institution_buy_streak":10,"flow_direction_agreement":1,"flow_data_available":1}
+
+CENTERS.update(dict.fromkeys(OTHER_CORPORATE_FEATURES,0))
+SCALES.update(dict(zip(OTHER_CORPORATE_FEATURES,(2,4,10,1))))
 
 def direction_label(net_return_pct,theta_pct=.5):
     value=float(net_return_pct)
@@ -2274,6 +2281,14 @@ def run_expanded_direction_audit(*,flow_frames=None,flow_source_coverage=None,ma
             ablation["full_universe_training"]={**_flow_ablation_metadata(chosen[1],h,policy_key,full_spec),
               "periods":full_periods}
             cohort_report["flow_ablation"]=ablation
+            if os.environ.get("OTHER_CORPORATE_RESEARCH")=="1" and cohort!="US":
+                base=_backtest_model(full_eval,full_training,chosen[1],h,"development",exclude_features=OTHER_CORPORATE_FEATURES)
+                comparison={"development":{"with_corporate":_ablation_period_summary(full_dev_with,policy_key),"without_corporate":_ablation_period_summary(base,policy_key)}}
+                for period in ("validation","diagnostic"):
+                    with_corp=_backtest_model(full_eval,full_training,chosen[1],h,period,temperature_info=full_with_temp,payoffs=full_with_payoffs)
+                    without_corp=_backtest_model(full_eval,full_training,chosen[1],h,period,temperature_info=base.get("temperature"),payoffs=base.get("class_payoffs_from_development"),exclude_features=OTHER_CORPORATE_FEATURES)
+                    comparison[period]={"with_corporate":_ablation_period_summary(with_corp,policy_key),"without_corporate":_ablation_period_summary(without_corp,policy_key)}
+                cohort_report["other_corporate_ablation"]=comparison
         else:
             cohort_report["flow_ablation"]={"status":"NO_DEVELOPMENT_MODEL_SELECTED","same_model_comparison":False,
                 "full_universe_training":{"status":"NO_DEVELOPMENT_MODEL_SELECTED","same_model_comparison":False}}
