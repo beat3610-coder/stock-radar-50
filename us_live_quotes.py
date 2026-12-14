@@ -533,9 +533,12 @@ def quote_line(quote) -> str:
 
 
 def headline(snapshot) -> str:
-    """접힌 패널 제목에 붙는 한 줄 요약."""
+    """접힌 패널 제목에 붙는 한 줄 요약 — 등락률만 남긴다."""
     quotes = (snapshot or {}).get("quotes") or {}
-    parts = [quote_line(quotes.get(code)) for code, _ in WATCH_TICKERS]
+    if not any((quotes.get(code) or {}).get("price") is not None for code, _ in WATCH_TICKERS):
+        return ""
+    parts = [f"{code} {_pct_text((quotes.get(code) or {}).get('price_change_pct'))}"
+             for code, _ in WATCH_TICKERS]
     session = next((q.get("session") for q in quotes.values() if q.get("price") is not None), "")
     kst = (snapshot or {}).get("as_of_kst")
     tail = ""
