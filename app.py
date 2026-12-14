@@ -11,7 +11,8 @@ from plotly.subplots import make_subplots
 from universe import get_universe
 from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
-from bde_dashboard import load_summary as load_bde_summary,load_live as load_bde_live,render as render_bde
+from bde_dashboard import (load_summary as load_bde_summary,load_live as load_bde_live,
+                           render as render_bde,market_status_banner,bde_expander_title)
 import signal_badge
 import elite_badge
 import us_research_badge
@@ -64,10 +65,15 @@ def display_frame(frame,formats=None):
 st.set_page_config(page_title="STOCK RADAR | 투자분석",page_icon="📈",layout="wide")
 # Gate before loading universe or any third-party data for private customers.
 enforce_access(st)
-st.markdown("<style>.block-container{padding-top:1.4rem;max-width:1560px}.stMetric{padding:12px;border:1px solid #64748b44;border-radius:12px}</style>",unsafe_allow_html=True)
+st.markdown("<style>.block-container{padding-top:1.4rem;max-width:1560px}.stMetric{padding:12px;border:1px solid #64748b44;border-radius:12px}"
+            "details summary p{font-weight:650 !important}"
+            "</style>",unsafe_allow_html=True)
 st.title("📈 STOCK RADAR")
-st.caption("⚠️ 투자 참고용 연구 화면입니다 — 매수 후보는 독립 수익 검증을 통과하지 않았고, "
-           "투자 권유·수익 보장이 아닙니다. 최종 판단과 손익은 본인에게 있으며 실제 주문 전 공식 시세를 확인하세요.")
+# 첫 화면은 '시장국면 + 오늘 매수 후보 + 기준일' 하나로 끝낸다. 나머지 설명은 아래 탭·expander로 내렸다.
+bde_summary=load_bde_summary()
+bde_live=load_bde_live()
+market_status_banner(st,bde_live)
+st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
 
 # 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
 # 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
@@ -91,39 +97,9 @@ us_alert=us_live_quotes.night_alert(us_live.get("quotes"))
 # 🧭 B+D+E 실전 필터 바로 위: 미국 야간장이 -3% 이상 급락 중일 때만 뜨는 경고 배너.
 us_live_quotes.render_banner(st,us_alert)
 # B+D+E(위험국면 + 공시 + 실적) 최근 필터와 오늘의 후보. 값은 커밋된 감사 요약에서만 읽는다.
-# 패널은 접힌 채로 두고, 접힌 상태에서도 오늘 후보 수와 시장 국면이 한 줄로 보이게 한다.
-def bde_headline(live):
-    if not live or not isinstance(live,dict):
-        return ""
-    try:
-        labels={"KOSPI":"코스피","KOSDAQ":"코스닥","TIGER_ETF":"TIGER","SOXL":"SOXL"}
-        counts={};regimes={}
-        for cohort,block in (live.get("cohorts") or {}).items():
-            name=labels.get(cohort,cohort)
-            stage=(block.get("counts_by_stage") or {}).get("B+D+E")
-            if isinstance(stage,(int,float)):counts[name]=stage
-            regime=(block.get("diagnostics") or {}).get("market_regime")
-            if regime:regimes[name]=regime
-        parts=[]
-        if counts:
-            parts.append(f"오늘 B+D+E 후보 {sum(counts.values()):,.0f}건")
-            if any(counts.values()):
-                parts.append("통과 "+" · ".join(f"{k} {v:,.0f}" for k,v in counts.items() if v))
-        if regimes:
-            distinct=sorted(set(regimes.values()))
-            parts.append("시장국면 "+(distinct[0] if len(distinct)==1 else
-                                        " · ".join(f"{k} {v}" for k,v in regimes.items())))
-        if live.get("signal_bar_date"):
-            parts.append("기준일 "+str(live.get("signal_bar_date")))
-        return (" — "+" | ".join(parts)) if parts else ""
-    except Exception:
-        return ""
-
-bde_summary=load_bde_summary()
-bde_live=load_bde_live()
 # 표의 🟢 매수도 상단 🧭 B+D+E 패널과 같은 판정 파일을 쓴다(정예 통과 종목에만 매수).
 elite_snapshot=elite_badge.snapshot(bde_live,bde_summary)
-with st.expander("🧭 B+D+E 실전 필터 · 최근 후보"+bde_headline(bde_live),expanded=False):
+with st.expander("🧭 B+D+E 실전 필터 · 최근 후보"+bde_expander_title(bde_live),expanded=False):
     render_bde(st,bde_summary,bde_live)
 # 🇺🇸 미국장 실시간 시세 패널(접힘): 야간/장외 포함 최신 가격과 기준 시각(KST).
 try:
@@ -288,16 +264,20 @@ def fmt(v,market="KR"):
 
 with st.sidebar:
     st.header("조회 설정")
-    st.caption("🇰🇷 코스피 100 + TIGER ETF 2종 · 🇰🇷 코스닥 100 · 🇺🇸 나스닥100 + SOXL | 종가 기준 분석")
+    st.caption("코스피 · 코스닥 · 나스닥100 + ETF 3종 · 종가 기준")
     if st.button("🔄 종목·시세 갱신",use_container_width=True):
         st.cache_data.clear()
         for k in list(st.session_state):
             if k.startswith("results_"):st.session_state.pop(k,None)
         st.rerun()
-    with_flow=st.checkbox("국내 외국인·기관 순매수 포함(조회가 느릴 수 있음)",value=True)
-    st.caption("수급 조회가 실패해도 기술점수(80점 만점)를 100점으로 환산해 표시합니다. 점수 기준 열에서 기술환산과 종합을 구분합니다.")
-    st.caption("국내 수급 데이터 출처: K-Export Stars의 KIS 기반 파생 집계, CC BY 4.0 (기준일·조회 결과 확인 후 반영).")
-    st.warning("자동매매 없음 · 점수는 사전 검증되지 않은 참고 규칙입니다.")
+    with_flow=st.checkbox("외국인·기관 수급 포함 (느릴 수 있음)",value=True)
+    # 긴 설명은 화면에서 접어 둔다(필요할 때만 펼침).
+    with st.expander("상세 안내",expanded=False):
+        st.caption("수급 조회가 실패하면 기술점수(80점 만점)를 100점으로 환산해 표시합니다. "
+                   "점수 기준 열에서 기술환산과 종합을 구분합니다.")
+        st.caption("국내 수급 출처: K-Export Stars의 KIS 기반 파생 집계, CC BY 4.0 "
+                   "(기준일·조회 결과 확인 후 반영).")
+        st.caption("자동매매 없음 · 점수는 사전 검증되지 않은 참고 규칙입니다.")
 
 MARKET_LABELS={"KR":"🇰🇷 코스피 100 + TIGER ETF","KQ":"🇰🇷 코스닥 100","US":"🇺🇸 나스닥100 + SOXL"}
 active=st.segmented_control("분석할 시장 선택",options=list(MARKET_LABELS),
@@ -305,22 +285,13 @@ active=st.segmented_control("분석할 시장 선택",options=list(MARKET_LABELS
     selection_mode="single",key="active_market")
 if active is None:active="KR"
 if active=="US":
-    st.info("🇺🇸 나스닥100 표의 🟢 매수(연구)는 나스닥100 전용 연구 기준(기대 승률 55% 안팎 · 개발 56.8% · 검증 54.5% 11건)으로 판정합니다. "
-            "코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC 70%대)과 다른 기준이며 수치를 섞지 않습니다. "
-            "TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)으로 두었습니다.")
+    st.caption("나스닥100의 🟢 매수(연구)는 전용 연구 기준(기대 승률 55% 안팎)이며 코스피·코스닥 기준과 다릅니다.")
 entries=listing[active]
-st.caption("구성 출처 — 코스피: "+listing["KR_source"]+" · 코스닥: "+listing["KQ_source"]+" · 미국: "+listing["US_source"])
 if listing["KR_error"]:
     st.warning("코스피 시총 상위 100종목 목록을 조회하지 못했습니다. 필수 ETF 2개만 표시합니다. 임의 종목을 100개로 채우지 않습니다. 오류: "+listing["KR_error"][:230])
 
 if listing["KQ_error"]:
     st.warning("코스닥 시총 상위 100종목 목록을 조회하지 못했습니다. 임의의 종목으로 채우지 않습니다. 오류: "+listing["KQ_error"][:230])
-
-summaryA,summaryB,summaryC,summaryD=st.columns(4)
-summaryA.metric("코스피 상위 기업 수",listing["KR_index_count"])
-summaryB.metric("코스닥 상위 기업 수",listing["KQ_index_count"])
-summaryC.metric("나스닥100 기업 수",listing["US_index_count"])
-summaryD.metric("필수 별도 상품",3)
 
 ranking_tab,candidate_tab,detail_tab,flow_tab,guide_tab,theme_tab=st.tabs(["📋 선택 시장 분석","🔎 투자 후보 탐색","📊 상세 차트","🏦 국내 수급","ℹ️ 분석 기준","🔥 테마·급등 레이더"])
 
@@ -330,8 +301,7 @@ def ranking_page(mkt):
         st.error("현재 종목 목록을 조회할 수 없습니다.")
         return
     st.subheader("코스피 시총 100 + TIGER ETF 2종" if mkt=="KR" else "코스닥 시총 상위 100" if mkt=="KQ" else "Nasdaq-100 기업 100 + SOXL")
-    st.caption("코스피 TIGER 2종 / 미국 SOXL 고정, 코스닥 100은 시총순. 나머지도 시장별 시총순 조회(나스닥 데이터 실패 시 예외). 50종목씩 분석합니다. "
-               "상장 초기로 가격이력(250거래봉)이 짧은 종목은 분석에서 제외됩니다(예: 0262B0).")
+    st.caption(f"{len(items)}종목 · 50종목씩 분석 · 가격이력 250봉 미만 종목은 제외")
     mandatories={"472150","0262B0"} if mkt=="KR" else {"SOXL"} if mkt=="US" else set()
     # The universe is pre-ranked by exchange market cap. Keep this stable order.
     ordered=[t for t in items if t[0] in mandatories]+[t for t in items if t[0] not in mandatories]
@@ -340,9 +310,7 @@ def ranking_page(mkt):
         (t for t in ordered if t[0] not in mandatories),start=1)}
     if mkt=="US" and not listing.get("US_cap_sorted",False):
         st.warning("나스닥 시가총액 자료 조회가 실패하여 현재 표시 순서는 정확한 시총순이 아닙니다. 시총 확인 시에만 시총순으로 표시합니다.")
-    st.caption(f"현재 목록 {len(ordered)}개: "+", ".join(t[1] for t in ordered if t[0] in mandatories))
     if mkt in ("KR","KQ"):
-        st.caption("구분의 코스피/코스닥 N위는 해당 시장 일반주 시총 순위입니다. ETF는 순위에서 제외합니다.")
         unknown=sum(t[3]=="업종 확인 불가" for t in ordered)
         if unknown:
             st.warning(f"업종 조회 실패 {unknown}개: 국내 구성 출처·조회 오류를 확인하세요.")
@@ -386,7 +354,8 @@ def ranking_page(mkt):
             progress.progress(idx/len(failed_codes),text=f"오류 재시도 {idx}/{len(failed_codes)}")
         progress.empty()
     success=len(state["rows"]); fail=len(state["errors"])
-    st.progress((success+fail)/len(ordered),text=f"분석 진행: {success+fail}/{len(ordered)} (정상 {success} · 오류 {fail})")
+    if success or fail:  # 분석 전에는 빈 진행 바를 띄우지 않는다.
+        st.progress((success+fail)/len(ordered),text=f"분석 진행: {success+fail}/{len(ordered)} (정상 {success} · 오류 {fail})")
     if success:
         checked=list(state["rows"].values())
         disagreement=sum(x.get("종가 교차검증")=="종가 차이 큼·매수 보류" for x in checked)
@@ -529,21 +498,21 @@ def ranking_page(mkt):
             f"🔧 상세 진단 열 {len(detail_cols)}개 펼쳐 보기 (20~200일선·RSI·매물대·표본 수·산정 근거 등)",
             value=False,key="detail_cols_"+mkt+("_flow" if with_flow else "_tech"))
         display_cols=core_cols+detail_cols if show_details else core_cols
-        st.caption(f"표시 열 {len(display_cols)}개 — "+
-                   (f"핵심 {len(core_cols)}개 + 상세 {len(detail_cols)}개(가로 스크롤 필요)" if show_details else
-                    f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘")+
-                   " · CSV 저장은 전체 열")
-        st.caption(elite_badge.rule_text(elite_snapshot,mkt))
-        if mkt=="US":
-            st.caption(us_research_badge.summary_line(gated_view.get(us_research_badge.STATE_COLUMN,[])))
-            st.caption(us_research_badge.no_baseline_text("US"))
-        else:
-            st.caption(us_research_badge.no_baseline_text("KR"))
-        st.caption(f"매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
-                   f"1차 예선만 통과해 이번 묶음에서 🟡 관심으로 내린 종목은 "
-                   f"{elite_badge.regressed_count(raw_badge_view,gated_view)}개이고, "
-                   "사유는 'B+D+E+S+ 판정' 열(상세 펼침)과 CSV에 적었습니다. "
-                   "원문 판단과 유보 사유는 '매매 판단 상세' 열(상세 펼침)과 CSV에 그대로 남습니다.")
+        st.caption(f"표시 열 {len(display_cols)}개 · CSV는 전체 열 · "
+                   f"1차 예선만 통과해 🟡 관심으로 내린 종목 {elite_badge.regressed_count(raw_badge_view,gated_view)}개")
+        # 배지·매수 기준 설명은 길어서 표 위에 늘어놓지 않고 한 겹 접는다(판정 기준은 그대로).
+        with st.expander("🟢 매수 기준 · 배지 설명",expanded=False):
+            st.caption(elite_badge.rule_text(elite_snapshot,mkt))
+            if mkt=="US":
+                st.caption(us_research_badge.summary_line(gated_view.get(us_research_badge.STATE_COLUMN,[])))
+                st.caption(us_research_badge.no_baseline_text("US"))
+            else:
+                st.caption(us_research_badge.no_baseline_text("KR"))
+            st.caption("매매 판단은 4단계 배지(🟢 매수 · 🟡 관심 · ⚪ 관망 · 🔴 매도)로 표시합니다. "
+                       "사유는 'B+D+E+S+ 판정'·'매매 판단 상세' 열(상세 펼침)과 CSV에 적었습니다.")
+            st.caption(f"표시 열 {len(display_cols)}개 — "+
+                       (f"핵심 {len(core_cols)}개 + 상세 {len(detail_cols)}개(가로 스크롤 필요)" if show_details else
+                        f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘"))
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
         shown_fmt={col:f for col,f in number_formats.items() if col in display_cols}
@@ -560,11 +529,15 @@ def ranking_page(mkt):
         csv_view=elite_badge.annotate(df,elite_snapshot,mkt)
         st.download_button("📥 분석 결과 CSV 저장",csv_view.fillna("—").to_csv(index=False).encode("utf-8-sig"),f"STOCK_RADAR200_{mkt}.csv","text/csv",key="csv"+mkt)
     else:
-        st.info("위 버튼을 눌러 종목별 시세 분석을 시작하세요. 항목을 추측해서 채우지 않습니다.")
+        st.info("▶ 버튼을 누르면 50종목씩 실제 시세로 분석합니다.")
     if fail:
         with st.expander(f"⚠️ 조회 실패 {fail}개 — 원인 확인",expanded=False):
             st.dataframe(pd.DataFrame(list(state["errors"].values())),hide_index=True,use_container_width=True)
     with st.expander(f"전체 구성 종목 {len(ordered)}개 보기 (50개씩)",expanded=False):
+        if mandatories:
+            st.caption(f"고정 포함: "+", ".join(t[1] for t in ordered if t[0] in mandatories))
+        if mkt in ("KR","KQ"):
+            st.caption("구분의 코스피/코스닥 N위는 해당 시장 일반주 시총 순위이며 ETF는 순위에서 제외합니다.")
         listing_pages=max(1,(len(ordered)+49)//50)
         listing_page=st.selectbox("종목 목록 페이지",list(range(1,listing_pages+1)),key="listing_page_"+mkt,
                                    format_func=lambda p:f"{p}페이지 / {listing_pages}페이지")
@@ -620,9 +593,10 @@ with candidate_tab:
             # 매매 판단은 4단계 배지로, 원문 신호는 바로 뒤 상세 열과 CSV에 남긴다.
             raw_badge_view=signal_badge.badge_frame(candidates[columns])
             badge_view=elite_badge.judge(raw_badge_view,elite_snapshot,active)
-            st.caption(elite_badge.rule_text(elite_snapshot,active))
-            if active=="US":
-                st.caption(us_research_badge.summary_line(badge_view.get(us_research_badge.STATE_COLUMN,[])))
+            with st.expander("🟢 매수 기준 설명",expanded=False):
+                st.caption(elite_badge.rule_text(elite_snapshot,active))
+                if active=="US":
+                    st.caption(us_research_badge.summary_line(badge_view.get(us_research_badge.STATE_COLUMN,[])))
             core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
             detail_cols=signal_badge.detail_first(detail_cols)
             show_details=st.checkbox(
@@ -893,6 +867,7 @@ with flow_tab:
     elif active!="US":st.warning("이 국내 시장의 종목 구성을 조회하지 못했습니다.")
 
 with guide_tab:
+    st.caption("구성 출처 — 코스피: "+listing["KR_source"]+" · 코스닥: "+listing["KQ_source"]+" · 미국: "+listing["US_source"])
     st.markdown("""**종목 선정**
 - 코스피: FinanceDataReader의 코스피 시가총액 상위 100 일반 종목을 조회합니다. *공식 코스피100 지수 편입종목과 동일하다고 주장하지 않습니다.*
 - 코스닥: FinanceDataReader의 코스닥 시가총액 상위 100 일반 종목을 별도로 조회합니다. ETF·스팩·우선주를 제외하며 종목수 부족·시총 조회 실패 시 임의 목록으로 대체하지 않습니다.

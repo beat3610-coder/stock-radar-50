@@ -607,31 +607,215 @@ def live_headline(live):
             "cohorts": rows}
 
 
-def render(st, summary, live=None):
-    """앱 화면을 그린다. streamlit은 호출 시점에만 가져온다."""
+# ---------------------------------------------------------------------------
+# 화면 문구: 시장국면·판정은 굵고 짧게, 내부 코드는 한글로
+# ---------------------------------------------------------------------------
+# 시장국면은 첫 화면에서 1초에 읽혀야 하므로 색·굵기를 코드에 고정한다(테마와 무관하게 대비 유지).
+REGIME_STYLE = {
+    "RISK_OFF": {"icon": "🔴", "label": "시장 위험국면", "note": "신규 매수 차단 중",
+                 "color": "#dc2626", "bg": "rgba(220,38,38,.14)"},
+    "NEUTRAL": {"icon": "🟡", "label": "시장 중립국면", "note": "신규 매수 일부 허용",
+                "color": "#b45309", "bg": "rgba(180,83,9,.16)"},
+    "RISK_ON": {"icon": "🟢", "label": "시장 상승국면", "note": "신규 매수 가능",
+                "color": "#15803d", "bg": "rgba(21,128,61,.14)"},
+    "UNKNOWN": {"icon": "⚪", "label": "시장국면 미확인", "note": "판정 보류",
+                "color": "#475569", "bg": "rgba(71,85,105,.14)"},
+}
+REGIME_SEVERITY = ("RISK_OFF", "NEUTRAL", "RISK_ON", "UNKNOWN")
+
+# 표 칸에는 긴 문장 대신 짧은 판정을 쓴다(사유 코드 자체는 그대로 보존한다).
+SHORT_REASON_LABELS = {
+    "MARKET_REGIME_RISK_OFF": "🔴 RISK_OFF 차단",
+    "PERIODIC_REPORT_TOO_RECENT": "정기보고서 대기",
+    "BAD_TITLE_WITHIN_60_DAYS": "악성 공시 60일",
+    "MISSING_DISCLOSURE_FEATURES": "공시 자료 없음",
+    "MISSING_TREND_FEATURES": "추세 지표 없음",
+    "MARKET_MA200_GAP_BELOW_FLOOR": "시장 200일선 미달",
+    "STOCK_TREND_200_NOT_POSITIVE": "200일선 추세 음수",
+    "RELATIVE_STRENGTH_60D_NOT_POSITIVE": "60일 상대강도 음수",
+    "VOLATILITY_ABOVE_CAP": "변동성 초과",
+    "EARNINGS_THRESHOLD_NOT_MET": "실적 미달",
+    "OVERLAP_WITH_AN_EARLIER_ACCEPTED_TRADE": "보유기간 중복",
+    "STAGE_NOT_EVALUATED": "미평가",
+}
+# 내부 영문 코드 대신 화면에는 한글 상태만 보여준다(계산·저장 값은 그대로).
+EARNINGS_STATUS_LABELS = {
+    "ok": "확보",
+    "abstain_no_api_key": "보류(키 미연결)",
+    "not_applicable": "해당 없음",
+    "no_eligible_reports": "보고서 없음",
+    "no_usable_metrics": "지표 부족",
+    "invalid_signal_date": "신호일 오류",
+}
+
+
+def market_regimes(live):
+    """코호트별 시장국면과 화면 대표값. 대표값은 가장 위험한 쪽을 쓴다(낙관적으로 읽히지 않게)."""
+    regimes = {}
+    for cohort, block in ((live or {}).get("cohorts") or {}).items():
+        regime = (block.get("diagnostics") or {}).get("market_regime")
+        if regime:
+            regimes[COHORT_LABELS.get(cohort, cohort)] = regime
+    if not regimes:
+        return "UNKNOWN", regimes
+    present = set(regimes.values())
+    for regime in REGIME_SEVERITY:
+        if regime in present:
+            return regime, regimes
+    return "UNKNOWN", regimes
+
+
+def signal_counts(live):
+    """오늘 화면의 결론: 원신호 건수 · B+D+E 통과 · 🟢 매수 후보."""
+    counts = {"raw": 0, "bde": 0, "buy": 0}
+    for block in ((live or {}).get("cohorts") or {}).values():
+        counts["raw"] += int(block.get("raw_signal_n") or 0)
+        counts["bde"] += int((block.get("counts_by_stage") or {}).get("B+D+E") or 0)
+        counts["buy"] += int(block.get("s_plus_bde_n") or 0)
+    return counts
+
+
+def regime_banner_html(live, *, compact=False):
+    """시장국면 · 오늘 후보 · 기준일을 한 덩어리로. 진한 색·굵은 글씨로 1초에 읽히게."""
+    regime, regimes = market_regimes(live)
+    style = REGIME_STYLE.get(regime, REGIME_STYLE["UNKNOWN"])
+    counts = signal_counts(live)
+    bar = (live or {}).get("signal_bar_date") or "—"
+    if len(set(regimes.values())) > 1:
+        head = (f'{style["icon"]} 시장국면 혼재 — '
+                + " · ".join(f"{name} {value}" for name, value in regimes.items()))
+    else:
+        head = f'{style["icon"]} {style["label"]}({regime}) — {style["note"]}'
+    detail = (f'오늘 🟢 매수 후보 <b>{counts["buy"]:,}건</b>'
+              f' · 원신호 {counts["raw"]:,}건 · 기준일 {bar}')
+    size = "1rem" if compact else "1.45rem"
+    detail_size = "0.95rem" if compact else "1.12rem"
+    pad = "8px 12px" if compact else "14px 18px"
+    return ('<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;'
+            f'background:{style["bg"]};border:2px solid {style["color"]};border-left-width:9px;'
+            f'border-radius:10px;padding:{pad};margin:2px 0 10px;">'
+            f'<span style="color:{style["color"]};font-weight:800;font-size:{size};">{head}</span>'
+            f'<span style="color:{style["color"]};font-weight:700;font-size:{detail_size};'
+            f'opacity:.92;">{detail}</span></div>')
+
+
+def market_status_banner(st, live):
+    """첫 화면 맨 위의 상태 배너. 후보 파일이 없으면 아무것도 그리지 않는다."""
+    if live:
+        st.markdown(regime_banner_html(live), unsafe_allow_html=True)
+
+
+def bde_expander_title(live):
+    """접힌 패널 제목에 붙는 한 줄. 접혀 있어도 국면·후보 수·기준일이 보이게."""
+    if not isinstance(live, dict) or not live:
+        return ""
+    regime, _ = market_regimes(live)
+    style = REGIME_STYLE.get(regime, REGIME_STYLE["UNKNOWN"])
+    counts = signal_counts(live)
+    parts = []
+    if live.get("cohorts"):
+        parts.append(f'시장국면 {style["icon"]} {regime}')
+    parts.append(f'오늘 B+D+E 후보 {counts["bde"]:,}건')
+    if live.get("signal_bar_date"):
+        parts.append("기준일 " + str(live.get("signal_bar_date")))
+    return " — " + " · ".join(parts)
+
+
+def today_candidates(live):
+    """오늘 원신호를 화면용 행으로. 판정은 짧은 한글로 적는다."""
+    rows = []
+    for cohort, block in ((live or {}).get("cohorts") or {}).items():
+        label = block.get("selected_label") or ""
+        for row in block.get("today_signals") or []:
+            stage = (row.get("stages") or {}).get(label) or {}
+            reason = stage.get("reason")
+            if stage.get("accepted"):
+                verdict = "✅ 통과"
+            else:
+                verdict = (SHORT_REASON_LABELS.get(reason)
+                           or REASON_LABELS.get(reason) or reason or "—")
+            rows.append({"시장": COHORT_LABELS.get(cohort, cohort),
+                         "종목": f'{row.get("name") or row.get("ticker")} ({row.get("ticker")})',
+                         "패턴": row.get("pattern_label") or row.get("strategy") or "—",
+                         "종가": row.get("close"),
+                         "판정": verdict,
+                         "실적": EARNINGS_STATUS_LABELS.get(
+                             row.get("earnings_status"), row.get("earnings_status") or "—")})
+    return rows
+
+
+def _cell_text(value):
+    """표 한 칸용 글자. 없는 값은 '—', 숫자는 천단위 없이 짧게."""
+    if value is None:
+        return "—"
+    if isinstance(value, bool):
+        return str(value)
+    if isinstance(value, (int, float)):
+        return f"{value:g}"
+    return str(value)
+
+
+def _verdict_style(frame, column="판정"):
+    """차단(RISK_OFF)은 붉게, 통과는 초록으로 — 회색 글씨로 흐리게 두지 않는다."""
+    def mark(value):
+        text = str(value)
+        if "차단" in text or "RISK_OFF" in text:
+            return "color:#dc2626;font-weight:800"
+        if "통과" in text:
+            return "color:#15803d;font-weight:800"
+        return "color:#b45309;font-weight:700"
+    if column not in frame.columns:
+        return frame
+    try:
+        return frame.style.map(mark, subset=[column])
+    except Exception:
+        return frame
+
+
+def _render_headline(st, summary, live):
+    """펼치자마자 보이는 부분: 시장국면과 오늘의 후보, 그 판정뿐."""
     import pandas as pd
 
-    st.subheader("🧭 B+D+E 실전 필터 · 최근 후보")
-    st.caption("B(DART 공시) + RISK_OFF 하드게이트 + E(OpenDART 실적). 원신호는 5패턴 합산"
-               "(고점 돌파·눌림목 반등·MACD 재상승 + 눌림목/MACD 균형형) 중 하나를 통과한 종목입니다. "
-               "연구용이며 실전 매수 승인이 아닙니다.")
-    if not summary:
-        st.info("B+D+E 요약 파일이 없습니다. `python bde_dashboard.py <audit-63-latest.json>`로 생성하세요.")
-        return
     age = summary_age_days(summary)
-    source = summary.get("source") or {}
-    attempt = source.get("newer_attempt") or {}
-    head_left, head_mid, head_right = st.columns(3)
-    head_left.metric("요약 생성", str(summary.get("generated_utc", "—"))[:16].replace("T", " ") + " UTC")
-    head_mid.metric("감사 보고서 기준", str(source.get("report_created_utc", "—"))[:16].replace("T", " ")
-                    + (f" (경과 {age:.1f}일)" if age is not None else ""))
-    if live:
-        head_right.metric("오늘 신호 기준일", str(live.get("signal_bar_date") or "—"))
-    else:
-        head_right.metric("오늘 신호 기준일", "없음")
     if age is not None and age > STALE_AFTER_DAYS:
         st.warning(f"B+D+E 요약이 {age:.0f}일 지났습니다. 최신 감사 아티팩트로 다시 생성하기 전까지는 "
                    "이전 판정입니다.")
+    if not live:
+        st.info("오늘 후보 파일이 없습니다. `python live_screen.py`로 오늘 종가 기준 후보를 만들면 "
+                "여기에 표시됩니다.")
+        return
+    rows = today_candidates(live)
+    regime, _ = market_regimes(live)
+    style = REGIME_STYLE.get(regime, REGIME_STYLE["UNKNOWN"])
+    if not rows:
+        st.markdown(f'**{style["icon"]} {style["label"]}({regime}) · 오늘 원신호 0건**')
+        st.caption("오늘 매수 후보가 없습니다.")
+        return
+    passed = sum(1 for row in rows if str(row["판정"]).startswith("✅"))
+    st.markdown(f'**{style["icon"]} {style["label"]}({regime}) · 오늘의 후보 {len(rows)}건 · '
+                f'🟢 매수 {passed}건**')
+    frame = pd.DataFrame(rows)
+    frame["종가"] = [f"{value:,.0f}" if isinstance(value, (int, float)) else "—"
+                    for value in frame["종가"]]
+    st.dataframe(_verdict_style(frame), hide_index=True, use_container_width=True)
+    if passed == 0 and regime == "RISK_OFF":
+        st.caption("🔴 RISK_OFF(시장 위험국면)이라 원신호가 나와도 신규 진입을 막습니다. "
+                   "시장국면이 풀리면 같은 종목이 다시 후보가 됩니다.")
+    elif passed == 0:
+        st.caption("원신호는 나왔지만 공시·실적·S+ 조건을 모두 통과한 종목은 없습니다.")
+
+
+def _render_details(st, summary, live):
+    """연구용 감사 기록. 접힌 채로 두고 확인이 필요할 때만 펼친다."""
+    import pandas as pd
+
+    age = summary_age_days(summary)
+    source = summary.get("source") or {}
+    attempt = source.get("newer_attempt") or {}
+    st.caption(f'요약 생성 {str(summary.get("generated_utc", "—"))[:16].replace("T", " ")} UTC · '
+               f'감사 보고서 {str(source.get("report_created_utc", "—"))[:16].replace("T", " ")}'
+               + (f' (경과 {age:.1f}일)' if age is not None else "")
+               + f' · 오늘 신호 기준일 {str((live or {}).get("signal_bar_date") or "없음")}')
     if attempt:
         statuses = {COHORT_LABELS.get(c, c): (v or {}).get("bde_stage_status")
                     for c, v in (attempt.get("cohorts") or {}).items()}
@@ -721,7 +905,9 @@ def render(st, summary, live=None):
                               "판정": ("통과" if selected.get("accepted") else
                                        REASON_LABELS.get(selected.get("reason"), selected.get("reason"))),
                               "시장국면": row.get("market_regime"),
-                              "실적데이터": row.get("earnings_status")})
+                              "실적데이터": EARNINGS_STATUS_LABELS.get(
+                                  row.get("earnings_status"),
+                                  row.get("earnings_status") or "—")})
             st.dataframe(pd.DataFrame(table), hide_index=True, use_container_width=True)
         key_now = opendart_key_present()
         notes = live.get("notes") or []
@@ -787,7 +973,8 @@ def render(st, summary, live=None):
                             "연속 최대낙폭 %": stats.get("max_drawdown_sequence_pct"),
                             "신호비중 %": stats.get("coverage_pct")})
     if periods:
-        st.dataframe(pd.DataFrame(periods), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(periods).style.format(na_rep="—"), hide_index=True,
+                     use_container_width=True)
         st.caption("이는 매수 정책의 과거 성과이며, 아래 3방향 분류 정확도와 다른 지표입니다.")
 
     direction = summary.get("direction3") or {}
@@ -804,7 +991,8 @@ def render(st, summary, live=None):
                              "기준 대비 %p": stats.get("accuracy_delta_vs_majority_pp"),
                              "Brier": stats.get("multiclass_brier"),
                              "기준 Brier": stats.get("prior_brier")})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows).style.format(na_rep="—"), hide_index=True,
+                     use_container_width=True)
         st.caption("정확도가 다수클래스 기준보다 높지 않으면 방향 예측 우위가 없습니다. Brier는 낮을수록 좋습니다.")
 
     elite = summary.get("elite") or {}
@@ -882,16 +1070,18 @@ def render(st, summary, live=None):
     for cohort in COHORT_LABELS:
         earn = ((earnings.get("cohorts") or {}).get(cohort)) or {}
         disc = disclosure.get(cohort) or {}
+        # 숫자와 '—'가 한 열에 섞이면 표 변환 경고가 나므로 화면용 글자로 맞춰 둔다.
         cover_rows.append({"시장": COHORT_LABELS[cohort],
-                           "공시(DART) 개발구간 최소 결측률 %": (
+                           "공시(DART) 개발구간 최소 결측률 %": _cell_text(
                                (disc.get("development") or {}).get("min_non_missing_pct")
-                               if cohort in ("KOSPI", "KOSDAQ") else "—"),
+                               if cohort in ("KOSPI", "KOSDAQ") else None),
                            "실적 종목 확보": (f'{earn.get("available_symbols_n")}/{earn.get("requested_symbols_n")}'
                                           if earn and cohort in ("KOSPI", "KOSDAQ") else "—"),
-                           "실적 종목 확보율 %": (earn.get("coverage_pct")
-                                                if cohort in ("KOSPI", "KOSDAQ") else "—"),
-                           "OPM 결측률 %": ((earn.get("development_non_missing_pct") or {}).get("opm_pct")
-                                          if cohort in ("KOSPI", "KOSDAQ") else "—")})
+                           "실적 종목 확보율 %": _cell_text(
+                               earn.get("coverage_pct") if cohort in ("KOSPI", "KOSDAQ") else None),
+                           "OPM 결측률 %": _cell_text(
+                               (earn.get("development_non_missing_pct") or {}).get("opm_pct")
+                               if cohort in ("KOSPI", "KOSDAQ") else None)})
     if cover_rows:
         st.dataframe(pd.DataFrame(cover_rows), hide_index=True, use_container_width=True)
         st.caption("ETF·해외종목(TIGER ETF·SOXL)은 공시·실적 필터 대상이 아닙니다. "
@@ -919,6 +1109,20 @@ def render(st, summary, live=None):
             continue
         st.caption("· " + note)
     st.caption("원본: " + str((summary.get("source") or {}).get("audit_report", "data/audit-63-latest.json")))
+
+
+def render(st, summary, live=None):
+    """앱 화면을 그린다. streamlit은 호출 시점에만 가져온다.
+
+    펼치면 시장국면과 오늘의 후보가 바로 보이고, 감사 기록·연구 표·장문 주석은
+    `📊 세부 감사 기록 보기` 안에 접어 둔다(2026-12-14 화면 단순화).
+    """
+    if not summary:
+        st.info("B+D+E 요약 파일이 없습니다. `python bde_dashboard.py <audit-63-latest.json>`로 생성하세요.")
+        return
+    _render_headline(st, summary, live=live)
+    with st.expander("📊 세부 감사 기록 보기", expanded=False):
+        _render_details(st, summary, live=live)
 
 
 def _report_label(path):
