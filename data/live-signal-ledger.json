@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "kind": "live_signal_ledger",
+ "created_at_kst": "2026-12-20T18:12:07.088814+09:00",
+ "updated_at_kst": "2026-12-20T18:12:07.088814+09:00",
+ "hold_days": 10,
+ "horizons": [
+  5,
+  10
+ ],
+ "cost_round_trip_pct": 0.35,
+ "notes": [
+  "신호일 종가에서 기록하고, 진입 기준가는 다음 거래일 시초가입니다. 실제 체결·세금·슬리피지는 별개입니다.",
+  "방향 적중(신호일 종가→h거래일 종가)과 실제 매수 수익률(다음 거래일 시초가→h거래일 종가)은 분리 집계합니다.",
+  "목표/손절 도달은 일봉 고가·저가 기준이며 같은 날 양쪽에 닿으면 손절을 먼저 칩니다.",
+  "실전 누적 표본이 적을 때는 비율을 확정 성과로 보지 마세요. 연구·검증용 기록이며 투자 권유가 아닙니다."
+ ],
+ "signals": [],
+ "summary": {
+  "updated_at_kst": "2026-12-20T18:12:07.088814+09:00",
+  "total_n": 0,
+  "buy_n": 0,
+  "watch_n": 0,
+  "status_counts": {},
+  "by_grade": {
+   "🟢 매수": {
+    "n": 0,
+    "with_entry_n": 0,
+    "waiting_entry_n": 0,
+    "tracking_n": 0,
+    "closed_n": 0,
+    "target_hit_n": 0,
+    "stop_hit_n": 0,
+    "completed_5d_n": 0,
+    "direction_5d": {
+     "evaluated_n": 0,
+     "hits_n": 0,
+     "hit_rate_pct": null,
+     "avg_return_pct": null,
+     "avg_excess_vs_kospi_pct": null,
+     "target_hit_n": 0,
+     "stop_hit_n": 0
+    },
+    "entry_5d": {
+     "evaluated_n": 0,
+     "avg_return_pct": null,
+     "avg_net_return_pct": null,
+     "win_rate_pct": null,
+     "avg_excess_vs_kospi_pct": null
+    },
+    "completed_10d_n": 0,
+    "direction_10d": {
+     "evaluated_n": 0,
+     "hits_n": 0,
+     "hit_rate_pct": null,
+     "avg_return_pct": null,
+     "avg_excess_vs_kospi_pct": null,
+     "target_hit_n": 0,
+     "stop_hit_n": 0
+    },
+    "entry_10d": {
+     "evaluated_n": 0,
+     "avg_return_pct": null,
+     "avg_net_return_pct": null,
+     "win_rate_pct": null,
+     "avg_excess_vs_kospi_pct": null
+    }
+   },
+   "🟡 관심": {
+    "n": 0,
+    "with_entry_n": 0,
+    "waiting_entry_n": 0,
+    "tracking_n": 0,
+    "closed_n": 0,
+    "target_hit_n": 0,
+    "stop_hit_n": 0,
+    "completed_5d_n": 0,
+    "direction_5d": {
+     "evaluated_n": 0,
+     "hits_n": 0,
+     "hit_rate_pct": null,
+     "avg_return_pct": null,
+     "avg_excess_vs_kospi_pct": null,
+     "target_hit_n": 0,
+     "stop_hit_n": 0
+    },
+    "entry_5d": {
+     "evaluated_n": 0,
+     "avg_return_pct": null,
+     "avg_net_return_pct": null,
+     "win_rate_pct": null,
+     "avg_excess_vs_kospi_pct": null
+    },
+    "completed_10d_n": 0,
+    "direction_10d": {
+     "evaluated_n": 0,
+     "hits_n": 0,
+     "hit_rate_pct": null,
+     "avg_return_pct": null,
+     "avg_excess_vs_kospi_pct": null,
+     "target_hit_n": 0,
+     "stop_hit_n": 0
+    },
+    "entry_10d": {
+     "evaluated_n": 0,
+     "avg_return_pct": null,
+     "avg_net_return_pct": null,
+     "win_rate_pct": null,
+     "avg_excess_vs_kospi_pct": null
+    }
+   }
+  },
+  "empty_buy_message": "아직 누적된 실전 🟢 매수 신호 0건 — 다음 신호 발생 시 자동 기록·추적됩니다",
+  "note": "방향 적중 = 신호일 종가 → h거래일 뒤 종가 상승 여부. 실제 매수 수익률 = 다음 거래일 시초가 → h거래일 뒤 종가(왕복비용 0.35% 전·후 병기). 두 값을 섞어 하나의 승률로 읽지 않습니다."
+ }
+}

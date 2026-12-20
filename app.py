@@ -18,6 +18,7 @@ import elite_badge
 import us_research_badge
 import us_live_quotes
 import theme_radar_panel
+import live_panels
 
 import audit_runtime
 audit_runtime.ensure_started()
@@ -74,6 +75,9 @@ bde_summary=load_bde_summary()
 bde_live=load_bde_live()
 market_status_banner(st,bde_live)
 st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
+# 🧮 오늘 🟢 매수가 0건(또는 N건)인 이유를 단계별로 쪼개 보여 주는 요약 카드(구형 파일은 안내만).
+try:live_panels.render_screening_breakdown(st,bde_live)
+except Exception as exc:st.caption(f"매수 이유 분해 카드를 그리지 못했습니다({type(exc).__name__}).")
 
 # 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
 # 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
@@ -293,7 +297,7 @@ if listing["KR_error"]:
 if listing["KQ_error"]:
     st.warning("코스닥 시총 상위 100종목 목록을 조회하지 못했습니다. 임의의 종목으로 채우지 않습니다. 오류: "+listing["KQ_error"][:230])
 
-ranking_tab,candidate_tab,detail_tab,flow_tab,guide_tab,theme_tab=st.tabs(["📋 선택 시장 분석","🔎 투자 후보 탐색","📊 상세 차트","🏦 국내 수급","ℹ️ 분석 기준","🔥 테마·급등 레이더"])
+ranking_tab,candidate_tab,detail_tab,flow_tab,guide_tab,theme_tab,ledger_tab=st.tabs(["📋 선택 시장 분석","🔎 투자 후보 탐색","📊 상세 차트","🏦 국내 수급","ℹ️ 분석 기준","🔥 테마·급등 레이더","📒 실전 신호 기록부"])
 
 def ranking_page(mkt):
     items=listing[mkt]
@@ -1017,3 +1021,9 @@ with theme_tab:
     # 렌더 실패가 앱 전체를 멈추지 않도록 여기서만 예외를 잡는다.
     try:theme_radar_panel.render(st)
     except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
+
+with ledger_tab:
+    # 📒 실전 신호 기록부: 매일 갱신이 남긴 실전 누적 신호와 5·10거래일 결과를 별도 탭에서 보여 준다.
+    # 실전 🟢 매수 신호가 0건이면 가짜 기록 없이 안내문만 띄운다.
+    try:live_panels.render_signal_ledger(st)
+    except Exception as exc:st.error(f"실전 신호 기록부 화면을 그리지 못했습니다({type(exc).__name__}).")
