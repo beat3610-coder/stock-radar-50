@@ -358,6 +358,12 @@ def ranking_page(mkt):
             progress.progress(idx/len(failed_codes),text=f"오류 재시도 {idx}/{len(failed_codes)}")
         progress.empty()
     success=len(state["rows"]); fail=len(state["errors"])
+    # 🔥 테마·급등 레이더 교차 표시(표시 전용): 기존 🟢 매수·🟡 관심 판정과 급등 A/B에
+    # 동시에 걸린 종목은 두 화면 모두에 '🟢 매수 + 🔥 급등 A안'처럼 함께 보여 준다.
+    try:buy_badges=theme_radar_panel.buy_badge_lookup(list(state["rows"].values()),elite_snapshot,mkt,live=bde_live)
+    except Exception:buy_badges={}
+    try:radar_map=theme_radar_panel.radar_bands(theme_radar_panel.current_live_payload(st))
+    except Exception:radar_map={}
     if success or fail:  # 분석 전에는 빈 진행 바를 띄우지 않는다.
         st.progress((success+fail)/len(ordered),text=f"분석 진행: {success+fail}/{len(ordered)} (정상 {success} · 오류 {fail})")
     if success:
@@ -496,7 +502,17 @@ def ranking_page(mkt):
             key="stage_filter_"+mkt+("_flow" if with_flow else "_tech"),
             format_func=lambda s:s if s=="전체" else f"{s} ({stage_counts.get(s,0)}개)")
         badge_view=signal_badge.filter_stage(gated_view,stage_pick)
+        # 🔥 급등 A/B와 겹치는 종목은 표에 '교차 신호' 열로 '🟢 매수 + 🔥 급등 A안'을 함께 남긴다.
+        overlap_labels=theme_radar_panel.buy_table_overlap_labels(badge_view,radar_map)
+        overlap_hits=sum(1 for label in overlap_labels if label!=theme_radar_panel.NO_OVERLAP)
+        if overlap_hits:
+            badge_view=badge_view.copy()
+            badge_view[theme_radar_panel.OVERLAP_COLUMN]=overlap_labels
         core_cols,detail_cols=core_detail_columns(list(badge_view.columns))
+        if overlap_hits:
+            detail_cols=[c for c in detail_cols if c!=theme_radar_panel.OVERLAP_COLUMN]
+            _pos=core_cols.index("매매 판단")+1 if "매매 판단" in core_cols else 0
+            core_cols=core_cols[:_pos]+[theme_radar_panel.OVERLAP_COLUMN]+core_cols[_pos:]
         detail_cols=signal_badge.detail_first(detail_cols)
         show_details=st.checkbox(
             f"🔧 상세 진단 열 {len(detail_cols)}개 펼쳐 보기 (20~200일선·RSI·매물대·표본 수·산정 근거 등)",
@@ -519,6 +535,14 @@ def ranking_page(mkt):
                         f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘"))
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
+        if overlap_hits:
+            shared=badge_view.loc[badge_view[theme_radar_panel.OVERLAP_COLUMN]!=theme_radar_panel.NO_OVERLAP,
+                                   ["종목","코드",theme_radar_panel.OVERLAP_COLUMN]]
+            st.warning("🔀 기존 매수 판정과 🔥 테마·급등 레이더에 **둘 다** 걸린 종목 "
+                       + f"{overlap_hits}개 — "
+                       + " · ".join(f"{row['종목']}({row['코드']}) {row[theme_radar_panel.OVERLAP_COLUMN]}"
+                                    for _,row in shared.iterrows())
+                       + ". 표의 '교차 신호' 열과 이 탭 아래 '🔥 테마·급등 레이더'에서 함께 확인하세요.")
         shown_fmt={col:f for col,f in number_formats.items() if col in display_cols}
         view,finished=display_frame(badge_view[display_cols],shown_fmt)
         styled=view.style.format({c:f for c,f in shown_fmt.items() if c not in finished},na_rep="—")
@@ -547,6 +571,16 @@ def ranking_page(mkt):
                                    format_func=lambda p:f"{p}페이지 / {listing_pages}페이지")
         page_items=ordered[(listing_page-1)*50:listing_page*50]
         st.dataframe(pd.DataFrame([{"구분":(f"코스피 {market_rank[c]}위" if mkt=="KR" else f"코스닥 {market_rank[c]}위" if mkt=="KQ" else f"나스닥 {market_rank[c]}위") if c in market_rank else ("국내 ETF" if mkt=="KR" else "미국 ETF"),"코드":c,"종목":n,"업종":s} for c,n,_,s in page_items]),use_container_width=True,hide_index=True,height=360)
+    # ── 🔥 테마·급등 레이더 (매수 탭 통합) ──────────────────────────────────
+    # 사용자 요청(2026-12-21): 매수 탭 안에서 급등 레이더도 함께 본다. 기존 🟢 매수 전략과
+    # 섞이지 않게 구분선·안내 배너를 두고, 겹친 종목은 교차 라벨을 함께 보여 준다.
+    st.markdown("---")
+    st.info("여기부터는 **🔥 테마·급등 레이더**입니다 — 위의 **🟢 매수**(200종목 5패턴 + B+D+E + S+, "
+            "눌림목·돌파, 70%대는 연구값)와 기준이 다른 **별도 전략**(장전 뉴스·공시, 장중 수급·돌파 "
+            "A안·B안, 단기 모멘텀)입니다. 같은 종목이 양쪽에 걸리면 **'🟢 매수 + 🔥 급등 A안'처럼** "
+            "교차 라벨을 함께 표시하니 두 전략에서 각각 확인하세요.")
+    try:theme_radar_panel.render(st,key_prefix="buy_tab_",buy_badges=buy_badges)
+    except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
 
 with ranking_tab:ranking_page(active)
 
@@ -1018,8 +1052,13 @@ with guide_tab:
 
 with theme_tab:
     # 🔥 테마·급등 레이더: 기존 🟢 매수 모델과 분리된 별도 탭·별도 데이터 파일.
+    # 매수 탭과 같은 패널을 두 번 그리므로 위젯 key가 겹치지 않게 key_prefix를 붙인다.
     # 렌더 실패가 앱 전체를 멈추지 않도록 여기서만 예외를 잡는다.
-    try:theme_radar_panel.render(st)
+    try:
+        _theme_state_key="results_v26_"+active+("_flow" if with_flow else "_tech")
+        _theme_rows=list((st.session_state.get(_theme_state_key) or {}).get("rows",{}).values())
+        _theme_badges=theme_radar_panel.buy_badge_lookup(_theme_rows,elite_snapshot,active,live=bde_live)
+        theme_radar_panel.render(st,key_prefix="theme_tab_",buy_badges=_theme_badges)
     except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
 
 with ledger_tab:
