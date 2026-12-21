@@ -46,13 +46,14 @@ import pandas as pd
 
 import audit_63_fast as A
 import bde_dashboard as bd
+import quote_gate
 import us_research_badge
 import s_plus_pattern
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
 from market_context import build_market_context
 from providers import (get_historical_investor_flows, get_historical_prices,
-                       get_market_series_bundle)
+                       get_market_series_bundle, verify_recent_close)
 from strategy_lab import PARAMS, qualifying
 
 SUMMARY_PATH = Path("data/bde-latest.json")
@@ -83,10 +84,50 @@ FLOW_WINDOW_DAYS = 90
 FLOW_WORKERS = 6
 FLOW_MAX_STALE_DAYS = 0
 KST = timezone(timedelta(hours=9))
+# 종가 교차검증 2% 초과 불일치로 오늘 신호를 유보할 때 stages에 남기는 사유 코드.
+QUOTE_HOLD_REASON = "QUOTE_MISMATCH_GT_2PCT"
 
 
 def _log(message):
     print(message, flush=True)
+
+
+def verify_close(code, market, bar_date, close, source):
+    """종가 교차검증(보조 Yahoo 대조). 테스트에서 대체할 수 있게 한 겹 감싼다."""
+    return verify_recent_close(code, market, bar_date, close, source)
+
+
+def _gate_today_quotes(today, sources, market_map, verifier=None):
+    """오늘 today_signals에 종가 교차검증을 붙이고, 2% 초과 불일치를 유보한다.
+
+    - status == mismatch & difference_pct > 2.0 → 모든 단계 accepted=False,
+      reason=QUOTE_HOLD_REASON, quote_blocked=True (🟢 매수·연구 배지로 올라가지 않는다).
+    - 그 외(agree·2% 이하 소폭 차이·검증 불가)는 quote_check만 기록하고 신호를 유지한다.
+    """
+    verifier = verifier or verify_close
+    cache = {}
+    for row in today:
+        ticker = row.get("ticker")
+        if ticker not in cache:
+            source = (sources.get(ticker) or {}).get("source") or ""
+            market = market_map.get(row.get("cohort"), "KR")
+            try:
+                cache[ticker] = dict(verifier(ticker, market, row.get("signal_date"),
+                                              row.get("close"), source) or {})
+            except Exception as exc:
+                cache[ticker] = {"status": "unverified", "difference_pct": None,
+                                 "reason": f"보조 시세 확인 오류: {str(exc)[:90]}"}
+        quote = cache[ticker]
+        row["quote_check"] = quote
+        if quote_gate.blocked(quote):
+            row["quote_blocked"] = True
+            for decision in (row.get("stages") or {}).values():
+                if isinstance(decision, dict):
+                    decision["accepted"] = False
+                    decision["reason"] = QUOTE_HOLD_REASON
+        else:
+            row["quote_blocked"] = False
+    return today
 
 
 def load_config(summary_path=SUMMARY_PATH):
@@ -593,19 +634,23 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         rows = block["rows"]
         label = cohorts[cohort].get("selected_label")
         bar_date = block.get("bar_date")
+        today = [row for row in rows if row["signal_date"] == bar_date]
+        # 종가 교차검증 2% 초과 불일치 오늘 신호는 today_signals에서 유보한다.
+        _gate_today_quotes(today, sources, MARKET)
         counts = {name: 0 for name in config["stage_order"]}
         for row in rows:
             for name, decision in row["stages"].items():
                 if decision["accepted"]:
                     counts[name] = counts.get(name, 0) + 1
-        today = [row for row in rows if row["signal_date"] == bar_date]
-        s_plus_rows = [row for row in today if (row.get("elite") or {}).get("s_plus") is True]
+        s_plus_rows = [row for row in today if (row.get("elite") or {}).get("s_plus") is True
+                       and not row.get("quote_blocked")]
         output["cohorts"][cohort] = {
             "symbols": block["symbols"], "signal_bar_date": bar_date,
             "selected_label": label, "legacy_variant": block.get("variant"),
             "pattern_scope": LIVE_PATTERN_SCOPE,
             "patterns": block.get("patterns") or list(LIVE_PATTERNS),
             "raw_signal_n": len(today),
+            "quote_blocked_n": sum(1 for row in today if row.get("quote_blocked")),
             "counts_by_stage": counts,
             # 표의 🟢 매수 후보 = B+D+E 통과 + S+ 4조건 통과(같은 신호일).
             "s_plus_n": len(s_plus_rows),

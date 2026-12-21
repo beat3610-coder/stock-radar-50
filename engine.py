@@ -12,18 +12,35 @@ def normalize(data):
     if isinstance(x.columns,pd.MultiIndex): x.columns=x.columns.get_level_values(0)
     x.columns=[str(c).title() for c in x.columns]
     if not all(c in x for c in NEEDED): raise ValueError("OHLCV 항목 누락")
-    x=x[NEEDED].apply(pd.to_numeric,errors="coerce").dropna()
-    x=x[(x.Close>0)&(x.Open>0)&(x.Low>0)&(x.High>=x.Low)&(x.Volume>=0)]
-    x=x.loc[~x.index.duplicated(keep="last")].sort_index()
+    x=x[NEEDED].apply(pd.to_numeric,errors="coerce")
+    # Sort first so the "latest" row is unambiguous, then validate that row
+    # BEFORE any dropna/outlier filtering. If the newest trading day is broken
+    # (NaN, Close<=0, High<Low, Volume<0, ...) we must stop instead of silently
+    # deleting it and analyzing the previous day as if it were today.
+    x=x.sort_index(kind="mergesort")
+    x=x.loc[~x.index.duplicated(keep="last")]
+    if x.empty: raise ValueError("시세 데이터 없음")
+    latest=x.iloc[[-1]]
+    latest_ok=bool((latest[NEEDED].notna().all(axis=None)) and
+                   (latest.Close>0).iloc[0] and (latest.Open>0).iloc[0] and
+                   (latest.Low>0).iloc[0] and (latest.High>=latest.Low).iloc[0] and
+                   (latest.Volume>=0).iloc[0])
+    if not latest_ok:
+        raise ValueError("최신 거래일 OHLCV 값이 비정상(NaN·음수·고가<저가 등) — 전일 데이터로 대체하지 않고 분석 중단")
     # Raw (not dividend-adjusted) OHLC must be internally consistent.
     # Do not silently trade on malformed latest bars.
-    invalid=~(x.Open.between(x.Low*0.999,x.High*1.001) &
-              x.Close.between(x.Low*0.999,x.High*1.001))
-    if len(x) and bool(invalid.iloc[-1]):
+    latest_invalid=~(latest.Open.between(latest.Low*0.999,latest.High*1.001) &
+                     latest.Close.between(latest.Low*0.999,latest.High*1.001))
+    if bool(latest_invalid.iloc[0]):
         raise ValueError("최신 OHLC 종가·시가가 고가/저가 범위를 벗어남 — 시세 공급처 확인 필요")
-    if len(x) and float(invalid.mean())>0.02:
+    # Past rows keep the existing outlier policy (drop malformed bars, max 2%).
+    past=x.iloc[:-1].dropna()
+    past=past[(past.Close>0)&(past.Open>0)&(past.Low>0)&(past.High>=past.Low)&(past.Volume>=0)]
+    invalid=~(past.Open.between(past.Low*0.999,past.High*1.001) &
+              past.Close.between(past.Low*0.999,past.High*1.001))
+    if len(past) and float(invalid.mean())>0.02:
         raise ValueError("과거 OHLC 이상 비중 2% 초과 — 지표 계산 보류")
-    x=x.loc[~invalid]
+    x=pd.concat([past.loc[~invalid],latest])
     if len(x)<2: raise ValueError(f"가격 계산에 필요한 최소 거래일 부족: {len(x)}일")
     return x
 
@@ -44,7 +61,9 @@ def compute(data):
     x["MACD"]=m
     x["MACDS"]=m.ewm(span=9,adjust=False,min_periods=9).mean()
     x["MACDH"]=m-x.MACDS
-    x["VOL20"]=x.Volume.rolling(20).mean()
+    # Prior 20 sessions only (exclude today's volume) so Volume/VOL20 is the
+    # true intraday volume multiple vs. the previous 20-day average.
+    x["VOL20"]=x.Volume.shift(1).rolling(20).mean()
     x["H52"]=x.High.rolling(252,min_periods=1).max()
     x["L52"]=x.Low.rolling(252,min_periods=1).min()
     x["RES"]=x.High.shift(1).rolling(20).max()

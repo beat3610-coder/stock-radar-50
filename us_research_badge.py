@@ -24,6 +24,7 @@ from __future__ import annotations
 import pandas as pd
 
 import signal_badge
+import quote_gate
 import us_etf_elite_audit as research
 
 STAGE = research.RECOMMENDED["NASDAQ100"]["stage"]      # DIP_deep_idxpb_band
@@ -153,6 +154,10 @@ def judge(frame, badge_column=None, detail_column=None):
                            index=view.index)
     raw = (view[detail_column].map(_text) if detail_column in view.columns
            else pd.Series([""] * len(view), index=view.index))
+    # 종가 교차검증 2% 초과 불일치가 행에 적혀 있으면 연구 통과여도 올리지 않는다.
+    quote_hold = (view["종가 교차검증"].map(_text) == quote_gate.HOLD_LABEL
+                  if "종가 교차검증" in view.columns
+                  else pd.Series([False] * len(view), index=view.index))
     anchor = detail_column if detail_column in view.columns else badge_column
     position = list(view.columns).index(anchor) + 1
     out_labels = []
@@ -163,8 +168,11 @@ def judge(frame, badge_column=None, detail_column=None):
         if state == PASSED:
             if stage == signal_badge.SELL:
                 label = f"{PASSED} · 다만 매도 신호(🔴)가 우선"
-            elif raw.loc[idx] in HOLD_SIGNALS:
-                label = f"{PASSED} · 다만 {raw.loc[idx]}"
+            elif quote_hold.loc[idx] or raw.loc[idx] in HOLD_SIGNALS:
+                held = quote_gate.HOLD_LABEL if quote_hold.loc[idx] else raw.loc[idx]
+                label = f"{PASSED} · 다만 {held}"
+                if signal_badge.stage_of(stage) == signal_badge.BUY:
+                    view.at[idx, badge_column] = signal_badge.WATCH
             else:
                 view.at[idx, badge_column] = BADGE
         elif stage == signal_badge.BUY:

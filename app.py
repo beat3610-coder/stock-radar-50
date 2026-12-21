@@ -14,6 +14,7 @@ from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import (load_summary as load_bde_summary,load_live as load_bde_live,
                            render as render_bde,market_status_banner,bde_expander_title)
 import signal_badge
+import quote_gate
 import elite_badge
 import us_research_badge
 import us_live_quotes
@@ -160,14 +161,10 @@ def analyze_item(item,with_flow=True):
     r=evaluate(data,market=market,flow=flow_data)
     qc=quote_check(code,market,str(data.index[-1].date()),float(data.Close.iloc[-1]),src)
     r["quote_check"]=qc
-    # Never present research BUY candidates when the independent comparison
-    # failed, is stale or is unavailable. Other technical analyses remain visible.
-    if qc.get("status")!="agree" and r["signal"] in (
-        "매수 검토","강한 매수 검토","기술매수 후보·수급 미확인"):
-        r["signal"]="시세 미검증·매수 보류"
-        r["entry_reason"]=qc.get("reason","보조 시세 검증 실패")
-    elif qc.get("status")=="mismatch":
-        r["entry_reason"]+=" / "+qc.get("reason","시세 불일치")
+    # 0.5% 경고 / 2% 유보 2단계 정책을 quote_gate 한 곳에서 적용한다.
+    # 2% 초과 불일치·미검증이면 '연구용 매수 후보·실거래 미승인'까지 포함한 모든 매수 후보를
+    # 보류 신호로 내려 🟢 매수 배지(연구 배지 포함)와 today_signals 연계를 막는다.
+    quote_gate.apply_to_result(r,qc)
     return data,src,r,flow_data,flow_error
 
 def to_row(item,with_flow=True,market_rank=None):
@@ -250,12 +247,7 @@ def to_row(item,with_flow=True,market_rank=None):
       "목표 판단 근거":r["target_evidence"],
       "매물대 분석":r["volume_profile"],
       "시세 출처":src,
-      "종가 교차검증":("보조 시세 일치(공식값 미검증)" if r["quote_check"]["status"]=="agree"
-                       else "종가 차이 큼·매수 보류" if r["quote_check"]["status"]=="mismatch"
-                            and r["quote_check"]["difference_pct"] is not None
-                            and r["quote_check"]["difference_pct"]>2.0
-                       else "종가 소폭 차이·참고" if r["quote_check"]["status"]=="mismatch"
-                       else "교차검증 불가"),
+      "종가 교차검증":quote_gate.label(r["quote_check"]),
       "종가 차이 %":r["quote_check"]["difference_pct"],
       "교차검증 설명":r["quote_check"]["reason"]}
 
@@ -648,12 +640,17 @@ with detail_tab:
                             if high_gap is not None and low_gap is not None else "")+
                            " | 1년 최고·최저는 최근 252거래일(약 1년) 장중 고가·저가 기준이며 상장 1년 미만 종목은 표시하지 않습니다.")
                 qc=r["quote_check"]
-                if qc["status"]=="mismatch":
-                    st.warning(f'보조 공급처 종가 차이 {qc["difference_pct"]:.2f}% — 2% 초과 시 매수 판단 유보, 소폭 차이는 참고 표시')
-                elif qc["status"]=="unverified":
-                    st.warning("종가 독립 검증 불가: "+qc["reason"])
+                qc_state=quote_gate.classify(qc)
+                qc_diff=quote_gate.difference_pct(qc)
+                qc_diff_text=f'{qc_diff:.2f}%' if qc_diff is not None else '확인 불가'
+                if qc_state==quote_gate.HOLD:
+                    st.warning(f'보조 공급처 종가 차이 {qc_diff_text} — 2% 초과로 매수 판단 유보 ({qc.get("reason","")})')
+                elif qc_state==quote_gate.WARN:
+                    st.warning(f'보조 공급처 종가 차이 {qc_diff_text} — 2% 이하 소폭 차이는 참고 표시')
+                elif qc_state==quote_gate.UNVERIFIED:
+                    st.warning("종가 독립 검증 불가: "+str(qc.get("reason","")))
                 else:
-                    st.caption(f'같은 거래일 보조 종가 대조 통과(차이 {qc["difference_pct"]:.2f}%). 공식 확정 종가 검증은 아닙니다.')
+                    st.caption(f'같은 거래일 보조 종가 대조 통과(차이 {qc_diff_text}). 공식 확정 종가 검증은 아닙니다.')
                 st.subheader("🧭 전략형 매매계획 · 가격·손절·익절")
                 lab_file=Path("data/strategy-lab-latest.json")
                 adopted=None

@@ -9,6 +9,15 @@ import live_screen as ls
 from market_context import build_market_context
 
 
+@pytest.fixture(autouse=True)
+def _agree_quotes(monkeypatch):
+    """기본은 보조 종가 일치로 고정한다(네트워크 없음). 교차검증 테스트에서 다시 덮어쓴다."""
+    monkeypatch.setattr(ls, "verify_close",
+                        lambda code, market, bar_date, close, source: {
+                            "status": "agree", "difference_pct": 0.0,
+                            "reason": "fixture", "secondary_close": close})
+
+
 def _summary():
     return {
         "schema_version": 1,
@@ -416,3 +425,30 @@ def test_us_research_block_locks_without_the_index_row(monkeypatch):
     block = ls._us_research_block(["AAPL"], {}, {}, {}, {})
     assert block["status"] == "NO_INDEX" and block["verdicts"] == []
     assert "QQQ" in block["note"]
+
+
+def test_live_run_holds_today_signal_when_close_mismatch_over_two_percent(tmp_path, monkeypatch):
+    """종가 교차검증 2% 초과 불일치면 today_signals 단계 판정과 🟢 매수 후보에서 유보한다."""
+    import elite_badge
+    monkeypatch.setattr(ls, "verify_close",
+                        lambda code, market, bar_date, close, source: {
+                            "status": "mismatch", "difference_pct": 3.2,
+                            "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+                            "secondary_close": close * 1.03})
+    output = _run_with_qualifying(
+        tmp_path, monkeypatch,
+        lambda row, prev, market, strategy, prior_high: strategy == "trend_breakout")
+    block = output["cohorts"]["KOSPI"]
+    today = block["today_signals"]
+    assert len(today) == 1
+    assert today[0]["quote_blocked"] is True
+    assert today[0]["quote_check"]["difference_pct"] == 3.2
+    assert all(d["accepted"] is False for d in today[0]["stages"].values())
+    assert today[0]["stages"]["B+D+E"]["reason"] == ls.QUOTE_HOLD_REASON
+    assert block["quote_blocked_n"] == 1
+    assert block["s_plus_n"] == 0 and block["s_plus_bde_n"] == 0
+    snap = elite_badge.snapshot(
+        output, {"cohorts": {"KOSPI": {"instruments": [{"ticker": "000001"}]}}},
+        now=str(today[0]["signal_date"]))
+    state, reason = elite_badge.verdict(snap, "KR", "000001")
+    assert state == elite_badge.NOT_PASSED and "2% 초과" in reason
