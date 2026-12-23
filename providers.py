@@ -52,6 +52,56 @@ def _normalize_for_session(data, expected_last=None):
     return normalize(data)
 
 
+def _recover_yahoo_close(data, ticker, expected_last, quote_fetcher=None):
+    """Recover only a missing close from the SAME vendor's final regular-session quote.
+    Require exact session, close timestamp, USD, matching O/H/L/volume, and a valid price.
+    Never overwrite an existing close or use a previous-day/intraday quote.
+    """
+    if not expected_last or data is None or data.empty:
+        return data,False
+    frame=data.copy()
+    if isinstance(frame.columns,pd.MultiIndex):
+        frame.columns=frame.columns.get_level_values(0)
+    frame.columns=[str(c).title() for c in frame.columns]
+    if not all(c in frame.columns for c in ("Open","High","Low","Close","Volume")):
+        return data,False
+    rows=[i for i in frame.index if str(pd.Timestamp(i).date())==expected_last]
+    if len(rows)!=1 or pd.notna(frame.loc[rows[0],"Close"]):
+        return data,False
+    raw=frame.loc[rows[0]]
+    try:
+        import math
+        from market_sessions import _calendar
+        if quote_fetcher is None:
+            import yfinance as yf
+            quote_fetcher=lambda t:yf.Ticker(t).get_info()
+        q=quote_fetcher(ticker)
+        if q.get("currency")!="USD" or q.get("marketState") not in ("PRE","PREPRE","POST","POSTPOST","CLOSED"):
+            return data,False
+        stamp=pd.Timestamp(q["regularMarketTime"],unit="s",tz="UTC")
+        ny=stamp.tz_convert("America/New_York")
+        if str(ny.date())!=expected_last:
+            return data,False
+        close_time=_calendar("XNYS",ny.year).session_close(expected_last)
+        if stamp<close_time or stamp>close_time+pd.Timedelta(minutes=20):
+            return data,False
+        for field,key in (("Open","regularMarketOpen"),("High","regularMarketDayHigh"),
+                          ("Low","regularMarketDayLow"),("Volume","regularMarketVolume")):
+            a,b=float(raw[field]),float(q[key])
+            if not math.isfinite(a) or not math.isfinite(b):
+                return data,False
+            if field=="Volume":
+                if a!=b or a<0:return data,False
+            elif a<=0 or b<=0 or abs(a-b)>max(0.001,abs(a)*0.0005):
+                return data,False
+        price=float(q["regularMarketPrice"])
+        if not math.isfinite(price) or not float(raw.Low)*0.999<=price<=float(raw.High)*1.001:
+            return data,False
+        frame.loc[rows[0],"Close"]=price
+        return frame,True
+    except Exception:
+        return data,False
+
 def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=None):
     """Live default stays compact; research may ask for longer raw OHLCV history.
 
@@ -103,10 +153,14 @@ def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=No
                                  start=start if start_date is not None else None,
                                  interval="1d",auto_adjust=False,progress=False,
                                  threads=False,timeout=20)
+                repaired=False
+                if market=="US" and expected_last:
+                    data,repaired=_recover_yahoo_close(data,ticker,expected_last)
                 frame=_normalize_for_session(data,expected_last)
                 if len(frame)<required_bars:raise ValueError(f"history too short: {len(frame)}<{required_bars}")
                 _write_cached(cache_path,frame)
-                return frame,f"Yahoo {ticker} ({len(frame)} bars)"
+                note=" + same-session final regular quote (OHLCV verified)" if repaired else ""
+                return frame,f"Yahoo {ticker} ({len(frame)} bars){note}"
             except Exception as e:
                 failures.append(f"Yahoo {ticker} try {attempt}: {str(e)[:95]}")
                 if attempt<=len(RETRY_DELAYS):time.sleep(RETRY_DELAYS[attempt-1])
@@ -156,7 +210,14 @@ def _normalize_market_close(data):
     if len(close)<2:raise ValueError(f"market-series close history too short: {len(close)}")
     return pd.DataFrame({"Close":close})
 
-def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refresh=False):
+def _market_target(frame, expected):
+    if expected:
+        frame=frame.loc[[str(pd.Timestamp(i).date())<=expected for i in frame.index]]
+        if frame.empty or str(pd.Timestamp(frame.index[-1]).date())!=expected:
+            raise ValueError(f"market close {expected} missing")
+    return frame
+
+def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refresh=False,expected_sessions=None):
     """Fetch/cache daily market series; report every source failure explicitly."""
     end=(dt.date.today()+dt.timedelta(days=1)).isoformat() if end_date is None else str(pd.Timestamp(end_date).date())
     root=PRICE_CACHE.parent/"indices"
@@ -165,12 +226,13 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refre
     import logging
     logger=logging.getLogger("stock_radar.market_series")
     for key,spec in MARKET_SERIES.items():
+        expected=(expected_sessions or {}).get(key)
         path=root/f"{key.lower()}_{start_date}_{end}.csv"
         attempts=[]
         frame=None;source=None;loaded_cache=False
         if path.exists() and not force_refresh:
             try:
-                cached=_normalize_market_close(pd.read_csv(path,index_col=0,parse_dates=True))
+                cached=_market_target(_normalize_market_close(pd.read_csv(path,index_col=0,parse_dates=True)),expected)
                 if not cached.empty and cached.index.min()<=pd.Timestamp(start_date) and cached.index.max()>=pd.Timestamp(end)-pd.Timedelta(days=12):
                     metadata_path=path.with_suffix(".source.json")
                     metadata=json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
@@ -189,7 +251,7 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refre
                 import FinanceDataReader as fdr
                 for attempt in range(1,4):
                     try:
-                        candidate=_normalize_market_close(fdr.DataReader(spec["fdr"],start_date,end))
+                        candidate=_market_target(_normalize_market_close(fdr.DataReader(spec["fdr"],start_date,end)),expected)
                         frame=candidate
                         source=f"FinanceDataReader {spec['fdr']}"
                         break
@@ -205,11 +267,14 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refre
                     try:
                         candidate=yf.download(spec["yahoo"],start=start_date,end=end,interval="1d",
                             auto_adjust=False,progress=False,threads=False,timeout=20)
+                        repaired=False
+                        if key in ("QQQ","SP500","SOX","VIX") and expected:
+                            candidate,repaired=_recover_yahoo_close(candidate,spec["yahoo"],expected)
                         if isinstance(candidate.columns,pd.MultiIndex):
                             candidate.columns=candidate.columns.get_level_values(0)
-                        candidate=_normalize_market_close(candidate)
+                        candidate=_market_target(_normalize_market_close(candidate),expected)
                         frame=candidate
-                        source=f"Yahoo {spec['yahoo']}"
+                        source=f"Yahoo {spec['yahoo']}" + (" + same-session final regular quote" if repaired else "")
                         break
                     except Exception as exc:
                         attempts.append(f"Yahoo {spec['yahoo']} try {attempt}: {type(exc).__name__}: {str(exc)[:120]}")

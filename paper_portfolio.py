@@ -98,11 +98,15 @@ def update(previous, snapshot, frames, macro, now=None):
         if day<START or (intake_last and day>intake_last) or not fresh_cohort(cohort,block,macro,now):
             continue
         scan_id=f"{cohort}:{day}"
-        if scan_id in state["scans"]:
-            continue
+        # A retry may recover missing symbols on the same date before the next open.
+        # Preserve first capture and every existing signal; append newly verified signals only.
+        previous_scan=state["scans"].get(scan_id) or {}
         diag=block.get("diagnostics") or {}
-        state["scans"][scan_id]={"date":day,"cohort":cohort,"captured_at":now.isoformat(),
-            "symbols":block.get("symbols"),"raw":len(block.get("today_signals") or []),
+        state["scans"][scan_id]={"date":day,"cohort":cohort,
+            "captured_at":previous_scan.get("captured_at") or now.isoformat(),
+            "last_checked_at":now.isoformat(),
+            "symbols":max(previous_scan.get("symbols") or 0,block.get("symbols") or 0),
+            "raw":max(previous_scan.get("raw") or 0,len(block.get("today_signals") or [])),
             "regime":diag.get("market_regime")}
         for row in block.get("today_signals") or []:
             ticker=str(row.get("ticker") or "")

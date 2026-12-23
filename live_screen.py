@@ -534,14 +534,14 @@ def _earnings_block(tickers, signal_days):
 
 
 def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=None,
-                       start_date="2016-01-01"):
+                       start_date="2016-01-01", expected_last=None):
     """나스닥100 연구 기준(`us_research_badge`)으로 오늘 종목별 판정을 만든다.
 
     시세는 B+D+E 코호트와 같은 공급처(`get_historical_prices`)를 쓰고, 새로 받은
     종목은 `sources`·`price_errors`에 남긴다. 판정 함수는 `us_etf_elite_audit.classify_latest`
     하나뿐이며 여기서 기준을 다시 계산하지 않는다.
     """
-    if not index_row:
+    if not index_row or (expected_last is not None and index_row.get("bar_date") != expected_last):
         return {"status": "NO_INDEX", "index_ticker": us_research_badge.INDEX_KEY,
                 "note": "QQQ 지수 국면을 불러오지 못해 연구 판정을 잠갔습니다.", "verdicts": []}
     verdicts, missing, loaded = [], [], 0
@@ -553,7 +553,7 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
                 continue
             try:
                 frame, source = get_historical_prices(ticker, "US", start_date=start_date,
-                                                      min_bars=250)
+                                                      min_bars=250, expected_last=expected_last)
                 frames[ticker] = frame
                 sources[ticker] = {"source": source, "last": str(frame.index[-1].date()),
                                    "bars": int(len(frame))}
@@ -565,6 +565,9 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
                 missing.append({"ticker": ticker, "reason": str(exc)[:120]})
                 _log(f"PRICE_FAIL {us_research_badge.COHORT} {ticker} {exc}")
                 continue
+        if expected_last is not None and str(pd.Timestamp(frame.index[-1]).date()) != expected_last:
+            missing.append({"ticker":ticker,"reason":"최신 확정 일봉 미확인"})
+            continue
         result = us_research_badge.classify(frame, index_row, ticker)
         verdicts.append({"ticker": ticker, "state": result["state"], "label": result["label"],
                          "signal_date": str(pd.Timestamp(frame.index[-1]).date()),
@@ -600,9 +603,23 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                          for name, block in cohorts.items()}
     names = {row["ticker"]: row.get("name") for block in cohorts.values() for row in block["instruments"]}
     _log("MACRO FETCH")
-    macro, macro_diag = get_market_series_bundle(start_date="2016-01-01",force_refresh=True)
     scan_now = paper_portfolio._asof()
-    expected_dates = {c: (paper_portfolio._market_dates(macro,c,scan_now) or [None])[-1] for c in cohorts}
+    # In production the exchange calendar, not the price feed itself, defines the required close.
+    # Historical fixture/research exports keep their supplied dates.
+    production = Path(out_path).resolve() == OUT_PATH.resolve() and limit is None
+    if production:
+        from market_sessions import latest_closed_session
+        expected_dates = {c: latest_closed_session(c,scan_now) for c in cohorts}
+        us_date=latest_closed_session("US",scan_now)
+        kr_date=latest_closed_session("KOSPI",scan_now)
+        if us_research:
+            expected_dates["NASDAQ100"] = us_date
+        macro,macro_diag=get_market_series_bundle(start_date="2016-01-01",force_refresh=True,
+            expected_sessions={"KOSPI":kr_date,"KOSDAQ":kr_date,"QQQ":us_date,"SOX":us_date,
+                "SP500":us_date,"VIX":us_date})
+    else:
+        macro,macro_diag=get_market_series_bundle(start_date="2016-01-01",force_refresh=True)
+        expected_dates = {c: (paper_portfolio._market_dates(macro,c,scan_now) or [None])[-1] for c in cohorts}
     frames, sources, price_errors = {}, {}, {}
     processed = 0
     for cohort, tickers in tickers_by_cohort.items():
@@ -622,6 +639,30 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             except Exception as exc:
                 price_errors[ticker] = str(exc)[:200]
                 _log(f"PRICE_FAIL {cohort} {ticker} {exc}")
+    # Revisit only failed symbols after the normal pass, to recover transient outages.
+    retry_recovered = []
+    if production:
+        for cohort, tickers in tickers_by_cohort.items():
+            for ticker in tickers:
+                if ticker not in price_errors:
+                    continue
+                try:
+                    frame, source = get_historical_prices(ticker, MARKET[cohort],
+                        start_date=config["sample_start"], min_bars=1 if ticker=="0262B0" else 250,
+                        expected_last=expected_dates[cohort])
+                    frames[ticker]=frame
+                    sources[ticker]={"source":source,"last":str(frame.index[-1].date()),"bars":int(len(frame))}
+                    price_errors.pop(ticker,None)
+                    retry_recovered.append(ticker)
+                    _log(f"PRICE_RECOVERED {cohort} {ticker}")
+                except Exception as exc:
+                    price_errors[ticker]=str(exc)[:200]
+    stale_index = {}
+    if production:
+        for cohort in cohorts:
+            ds=paper_portfolio._market_dates(macro,cohort,scan_now)
+            if not ds or ds[-1]!=expected_dates[cohort]:
+                stale_index[cohort]={"expected":expected_dates[cohort],"actual":ds[-1] if ds else None}
     korean = [t for c in ("KOSPI", "KOSDAQ") if c in tickers_by_cohort
               for t in tickers_by_cohort[c] if t in frames]
 
@@ -649,6 +690,11 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         for ticker in tickers:
             if ticker not in frames:
                 data_issues[ticker] = "price_error" if ticker in price_errors else "no_price"
+        if cohort in stale_index:
+            cohort_candidates[cohort] = {"status":"STALE_MARKET_INDEX","symbols":len(present),
+                "total_symbols":len(tickers),"data_issues":{t:"stale_market_index" for t in tickers},
+                "signal_bar_date":None}
+            continue
         if not present:
             cohort_candidates[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0,
                                          "total_symbols": len(tickers),
@@ -788,6 +834,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                                     "source": v.get("source")} for k, v in macro_diag.items()},
               "price_sources": sources, "price_errors": price_errors,
               "expected_closed_sessions": expected_dates,
+              "stale_market_index":stale_index,"price_retry_recovered":retry_recovered,
               "disclosure": {k: v for k, v in disclosure_diag.items() if k != "errors"},
               "flow": {**{k: v for k, v in flow_diag.items() if k != "errors"},
                        "error_n": len(flow_diag["errors"]),
@@ -845,7 +892,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         index_row = us_research_badge.latest_index_row(macro)
         output["us_research"] = _us_research_block(
             [t for t in NASDAQ_SNAPSHOT if t != "SOXL"], frames, sources, price_errors,
-            index_row, limit=limit, start_date=config["sample_start"])
+            index_row, limit=limit, start_date=config["sample_start"],
+            expected_last=expected_dates.get("NASDAQ100"))
         _log("US_RESEARCH " + json.dumps(
             {k: v for k, v in output["us_research"].items() if k in ("status", "counts")},
             ensure_ascii=False))

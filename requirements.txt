@@ -8,3 +8,5 @@ yfinance>=0.2.60,<2
 lxml>=5,<7
 requests>=2.31,<3
 scikit-learn>=1.5,<2
+
+exchange-calendars>=4.8,<5

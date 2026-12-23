@@ -289,6 +289,18 @@ def snapshot(live, summary=None, now=None):
                 reasons[code] = s_plus_pattern.failed_text(s_plus) or "S+ 조건 미달"
             else:
                 reasons[code] = S_PLUS_MISSING_TEXT
+        # A published production snapshot can be dated only yesterday yet still be stale.
+        # Never promote such a cohort to a new buy after the next market close.
+        if live.get("_refresh_source"):
+            try:
+                from market_sessions import latest_closed_session
+                expected=latest_closed_session(cohort,now)
+                if _text(block.get("signal_bar_date")) != expected:
+                    for code in list(passed):
+                        reasons[code]="최신 종가 미확인"
+                    passed={}
+            except Exception:
+                passed={}
         snap["cohorts"][cohort] = {
             "passed": passed, "reasons": reasons, "instruments": instruments,
             "bar_date": _text(block.get("signal_bar_date")),

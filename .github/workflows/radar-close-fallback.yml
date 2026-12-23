@@ -4,6 +4,9 @@ on:
   schedule:
     # 21:00 KST, after the existing 19:30 scan has had time to finish.
     - cron: '0 12 * * 1-5'
+    - cron: '45 12 * * 1-5'
+    # 07:30 KST Tue–Sat: after the US market close.
+    - cron: '30 22 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -17,32 +20,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Check whether the existing refresh needs a fallback
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check whether latest sessions are actually complete
         id: needs
         run: |
+          pip install 'exchange-calendars>=4.8,<5'
           python - <<'PY'
           import json, os
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          today=datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
+          from refresh_health import issues
           try:
               d=json.load(open("data/live-candidates-latest.json"))
           except Exception:
               d={}
-          cohorts=d.get("cohorts") or {}
-          p=d.get("paper_portfolio") or {}
-          updated=d.get("generated_at_kst","")
-          ok=(str(updated)[:10]==today and str(p.get("updated_at_kst") or "")[:10]==today
-              and not d.get("paper_portfolio_error")
-              and all((cohorts.get(c) or {}).get("signal_bar_date")==today for c in ("KOSPI","KOSDAQ")))
+          failures=issues(d)
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
-              f.write("needed="+("false" if ok else "true")+"\n")
-          print("Existing daily close snapshot current:",ok)
+              f.write("needed="+("true" if failures else "false")+"\n")
+          print("Refresh required:", failures)
           PY
-      - uses: actions/setup-python@v5
-        if: steps.needs.outputs.needed == 'true'
-        with:
-          python-version: '3.11'
       - name: Install dependencies
         if: steps.needs.outputs.needed == 'true'
         run: pip install -r requirements.txt
@@ -50,7 +46,7 @@ jobs:
         if: steps.needs.outputs.needed == 'true'
         env:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-        run: python live_screen.py
+        run: python live_screen.py --us-research
       - name: Publish only checked output
         if: steps.needs.outputs.needed == 'true'
         run: |
@@ -62,6 +58,9 @@ jobs:
           p=d.get("paper_portfolio") or {}
           if p.get("schema")!=1:
               raise SystemExit("Paper state missing")
+          from refresh_health import issues
+          remaining=issues(d)
+          print("Remaining price/date failures (not a clean run):",remaining)
           print(d.get("generated_at_kst"),d.get("signal_bar_date"),p.get("summary"))
           PY
           git config user.name "stock-radar-close"

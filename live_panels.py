@@ -231,7 +231,13 @@ def render_signal_ledger(st, path=None, ledger=None):
     """📒 실전 신호 기록부 탭. 기록부가 비어 있어도 가짜 데이터 없이 안내만 보여 준다."""
     if ledger is None:
         target = Path(path) if path else LEDGER_PATH
-        ledger = ledger_lib.load_ledger(target)
+        from snapshot_loader import load_latest
+        ledger = load_latest(target)
+    if ledger is None:
+        st.warning("기록부 읽기 실패 — 신호 0건으로 집계하지 않습니다.")
+        return
+    if ledger.get("_refresh_warning"):
+        st.warning(ledger["_refresh_warning"])
     st.subheader("📒 실전 신호 기록부 — 매일 자동 기록·추적")
     st.caption("장마감 갱신이 끝나면 그날 새로 포착된 🟢 매수·🟡 관심 신호를 중복 없이 누적하고, "
                "이후 5거래일·10거래일(보유 기준 HOLD_DAYS=10) 종가 수익률·목표/손절 도달·"
@@ -318,15 +324,22 @@ def render_freshness(st, live, now=None):
         st.warning("종가 신호 파일 없음 — 오늘 0건으로 해석하면 안 됩니다.")
         return
     from paper_portfolio import _asof
+    from market_sessions import latest_closed_session
     n=_asof(now)
+    if live.get("_refresh_warning"):
+        st.warning(live["_refresh_warning"])
     parts=[]
     stale=[]
     for cohort,block in (live.get("cohorts") or {}).items():
         day=block.get("signal_bar_date")
         parts.append(f"{COHORT_LABELS.get(cohort,cohort)} {day or '결측'}")
-        if cohort in ("KOSPI","KOSDAQ","TIGER_ETF") and n.weekday()<5 and n.hour>=16 and str(day)!=str(n.date()):
-            stale.append(COHORT_LABELS.get(cohort,cohort))
+        try:
+            expected=latest_closed_session(cohort,n)
+        except Exception:
+            expected=None
+        if expected is None or str(day)!=expected:
+            stale.append(f"{COHORT_LABELS.get(cohort,cohort)} (예정 {expected or '미확인'})")
     if stale:
-        st.warning("최신 국내 장마감 기준 미확인: "+", ".join(stale)+" · 이전 결과로 오늘 매수 여부를 판단하지 마세요. (휴장일/갱신 중 포함)")
+        st.warning("최신 장마감 기준 미확인: "+", ".join(stale)+" · 이전 결과로 오늘 매수 여부를 판단하지 마세요. (휴장일/갱신 중 포함)")
     st.caption("시장별 신호 기준일: "+" · ".join(parts)+" | 파일 생성 "+str(live.get("generated_at_kst") or "미확인")[:19]
                +" | 현재 파일 시세 실패 "+str(len(live.get("price_errors") or {}))+"건")

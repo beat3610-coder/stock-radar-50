@@ -567,7 +567,8 @@ def load_summary(path=DEFAULT_SUMMARY_PATH):
 
 
 def load_live(path="data/live-candidates-latest.json"):
-    return load_summary(path) if Path(path).exists() else None
+    from snapshot_loader import load_latest
+    return load_latest(path)
 
 
 def opendart_key_present():

@@ -76,3 +76,12 @@ def test_blocked_signal_not_counted_as_watch(tmp_path):
     assert not ledger_state["signals"]
     result=live._cohort_breakdown("KOSPI",total_symbols=1,data_issues={},today=[r],bar_date=START,market_regime="NEUTRAL")
     assert result["data_unavailable"]==1 and result["watch_n"]==result["buy_n"]==0
+
+def test_same_close_retry_adds_recovered_symbols_without_rewriting():
+    f=frame([START])
+    first=update(None,snap(START,row("A",START)),{"A":f},{"KOSPI":f},START+" 19:30")
+    prior=dict(first["signals"][f"KOSPI:A:{START}"])
+    second=update(first,snap(START,row("A",START,False),row("B",START)),{"A":f,"B":f},{"KOSPI":f},START+" 21:00")
+    assert len(second["signals"])==2
+    assert second["signals"][f"KOSPI:A:{START}"]==prior
+    assert second["signals"][f"KOSPI:B:{START}"]["status"]=="PENDING"

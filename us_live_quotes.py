@@ -190,7 +190,7 @@ def _baseline_from_intraday(intraday, now_et: pd.Timestamp):
     return base_date, closes[base_date][1], (closes[prev][1] if prev else None)
 
 
-def build_quote(ticker, daily, intraday, *, now=None, name=None) -> dict:
+def build_quote(ticker, daily, intraday, *, now=None, name=None, expected_session=None) -> dict:
     """한 종목의 최신 시세 + 직전 정규장 종가 대비 등락률. 네트워크 없이 계산만 한다."""
     now_et = _now_et(now)
     quote = {
@@ -222,6 +222,10 @@ def build_quote(ticker, daily, intraday, *, now=None, name=None) -> dict:
                 base_close = None
             if len(completed)>1:
                 prev_close = completed[-2][1]
+    if expected_session is not None:
+        target = pd.Timestamp(expected_session).date()
+        if base_date != target:
+            base_date, base_close, prev_close, baseline_missing = target, None, None, True
     intra = _clean(intraday)
     minute_date, minute_close, _ = _baseline_from_intraday(intra, now_et)
     if minute_date is not None and (base_date is None or minute_date > base_date):
@@ -334,10 +338,29 @@ def fetch_quotes(tickers=None, *, downloader=None, now=None, timeout_s: float = 
             snapshot["quotes"][code] = build_quote(code, None, None, now=now)
             snapshot["quotes"][code]["note"] = "시세 조회 실패 — 직전 정규장 종가도 확인하지 못했습니다."
         return snapshot
+    expected_session=None
+    recovered={}
+    if downloader is None:
+        try:
+            from market_sessions import latest_closed_session
+            from providers import _recover_yahoo_close
+            expected_session=latest_closed_session("US",now)
+            # Keep the panel responsive; only the three headline ETFs need this extra fallback.
+            def repair_headline():
+                return {c:_recover_yahoo_close(_ticker_frame(daily,c),c,expected_session)
+                        for c in codes if c in TICKER_NAMES}
+            recovered=_with_deadline(repair_headline,8)
+        except Exception:
+            recovered={}
     for code in codes:
         try:
+            day_frame, repaired = recovered.get(code,(_ticker_frame(daily,code),False))
             snapshot["quotes"][code] = build_quote(
-                code, _ticker_frame(daily, code), _ticker_frame(intraday, code), now=now)
+                code, day_frame, _ticker_frame(intraday, code), now=now,expected_session=expected_session)
+            if repaired:
+                snapshot["quotes"][code]["note"] += " · 같은 거래일 확정 정규장 종가 확인"
+                snapshot["quotes"][code]["close_verified_by"]="Yahoo final regular quote"
+
         except Exception as exc:
             snapshot["quotes"][code] = build_quote(code, None, None, now=now)
             snapshot["quotes"][code]["note"] = f"시세 해석 오류: {type(exc).__name__}"
