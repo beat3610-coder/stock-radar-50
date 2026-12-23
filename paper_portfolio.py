@@ -67,6 +67,13 @@ def fresh_cohort(cohort, block, macro, now):
     ds = _market_dates(macro,cohort,now)
     if not ds or str(block.get("signal_bar_date")) != ds[-1]:
         return False
+    # A lagging market-index file cannot declare an older session fresh.
+    try:
+        from market_sessions import latest_closed_session
+        if latest_closed_session(cohort,now)!=ds[-1]:
+            return False
+    except Exception:
+        return False
     local = now.tz_convert("America/New_York") if cohort in US else now
     # Domestic end-of-day intake only; US previous completed session can be captured before open.
     if cohort not in US:
@@ -120,16 +127,17 @@ def update(previous, snapshot, frames, macro, now=None):
             if prior and not (prior.get("status")=="SKIP_DATA" and prior.get("reason")=="시세 교차검증 실패/미확인"):
                 continue
             reason=None
-            if row.get("quote_blocked") or quote_gate.classify(row.get("quote_check")) not in (quote_gate.PASS,quote_gate.WARN):
-                reason="시세 교차검증 실패/미확인"
-            elif row.get("market_regime")=="RISK_OFF" or diag.get("market_regime")=="RISK_OFF":
+            if row.get("market_regime")=="RISK_OFF" or diag.get("market_regime")=="RISK_OFF":
                 reason="시장 위험국면 차단"
+            elif row.get("quote_blocked") or quote_gate.classify(row.get("quote_check")) not in (quote_gate.PASS,quote_gate.WARN):
+                reason="시세 교차검증 실패/미확인"
             elif not positive(row.get("close")):
                 reason="신호 종가 없음"
-            if prior and reason:
+            if prior and (reason or state.get("processed_through",{}).get(cohort,"")>day):
                 continue
             state["signals"][sid]={"id":sid,"cohort":cohort,"ticker":ticker,"name":row.get("name") or ticker,
-                "grade":_grade(row),"signal_date":day,"captured_at":now.isoformat(),
+                "grade":_grade(row),"signal_date":day,"captured_at":(prior or {}).get("captured_at") or now.isoformat(),
+                "verified_at":now.isoformat() if reason is None else None,
                 "signal_close":positive(row.get("close")),"status":"SKIP_DATA" if reason else "PENDING",
                 "reason":reason}
     # Process each next session by chronological day, buying before closing (no reuse of future cash).
