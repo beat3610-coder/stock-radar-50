@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install streamlit plotly pandas numpy
+      - run: pip install -r requirements.txt
       - name: Verify customer access-policy edge cases
         run: python test_access_control.py
       - name: Verify KR to KQ to US to KR switching
