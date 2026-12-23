@@ -71,6 +71,7 @@ st.markdown("<style>.block-container{padding-top:1.4rem;max-width:1560px}.stMetr
             "details summary p{font-weight:650 !important}"
             "</style>",unsafe_allow_html=True)
 st.title("📈 STOCK RADAR")
+st.link_button("🧪 10억 가상투자 연구실 (별도 프로그램)", "https://paper-investment-1b.plushcliff10.chatgpt.site")
 # 첫 화면은 '시장국면 + 오늘 매수 후보 + 기준일' 하나로 끝낸다. 나머지 설명은 아래 탭·expander로 내렸다.
 bde_summary=load_bde_summary()
 bde_live=load_bde_live()
@@ -1061,8 +1062,6 @@ with theme_tab:
     except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
 
 with ledger_tab:
-    try:live_panels.render_paper_portfolio(st,bde_live)
-    except Exception as exc:st.error(f"가상투자 화면 표시 실패 ({type(exc).__name__})")
     # 📒 실전 신호 기록부: 매일 갱신이 남긴 실전 누적 신호와 5·10거래일 결과를 별도 탭에서 보여 준다.
     # 실전 🟢 매수 신호가 0건이면 가짜 기록 없이 안내문만 띄운다.
     try:live_panels.render_signal_ledger(st)
