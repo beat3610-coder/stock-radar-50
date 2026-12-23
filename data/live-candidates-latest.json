@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-23 21:37:49.581021+09:00",
+ "generated_at_kst": "2026-12-23 21:57:22.889419+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -1985,7 +1985,7 @@
     "market_index_ma200_gap_pct": -19.43,
     "market_volatility_ratio": 0.85,
     "vix_expanding_percentile": null,
-    "usdkrw_20d_change_pct": -0.3,
+    "usdkrw_20d_change_pct": -0.29,
     "cohort_proxy_ma200_gap_pct": -4.17,
     "condition_failures": {
      "종가 > MA200": 79,
@@ -3053,7 +3053,7 @@
     "market_index_ma200_gap_pct": -18.09,
     "market_volatility_ratio": 0.89,
     "vix_expanding_percentile": null,
-    "usdkrw_20d_change_pct": -0.3,
+    "usdkrw_20d_change_pct": -0.29,
     "cohort_proxy_ma200_gap_pct": -8.58,
     "condition_failures": {
      "종가 > MA200": 66,
@@ -3130,7 +3130,7 @@
     "market_index_ma200_gap_pct": -19.43,
     "market_volatility_ratio": 0.85,
     "vix_expanding_percentile": null,
-    "usdkrw_20d_change_pct": -0.3,
+    "usdkrw_20d_change_pct": -0.29,
     "cohort_proxy_ma200_gap_pct": -33.69,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3211,7 +3211,7 @@
  "signal_bar_date": "2026-12-23",
  "screening_breakdown": {
   "bar_date": "2026-12-23",
-  "generated_at_kst": "2026-12-23 21:37:49.581021+09:00",
+  "generated_at_kst": "2026-12-23 21:57:22.889419+09:00",
   "total_symbols": 203,
   "data_unavailable": 3,
   "valid_symbols": 200,
@@ -3964,7 +3964,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-23T21:44:25.357875+09:00",
+  "updated_at_kst": "2026-12-23T22:05:02.202209+09:00",
   "total_n": 1,
   "buy_n": 0,
   "watch_n": 1,
@@ -4031,7 +4031,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-23T21:44:25.363926+09:00",
+  "updated_at_kst": "2026-12-23T22:05:02.208913+09:00",
   "intake_count": 0,
   "processed_through": {
    "KOSPI": "2026-12-23",
