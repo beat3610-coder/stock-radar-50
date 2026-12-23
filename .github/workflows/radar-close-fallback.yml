@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,11 +48,28 @@ jobs:
       - name: Install dependencies
         if: steps.needs.outputs.needed == 'true'
         run: pip install -r requirements.txt
+      - name: Restore validated price history
+        if: steps.needs.outputs.needed == 'true'
+        id: price_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/stock-radar/prices
+          key: radar-price-history-v1-${{ github.run_id }}
+          restore-keys: |
+            radar-price-history-v1-
       - name: Refresh complete daily signal file and paper account
+        timeout-minutes: 55
         if: steps.needs.outputs.needed == 'true'
         env:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
         run: python live_screen.py --us-research
+      - name: Save validated price history for the next run
+        if: always() && steps.needs.outputs.needed == 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .cache/stock-radar/prices
+          key: radar-price-history-v1-${{ github.run_id }}
       - name: Publish only checked output
         if: steps.needs.outputs.needed == 'true'
         run: |
