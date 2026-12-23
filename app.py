@@ -12,7 +12,7 @@ from universe import get_universe
 from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import (load_summary as load_bde_summary,load_live as load_bde_live,
-                           render as render_bde,market_status_banner,bde_expander_title)
+                           render as render_bde,bde_expander_title)
 import signal_badge
 import quote_gate
 import elite_badge
@@ -182,7 +182,6 @@ def render_soxl_focus(snapshot):
     <div><small>최근 체결 · {safe(q.get("session") or "자료 없음")}</small><strong style="font-size:18px">{safe(current)}{safe(pct_text)}</strong>
     <small>{safe(q.get("price_time_kst") or "시각 미확인")}</small></div></div>""",unsafe_allow_html=True)
 render_soxl_focus(us_live)
-market_status_banner(st,bde_live)
 try:live_panels.render_freshness(st,bde_live)
 except Exception:st.warning("데이터 기준일 확인 불가")
 st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
