@@ -12,7 +12,7 @@ from universe import get_universe
 from engine import compute,evaluate
 from providers import get_prices,get_flows,verify_recent_close
 from bde_dashboard import (load_summary as load_bde_summary,load_live as load_bde_live,
-                           render as render_bde,bde_expander_title)
+                           render as render_bde)
 import signal_badge
 import quote_gate
 import elite_badge
@@ -77,13 +77,16 @@ st.markdown("""<style>
 .sr-hero::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-120px;border:1px solid #d6ba7844;border-radius:50%;pointer-events:none}
 .sr-overline{font-size:12px;font-weight:750;color:#e6c984;letter-spacing:.07em}
 .sr-hero-title{font-size:clamp(1.25rem,2.7vw,1.8rem);font-weight:850;margin:5px 0 8px;letter-spacing:-.035em;line-height:1.3}
+.sr-markets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 11px}
+.sr-market{display:flex;flex-direction:column;gap:3px;padding:8px 10px;background:#18334d;border:1px solid #3b5268;border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.sr-market span{font-size:12px;color:#cbd7e5}.sr-market b{font-size:15px;color:#f4f8ff}
 .sr-dates{font-size:12px;line-height:1.5;color:#c9d8e8;display:flex;flex-wrap:wrap;gap:8px 16px}
 .sr-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#213c55;border:1px solid #466078;padding:4px 9px;color:#dee8f5;font-size:12px}
 .sr-pill.sr-warn{background:#4b3a2a;border-color:#a7864c;color:#f7dfa0}
 .sr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
 .sr-kpi{background:#1b3653;border:1px solid #3b5268;border-radius:15px;padding:13px 15px;min-width:0}
 .sr-kpi-label{font-size:13px;color:#cbd7e5;font-weight:650}
-.sr-kpi strong{display:block;font-size:clamp(1.6rem,3.7vw,2.25rem);line-height:1.3;font-weight:850;font-variant-numeric:tabular-nums;color:#f4f8ff;letter-spacing:-.04em}
+.sr-kpi strong{display:block;font-size:clamp(1.6rem,3.7vw,2.25rem);line-height:1.3;font-weight:850;font-variant-numeric:tabular-nums;color:#f4f8ff;letter-spacing:-.04em;overflow-wrap:anywhere}
 .sr-kpi.buy strong{color:#67e8bb}.sr-kpi.watch strong{color:#f6d483}
 .sr-kpi-note{font-size:11px;color:#b6c6d8;line-height:1.4;margin-top:3px}
 .sr-soxl{border-radius:15px;border:1px solid #526b86;background:linear-gradient(110deg,#112843,#1a3553);color:#fff;padding:14px 17px;
@@ -98,7 +101,7 @@ div[data-testid="stExpander"] summary p{font-weight:650!important}
 [data-testid="stTabs"] [role="tab"]{border-radius:9px;padding:9px 12px;font-weight:700}
 [data-testid="stLinkButton"] a{background:#173652;color:#fff;border:1px solid #526b86;border-radius:12px;font-weight:750;min-height:42px}
 [data-testid="stLinkButton"] a:hover{background:#22496e;color:#fff;border-color:#d6ba78}
-@media(max-width:680px){.block-container{padding:1rem .8rem 2rem}.sr-hero{border-radius:17px;padding:15px 13px}
+@media(max-width:680px){.block-container{padding:1rem .8rem 2rem}.sr-hero{border-radius:17px;padding:15px 13px}.sr-markets{grid-template-columns:repeat(2,minmax(0,1fr))}.sr-market{flex-direction:row;align-items:center;justify-content:space-between}
 .sr-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.sr-kpi{padding:10px 11px}.sr-kpi:last-child{grid-column:1/-1}
 .sr-kpi:last-child strong{display:inline-block;font-size:1.4rem;margin-right:8px}.sr-kpi-label{font-size:12px}.sr-kpi-note{font-size:11px}
 .sr-soxl{padding:12px 13px}.sr-soxl strong{font-size:21px}.sr-dates{gap:6px 10px}.sr-hero-title{margin-top:4px}}
@@ -114,35 +117,68 @@ def render_dashboard_hero(live):
     live=live or {}
     regime, market_map = market_regimes(live)
     words={"RISK_OFF":"위험","NEUTRAL":"중립","RISK_ON":"상승","UNKNOWN":"미확인"}
-    summary=" · ".join(f"{k} {words.get(v,v)}" for k,v in market_map.items()) or "시장 자료 미확인"
+    market_tags="".join(f'<div class="sr-market"><span>{h(k)}</span><b>{h(words.get(v,"미확인"))}</b></div>' for k,v in market_map.items())
+    if not market_tags:market_tags='<div class="sr-market">시장 자료 미확인</div>'
     breakdown=live.get("screening_breakdown") or {}
-    def value(key):
-        v=breakdown.get(key)
-        return f"{v:,}" if isinstance(v,int) and v>=0 else "—"
-    latest=live.get("signal_bar_date") or "미확인"
+    cohorts=live.get("cohorts") or {}
+    blocks=[cohorts.get(c) or {} for c in ("KOSPI","KOSDAQ","TIGER_ETF","SOXL")]
+    def count(v):
+        return v if isinstance(v,int) and not isinstance(v,bool) and v>=0 else None
+    buy=count(breakdown.get("buy_n"))
+    watch=count(breakdown.get("watch_n"))
+    # Old-format snapshots can still prove no signal when every known cohort has
+    # an explicitly recorded zero raw signal and an explicitly empty signal list.
+    # Never infer a current zero from a missing value.
+    zero_raw=all(count(b.get("raw_signal_n"))==0 and b.get("today_signals")==[] for b in blocks)
+    if zero_raw:
+        if buy is None:buy=0
+        if watch is None:watch=0
+    total=count(breakdown.get("total_symbols"))
+    missing=count(breakdown.get("data_unavailable"))
+    checked=count(breakdown.get("valid_symbols"))
+    if checked is None:
+        observed=[count((b.get("diagnostics") or {}).get("symbols_checked")) for b in blocks]
+        if all(v is not None for v in observed):checked=sum(observed)
+    if total is not None:
+        coverage_label="분석 대상"
+        coverage=total
+        coverage_note=f"미확인 {missing:,}건" if missing is not None else "누락 수 미확인"
+    else:
+        coverage_label="확인한 종목"
+        coverage=checked
+        errs=live.get("price_errors")
+        coverage_note=f"시세 조회 실패 {len(errs):,}건" if isinstance(errs,dict) else "누락 수 미확인"
+    def value(v,suffix):
+        return f"{v:,}{suffix}" if v is not None else "미확인"
     stale=False
     try:
         from market_sessions import latest_closed_session
         for c in ("KOSPI","KOSDAQ","TIGER_ETF","SOXL"):
-            if (live.get("cohorts",{}).get(c) or {}).get("signal_bar_date") != latest_closed_session(c):
+            if (cohorts.get(c) or {}).get("signal_bar_date") != latest_closed_session(c):
                 stale=True
     except Exception: stale=True
     if live.get("_refresh_warning"): stale=True
-    source="갱신 확인 필요" if stale else "거래일 확인"
+    source="최신 종가 미반영" if stale else "최신 종가 반영 완료"
     cls=" sr-warn" if stale else ""
-    note="이전 기준 집계 · 신규 판정 아님" if stale else "확정 일봉 집계"
+    note="이전 자료" if stale else "최신 종가 기준"
+    kr_dates={b.get("signal_bar_date") for b in blocks[:3]}
+    kr_date=next(iter(kr_dates)) if len(kr_dates)==1 else None
+    us_date=blocks[3].get("signal_bar_date")
+    dates=f'국내 {str(kr_date)[5:10]} · SOXL {str(us_date)[5:10]}' if kr_date and us_date else "시장별 기준일은 시세 갱신 내역에서 확인"
     st.markdown(f"""<div class="sr-hero">
-      <div class="sr-overline">투자 브리핑 / 시장 현황</div>
-      <div class="sr-hero-title">{h(summary)}</div>
-      <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>신호 기준일 {h(latest)}</span></div>
+      <div class="sr-overline">투자 브리핑</div>
+      <div class="sr-hero-title">시장 상황</div>
+      <div class="sr-markets">{market_tags}</div>
+      <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>{h(dates)}</span></div>
       <div class="sr-kpis">
-        <div class="sr-kpi buy"><div class="sr-kpi-label">정예 매수</div><strong>{h(value("buy_n"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
-        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value("watch_n"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
-        <div class="sr-kpi"><div class="sr-kpi-label">전체 분석 대상</div><strong>{h(value("total_symbols"))}</strong><div class="sr-kpi-note">시세·판정 누락 {h(value("data_unavailable"))}건</div></div>
+        <div class="sr-kpi buy"><div class="sr-kpi-label">매수 후보</div><strong>{h(value(buy,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
+        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value(watch,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
+        <div class="sr-kpi"><div class="sr-kpi-label">{h(coverage_label)}</div><strong>{h(value(coverage,"종목"))}</strong><div class="sr-kpi-note">{h(coverage_note)}</div></div>
       </div>
       </div>""",unsafe_allow_html=True)
+    return stale
 
-render_dashboard_hero(bde_live)
+market_data_stale=render_dashboard_hero(bde_live)
 st.link_button("10억 가상투자 연구실 바로가기 ↗", "https://paper-investment-1b.plushcliff10.chatgpt.site")
 # 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
 # 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
@@ -178,30 +214,55 @@ def render_soxl_focus(snapshot):
     try: pct_text=f" · {float(pct):+.2f}%" if math.isfinite(float(pct)) else ""
     except (TypeError,ValueError):pct_text=""
     st.markdown(f"""<div class="sr-soxl"><div><div class="sr-soxl-label">집중 추적 · SOXL</div>
-    <strong>{safe(close)}</strong><small>확정 정규장 종가 · {safe(q.get("regular_close_date") or "미확인")}</small></div>
-    <div><small>최근 체결 · {safe(q.get("session") or "자료 없음")}</small><strong style="font-size:18px">{safe(current)}{safe(pct_text)}</strong>
+    <strong>{safe(close if close!="—" else "미확인")}</strong><small>{safe("지난 정규장 종가" if close!="—" else "종가 확인 대상일")} · {safe(q.get("regular_close_date") or "날짜 미확인")}</small></div>
+    <div><small>최근 가격 · {safe({"프리마켓":"장 시작 전","애프터마켓":"장 종료 후"}.get(q.get("session"),q.get("session")) or "자료 없음")}</small><strong style="font-size:18px">{safe(current if current!="—" else "미확인")}{safe(pct_text)}</strong>
     <small>{safe(q.get("price_time_kst") or "시각 미확인")}</small></div></div>""",unsafe_allow_html=True)
 render_soxl_focus(us_live)
-try:live_panels.render_freshness(st,bde_live)
-except Exception:st.warning("데이터 기준일 확인 불가")
-st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
-# 🧮 오늘 🟢 매수가 0건(또는 N건)인 이유를 단계별로 쪼개 보여 주는 요약 카드(구형 파일은 안내만).
-try:live_panels.render_screening_breakdown(st,bde_live)
-except Exception as exc:st.caption(f"매수 이유 분해 카드를 그리지 못했습니다({type(exc).__name__}).")
+# Keep the latest-data warning visible, but move repeated and technical details behind one touch.
+if market_data_stale:
+    st.markdown("**이전 자료입니다.** 최신 종가 확인 후 매수 여부를 판단하세요.")
+with st.expander("시세 갱신 내역",expanded=False):
+    try:live_panels.render_freshness(st,bde_live)
+    except Exception:st.warning("자료 기준일을 확인할 수 없습니다.")
+    st.caption("시장별 마지막 확인 날짜와 시세 조회 실패 건수를 보여줍니다.")
 
 us_alert=us_live_quotes.night_alert(us_live.get("quotes"))
-# 🧭 B+D+E 실전 필터 바로 위: 미국 야간장이 -3% 이상 급락 중일 때만 뜨는 경고 배너.
 us_live_quotes.render_banner(st,us_alert)
-# B+D+E(위험국면 + 공시 + 실적) 최근 필터와 오늘의 후보. 값은 커밋된 감사 요약에서만 읽는다.
-# 표의 🟢 매수도 상단 🧭 B+D+E 패널과 같은 판정 파일을 쓴다(정예 통과 종목에만 매수).
+# Existing decision, audit and screening functions remain unchanged.
 elite_snapshot=elite_badge.snapshot(bde_live,bde_summary)
-with st.expander("🧭 B+D+E 실전 필터 · 최근 후보"+bde_expander_title(bde_live),expanded=False):
+with st.expander("매수 후보와 선정 기준",expanded=False):
+    st.markdown("**매수 후보는 어떻게 고르나요?**")
+    st.caption("먼저 주가가 오르기 시작하는 다섯 가지 패턴을 찾고, 아래 기준으로 걸러냅니다.")
+    st.markdown("1. **시장 위험(B)**: 주식시장이 위험한 때는 신규 매수를 보류합니다.\n"
+                "2. **기업 공시(D)**: 기업의 중요한 공시를 확인합니다.\n"
+                "3. **기업 실적(E)**: 실적 확인은 자료 부족 시 보류될 수 있습니다.\n"
+                "4. **추가 매수 기준(S+)**: 최근 60거래일 최고가와 3% 이내, 거래량은 20일 평균의 2배 이상, 최근 5거래일 기관 순매수, RSI 50~68(주가 상승·하락 강도 지표)을 확인합니다.")
+    st.caption("ETF와 해외 종목은 국내 기업 공시·실적 확인 대상이 아닙니다. 공시·실적을 확인하지 못한 경우를 통과로 표시하지 않습니다.")
+    st.caption("매수: 모든 적용 기준을 통과. 관심: 후보 신호는 있으나 최종 매수 기준 미달. 기준은 그대로입니다.")
+    if market_data_stale:
+        st.caption("아래는 마지막으로 확인한 종가 기준 기록이며 오늘의 판단이 아닙니다.")
+    if live_panels.breakdown_of(bde_live) is not None:
+        try:live_panels.render_screening_breakdown(st,bde_live)
+        except Exception:st.caption("종목별 선정 이유를 불러오지 못했습니다.")
+    else:
+        st.caption("종목별 선정 이유는 다음 정상 갱신부터 표시됩니다.")
     render_bde(st,bde_summary,bde_live)
-# 🇺🇸 미국장 실시간 시세 패널(접힘): 야간/장외 포함 최신 가격과 기준 시각(KST).
-try:
-    us_live_quotes.render_panel(st,us_live,us_alert)
-except Exception as exc:
-    st.caption(f"미국장 실시간 시세 패널을 그리지 못했습니다({type(exc).__name__}).")
+
+with st.expander("미국 주식·ETF 시세",expanded=False):
+    try:
+        table=us_live_quotes.quote_table(us_live.get("quotes"))
+        st.dataframe(table.rename(columns={"티커":"종목 코드","세션":"거래 시간대","상태":"조회 상태"}),hide_index=True,use_container_width=True)
+        st.caption("QQQ·QLD·SOXL의 최근 가격과 지난 정규장 종가입니다. 등락률은 직전 정규장 종가 대비입니다. 출처: "+us_live_quotes.QUOTE_SOURCE)
+        if us_live.get("error"):
+            st.caption("일부 시세가 확인되지 않았습니다. 확인된 값만 표시합니다.")
+        for code,_ in us_live_quotes.WATCH_TICKERS:
+            note=((us_live.get("quotes") or {}).get(code) or {}).get("note")
+            if note:st.caption(f"{code}: {note}")
+        if us_alert.get("stale_text") and not us_alert.get("active"):
+            st.caption(us_alert["stale_text"])
+        st.caption(f"급락 경고: QQQ {us_live_quotes.CRASH_PCT:.1f}%, QLD {us_live_quotes.LEVERAGED_CRASH_PCT['QLD']:.1f}%, SOXL {us_live_quotes.LEVERAGED_CRASH_PCT['SOXL']:.1f}% 이하. 마지막 체결이 {us_live_quotes.FRESH_MINUTES}분보다 오래되면 경고하지 않습니다.")
+    except Exception:st.caption("미국 시세를 불러오지 못했습니다.")
+st.caption("투자 참고용 · 최종 투자 판단과 손익은 본인 책임입니다.")
 # 옛 연구·검증 패널 7개(예측모델 개선 현황 · 실전 합격 검증표 · 독립 검증 판정 ·
 # 3회 확률 연구 · 60% 목표 · 시장별 전략 비교 · 검증 승인 센터)는 2026-12-05 첫 화면 정리에서 제거했다.
 # 감사 근거는 🧭 B+D+E 패널 안에 그대로 남아 있고, audit_runtime·감사 파일은 백그라운드에서 계속 돈다.
