@@ -585,6 +585,191 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
             "missing": missing, "note": us_research_badge.rule_text()}
 
 
+def _general_flow_at(price_frame, flow_frame):
+    """Convert exact last 20 price sessions into engine's manual aggregate."""
+    if flow_frame is None or len(price_frame)<20:return None
+    required=["foreign_net_shares","institution_net_shares"]
+    if not all(c in flow_frame for c in required):return None
+    try:
+        days=pd.DatetimeIndex(price_frame.index[-20:]).tz_localize(None).normalize()
+        flow=flow_frame[required].copy()
+        flow.index=pd.DatetimeIndex(flow.index).tz_localize(None).normalize()
+        flow=flow[~flow.index.duplicated(keep="last")].reindex(days)
+        flow=flow.apply(pd.to_numeric,errors="coerce")
+        if flow.shape!=(20,2) or not np.isfinite(flow.to_numpy()).all():return None
+        return {"date":str(days[-1].date()),"source":"NAVER daily flow, aligned 20 sessions",
+                **{k:{"5일":float(flow[c].tail(5).sum()),"20일":float(flow[c].sum())}
+                   for k,c in [("외국인",required[0]),("기관",required[1])]}}
+    except Exception:return None
+
+
+def _general_watch_and_paper(output, frames, flow_frames, sources, expected_dates,
+                             tickers_by_cohort, names, macro, scan_now, *,
+                             verifier=None, eval_fn=None, regime_fn=None,
+                             nasdaq_tickers=None, verification_budget_sec=300):
+    """Separate general WATCH research, and extend only the paper input copy.
+
+    Use the manual engine and badge pipeline, but the verified batch closes and
+    dated batch investor flows. Do not claim that provider values or the manual
+    analysis cache are identical. No research stats or live ledger are mutated.
+    """
+    import copy
+    import signal_badge
+    import elite_badge
+    from engine import evaluate
+    from market_context import _macro_feature_row
+    from universe import NASDAQ_SNAPSHOT
+    verifier=verifier or verify_close
+    eval_fn=eval_fn or evaluate
+    regime_fn=regime_fn or _macro_feature_row
+    started=time.monotonic()
+    elite=elite_badge.snapshot(output,now=scan_now)
+    existing=output.get("cohorts") or {}
+    research=output.get("us_research") or {}
+    research_map={r.get("ticker"):r for r in research.get("verdicts") or [] if isinstance(r,dict)}
+    stocks={c:list(dict.fromkeys(v)) for c,v in tickers_by_cohort.items()}
+    if research:
+        stocks["US"]=[t for t in dict.fromkeys(NASDAQ_SNAPSHOT if nasdaq_tickers is None else nasdaq_tickers) if t!="SOXL"]
+    paper={"cohorts":copy.deepcopy(existing)}
+    groups={}
+    elite_buy_keys=set()
+    elite_watch_keys=set()
+    # These sets mirror the existing research dashboard's raw-screen breakdown.
+    # Separate from the stricter paper eligibility test.
+    for cohort,block in existing.items():
+        day=block.get("signal_bar_date")
+        regime=(block.get("diagnostics") or {}).get("market_regime")
+        if not day or regime in (None,"RISK_OFF"):continue
+        for row in block.get("today_signals") or []:
+            if row.get("signal_date")!=day or row.get("quote_blocked") or not row.get("ticker"):continue
+            key=(cohort,row["ticker"],day)
+            if ((row.get("stages") or {}).get("B+D+E") or {}).get("accepted") is True and (row.get("elite") or {}).get("s_plus") is True:
+                elite_buy_keys.add(key)
+            else:elite_watch_keys.add(key)
+
+    for cohort,tickers in stocks.items():
+        market=MARKET.get(cohort,"US")
+        block=existing.get(cohort) or {}
+        day=expected_dates.get("NASDAQ100" if cohort=="US" else cohort)
+        diag=block.get("diagnostics") or {}
+        if cohort=="US":
+            try:regime=regime_fn(pd.Timestamp(day),"US",macro).get("market_regime") if day else None
+            except Exception:regime=None
+            date_ok=bool(day and (research.get("index") or {}).get("bar_date")==day)
+        else:
+            regime=diag.get("market_regime")
+            date_ok=bool(day and block.get("signal_bar_date")==day)
+        group={"signal_date":day,"regime":regime,"total":len(tickers),"checked":0,"rows":[],
+               "failed":[],"quote_excluded":0,"verification_requests":0,"quote_budget_excluded":0,
+               "status":"unavailable","count":None,"paper_eligible_count":None,"paper_added_count":0}
+        groups[cohort]=group
+        if not date_ok:
+            group["reason"]="최신 판정 기준일 미확인"
+            continue
+        original={r["ticker"]:r for r in block.get("today_signals") or [] if r.get("ticker") and r.get("signal_date")==day}
+        start=pd.Timestamp(scan_now.tz_convert("UTC").date())-pd.Timedelta(days=850)
+        candidates=[]
+        for ticker in tickers:
+            try:
+                frame=frames.get(ticker)
+                origin=sources.get(ticker) or {}
+                if frame is None or frame.empty or str(pd.Timestamp(frame.index[-1]).date())!=day or origin.get("last")!=day:
+                    raise ValueError("최신 검증 시세 없음")
+                mask=pd.DatetimeIndex(frame.index).tz_localize(None).normalize()>=start
+                x=compute(frame.loc[mask])
+                if len(x)<200:raise ValueError("가격 이력 부족")
+                flow=_general_flow_at(x,flow_frames.get(ticker)) if market in ("KR","KQ") else None
+                result=eval_fn(x,market=market,flow=flow)
+                if result.get("date")!=day or result.get("signal")=="데이터 부족":raise ValueError("일반 판정 자료 부족")
+                price=float(result["price"])
+                if not math.isfinite(price) or price<=0:
+                    raise ValueError("종가 이상")
+                group["checked"]+=1
+                raw_stage=signal_badge.stage_of(result.get("signal"))
+                rs=research_map.get(ticker) if cohort=="US" else None
+                research_state=(rs or {}).get("state") if (rs or {}).get("signal_date")==day else us_research_badge.NO_DATA
+                if cohort=="SOXL":research_state=us_research_badge.NO_BASELINE
+                if raw_stage not in (signal_badge.BUY,signal_badge.WATCH) and research_state!=us_research_badge.PASSED:
+                    continue
+                prior=original.get(ticker) or {}
+                cached=prior.get("quote_check") if prior.get("signal_date")==day and prior.get("close")==price else None
+                if isinstance(cached,dict) and cached:
+                    qc=cached
+                elif time.monotonic()-started>=verification_budget_sec:
+                    group["quote_budget_excluded"]+=1
+                    qc={"status":"unverified","reason":"일반 관심 추가 교차검증 시간 한도 초과"}
+                else:
+                    group["verification_requests"]+=1
+                    try:qc=verifier(ticker,market,day,price,origin.get("source") or "") or {}
+                    except Exception:qc={"status":"unverified","reason":"보조 시세 확인 오류"}
+                gate=quote_gate.classify(qc)
+                # An audited raw row keeps precedence even when a different
+                # general input happens to pass verification. An originally
+                # blocked row can't be promoted by reclassifying a copy.
+                prior_blocked=bool(prior and (prior.get("quote_blocked") or
+                                   quote_gate.classify(prior.get("quote_check")) not in (quote_gate.PASS,quote_gate.WARN)
+                                   or prior.get("market_regime")=="RISK_OFF"))
+                allowed=bool(not prior_blocked and regime in ("NEUTRAL","RISK_ON") and gate in (quote_gate.PASS,quote_gate.WARN))
+                if gate not in (quote_gate.PASS,quote_gate.WARN):group["quote_excluded"]+=1
+                quote_gate.apply_to_result(result,qc)
+                item={"코드":ticker,"매매 판단":result.get("signal"),"종가 교차검증":quote_gate.label(qc),
+                      us_research_badge.STATE_COLUMN:research_state,
+                      us_research_badge.JUDGE_COLUMN:(rs or {}).get("label") or research_state}
+                row={"ticker":ticker,"cohort":cohort,"name":names.get(ticker) or ticker,"signal_date":day,
+                     "close":price,"strategy":"general_watch","signal_origin":"general_watch",
+                     "general_signal":result.get("signal"),"reason":result.get("entry_reason") or result.get("signal"),
+                     "general_kind":"raw_watch" if raw_stage==signal_badge.WATCH else "demoted_buy",
+                     "flow_date":(flow or {}).get("date"),"flow_source":(flow or {}).get("source"),
+                     "market_regime":regime,"quote_check":qc,"quote_blocked":gate not in (quote_gate.PASS,quote_gate.WARN),
+                     "paper_eligible":allowed,"paper_block_reason":"정예 원신호 검증 보류" if prior_blocked else None,"stages":{},"elite":{}}
+                candidates.append((item,row))
+            except Exception as exc:
+                group["failed"].append({"ticker":ticker,"reason":str(exc)[:120]})
+        # Use the actual display classifiers once per market, not a new rule.
+        if candidates:
+            raw_view=signal_badge.badge_frame(pd.DataFrame([item for item,_ in candidates]))
+            view=elite_badge.judge(raw_view,elite,market)
+            for (item,row),label in zip(candidates,view["매매 판단"]):
+                if signal_badge.stage_of(label)==signal_badge.WATCH:
+                    group["rows"].append(row)
+        if group["checked"]:
+            group["count"]=len(group["rows"])
+            group["paper_eligible_count"]=sum(r["paper_eligible"] for r in group["rows"])
+            group["status"]="ok" if group["checked"]==group["total"] and not group["failed"] and not group["quote_budget_excluded"] else "partial"
+        # The paper copy retains original elite rows (BUY or WATCH) and appends
+        # only distinct, strictly verified general WATCH. Never convert US
+        # research passes to fabricated B+D+E/S+ approvals.
+        pb=paper["cohorts"].get(cohort)
+        if pb is None:
+            pb={"symbols":len(tickers),"signal_bar_date":day,"diagnostics":{"market_regime":regime},"today_signals":[]}
+            paper["cohorts"][cohort]=pb
+        rows=list(pb.get("today_signals") or [])
+        keys={(r.get("ticker"),r.get("signal_date")) for r in rows}
+        for r in group["rows"]:
+            key=(r["ticker"],r["signal_date"])
+            if r["paper_eligible"] and key not in keys:
+                rows.append(copy.deepcopy(r))
+                keys.add(key)
+                group["paper_added_count"]+=1
+        pb["today_signals"]=rows
+
+    checked=sum(g["checked"] for g in groups.values())
+    total=sum(g["total"] for g in groups.values())
+    general_keys={(r["cohort"],r["ticker"],r["signal_date"]) for g in groups.values() for r in g["rows"]}
+    general_only=general_keys-elite_buy_keys-elite_watch_keys
+    union=(general_keys|elite_watch_keys)-elite_buy_keys
+    state="ok" if total and checked==total and all(g["status"]=="ok" for g in groups.values()) else "partial" if checked else "unavailable"
+    general={"status":state,"count":len(general_keys) if checked else None,
+             "general_only_count":len(general_only) if checked else None,
+             "combined_watch_count":len(union) if checked else None,
+             "checked":checked,"total":total,"groups":groups,
+             "paper_added_count":sum(g["paper_added_count"] for g in groups.values()),
+             "quote_budget_excluded":sum(g["quote_budget_excluded"] for g in groups.values()),
+             "elapsed_sec":round(time.monotonic()-started,2),
+             "note":"일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."}
+    return general,paper
+
+
 def default_ledger_path(out_path=OUT_PATH):
     """후보 파일 경로 옆의 기록부 파일 경로. 기본 경로일 때만 저장소의 `data/`를 쓴다."""
     target = Path(out_path)
@@ -959,7 +1144,17 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                     frames[ticker], _ = get_historical_prices(ticker, MARKET.get(sig.get("cohort"), "US"), start_date=config["sample_start"], min_bars=1, expected_last=(paper_portfolio._market_dates(macro,sig.get("cohort"),scan_now) or [None])[-1])
                 except Exception:
                     pass
-            output["paper_portfolio"] = paper_portfolio.update(previous_paper, output, frames, macro)
+            paper_input=output
+            if production:
+                try:
+                    output["general_watch"],paper_input=_general_watch_and_paper(
+                        output,frames,flow_frames,sources,expected_dates,
+                        tickers_by_cohort,names,macro,scan_now)
+                    _log("GENERAL_WATCH " + json.dumps({k:v for k,v in output["general_watch"].items() if k!="groups"},ensure_ascii=False))
+                except Exception as exc:
+                    output["general_watch"]={"status":"unavailable","count":None,"error":str(exc)[:160]}
+                    _log("GENERAL_WATCH_FAIL " + output["general_watch"]["error"])
+            output["paper_portfolio"] = paper_portfolio.update(previous_paper, paper_input, frames, macro)
         except Exception as exc:
             # Preserve state on failure, and never label failure as zero signals.
             if previous_paper is not None:
