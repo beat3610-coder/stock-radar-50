@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -657,6 +658,13 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                     _log(f"PRICE_RECOVERED {cohort} {ticker}")
                 except Exception as exc:
                     price_errors[ticker]=str(exc)[:200]
+    # Persist only the validated, same-session SOXL close for the independent live card.
+    if production and "SOXL" in frames and "SOXL" in sources:
+        soxl_frame=frames["SOXL"]
+        soxl_day=str(soxl_frame.index[-1].date())
+        soxl_close=float(soxl_frame["Close"].iloc[-1])
+        if soxl_day==expected_dates.get("SOXL") and math.isfinite(soxl_close) and soxl_close>0:
+            sources["SOXL"]["close"]=soxl_close
     stale_index = {}
     if production:
         for cohort in cohorts:
