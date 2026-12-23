@@ -346,10 +346,20 @@ def fetch_quotes(tickers=None, *, downloader=None, now=None, timeout_s: float = 
             from providers import _recover_yahoo_close
             expected_session=latest_closed_session("US",now)
             # Keep the panel responsive; only the three headline ETFs need this extra fallback.
-            def repair_headline():
-                return {c:_recover_yahoo_close(_ticker_frame(daily,c),c,expected_session)
-                        for c in codes if c in TICKER_NAMES}
-            recovered=_with_deadline(repair_headline,8)
+            # Preserve each successful ticker even if another provider call times out.
+            from concurrent.futures import wait
+            eligible=[c for c in codes if c in TICKER_NAMES]
+            if eligible:
+                pool=ThreadPoolExecutor(max_workers=len(eligible))
+                try:
+                    jobs={pool.submit(_recover_yahoo_close,_ticker_frame(daily,c),c,expected_session):c for c in eligible}
+                    done,pending=wait(jobs,timeout=10)
+                    for job in done:
+                        try: recovered[jobs[job]]=job.result()
+                        except Exception: pass
+                    for job in pending: job.cancel()
+                finally:
+                    pool.shutdown(wait=False,cancel_futures=True)
         except Exception:
             recovered={}
     for code in codes:
@@ -370,6 +380,41 @@ def fetch_quotes(tickers=None, *, downloader=None, now=None, timeout_s: float = 
     stamps = [q["price_time_kst"] for q in snapshot["quotes"].values() if q.get("price_time_kst")]
     snapshot["as_of_kst"] = max(stamps) if stamps else None
     return snapshot
+
+
+def apply_verified_regular_closes(snapshot, live, *, now=None):
+    """Use an independently captured exact-session daily close only when live feed lacks it.
+    Never replace current trade price, mix dates, or infer unavailable numbers.
+    """
+    from market_sessions import latest_closed_session
+    try:
+        expected=latest_closed_session("US",now)
+        src=((live or {}).get("price_sources") or {}).get("SOXL") or {}
+        cohort=((live or {}).get("cohorts") or {}).get("SOXL") or {}
+        close=_finite(src.get("close"))
+        if (not expected or src.get("last")!=expected or cohort.get("signal_bar_date")!=expected
+                or not src.get("source") or close is None or close<=0):
+            return snapshot
+        result=dict(snapshot or {})
+        quotes=dict(result.get("quotes") or {})
+        q=dict(quotes.get("SOXL") or build_quote("SOXL",None,None,now=now,expected_session=expected))
+        if q.get("regular_close_date")==expected and _finite(q.get("regular_close")) is not None and q["regular_close"]>0:
+            return snapshot
+        q.update(regular_close=round(close,4),regular_close_date=expected,
+                 regular_change_pct=None,close_verified_by="validated daily snapshot",
+                 note="최신 거래일 종가 · 장마감 분석 자료에서 확인")
+        # Only a separately observed trade can support a change calculation.
+        trade=_finite(q.get("price"))
+        if q.get("price_time_et") and trade is not None and trade>0:
+            q["status"]="ok"
+            q["price_change_pct"]=round(100*(trade/close-1),2)
+        else:
+            q.update(price=None,price_change_pct=None,is_live=False,status="fallback")
+        quotes["SOXL"]=q
+        result["quotes"]=quotes
+        return result
+    except Exception:
+        return snapshot
 
 
 def empty_snapshot(error: str = "") -> dict:
