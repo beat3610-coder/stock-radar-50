@@ -139,15 +139,26 @@ def render_dashboard_hero(live):
     if checked is None:
         observed=[count((b.get("diagnostics") or {}).get("symbols_checked")) for b in blocks]
         if all(v is not None for v in observed):checked=sum(observed)
-    if total is not None:
-        coverage_label="분석 대상"
-        coverage=total
-        coverage_note=f"미확인 {missing:,}건" if missing is not None else "누락 수 미확인"
+    us=live.get("us_research") or {}
+    verdicts=us.get("verdicts")
+    excluded=us.get("missing")
+    def tickers(rows):
+        if not isinstance(rows,list):return None
+        codes=[r.get("ticker") for r in rows if isinstance(r,dict)]
+        return set(codes) if len(codes)==len(rows) and all(isinstance(t,str) and t for t in codes) and len(set(codes))==len(codes) else None
+    uv,um=tickers(verdicts),tickers(excluded)
+    us_ok=us.get("status")=="ok" and uv is not None and um is not None and not (uv&um) and len(uv)+len(um)==100
+    core_ok=total is not None and checked is not None and missing is not None and total==checked+missing
+    if core_ok and us_ok:
+        coverage_label="전체 분석 대상"
+        coverage=total+len(uv)+len(um)
+        coverage_note=f"분석 완료 {checked+len(uv):,} · 제외 {missing+len(um):,}"
+        coverage_detail=f"정예 전략 {checked:,}/{total:,} · 나스닥 연구 {len(uv):,}/100"
     else:
-        coverage_label="확인한 종목"
-        coverage=checked
-        errs=live.get("price_errors")
-        coverage_note=f"시세 조회 실패 {len(errs):,}건" if isinstance(errs,dict) else "누락 수 미확인"
+        coverage_label="정예 전략 분석 대상" if total is not None else "정예 전략 확인 종목"
+        coverage=total if total is not None else checked
+        coverage_note=f"분석 완료 {checked if checked is not None else '미확인'} · 제외 {missing if missing is not None else '미확인'}"
+        coverage_detail=f"나스닥 연구 {len(uv):,}/100" if us_ok else "나스닥 연구 집계 미확인"
     def value(v,suffix):
         return f"{v:,}{suffix}" if v is not None else "미확인"
     stale=False
@@ -158,22 +169,55 @@ def render_dashboard_hero(live):
                 stale=True
     except Exception: stale=True
     if live.get("_refresh_warning"): stale=True
-    source="최신 종가 미반영" if stale else "최신 종가 반영 완료"
+    source="정예 전략 종가 미반영" if stale else "정예 전략 최신 종가 기준"
     cls=" sr-warn" if stale else ""
-    note="이전 자료" if stale else "최신 종가 기준"
+    note="정예 전략 · 이전 자료" if stale else "정예 전략 기준"
     kr_dates={b.get("signal_bar_date") for b in blocks[:3]}
     kr_date=next(iter(kr_dates)) if len(kr_dates)==1 else None
     us_date=blocks[3].get("signal_bar_date")
     dates=f'국내 {str(kr_date)[5:10]} · SOXL {str(us_date)[5:10]}' if kr_date and us_date else "시장별 기준일은 시세 갱신 내역에서 확인"
+    nd_date=(us.get("index") or {}).get("bar_date")
+    try:
+        expected_us=latest_closed_session("NASDAQ100")
+        nd_fresh=bool(us_ok and nd_date==expected_us and all(r.get("signal_date")==expected_us for r in verdicts))
+    except Exception:nd_fresh=False
+    nd_note=f"나스닥 {str(nd_date)[5:10]}" if nd_date else "나스닥 날짜 미확인"
+    nd_note+= " · 최신 종가" if nd_fresh else " · 최신 자료 미확인"
+    watched=[]
+    import math
+    for b in blocks:
+        if (b.get("diagnostics") or {}).get("market_regime") in (None,"RISK_OFF"):continue
+        for row in b.get("today_signals") or []:
+            if not isinstance(row,dict) or row.get("quote_blocked") or not row.get("ticker") or row.get("signal_date")!=b.get("signal_bar_date"):continue
+            accepted=((row.get("stages") or {}).get("B+D+E") or {}).get("accepted") is True
+            elite=row.get("elite") or {}
+            if accepted and elite.get("s_plus") is True:continue
+            details=[]
+            if accepted:
+                details.append("기본 기준 통과")
+                failed=[]
+                if elite.get("near_high") is False:failed.append("최근 최고가")
+                if elite.get("volume_strong") is False:
+                    ratio=elite.get("volume_ratio")
+                    failed.append(f"거래량 평균 {ratio:.2f}배(기준 2배)" if isinstance(ratio,(int,float)) and math.isfinite(ratio) else "거래량")
+                if elite.get("inst_buy") is False:failed.append("기관 순매수")
+                if elite.get("rsi_band") is False:failed.append("RSI")
+                details.append(" · ".join(failed)+" 미달" if failed else "추가 매수 기준 미충족")
+            else:details.append("기본 매수 기준 미충족 또는 자료 부족")
+            watched.append((row.get("name") or row["ticker"]," / ".join(details)))
+    watch_list=""
+    if watch and len(watched)==watch:
+        watch_list="".join(f'<div style="margin-top:6px;line-height:1.4;"><b>{h(name)}</b><br><span style="font-size:.83rem;">{h(reason)}</span></div>' for name,reason in watched)
+    elif watch:watch_list='<div style="margin-top:6px;">종목별 판정 세부 자료 미확인</div>'
     st.markdown(f"""<div class="sr-hero">
       <div class="sr-overline">투자 브리핑</div>
       <div class="sr-hero-title">시장 상황</div>
       <div class="sr-markets">{market_tags}</div>
-      <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>{h(dates)}</span></div>
+      <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>{h(dates)}</span><span>{h(nd_note)}</span></div>
       <div class="sr-kpis">
         <div class="sr-kpi buy"><div class="sr-kpi-label">매수 후보</div><strong>{h(value(buy,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
-        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value(watch,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
-        <div class="sr-kpi"><div class="sr-kpi-label">{h(coverage_label)}</div><strong>{h(value(coverage,"종목"))}</strong><div class="sr-kpi-note">{h(coverage_note)}</div></div>
+        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value(watch,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div>{watch_list}</div>
+        <div class="sr-kpi"><div class="sr-kpi-label">{h(coverage_label)}</div><strong>{h(value(coverage,"종목"))}</strong><div class="sr-kpi-note">{h(coverage_note)}</div><div class="sr-kpi-note">{h(coverage_detail)}</div></div>
       </div>
       </div>""",unsafe_allow_html=True)
     return stale
@@ -198,6 +242,7 @@ def us_live_state():
     except Exception as exc:return us_live_quotes.empty_snapshot(f"{type(exc).__name__}: {str(exc)[:120]}")
 
 us_live=us_live_state()
+us_live=us_live_quotes.apply_verified_regular_closes(us_live,bde_live)
 def render_soxl_focus(snapshot):
     from html import escape
     q=((snapshot or {}).get("quotes") or {}).get("SOXL") or {}
