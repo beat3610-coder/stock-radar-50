@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-14T23:10:58.333790+00:00",
+  "time": "2026-12-23T00:35:38.207287+00:00",
   "kosdaq": {
     "count": 100,
-    "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-14 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 4)",
+    "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-23 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 8)",
     "sample": [
       [
         "196170",
@@ -10,14 +10,14 @@
         "생물공학"
       ],
       [
-        "277810",
-        "레인보우로보틱스",
-        "기계"
-      ],
-      [
         "247540",
         "에코프로비엠",
         "전기제품"
+      ],
+      [
+        "277810",
+        "레인보우로보틱스",
+        "기계"
       ],
       [
         "086520",
@@ -35,49 +35,49 @@
     {
       "code": "196170",
       "name": "알테오젠",
-      "source": "FinanceDataReader NAVER:196170 (565 bars)",
-      "close": 183600.0,
+      "source": "FinanceDataReader NAVER:196170 (566 bars)",
+      "close": 182100.0,
       "signal": "매수 보류",
-      "score": 28,
-      "target": 187900.0,
-      "upside": 8.26289825780101,
-      "rr": 0.6243070432565293,
+      "score": 31,
+      "target": 186300.0,
+      "upside": 8.194525671294794,
+      "rr": 0.7404522166432304,
+      "gate": "기술적 추세·위험 경고 우선"
+    },
+    {
+      "code": "247540",
+      "name": "에코프로비엠",
+      "source": "FinanceDataReader NAVER:247540 (566 bars)",
+      "close": 98000.0,
+      "signal": "매수 보류",
+      "score": 38,
+      "target": 102500.0,
+      "upside": 9.255111613889754,
+      "rr": 0.7559993215736357,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "277810",
       "name": "레인보우로보틱스",
-      "source": "FinanceDataReader NAVER:277810 (565 bars)",
-      "close": 564000.0,
-      "signal": "기술상승·매수 유보(수급 미확인)",
-      "score": 74,
-      "target": 600000.0,
-      "upside": 35.32934131736527,
-      "rr": 2.444224160213288,
-      "gate": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 14.45% > 12.0%"
-    },
-    {
-      "code": "247540",
-      "name": "에코프로비엠",
-      "source": "FinanceDataReader NAVER:247540 (565 bars)",
-      "close": 98300.0,
-      "signal": "매수 보류",
-      "score": 46,
-      "target": 102500.0,
-      "upside": 9.483430026106154,
-      "rr": 0.6702286125367878,
+      "source": "FinanceDataReader NAVER:277810 (566 bars)",
+      "close": 531000.0,
+      "signal": "축소·매도 검토",
+      "score": 31,
+      "target": 542734.375,
+      "upside": 35.93952445985222,
+      "rr": 2.3527251546963046,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "086520",
       "name": "에코프로",
-      "source": "FinanceDataReader NAVER:086520 (565 bars)",
-      "close": 72800.0,
+      "source": "FinanceDataReader NAVER:086520 (566 bars)",
+      "close": 72100.0,
       "signal": "매수 보류",
-      "score": 46,
-      "target": 75956.66666666667,
-      "upside": 6.418485237483962,
-      "rr": 0.4583282785507659,
+      "score": 22,
+      "target": 74040.625,
+      "upside": 5.829907840156157,
+      "rr": 0.5203355610170297,
       "gate": "기술적 추세·위험 경고 우선"
     }
   ]
