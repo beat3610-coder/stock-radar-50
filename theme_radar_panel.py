@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -294,6 +295,27 @@ def _metric_line(st, label: str, value: str) -> None:
     st.markdown(f"**{label}** · {value}")
 
 
+def _radar_card_html(label: str, rows: list[dict], available: bool) -> str:
+    """Compact phone-friendly card; names and move percentages come from the same scan as the table."""
+    if not available:
+        count,items="미확인",'<div style="font-size:.9rem;opacity:.76">급등 종목 자료를 확인하지 못했습니다.</div>'
+    else:
+        count=f"{len(rows)}건"
+        names=[]
+        for r in rows:
+            name=html.escape(str(r.get("name") or r.get("code") or "종목명 미확인"))
+            try:
+                move=float(r.get("change_pct"))
+                pct=f"{move:+.2f}%" if math.isfinite(move) else "등락률 미확인"
+            except (TypeError,ValueError):
+                pct="등락률 미확인"
+            names.append(f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-top:1px solid #64748b30"><span style="font-weight:650;min-width:0;overflow-wrap:anywhere">{name}</span><span style="font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap">{html.escape(pct)}</span></div>')
+        items="".join(names) or '<div style="font-size:.9rem;opacity:.76">조건에 맞는 종목 없음</div>'
+    return (f'<div style="padding:14px;border:1px solid #64748b38;border-radius:15px;min-width:0">'
+            f'<div style="font-size:14px;font-weight:650">{html.escape(label)}</div>'
+            f'<div style="font-size:clamp(1.35rem,3vw,1.8rem);font-weight:800;line-height:1.35;margin:4px 0 8px">{count}</div>'
+            f'{items}</div>')
+
 def _recompute(st):
     """'지금 스캔' 결과를 세션에서 꺼내 표에 쓸 값으로 만든다."""
     fresh = st.session_state.get("theme_radar_live")
@@ -329,14 +351,16 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
     b_rows = (live or {}).get("B") or []
     bands_map = radar_bands(live)
 
-    head = st.columns(4)
-    head[0].metric("📰 장 시작 전 뉴스", f"{len(pre_items)}건",
-                   help="전날 15:30 ~ 당일 08:45 창에서 잡은 호재성 공시·특징주 뉴스")
-    head[1].metric("⚡ A안 · 급등 초기", f"{len(a_rows)}건")
-    head[2].metric("⚡ B안 · 강한 급등", f"{len(b_rows)}건")
     scanned = str((live or {}).get("scanned_at") or "")
-    head[3].metric("기준 시각", scanned[5:16].replace("T", " ") if scanned else "—",
-                   help=f"출처: {live_source} · 스캔 파일 기준")
+    scan_day=datetime.now(KST).date().isoformat()
+    scan_time=scanned[:16].replace("T"," ") if scanned else "미확인"
+    previous=" · 이전 날짜 자료" if scanned and scanned[:10]!=scan_day else ""
+    st.caption(f"급등 종목 기준 시각: {scan_time}{previous} · 장중 포착 당시 등락률")
+    head = st.columns(3)
+    head[0].metric("📰 장 시작 전 뉴스", f"{len(pre_items)}건" if pre else "미확인",
+                   help="전날 15:30 ~ 당일 08:45 창에서 잡은 호재성 공시·특징주 뉴스")
+    head[1].markdown(_radar_card_html("⚡ 급등 초기 (A안)", a_rows, bool(scanned) and isinstance((live or {}).get("A"),list)), unsafe_allow_html=True)
+    head[2].markdown(_radar_card_html("⚡ 강한 급등 (B안)", b_rows, bool(scanned) and isinstance((live or {}).get("B"),list)), unsafe_allow_html=True)
 
     # 🔀 기존 매수 판정(🟢 매수·🟡 관심)과 급등 A/B 양쪽에 걸린 종목은 둘 다 놓치지 않게 모아 보여 준다.
     shared = overlap_rows(buy_badges, live)
