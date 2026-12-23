@@ -8,11 +8,13 @@ import math
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 import pandas as pd
+import quote_gate
 
 START = "2026-12-24"
 INITIAL = 500_000_000
 DAILY_BUDGET = 50_000_000
 FEE = 0.00175  # assumed each side; not a broker's actual rate
+MAX_OPEN_GAP_PCT = 4.0
 HOLD = 10
 INTAKE = 30
 GRADES = ("매수", "관심")
@@ -113,15 +115,19 @@ def update(previous, snapshot, frames, macro, now=None):
             if not ticker or str(row.get("signal_date"))!=day:
                 continue
             sid=f"{cohort}:{ticker}:{day}"
-            if sid in state["signals"]:
+            prior=state["signals"].get(sid)
+            # A first failed quote check can recover only while the signal is still fresh.
+            if prior and not (prior.get("status")=="SKIP_DATA" and prior.get("reason")=="시세 교차검증 실패/미확인"):
                 continue
             reason=None
-            if row.get("quote_blocked") or (row.get("quote_check") or {}).get("status") not in ("agree","mismatch"):
+            if row.get("quote_blocked") or quote_gate.classify(row.get("quote_check")) not in (quote_gate.PASS,quote_gate.WARN):
                 reason="시세 교차검증 실패/미확인"
             elif row.get("market_regime")=="RISK_OFF" or diag.get("market_regime")=="RISK_OFF":
                 reason="시장 위험국면 차단"
             elif not positive(row.get("close")):
                 reason="신호 종가 없음"
+            if prior and reason:
+                continue
             state["signals"][sid]={"id":sid,"cohort":cohort,"ticker":ticker,"name":row.get("name") or ticker,
                 "grade":_grade(row),"signal_date":day,"captured_at":now.isoformat(),
                 "signal_close":positive(row.get("close")),"status":"SKIP_DATA" if reason else "PENDING",
@@ -159,6 +165,15 @@ def update(previous, snapshot, frames, macro, now=None):
                 px=_at(frames.get(s["ticker"]),day,"Open");fx=_fx(macro,s["cohort"],day)
                 if px is None or fx is None:
                     s.update(status="SKIP_DATA",reason="예정 시초가/환율 결측")
+                    continue
+                previous_close=positive(s.get("signal_close"))
+                if previous_close is None:
+                    s.update(status="SKIP_DATA",reason="신호 종가 없음")
+                    continue
+                gap_pct=100*(px/previous_close-1)
+                s["entry_gap_pct"]=round(gap_pct,4)
+                if abs(gap_pct)>MAX_OPEN_GAP_PCT+1e-9:
+                    s.update(status="SKIP_GAP",reason="예정 시초가가 신호 종가 대비 ±4% 초과")
                     continue
                 ready.append((s,px,fx));held.add(s["ticker"])
             # At most one-tenth of each initial sleeve on a day, split every executable signal equally.
