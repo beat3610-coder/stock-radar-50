@@ -462,6 +462,9 @@ def update_ledger(output, frames=None, macro=None, ledger_path=LEDGER_PATH, now=
         for row in block.get("today_signals") or []:
             if not isinstance(row, dict) or not row.get("ticker") or not row.get("signal_date"):
                 continue
+            # 시세 차단 및 위험국면은 매수/관심 표시 대상이 아니다.
+            if row.get("quote_blocked") or row.get("market_regime") == "RISK_OFF" or (block.get("diagnostics") or {}).get("market_regime") == "RISK_OFF":
+                continue
             # 오늘(기준일)에 새로 뜬 원신호만 새로 기록한다.
             if block_bar and str(row.get("signal_date")) != str(block_bar):
                 continue

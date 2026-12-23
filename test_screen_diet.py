@@ -104,7 +104,7 @@ if not os.environ.get("OPENDART_API_KEY", "").strip():
 
 # B+D+E 패널은 접힌 채로도 오늘 후보 수·시장 국면을 한 줄로 보여준다.
 bde = [e for e in at.expander if e.label.startswith("🧭 B+D+E")][0].label
-assert "오늘 B+D+E 후보" in bde, bde
+assert "최근 기준일 B+D+E 후보" in bde, bde
 assert "시장국면" in bde, bde
 
 # 분석을 실행해 결과표를 만든다.

@@ -174,7 +174,9 @@ def _baseline_from_intraday(intraday, now_et: pd.Timestamp):
     for ts, value in intraday["Close"].items():
         t = pd.Timestamp(ts)
         t = t.tz_localize(ET) if t.tzinfo is None else t.tz_convert(ET)
-        if (t.hour * 60 + t.minute) > 16 * 60:
+        # A last premarket trade or a 14:00 observation is not the regular close.
+        # Only the final minute of a standard-length completed session is a proxy.
+        if not 15 * 60 + 59 <= (t.hour * 60 + t.minute) <= 16 * 60:
             continue
         closes[t.date()] = (t, float(value))
     if not closes:
@@ -200,21 +202,35 @@ def build_quote(ticker, daily, intraday, *, now=None, name=None) -> dict:
         "session_open": None, "session_high": None, "session_low": None,
         "session_volume": None, "note": "",
     }
-    day = _clean(daily)
+    # Check the *raw* final completed session, not the series after NaNs were deleted.
+    # Otherwise a missing daily close falsely creates a two-day change and crash alert.
     base_date = base_close = prev_close = None
-    if day is not None:
-        dates = [pd.Timestamp(i).date() for i in day.index]
-        closes = [float(v) for v in day["Close"]]
-        last = len(closes) - 1
-        if (dates[last] == now_et.date() and now_et.hour * 60 + now_et.minute < 16 * 60
-                and last >= 1):
-            last -= 1  # 오늘 일봉은 장중 임시값이므로 기준선에서 뺀다
-        base_date, base_close = dates[last], closes[last]
-        if last >= 1:
-            prev_close = closes[last - 1]
+    baseline_missing = False
+    if daily is not None and not daily.empty:
+        raw = daily.copy()
+        if isinstance(raw.columns, pd.MultiIndex):
+            raw.columns = raw.columns.get_level_values(0)
+        raw.columns = [str(c).strip().title() for c in raw.columns]
+        raw = raw.sort_index()
+        completed = [(pd.Timestamp(t).date(), _finite(v)) for t,v in raw["Close"].items()
+                     if pd.Timestamp(t).date() < now_et.date()
+                     or (pd.Timestamp(t).date() == now_et.date() and now_et.hour*60+now_et.minute >= 16*60)] if "Close" in raw else []
+        if completed:
+            base_date, base_close = completed[-1]
+            if base_close is None or base_close <= 0:
+                baseline_missing = True
+                base_close = None
+            if len(completed)>1:
+                prev_close = completed[-2][1]
     intra = _clean(intraday)
+    minute_date, minute_close, _ = _baseline_from_intraday(intra, now_et)
+    if minute_date is not None and (base_date is None or minute_date > base_date):
+        # An entire newer session is missing in the daily feed. Do not promote a minute proxy to official close.
+        baseline_missing = True
+        base_date, base_close = minute_date, None
     if base_close is None:
-        base_date, base_close, prev_close = _baseline_from_intraday(intra, now_et)
+        quote["note"] = "직전 확정 정규장 종가 확인 불가 — 등락률·급락 경고 보류."
+        quote["regular_close_date"] = base_date.isoformat() if base_date else None
 
     if intra is not None and len(intra):
         last_ts = pd.Timestamp(intra.index[-1])
@@ -235,7 +251,7 @@ def build_quote(ticker, daily, intraday, *, now=None, name=None) -> dict:
             price=(round(base_close, 4) if base_close else None),
             session=("휴장 · 직전 정규장 종가" if base_close is not None else "자료 없음"),
             note=("장외/야간 체결이 없어 직전 정규장 종가로 대체했습니다."
-                  if base_close is not None else "일봉·1분봉 모두 받지 못했습니다."),
+                  if base_close is not None else "직전 확정 정규장 종가 또는 최신 체결을 확인하지 못했습니다."),
         )
         return quote
 
@@ -256,7 +272,7 @@ def build_quote(ticker, daily, intraday, *, now=None, name=None) -> dict:
         price_time_et=last_ts.strftime("%Y-%m-%d %H:%M ET"),
         session_date=last_ts.date().isoformat(),
         session=session_label(last_ts),
-        is_live=bool(age <= FRESH_MINUTES),
+        is_live=bool(0 <= age <= FRESH_MINUTES),
         age_minutes=round(age, 1),
         session_open=round(open_, 4) if open_ is not None else None,
         session_high=round(max(v for v in (high, price) if v is not None), 4),

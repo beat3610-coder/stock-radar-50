@@ -1,0 +1,74 @@
+name: Radar daily close fallback
+on:
+  workflow_dispatch:
+  schedule:
+    # 21:00 KST, after the existing 19:30 scan has had time to finish.
+    - cron: '0 12 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: radar-close-fallback
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check whether the existing refresh needs a fallback
+        id: needs
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          today=datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
+          try:
+              d=json.load(open("data/live-candidates-latest.json"))
+          except Exception:
+              d={}
+          cohorts=d.get("cohorts") or {}
+          p=d.get("paper_portfolio") or {}
+          updated=d.get("generated_at_kst","")
+          ok=(str(updated)[:10]==today and str(p.get("updated_at_kst") or "")[:10]==today
+              and not d.get("paper_portfolio_error")
+              and all((cohorts.get(c) or {}).get("signal_bar_date")==today for c in ("KOSPI","KOSDAQ")))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("needed="+("false" if ok else "true")+"\n")
+          print("Existing daily close snapshot current:",ok)
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.needs.outputs.needed == 'true'
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        if: steps.needs.outputs.needed == 'true'
+        run: pip install -r requirements.txt
+      - name: Refresh complete daily signal file and paper account
+        if: steps.needs.outputs.needed == 'true'
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: python live_screen.py
+      - name: Publish only checked output
+        if: steps.needs.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open("data/live-candidates-latest.json"))
+          if d.get("paper_portfolio_error") or d.get("live_signal_ledger",{}).get("error"):
+              raise SystemExit("State update error; refusing to overwrite published files")
+          p=d.get("paper_portfolio") or {}
+          if p.get("schema")!=1:
+              raise SystemExit("Paper state missing")
+          print(d.get("generated_at_kst"),d.get("signal_bar_date"),p.get("summary"))
+          PY
+          git config user.name "stock-radar-close"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-candidates-latest.json data/live-signal-ledger.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh daily close and paper portfolio"
+          # No force-push: a simultaneous existing updater must never be overwritten.
+          git pull --rebase origin main
+          git push origin HEAD:main

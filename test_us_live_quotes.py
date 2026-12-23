@@ -267,3 +267,13 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("us_live_quotes tests passed")
+
+
+def test_missing_latest_daily_close_is_not_replaced_with_prior_session():
+    daily = _daily([100, 100, 100, 100, float("nan")])
+    intraday = _intraday([("2026-12-04 15:59",85),("2026-12-07 05:00",84)])
+    quote=U.build_quote("SOXL",daily,intraday,now="2026-12-07 05:01")
+    assert quote["price"]==84
+    assert quote["regular_close_date"]=="2026-12-04"
+    assert quote["regular_close"] is None and quote["price_change_pct"] is None
+    assert not U.night_alert({"SOXL":quote})["active"]

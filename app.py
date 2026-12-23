@@ -75,6 +75,8 @@ st.title("📈 STOCK RADAR")
 bde_summary=load_bde_summary()
 bde_live=load_bde_live()
 market_status_banner(st,bde_live)
+try:live_panels.render_freshness(st,bde_live)
+except Exception:st.warning("데이터 기준일 확인 불가")
 st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
 # 🧮 오늘 🟢 매수가 0건(또는 N건)인 이유를 단계별로 쪼개 보여 주는 요약 카드(구형 파일은 안내만).
 try:live_panels.render_screening_breakdown(st,bde_live)
@@ -1059,6 +1061,8 @@ with theme_tab:
     except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
 
 with ledger_tab:
+    try:live_panels.render_paper_portfolio(st,bde_live)
+    except Exception as exc:st.error(f"가상투자 화면 표시 실패 ({type(exc).__name__})")
     # 📒 실전 신호 기록부: 매일 갱신이 남긴 실전 누적 신호와 5·10거래일 결과를 별도 탭에서 보여 준다.
     # 실전 🟢 매수 신호가 0건이면 가짜 기록 없이 안내문만 띄운다.
     try:live_panels.render_signal_ledger(st)

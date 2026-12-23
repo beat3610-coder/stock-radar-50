@@ -672,7 +672,7 @@ def signal_counts(live):
     counts = {"raw": 0, "bde": 0, "buy": 0}
     for block in ((live or {}).get("cohorts") or {}).values():
         counts["raw"] += int(block.get("raw_signal_n") or 0)
-        counts["bde"] += int((block.get("counts_by_stage") or {}).get("B+D+E") or 0)
+        counts["bde"] += sum(1 for row in block.get("today_signals") or [] if not row.get("quote_blocked") and ((row.get("stages") or {}).get("B+D+E") or {}).get("accepted") is True)
         counts["buy"] += int(block.get("s_plus_bde_n") or 0)
     return counts
 
@@ -688,7 +688,7 @@ def regime_banner_html(live, *, compact=False):
                 + " · ".join(f"{name} {value}" for name, value in regimes.items()))
     else:
         head = f'{style["icon"]} {style["label"]}({regime}) — {style["note"]}'
-    detail = (f'오늘 🟢 매수 후보 <b>{counts["buy"]:,}건</b>'
+    detail = (f'최근 기준일 🟢 매수 후보 <b>{counts["buy"]:,}건</b>'
               f' · 원신호 {counts["raw"]:,}건 · 기준일 {bar}')
     size = "1rem" if compact else "1.45rem"
     detail_size = "0.95rem" if compact else "1.12rem"
@@ -717,7 +717,7 @@ def bde_expander_title(live):
     parts = []
     if live.get("cohorts"):
         parts.append(f'시장국면 {style["icon"]} {regime}')
-    parts.append(f'오늘 B+D+E 후보 {counts["bde"]:,}건')
+    parts.append(f'최근 기준일 B+D+E 후보 {counts["bde"]:,}건')
     if live.get("signal_bar_date"):
         parts.append("기준일 " + str(live.get("signal_bar_date")))
     return " — " + " · ".join(parts)

@@ -19,10 +19,10 @@ def _cache_path(code, market, start):
     key=hashlib.sha256(f"{market}:{code}:{start}".encode()).hexdigest()[:24]
     return PRICE_CACHE/f"{key}.csv"
 
-def _read_cached(path, min_bars, max_age_days):
+def _read_cached(path, min_bars, max_age_days, expected_last=None):
     if not path.exists():return None
     try:
-        frame=normalize(pd.read_csv(path,index_col=0,parse_dates=True))
+        frame=_normalize_for_session(pd.read_csv(path,index_col=0,parse_dates=True), expected_last)
         last=pd.Timestamp(frame.index[-1]).date()
         age=(dt.date.today()-last).days
         if len(frame)<min_bars or age<0 or age>max_age_days:return None
@@ -36,7 +36,23 @@ def _write_cached(path, frame):
     frame.to_csv(tmp,index_label="Date")
     tmp.replace(path)
 
-def get_prices(code, market, *, start_date=None, min_bars=None):
+def _normalize_for_session(data, expected_last=None):
+    """For live close scans only, exclude unfinished market sessions by explicit reference date.
+    An invalid *expected* candle is never replaced with older data.
+    """
+    if expected_last is not None:
+        if data is None or data.empty:
+            raise ValueError("no close data")
+        expected=str(pd.Timestamp(expected_last).date())
+        data=data.loc[[str(pd.Timestamp(i).date()) <= expected for i in data.index]]
+        frame=normalize(data)
+        if str(pd.Timestamp(frame.index[-1]).date()) != expected:
+            raise ValueError(f"expected closed session {expected} missing")
+        return frame
+    return normalize(data)
+
+
+def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=None):
     """Live default stays compact; research may ask for longer raw OHLCV history.
 
     The provider may return less history than requested; caller must inspect
@@ -45,17 +61,17 @@ def get_prices(code, market, *, start_date=None, min_bars=None):
     start=(dt.date.today()-dt.timedelta(days=850)).isoformat() if start_date is None else str(pd.Timestamp(start_date).date())
     required_bars=(250 if start_date is not None else 50) if min_bars is None else int(min_bars)
     cache_path=_cache_path(code,market,start)
-    cached=_read_cached(cache_path,required_bars,14)
+    cached=_read_cached(cache_path,required_bars,14) if expected_last is None else None
     if cached is not None:
         return cached,f"validated local OHLCV cache ({len(cached)} bars; through {cached.index[-1].date()})"
     # A validated cache fetched from an earlier start date contains every bar
     # needed by a later audit window. Reuse it instead of forcing a duplicate
     # provider download under a different cache key.
-    if start_date is not None:
+    if start_date is not None and expected_last is None:
         for prior_start in ("2006-01-01","2010-01-01","2016-01-01"):
             if prior_start>=start:continue
             prior_path=_cache_path(code,market,prior_start)
-            prior=_read_cached(prior_path,required_bars,14)
+            prior=_read_cached(prior_path,required_bars,14,expected_last)
             if prior is not None:
                 prior=prior.loc[pd.Timestamp(start):]
                 if len(prior)>=required_bars:
@@ -68,7 +84,7 @@ def get_prices(code, market, *, start_date=None, min_bars=None):
         for symbol in candidates:
             for attempt in range(1,len(RETRY_DELAYS)+2):
                 try:
-                    frame=normalize(fdr.DataReader(symbol,start))
+                    frame=_normalize_for_session(fdr.DataReader(symbol,start),expected_last)
                     if len(frame)<required_bars:raise ValueError(f"history too short: {len(frame)}<{required_bars}")
                     _write_cached(cache_path,frame)
                     return frame,f"FinanceDataReader {symbol} ({len(frame)} bars)"
@@ -87,7 +103,7 @@ def get_prices(code, market, *, start_date=None, min_bars=None):
                                  start=start if start_date is not None else None,
                                  interval="1d",auto_adjust=False,progress=False,
                                  threads=False,timeout=20)
-                frame=normalize(data)
+                frame=_normalize_for_session(data,expected_last)
                 if len(frame)<required_bars:raise ValueError(f"history too short: {len(frame)}<{required_bars}")
                 _write_cached(cache_path,frame)
                 return frame,f"Yahoo {ticker} ({len(frame)} bars)"
@@ -99,15 +115,16 @@ def get_prices(code, market, *, start_date=None, min_bars=None):
     # A stale complete cache can still support fixed historical windows, but its
     # as-of date is returned explicitly so callers can reject incomplete windows.
     try:
-        frame=normalize(pd.read_csv(cache_path,index_col=0,parse_dates=True))
+        if expected_last is not None:raise ValueError("live close scan cannot reuse an unverified cached candle")
+        frame=_normalize_for_session(pd.read_csv(cache_path,index_col=0,parse_dates=True),expected_last)
         if len(frame)>=required_bars:
             return frame,f"stale historical cache ({len(frame)} bars; through {frame.index[-1].date()})"
     except Exception:pass
     raise RuntimeError(" | ".join(failures))
 
-def get_historical_prices(code,market,*,start_date="2006-01-01",min_bars=250):
+def get_historical_prices(code,market,*,start_date="2006-01-01",min_bars=250,expected_last=None):
     """Explicit research-only historical fetch, never a silent 850-day cap."""
-    return get_prices(code,market,start_date=start_date,min_bars=min_bars)
+    return get_prices(code,market,start_date=start_date,min_bars=min_bars,expected_last=expected_last)
 
 
 MARKET_SERIES={
@@ -139,7 +156,7 @@ def _normalize_market_close(data):
     if len(close)<2:raise ValueError(f"market-series close history too short: {len(close)}")
     return pd.DataFrame({"Close":close})
 
-def get_market_series_bundle(*,start_date="2016-01-01",end_date=None):
+def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refresh=False):
     """Fetch/cache daily market series; report every source failure explicitly."""
     end=(dt.date.today()+dt.timedelta(days=1)).isoformat() if end_date is None else str(pd.Timestamp(end_date).date())
     root=PRICE_CACHE.parent/"indices"
@@ -151,7 +168,7 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None):
         path=root/f"{key.lower()}_{start_date}_{end}.csv"
         attempts=[]
         frame=None;source=None;loaded_cache=False
-        if path.exists():
+        if path.exists() and not force_refresh:
             try:
                 cached=_normalize_market_close(pd.read_csv(path,index_col=0,parse_dates=True))
                 if not cached.empty and cached.index.min()<=pd.Timestamp(start_date) and cached.index.max()>=pd.Timestamp(end)-pd.Timedelta(days=12):

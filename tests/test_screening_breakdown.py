@@ -238,7 +238,7 @@ def test_breakdown_card_and_table_show_stored_numbers():
                                      "regime_risk_off": 0, "conditions_not_met": 97,
                                      "watch_n": 0, "buy_n": 0}}}
     html = live_panels.breakdown_card_html(block)
-    assert "오늘 🟢 매수 0건 — 이유 분해" in html
+    assert "기준일 🟢 매수 0건 — 이유 분해" in html
     assert "① 데이터·시세 미확인</b> 3" in html
     assert "② RISK_OFF 보류</b> 1" in html
     assert "③ 진입·매수 조건 미달</b> 199" in html and "그중 🟡 관심 0" in html

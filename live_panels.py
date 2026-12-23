@@ -66,10 +66,10 @@ def breakdown_card_html(block, bar_date=None):
     buy_n = int(block.get("buy_n") or 0)
     bar = _esc(bar_date or block.get("bar_date") or "—")
     if buy_n == 0:
-        head = f"🧮 오늘 🟢 매수 0건 — 이유 분해"
+        head = f"🧮 기준일 🟢 매수 0건 — 이유 분해"
         accent, bg = "#dc2626", "rgba(220,38,38,.08)"
     else:
-        head = f"🧮 오늘 🟢 매수 {buy_n:,}건 — 이유 분해"
+        head = f"🧮 기준일 🟢 매수 {buy_n:,}건 — 이유 분해"
         accent, bg = "#15803d", "rgba(21,128,61,.08)"
     step_style = ("display:inline-block;padding:5px 10px;margin:3px 0;border-radius:8px;"
                   "background:rgba(100,116,139,.12);font-size:.95rem;")
@@ -270,3 +270,63 @@ def render_signal_ledger(st, path=None, ledger=None):
                "'실제 매수 10일 평균'은 비용 전). 목표·손절 도달은 일봉 고가·저가 기준이며 같은 날 "
                "양쪽에 닿으면 손절을 먼저 칩니다. 실전 누적 표본이 적을 때는 비율을 확정 성과로 "
                "보지 마세요. 연구·참고용 기록이며 투자 권유가 아닙니다.")
+
+
+def render_paper_portfolio(st, live):
+    """Research-only account; never mixes simulated cash with actual money."""
+    st.subheader("🧪 10억 원 가상투자 실험")
+    st.caption("가상 원금 10억(매수 5억·관심 5억 분리) · 30거래일 신호 수집, 각 종목 10거래일 고정 보유 · 실거래 없음")
+    if (live or {}).get("paper_portfolio_error"):
+        st.warning("가상계좌 갱신 실패: 기존 기록을 보존했습니다. 다음 정상 갱신이 필요합니다.")
+    p=(live or {}).get("paper_portfolio")
+    if not isinstance(p,dict):
+        st.info("아직 검증 가능한 장마감 스냅샷이 없습니다. 첫 정상 갱신 전에는 수익률을 표시하지 않습니다.")
+        return
+    metrics=p.get("summary") or {}
+    total=metrics.get("total") or {}
+    c=st.columns(4)
+    c[0].metric("가상 평가액",f'{total.get("equity",0):,}원')
+    c[1].metric("가상 누적 손익",f'{total.get("profit",0):+,}원')
+    c[2].metric("누적 수익률",f'{total.get("return_pct",0):+.3f}%')
+    c[3].metric("신호 수집",f'{p.get("intake_count",0)}/30 거래일')
+    st.caption("마지막 기록 "+str(p.get("updated_at_kst") or "—")+" · "+("최종 종료" if p.get("finished") else "중간 결과"))
+    rows=[]
+    for g in ("매수","관심"):
+        m=metrics.get(g) or {}
+        rows.append({"구분":g,"평가액(원)":m.get("equity"),"현금(원)":m.get("cash"),
+                     "실현손익(원)":m.get("realized"),"수익률(%)":m.get("total_return_pct"),
+                     "신호":m.get("signals_n"),"보유":m.get("open_n"),"청산":m.get("closed_n"),
+                     "수익 청산":m.get("wins"),"최대낙폭(%)":m.get("max_drawdown_pct"),"미체결":m.get("skipped_n"),"시세 결측 보유":m.get("stale_valuation_n")})
+    st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+    records=list((p.get("signals") or {}).values())
+    if records:
+        display=[{"신호일":r.get("signal_date"),"등급":r.get("grade"),"종목":r.get("name"),
+                  "시장":r.get("cohort"),"상태":r.get("status"),"사유":r.get("reason"),
+                  "가상 진입일":r.get("entry_date"),"수량":r.get("shares"),"투입(원)":r.get("cost"),
+                  "청산일":r.get("exit_date"),"실현손익(원)":r.get("profit")} for r in records]
+        st.dataframe(pd.DataFrame(display),hide_index=True,use_container_width=True)
+    else:
+        st.info("기록된 신규 신호 없음. 정상 스캔 여부와 데이터 결측은 별도로 확인하세요.")
+    st.caption("하루 등급별 최대 5천만원을 체결 가능 신호에 균등 배정. 같은 등급의 보유 종목은 중복 매수하지 않음. "
+               "다음 거래일 시초가·10번째 거래일 종가, 왕복 0.35% 비용 가정. 동일 시초가에 체결된다는 연구용 가정이며 실제 체결·세금·환율·유동성은 다릅니다. "
+               "미국 종목은 직전 유효 일별 환율로 원화 평가, 결측은 미체결/평가 경고로 기록. 기존 전략의 목표/손절 성과와 별도입니다.")
+
+
+def render_freshness(st, live, now=None):
+    """Per-market reference dates, current KRX close staleness and failure counts."""
+    if not isinstance(live,dict):
+        st.warning("종가 신호 파일 없음 — 오늘 0건으로 해석하면 안 됩니다.")
+        return
+    from paper_portfolio import _asof
+    n=_asof(now)
+    parts=[]
+    stale=[]
+    for cohort,block in (live.get("cohorts") or {}).items():
+        day=block.get("signal_bar_date")
+        parts.append(f"{COHORT_LABELS.get(cohort,cohort)} {day or '결측'}")
+        if cohort in ("KOSPI","KOSDAQ","TIGER_ETF") and n.weekday()<5 and n.hour>=16 and str(day)!=str(n.date()):
+            stale.append(COHORT_LABELS.get(cohort,cohort))
+    if stale:
+        st.warning("최신 국내 장마감 기준 미확인: "+", ".join(stale)+" · 이전 결과로 오늘 매수 여부를 판단하지 마세요. (휴장일/갱신 중 포함)")
+    st.caption("시장별 신호 기준일: "+" · ".join(parts)+" | 파일 생성 "+str(live.get("generated_at_kst") or "미확인")[:19]
+               +" | 현재 파일 시세 실패 "+str(len(live.get("price_errors") or {}))+"건")

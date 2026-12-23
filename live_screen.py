@@ -47,6 +47,7 @@ import pandas as pd
 import audit_63_fast as A
 import bde_dashboard as bd
 import quote_gate
+import paper_portfolio
 import us_research_badge
 import s_plus_pattern
 from live_signal_ledger import update_ledger as update_live_ledger
@@ -72,6 +73,7 @@ DATA_ISSUE_LABELS = {
     "insufficient_bars": "봉 부족(220봉 미만)",
     "stale_bar": "최신 봉 미반영",
     "invalid_indicator": "종가·ATR 결측",
+    "quote_blocked": "시세 교차검증 불일치",
 }
 WATCH_REASON_BDE = "B+D+E 미통과"
 WATCH_REASON_S_PLUS = "S+ 4조건 미달"
@@ -402,6 +404,11 @@ def _cohort_breakdown(cohort, *, total_symbols, data_issues, today, bar_date, ma
     게이트 기준은 하나도 바꾸지 않고, 이미 내려진 판정(오늘 원신호 행의 stages·elite)을 그대로 센다.
     """
     issues = dict(data_issues or {})
+    today = list(today or [])
+    for row in today:
+        if row.get("quote_blocked") and row.get("ticker"):
+            issues[row["ticker"]] = "quote_blocked"
+    today = [row for row in today if not row.get("quote_blocked")]
     reasons = {key: 0 for key in DATA_ISSUE_LABELS}
     for reason in issues.values():
         reasons[reason] = reasons.get(reason, 0) + 1
@@ -593,7 +600,9 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                          for name, block in cohorts.items()}
     names = {row["ticker"]: row.get("name") for block in cohorts.values() for row in block["instruments"]}
     _log("MACRO FETCH")
-    macro, macro_diag = get_market_series_bundle(start_date="2016-01-01")
+    macro, macro_diag = get_market_series_bundle(start_date="2016-01-01",force_refresh=True)
+    scan_now = paper_portfolio._asof()
+    expected_dates = {c: (paper_portfolio._market_dates(macro,c,scan_now) or [None])[-1] for c in cohorts}
     frames, sources, price_errors = {}, {}, {}
     processed = 0
     for cohort, tickers in tickers_by_cohort.items():
@@ -603,7 +612,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             try:
                 frame, source = get_historical_prices(ticker, MARKET[cohort],
                                                       start_date=config["sample_start"],
-                                                      min_bars=1 if ticker == "0262B0" else 250)
+                                                      min_bars=1 if ticker == "0262B0" else 250,
+                                                      expected_last=expected_dates.get(cohort))
                 frames[ticker] = frame
                 sources[ticker] = {"source": source, "last": str(frame.index[-1].date()),
                                    "bars": int(len(frame))}
@@ -777,6 +787,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
               "market_series": {k: {"status": v.get("status"), "last_date": v.get("last_date"),
                                     "source": v.get("source")} for k, v in macro_diag.items()},
               "price_sources": sources, "price_errors": price_errors,
+              "expected_closed_sessions": expected_dates,
               "disclosure": {k: v for k, v in disclosure_diag.items() if k != "errors"},
               "flow": {**{k: v for k, v in flow_diag.items() if k != "errors"},
                        "error_n": len(flow_diag["errors"]),
@@ -875,7 +886,30 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         _log(f"LEDGER_FAIL {type(exc).__name__}: {exc}")
         output["live_signal_ledger"] = {"path": str(ledger_target), "error": f"{type(exc).__name__}: {exc}"}
         output["notes"].append("실전 신호 기록부 갱신에 실패했습니다(후보 판정에는 영향 없음). 다음 갱신에서 다시 시도합니다.")
+    # Paper account state is carried forward in the same file the nightly task already publishes.
+    # Do not start a paper experiment during partial research runs.
     out_path = Path(out_path)
+    if limit is None:
+        previous_paper = None
+        try:
+            if out_path.exists():
+                previous_paper = json.loads(out_path.read_text(encoding="utf-8")).get("paper_portfolio")
+            # Retain prices for positions whose stocks dropped out of the current universe.
+            for sig in (previous_paper or {}).get("signals", {}).values():
+                ticker = sig.get("ticker")
+                if sig.get("status") not in ("OPEN", "PENDING") or not ticker or ticker in frames:
+                    continue
+                try:
+                    frames[ticker], _ = get_historical_prices(ticker, MARKET.get(sig.get("cohort"), "US"), start_date=config["sample_start"], min_bars=1, expected_last=(paper_portfolio._market_dates(macro,sig.get("cohort"),scan_now) or [None])[-1])
+                except Exception:
+                    pass
+            output["paper_portfolio"] = paper_portfolio.update(previous_paper, output, frames, macro)
+        except Exception as exc:
+            # Preserve state on failure, and never label failure as zero signals.
+            if previous_paper is not None:
+                output["paper_portfolio"] = previous_paper
+            output["paper_portfolio_error"] = f"{type(exc).__name__}: {exc}"
+            _log("PAPER_FAIL " + output["paper_portfolio_error"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(output, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     _log("WROTE " + str(out_path) + " " + json.dumps(
