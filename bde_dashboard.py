@@ -38,6 +38,7 @@ REASON_LABELS = {
     "EARNINGS_THRESHOLD_NOT_MET": "실적 기준 미달",
     "OVERLAP_WITH_AN_EARLIER_ACCEPTED_TRADE": "앞선 채택 거래와 보유기간 중복",
     "STAGE_NOT_EVALUATED": "단계 미평가",
+    "QUOTE_MISMATCH_GT_2PCT": "종가 교차검증 2% 초과 불일치 — 매수 보류",
 }
 
 PERIOD_LABELS = {"development": "개발", "validation": "검증", "diagnostic": "진단"}
@@ -637,6 +638,7 @@ SHORT_REASON_LABELS = {
     "EARNINGS_THRESHOLD_NOT_MET": "실적 미달",
     "OVERLAP_WITH_AN_EARLIER_ACCEPTED_TRADE": "보유기간 중복",
     "STAGE_NOT_EVALUATED": "미평가",
+    "QUOTE_MISMATCH_GT_2PCT": "종가 차이 2% 초과 보류",
 }
 # 내부 영문 코드 대신 화면에는 한글 상태만 보여준다(계산·저장 값은 그대로).
 EARNINGS_STATUS_LABELS = {

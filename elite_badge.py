@@ -31,6 +31,7 @@ from __future__ import annotations
 import pandas as pd
 
 import signal_badge
+import quote_gate
 import s_plus_pattern
 import us_research_badge
 
@@ -90,6 +91,8 @@ REASON_TEXT = {
     "EARNINGS_THRESHOLD_NOT_MET": "실적 기준 미달",
     "OVERLAP_WITH_AN_EARLIER_ACCEPTED_TRADE": "앞선 채택 거래와 보유기간 중복",
     "STAGE_NOT_EVALUATED": "단계 미평가",
+    # live_screen이 종가 교차검증 2% 초과 불일치로 today_signals를 유보한 경우.
+    "QUOTE_MISMATCH_GT_2PCT": "종가 교차검증 2% 초과 불일치 — 매수 보류",
 }
 
 NO_SIGNAL_TEXT = "오늘 매수 신호 없음"
@@ -269,6 +272,10 @@ def snapshot(live, summary=None, now=None):
             code = code_of((row or {}).get("ticker"))
             if not code or code in passed:
                 continue
+            # 종가 교차검증 2% 초과 불일치 행은 단계 통과 여부와 무관하게 유보한다.
+            if quote_gate.blocked((row or {}).get("quote_check")) or (row or {}).get("quote_blocked") is True:
+                reasons[code] = "QUOTE_MISMATCH_GT_2PCT"
+                continue
             decision = ((row or {}).get("stages") or {}).get(ELITE_STAGE) or {}
             if decision.get("accepted") is not True:
                 reasons[code] = decision.get("reason") or NO_SIGNAL_TEXT
@@ -352,6 +359,13 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
     results = [verdict(snap, market, code) for code in codes]
     states = [state for state, _ in results]
     labels = [_label(snap, market, code) for code in codes]
+    # 표 행 자체에 종가 교차검증 2% 초과 불일치가 적혀 있으면 정예 통과와 무관하게
+    # 🟢 매수를 주지 않는다(오래된 세션·다른 경로의 행까지 같은 규칙으로 막는다).
+    quote_blocked = _quote_blocked_rows(view)
+    for i, blocked in enumerate(quote_blocked):
+        if blocked:
+            states[i] = NOT_PASSED
+            labels[i] = f"{NOT_PASSED} · {quote_gate.HOLD_LABEL}"
     anchor = detail_column if detail_column in view.columns else badge_column
     position = list(view.columns).index(anchor) + 1
     if JUDGE_COLUMN in view.columns:
@@ -362,6 +376,16 @@ def judge(frame, snap, market, ticker_column="코드", badge_column=None, detail
     if blocked.any():
         view.loc[blocked, badge_column] = signal_badge.WATCH
     return view
+
+
+def _quote_blocked_rows(view):
+    """표 행의 교차검증 열이 2% 초과 불일치를 가리키는지(열이 없으면 전부 False)."""
+    if "종가 교차검증" in view.columns:
+        return [bool(str(v).strip() == quote_gate.HOLD_LABEL) for v in view["종가 교차검증"]]
+    if "종가 차이 %" in view.columns:
+        diffs = pd.to_numeric(view["종가 차이 %"], errors="coerce")
+        return [bool(pd.notna(v) and float(v) > quote_gate.HOLD_DIFF_PCT) for v in diffs]
+    return [False] * len(view)
 
 
 def annotate(frame, snap, market, ticker_column="코드"):
