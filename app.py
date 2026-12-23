@@ -67,22 +67,83 @@ def display_frame(frame,formats=None):
 st.set_page_config(page_title="STOCK RADAR | 투자분석",page_icon="📈",layout="wide")
 # Gate before loading universe or any third-party data for private customers.
 enforce_access(st)
-st.markdown("<style>.block-container{padding-top:1.4rem;max-width:1560px}.stMetric{padding:12px;border:1px solid #64748b44;border-radius:12px}"
-            "details summary p{font-weight:650 !important}"
-            "</style>",unsafe_allow_html=True)
+# Premium compact dashboard: presentation only; existing signals and data are unchanged.
+st.markdown("""<style>
+.block-container{padding-top:1.2rem;padding-bottom:3rem;max-width:1450px}
+.stApp{font-family:system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif}
+[data-testid="stHeading"] h1{font-size:clamp(1.65rem,3vw,2.55rem);letter-spacing:-.045em;font-weight:850}
+.sr-hero{background:linear-gradient(125deg,#09172c,#142f50 70%,#173954);border:1px solid #2b4861;border-radius:22px;
+ box-shadow:0 12px 30px #07172b24;color:#f5f7fa;padding:22px 24px;position:relative;overflow:hidden}
+.sr-hero::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-120px;border:1px solid #d6ba7844;border-radius:50%;pointer-events:none}
+.sr-overline{font-size:12px;font-weight:750;color:#e6c984;letter-spacing:.07em}
+.sr-hero-title{font-size:clamp(1.25rem,2.7vw,1.8rem);font-weight:850;margin:5px 0 8px;letter-spacing:-.035em;line-height:1.3}
+.sr-dates{font-size:12px;line-height:1.5;color:#c9d8e8;display:flex;flex-wrap:wrap;gap:8px 16px}
+.sr-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#213c55;border:1px solid #466078;padding:4px 9px;color:#dee8f5;font-size:12px}
+.sr-pill.sr-warn{background:#4b3a2a;border-color:#a7864c;color:#f7dfa0}
+.sr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.sr-kpi{background:#1b3653;border:1px solid #3b5268;border-radius:15px;padding:13px 15px;min-width:0}
+.sr-kpi-label{font-size:13px;color:#cbd7e5;font-weight:650}
+.sr-kpi strong{display:block;font-size:clamp(1.6rem,3.7vw,2.25rem);line-height:1.3;font-weight:850;font-variant-numeric:tabular-nums;color:#f4f8ff;letter-spacing:-.04em}
+.sr-kpi.buy strong{color:#67e8bb}.sr-kpi.watch strong{color:#f6d483}
+.sr-kpi-note{font-size:11px;color:#b6c6d8;line-height:1.4;margin-top:3px}
+.sr-soxl{border-radius:15px;border:1px solid #526b86;background:linear-gradient(110deg,#112843,#1a3553);color:#fff;padding:14px 17px;
+ display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sr-soxl-label{font-size:12px;color:#e6c984;letter-spacing:.03em;font-weight:750}
+.sr-soxl strong{font-size:24px;line-height:1.2;color:#f7fafc;font-weight:820;letter-spacing:-.035em}
+.sr-soxl small{font-size:12px;color:#cfdeec;display:block;line-height:1.55}
+[data-testid="stMetric"]{padding:14px;border:1px solid #64748b38;border-radius:15px}
+div[data-testid="stExpander"]{border-radius:13px}
+div[data-testid="stExpander"] summary p{font-weight:650!important}
+[data-testid="stTabs"] [role="tablist"]{gap:5px;padding:4px 0 7px;border-radius:10px}
+[data-testid="stTabs"] [role="tab"]{border-radius:9px;padding:9px 12px;font-weight:700}
+[data-testid="stLinkButton"] a{background:#173652;color:#fff;border:1px solid #526b86;border-radius:12px;font-weight:750;min-height:42px}
+[data-testid="stLinkButton"] a:hover{background:#22496e;color:#fff;border-color:#d6ba78}
+@media(max-width:680px){.block-container{padding:1rem .8rem 2rem}.sr-hero{border-radius:17px;padding:15px 13px}
+.sr-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.sr-kpi{padding:10px 11px}.sr-kpi:last-child{grid-column:1/-1}
+.sr-kpi:last-child strong{display:inline-block;font-size:1.4rem;margin-right:8px}.sr-kpi-label{font-size:12px}.sr-kpi-note{font-size:11px}
+.sr-soxl{padding:12px 13px}.sr-soxl strong{font-size:21px}.sr-dates{gap:6px 10px}.sr-hero-title{margin-top:4px}}
+</style>""", unsafe_allow_html=True)
 st.title("📈 STOCK RADAR")
-st.link_button("🧪 10억 가상투자 연구실 (별도 프로그램)", "https://paper-investment-1b.plushcliff10.chatgpt.site")
-# 첫 화면은 '시장국면 + 오늘 매수 후보 + 기준일' 하나로 끝낸다. 나머지 설명은 아래 탭·expander로 내렸다.
 bde_summary=load_bde_summary()
 bde_live=load_bde_live()
-market_status_banner(st,bde_live)
-try:live_panels.render_freshness(st,bde_live)
-except Exception:st.warning("데이터 기준일 확인 불가")
-st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
-# 🧮 오늘 🟢 매수가 0건(또는 N건)인 이유를 단계별로 쪼개 보여 주는 요약 카드(구형 파일은 안내만).
-try:live_panels.render_screening_breakdown(st,bde_live)
-except Exception as exc:st.caption(f"매수 이유 분해 카드를 그리지 못했습니다({type(exc).__name__}).")
 
+def render_dashboard_hero(live):
+    from html import escape
+    from bde_dashboard import market_regimes
+    def h(x): return escape(str(x))
+    live=live or {}
+    regime, market_map = market_regimes(live)
+    words={"RISK_OFF":"위험","NEUTRAL":"중립","RISK_ON":"상승","UNKNOWN":"미확인"}
+    summary=" · ".join(f"{k} {words.get(v,v)}" for k,v in market_map.items()) or "시장 자료 미확인"
+    breakdown=live.get("screening_breakdown") or {}
+    def value(key):
+        v=breakdown.get(key)
+        return f"{v:,}" if isinstance(v,int) and v>=0 else "—"
+    latest=live.get("signal_bar_date") or "미확인"
+    stale=False
+    try:
+        from market_sessions import latest_closed_session
+        for c in ("KOSPI","KOSDAQ","TIGER_ETF","SOXL"):
+            if (live.get("cohorts",{}).get(c) or {}).get("signal_bar_date") != latest_closed_session(c):
+                stale=True
+    except Exception: stale=True
+    if live.get("_refresh_warning"): stale=True
+    source="갱신 확인 필요" if stale else "거래일 확인"
+    cls=" sr-warn" if stale else ""
+    note="이전 기준 집계 · 신규 판정 아님" if stale else "확정 일봉 집계"
+    st.markdown(f"""<div class="sr-hero">
+      <div class="sr-overline">투자 브리핑 / 시장 현황</div>
+      <div class="sr-hero-title">{h(summary)}</div>
+      <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>신호 기준일 {h(latest)}</span></div>
+      <div class="sr-kpis">
+        <div class="sr-kpi buy"><div class="sr-kpi-label">정예 매수</div><strong>{h(value("buy_n"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
+        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value("watch_n"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
+        <div class="sr-kpi"><div class="sr-kpi-label">전체 분석 대상</div><strong>{h(value("total_symbols"))}</strong><div class="sr-kpi-note">시세·판정 누락 {h(value("data_unavailable"))}건</div></div>
+      </div>
+      </div>""",unsafe_allow_html=True)
+
+render_dashboard_hero(bde_live)
+st.link_button("10억 가상투자 연구실 바로가기 ↗", "https://paper-investment-1b.plushcliff10.chatgpt.site")
 # 🇺🇸 미국장 실시간 시세(프리·정규·애프터·야간): 야간 급락 경고와 나스닥100 연구 재계산에 쓴다.
 # 조회 실패·시간 초과는 화면을 멈추지 않고 '판정 불가'로만 남긴다(경고를 지어내지 않는다).
 @st.cache_data(ttl=120,show_spinner=False)
@@ -101,6 +162,34 @@ def us_live_state():
     except Exception as exc:return us_live_quotes.empty_snapshot(f"{type(exc).__name__}: {str(exc)[:120]}")
 
 us_live=us_live_state()
+def render_soxl_focus(snapshot):
+    from html import escape
+    q=((snapshot or {}).get("quotes") or {}).get("SOXL") or {}
+    def safe(v):return escape(str(v))
+    def dollar(v):
+        try:
+            n=float(v)
+            return f"$ {n:,.2f}" if math.isfinite(n) and n>0 else "—"
+        except (TypeError,ValueError):return "—"
+    import math
+    close=dollar(q.get("regular_close"))
+    current=dollar(q.get("price")) if q.get("is_live") else "—"
+    pct=q.get("price_change_pct") if q.get("is_live") else None
+    try: pct_text=f" · {float(pct):+.2f}%" if math.isfinite(float(pct)) else ""
+    except (TypeError,ValueError):pct_text=""
+    st.markdown(f"""<div class="sr-soxl"><div><div class="sr-soxl-label">집중 추적 · SOXL</div>
+    <strong>{safe(close)}</strong><small>확정 정규장 종가 · {safe(q.get("regular_close_date") or "미확인")}</small></div>
+    <div><small>최근 체결 · {safe(q.get("session") or "자료 없음")}</small><strong style="font-size:18px">{safe(current)}{safe(pct_text)}</strong>
+    <small>{safe(q.get("price_time_kst") or "시각 미확인")}</small></div></div>""",unsafe_allow_html=True)
+render_soxl_focus(us_live)
+market_status_banner(st,bde_live)
+try:live_panels.render_freshness(st,bde_live)
+except Exception:st.warning("데이터 기준일 확인 불가")
+st.caption("⚠️ 투자 참고용 화면입니다. 최종 판단과 손익은 본인에게 있습니다.")
+# 🧮 오늘 🟢 매수가 0건(또는 N건)인 이유를 단계별로 쪼개 보여 주는 요약 카드(구형 파일은 안내만).
+try:live_panels.render_screening_breakdown(st,bde_live)
+except Exception as exc:st.caption(f"매수 이유 분해 카드를 그리지 못했습니다({type(exc).__name__}).")
+
 us_alert=us_live_quotes.night_alert(us_live.get("quotes"))
 # 🧭 B+D+E 실전 필터 바로 위: 미국 야간장이 -3% 이상 급락 중일 때만 뜨는 경고 배너.
 us_live_quotes.render_banner(st,us_alert)
