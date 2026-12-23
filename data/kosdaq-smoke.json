@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-23T10:29:31.050696+00:00",
+  "time": "2026-12-23T11:02:03.232907+00:00",
   "kosdaq": {
     "count": 100,
     "source": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-23 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
@@ -36,24 +36,24 @@
       "code": "196170",
       "name": "알테오젠",
       "source": "FinanceDataReader NAVER:196170 (566 bars)",
-      "close": 181200.0,
+      "close": 181400.0,
       "signal": "매수 보류",
       "score": 40,
       "target": 186300.0,
       "upside": 8.194525671294794,
-      "rr": 0.7295524632951662,
+      "rr": 0.730357708839642,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
       "code": "247540",
       "name": "에코프로비엠",
       "source": "FinanceDataReader NAVER:247540 (566 bars)",
-      "close": 96400.0,
+      "close": 96300.0,
       "signal": "매수 보류",
       "score": 38,
       "target": 98000.0,
       "upside": 9.255111613889754,
-      "rr": 0.7340419207410954,
+      "rr": 0.7332804664664675,
       "gate": "기술적 추세·위험 경고 우선"
     },
     {
@@ -72,12 +72,12 @@
       "code": "086520",
       "name": "에코프로",
       "source": "FinanceDataReader NAVER:086520 (566 bars)",
-      "close": 70700.0,
+      "close": 70800.0,
       "signal": "매수 보류",
       "score": 10,
-      "target": 72375.0,
+      "target": 72380.0,
       "upside": 5.829907840156157,
-      "rr": 0.4987655260497274,
+      "rr": 0.4994709935547489,
       "gate": "기술적 추세·위험 경고 우선"
     }
   ]
