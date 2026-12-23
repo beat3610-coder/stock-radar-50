@@ -1,12 +1,18 @@
 name: Radar daily close fallback
 on:
   workflow_dispatch:
+  # Changing this recovery workflow runs it once immediately; data-file commits never trigger it.
+  push:
+    paths:
+      - '.github/workflows/radar-close-fallback.yml'
   schedule:
-    # 21:00 KST, after the existing 19:30 scan has had time to finish.
-    - cron: '0 12 * * 1-5'
+    # Spread away from the busiest hour boundaries; KST 21:13, 21:45, 22:37.
+    - cron: '13 12 * * 1-5'
     - cron: '45 12 * * 1-5'
-    # 07:30 KST Tue–Sat: after the US market close.
-    - cron: '30 22 * * 1-5'
+    - cron: '37 13 * * 1-5'
+    # KST Tue–Sat 07:37 and 08:17, after US market close.
+    - cron: '37 22 * * 1-5'
+    - cron: '17 23 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -71,3 +77,16 @@ jobs:
           # No force-push: a simultaneous existing updater must never be overwritten.
           git pull --rebase origin main
           git push origin HEAD:main
+
+      - name: Verify latest published dates (never silently pass stale data)
+        if: steps.needs.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from refresh_health import issues
+          d=json.load(open("data/live-candidates-latest.json"))
+          remaining=issues(d)
+          if remaining:
+              raise SystemExit("Daily close remains incomplete: " + "; ".join(remaining))
+          print("Latest session dates, market data and paper ledger verified.")
+          PY
