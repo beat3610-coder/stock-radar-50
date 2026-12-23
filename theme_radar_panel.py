@@ -316,12 +316,7 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
         return f"{key_prefix}{name}"
 
     st.subheader("🔥 테마·급등 레이더")
-    st.caption("장전 재료(08:45)와 장중 수급·돌파(09:25)를 따로 보여 줍니다. "
-               "기존 `🟢 매수`(200종목 B+D+E + S+, 70%대는 연구값)와 **별도**인 장중 레이더이며, "
-               "매수 승률을 보장하지 않습니다.")
-    if buy_badges is not None:
-        st.caption("'교차 신호' 열은 매수 탭의 🟢 매수·🟡 관심 판정과 이 레이더(A안/B안·장전 재료)에 "
-                   "함께 걸린 종목을 '🟢 매수 + 🔥 급등 A안'처럼 합쳐 보여 줍니다(표시 전용, 판정은 그대로).")
+    st.caption("장 시작 전 뉴스와 오전 9시 25분 급등 종목을 보여줍니다. 일반 매수 신호와는 별개이며 수익을 보장하지 않습니다." + (" 교차 신호는 매수·관심 목록에도 잡힌 종목입니다." if buy_badges is not None else ""))
 
     pre, pre_source = load_payload("premarket-news-latest.json")
     live, live_source = load_payload("theme-radar-latest.json")
@@ -335,10 +330,10 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
     bands_map = radar_bands(live)
 
     head = st.columns(4)
-    head[0].metric("📰 장전 재료", f"{len(pre_items)}건",
+    head[0].metric("📰 장 시작 전 뉴스", f"{len(pre_items)}건",
                    help="전날 15:30 ~ 당일 08:45 창에서 잡은 호재성 공시·특징주 뉴스")
-    head[1].metric("⚡ 장중 A안(초입)", f"{len(a_rows)}건")
-    head[2].metric("⚡ 장중 B안(모멘텀)", f"{len(b_rows)}건")
+    head[1].metric("⚡ A안 · 급등 초기", f"{len(a_rows)}건")
+    head[2].metric("⚡ B안 · 강한 급등", f"{len(b_rows)}건")
     scanned = str((live or {}).get("scanned_at") or "")
     head[3].metric("기준 시각", scanned[5:16].replace("T", " ") if scanned else "—",
                    help=f"출처: {live_source} · 스캔 파일 기준")
@@ -354,7 +349,7 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
 
     # ── 1) 장전 뉴스·공시 ─────────────────────────────────────────────────
     st.markdown("---")
-    st.subheader("📰 장전 뉴스·공시 주목주")
+    st.subheader("📰 장 시작 전 주목할 종목")
     window = (pre or {}).get("window") or {}
     pool = (pre or {}).get("pool") or {}
     if window:
@@ -375,15 +370,15 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
                 "(공시·뉴스 원천이 비었거나, 감시 풀 밖 종목일 수 있습니다.)")
     sources = (pre or {}).get("sources") or {}
     if sources.get("dart") and sources.get("dart") != "ok":
-        st.caption(f"※ 시장 전체 공시(DART) 경로: {sources.get('dart')} — 지금은 감시 풀 종목의 공시만 봅니다.")
+        st.caption("전체 공시 조회가 연결되지 않아 현재는 확인 대상 종목의 뉴스·공시만 보여줍니다.")
 
     # ── 2) 장중 수급·돌파 ────────────────────────────────────────────────
     st.markdown("---")
     title_left, title_right = st.columns([3, 1])
-    title_left.subheader("⚡ 장중 수급·돌파 레이더")
+    title_left.subheader("⚡ 장중 급등 종목")
     session = (live or {}).get("session") or "—"
-    title_left.caption(f"{session} · 감시 {(live or {}).get('universe_count','—')}종목 · "
-                       f"후보군 {(live or {}).get('pool','—')}종목 · 유니버스 기준일 "
+    title_left.caption(f"{session} · 확인 대상 {(live or {}).get('universe_count','—')}종목 · "
+                       f"검토 후보 {(live or {}).get('pool','—')}종목 · 종목 목록 기준일 "
                        f"{(live or {}).get('universe_hist_through','—')}")
     if title_right.button("🔄 지금 스캔", use_container_width=True, key=_key("theme_radar_scan_now"),
                           help="장중에만 의미 있습니다(3~5초). 평일 09:25 자동 스캔이 기본입니다."):
@@ -408,7 +403,7 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
         st.warning(f"이 표는 {scanned[:10]} 스캔 결과입니다(오늘 스캔 없음). "
                    "'지금 스캔'을 누르거나 09:25 자동 스캔을 기다리세요.")
 
-    st.markdown("**A안 · 초입 돌파형** — 등락률 +4~18% · 거래량 20일 평균 5배 · 20일 신고가 · 거래대금 100억↑")
+    st.markdown("**A안 · 급등 초기 종목** — 주가 +4~18%, 하루 환산 거래량이 최근 20일 평균의 5배 이상, 최근 20일 최고가 돌파, 거래대금 100억 원 이상")
     if a_rows:
         st.dataframe(
             _intraday_frame(a_rows, buy_badges=buy_badges, bands=bands_map),
@@ -422,12 +417,11 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
                 "손절(−5%)": st.column_config.NumberColumn("손절(−5%)", format="%d원"),
             },
         )
-        st.caption("C안(3~5일 보유)은 초입 4~10% 구간만 해당합니다. 백테스트 D+5 +2.0%(140건)는 "
-                   "한 구간 연구값이며 확정 성과가 아닙니다.")
+        st.caption("C안은 4~10% 오른 종목을 3~5거래일 지켜보는 연구용 기준입니다. 과거 140건의 5거래일 평균 수익률 +2.0%는 실제 미래 수익이 아닙니다.")
     else:
         st.caption("지금 조건에 맞는 A안 종목이 없습니다. (없는 날이 정상입니다.)")
 
-    st.markdown("**B안 · 단기 수급 모멘텀(D+1 참고)** — 등락률 +7~22% · 거래대금 상위 50위 · 직전 5일 첫 급등")
+    st.markdown("**B안 · 강하게 오르는 종목** — 주가 +7~22%, 거래대금 상위 50위, 최근 5일 중 첫 급등")
     if b_rows:
         st.dataframe(
             _intraday_frame(b_rows, show_rank=True, buy_badges=buy_badges, bands=bands_map),
@@ -442,11 +436,11 @@ def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
                 "손절(−5%)": st.column_config.NumberColumn("손절(−5%)", format="%d원"),
             },
         )
-        st.caption("B안은 다음 날 하루 반등을 노리는 참고용입니다(백테스트 D+1 승률 50~56%, D+5는 마이너스).")
+        st.caption("다음 거래일 움직임을 보는 참고용입니다. 과거 연구 승률은 50~56%, 5거래일 수익은 마이너스였습니다.")
     else:
         st.caption("지금 조건에 맞는 B안 종목이 없습니다.")
 
-    with st.expander("이 화면의 기준과 한계(중요)", expanded=False):
+    with st.expander("선정 기준과 주의사항", expanded=False):
         st.markdown(
             "- 등락률은 **현재가 ÷ 직전 거래일 종가**로 직접 계산합니다. FDR 목록의 `전일대비` 값은 "
             "일봉 종가 계산과 12.8% 종목에서 1%p 넘게 어긋나 쓰지 않습니다.\n"
