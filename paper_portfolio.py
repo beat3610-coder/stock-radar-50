@@ -136,7 +136,7 @@ def update(previous, snapshot, frames, macro, now=None):
             if prior and (reason or state.get("processed_through",{}).get(cohort,"")>day):
                 continue
             state["signals"][sid]={"id":sid,"cohort":cohort,"ticker":ticker,"name":row.get("name") or ticker,
-                "grade":_grade(row),"signal_date":day,"captured_at":(prior or {}).get("captured_at") or now.isoformat(),
+                "grade":_grade(row),"signal_origin":row.get("signal_origin") or "elite_pattern","signal_date":day,"captured_at":(prior or {}).get("captured_at") or now.isoformat(),
                 "verified_at":now.isoformat() if reason is None else None,
                 "signal_close":positive(row.get("close")),"status":"SKIP_DATA" if reason else "PENDING",
                 "reason":reason}
