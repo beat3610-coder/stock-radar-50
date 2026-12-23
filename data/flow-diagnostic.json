@@ -1,5 +1,5 @@
 {
-  "tested_at_utc": "2026-12-03T05:57:31.582203+00:00",
+  "tested_at_utc": "2026-12-23T10:16:56.139369+00:00",
   "ticker": "005930",
   "source": "Naver investor daily",
   "html_diagnostic": {
@@ -9,20 +9,20 @@
     "sample_tables": []
   },
   "success": false,
-  "error": "ValueError: 네이버 20거래일 조회 실패 [p1:200/0일/90305B; p2:200/0일/90305B; p3:200/0일/90305B; p4:200/0일/90305B]",
+  "error": "ValueError: 네이버 20거래일 조회 실패 [p1:200/0일/99888B; p2:200/0일/99888B; p3:200/0일/99888B; p4:200/0일/99888B]",
   "new_naver_api": {
     "status": 404,
     "url": "https://stock.naver.com/api/domestic/detail/005930/trend?tradeType=KRX&startIdx=0&pageSize=20",
     "content_type": "text/html; charset=utf-8",
-    "body": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261126-803cdb3/_next/static/chunks/3d013"
+    "body": "<!DOCTYPE html><html lang=\"ko\" class=\"\" data-theme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><meta name=\"viewport\" content=\"width=1366, initial-scale=1.0, user-scalable=yes\"/><link rel=\"stylesheet\" href=\"https://financial-vn.pstatic.net/stock-pc/261223-7bc71f5/_next/static/chunks/14dmm"
   },
   "alternative_data_sources": {
     "github_aggregates": {
       "status": 200,
       "url": "https://raw.githubusercontent.com/james-brand/korea-market-data/main/data/foreign-flows-aggregates.csv",
-      "bytes": 229765,
+      "bytes": 229454,
       "content_type": "text/plain; charset=utf-8",
-      "sample": "# K-Export Stars Foreign Flow aggregates · as of 2026-12-02 · CC BY 4.0 · kexportstars.com/foreign-flow-watch/\nticker,name_en,market,last_close,f_1d_sh,f_5d_sh,f_5d_val,f_20d_sh,f_20d_val,i_1d_sh,i_5d_sh,i_20d_sh\r\n000660,SK hynix,KOSPI,1265000,282398,2256849,2701043064000,-3026812,-3456815173000,-540347,-2046037,-1766918\r\n005930,SamsungElectronics,KOSPI,192000,1255230,11480828,2184632517300,-18723"
+      "sample": "# K-Export Stars Foreign Flow aggregates · as of 2026-12-22 · CC BY 4.0 · kexportstars.com/foreign-flow-watch/\nticker,name_en,market,last_close,f_1d_sh,f_5d_sh,f_5d_val,f_20d_sh,f_20d_val,i_1d_sh,i_5d_sh,i_20d_sh\r\n068270,Celltrion,KOSPI,213500,152085,358723,76034838500,1409370,308743868000,-30720,-254001,-527789\r\n005380,HyundaiMotor,KOSPI,312000,-148568,244264,74310386000,-146990,-29116666000,1497"
     },
     "naver_mobile_front": {
       "status": 400,
@@ -34,27 +34,27 @@
     "naver_mobile_legacy": {
       "status": 200,
       "url": "https://m.stock.naver.com/api/stock/005930/integration",
-      "bytes": 9228,
+      "bytes": 9221,
       "content_type": "application/json;charset=UTF-8",
-      "sample": "{'stockEndType': 'stock', 'itemCode': '005930', 'reutersCode': '005930', 'stockName': '삼성전자', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '195,500'}, {'code': 'openPrice', 'key': '시가', 'value': '193,100', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '202,000', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '192,500', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key': '거래량', 'value': '17,608,802'}, {'code': 'accumulatedTradingValue', 'key': '대금', 'value': '3조 4,997억'}, {'code': 'marketValue', 'key': '시총', 'value': '1,168조 865억'}, {'code': 'foreignRate', 'key': '외인소진율', 'value': '46.06%'}, {'code': 'highPriceOf52Weeks', 'key': '52주 최고', 'value': '380,000'}, {'code': 'lowPriceOf52Weeks', 'key': '52주 최저', 'value'"
+      "sample": "{'stockEndType': 'stock', 'itemCode': '005930', 'reutersCode': '005930', 'stockName': '삼성전자', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '178,900'}, {'code': 'openPrice', 'key': '시가', 'value': '179,000', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '185,700', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '178,400', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key': '거래량', 'value': '25,746,000'}, {'code': 'accumulatedTradingValue', 'key': '대금', 'value': '4조 6,773억'}, {'code': 'marketValue', 'key': '시총', 'value': '1,064조 6,073억'}, {'code': 'foreignRate', 'key': '외인소진율', 'value': '45.53%'}, {'code': 'highPriceOf52Weeks', 'key': '52주 최고', 'value': '380,000'}, {'code': 'lowPriceOf52Weeks', 'key': '52주 최저', 'value"
     }
   },
   "verified_primary_source": {
     "success": true,
     "sample": {
-      "date": "2026-12-02",
+      "date": "2026-12-22",
       "source": "K-Export Stars/KIS 기반 일별 집계 (CC BY 4.0)",
       "source_url": "https://github.com/james-brand/korea-market-data",
       "기관": {
-        "1일": 73179,
-        "5일": 1157618,
-        "20일": 2701858,
+        "1일": 277367,
+        "5일": 5626453,
+        "20일": 8872484,
         "연속 순매수일": null
       },
       "외국인": {
-        "1일": 1255230,
-        "5일": 11480828,
-        "20일": -1872329,
+        "1일": -2427443,
+        "5일": -8059191,
+        "20일": -19518489,
         "연속 순매수일": null
       }
     }
