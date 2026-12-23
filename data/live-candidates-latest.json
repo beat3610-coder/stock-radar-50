@@ -1,14 +1,14 @@
 {
- "generated_at_kst": "2026-12-21 20:11:43.967475+09:00",
+ "generated_at_kst": "2026-12-23 21:37:49.581021+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
   "source_report_created_utc": "2026-12-08T11:13:53.524689+00:00",
   "universe": {
    "source": {
-    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-21 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 2)",
-    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-21 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 6)",
-    "resolved_on": "2026-12-21"
+    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-23 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
+    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-23 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
+    "resolved_on": "2026-12-23"
    },
    "symbols": {
     "KOSPI": 100,
@@ -40,1068 +40,1573 @@
   "sample_start": "2016-01-01",
   "recent_bars": 12,
   "earnings": {
-   "key_present": false,
+   "key_present": true,
    "requested": 5,
-   "available": 0,
+   "available": 5,
    "errors": [],
-   "mode": "abstain_no_api_key"
+   "mode": "opendart"
   }
  },
  "market_series": {
   "KOSPI": {
    "status": "ok",
-   "last_date": "2026-12-21",
-   "source": "FinanceDataReader KS11 + Naver official close 2026-12-21 (FDR value 5246.3)"
+   "last_date": "2026-12-23",
+   "source": "FinanceDataReader KS11"
   },
   "KOSDAQ": {
    "status": "ok",
-   "last_date": "2026-12-21",
-   "source": "FinanceDataReader KQ11 + Naver official close 2026-12-21 (FDR value 757.41)"
+   "last_date": "2026-12-23",
+   "source": "FinanceDataReader KQ11"
   },
   "SP500": {
-   "status": "cache",
-   "last_date": "2026-12-18",
-   "source": "FinanceDataReader US500"
+   "status": "unavailable",
+   "last_date": null,
+   "source": null
   },
   "SOX": {
-   "status": "cache",
-   "last_date": "2026-12-18",
-   "source": "FinanceDataReader ^SOX"
+   "status": "unavailable",
+   "last_date": null,
+   "source": null
   },
   "QQQ": {
-   "status": "cache",
-   "last_date": "2026-12-18",
-   "source": "FinanceDataReader QQQ"
+   "status": "ok",
+   "last_date": "2026-12-22",
+   "source": "Yahoo QQQ + same-session final regular quote"
   },
   "VIX": {
-   "status": "cache",
-   "last_date": "2026-12-21",
-   "source": "FinanceDataReader ^VIX"
+   "status": "unavailable",
+   "last_date": null,
+   "source": null
   },
   "USDKRW": {
-   "status": "cache",
-   "last_date": "2026-12-21",
+   "status": "ok",
+   "last_date": "2026-12-23",
    "source": "FinanceDataReader USD/KRW"
   }
  },
  "price_sources": {
   "005930": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
-  },
-  "000660": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "402340": {
-   "source": "validated local OHLCV cache (1239 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1239
-  },
-  "373220": {
-   "source": "validated local OHLCV cache (1197 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1197
-  },
-  "009150": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "207940": {
-   "source": "validated local OHLCV cache (2480 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2480
-  },
-  "005380": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "032830": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "028260": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "105560": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "068270": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000270": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "012330": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "034730": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "055550": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "006400": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "012450": {
-   "source": "validated local OHLCV cache (2672 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2672
-  },
-  "034020": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "086790": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "329180": {
-   "source": "validated local OHLCV cache (1285 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1285
-  },
-  "066570": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000810": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "035420": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
-  },
-  "010120": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "018260": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "011200": {
-   "source": "validated local OHLCV cache (2666 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2666
-  },
-  "005490": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "316140": {
-   "source": "validated local OHLCV cache (1930 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1930
-  },
-  "138040": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "298040": {
-   "source": "validated local OHLCV cache (2071 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2071
-  },
-  "267260": {
-   "source": "validated local OHLCV cache (2359 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2359
-  },
-  "010130": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "051910": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "009540": {
-   "source": "validated local OHLCV cache (2665 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2665
-  },
-  "015760": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "042700": {
-   "source": "validated local OHLCV cache (2670 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2670
-  },
-  "086280": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "033780": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "042660": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "096770": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "003550": {
-   "source": "validated local OHLCV cache (2672 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2672
-  },
-  "017670": {
-   "source": "validated local OHLCV cache (2666 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2666
-  },
-  "003670": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "024110": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "028050": {
-   "source": "validated local OHLCV cache (2680 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2680
-  },
-  "010140": {
-   "source": "validated local OHLCV cache (2678 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2678
-  },
-  "006800": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "272210": {
-   "source": "validated local OHLCV cache (1744 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1744
-  },
-  "035720": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
-  },
-  "307950": {
-   "source": "validated local OHLCV cache (1900 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1900
-  },
-  "267250": {
-   "source": "validated local OHLCV cache (2356 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2356
-  },
-  "030200": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "180640": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "005830": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "003490": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "278470": {
-   "source": "validated local OHLCV cache (677 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 677
-  },
-  "010950": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "323410": {
-   "source": "validated local OHLCV cache (1314 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1314
-  },
-  "047810": {
-   "source": "validated local OHLCV cache (2684 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2684
-  },
-  "000150": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2677
-  },
-  "064400": {
-   "source": "validated local OHLCV cache (460 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 460
-  },
-  "000720": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "079550": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "005940": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "443060": {
-   "source": "validated local OHLCV cache (639 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 639
-  },
-  "259960": {
-   "source": "validated local OHLCV cache (1312 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1312
-  },
-  "047050": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "003230": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "071050": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "011070": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "161390": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "090430": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "064350": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "352820": {
-   "source": "validated local OHLCV cache (1517 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1517
-  },
-  "016360": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000500": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "006260": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "326030": {
-   "source": "validated local OHLCV cache (1587 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1587
-  },
-  "021240": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "039490": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "078930": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "032640": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "007660": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "128940": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000100": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
-  },
-  "009830": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "029780": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000880": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "047040": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "241560": {
-   "source": "validated local OHLCV cache (2474 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2474
-  },
-  "377300": {
-   "source": "validated local OHLCV cache (1255 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1255
-  },
-  "088980": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "271560": {
-   "source": "validated local OHLCV cache (2318 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2318
-  },
-  "175330": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "062040": {
-   "source": "validated local OHLCV cache (582 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 582
-  },
-  "353200": {
-   "source": "validated local OHLCV cache (1617 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1617
-  },
-  "267270": {
-   "source": "validated local OHLCV cache (2359 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2359
-  },
-  "001440": {
-   "source": "validated local OHLCV cache (2661 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2661
-  },
-  "138930": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
-  },
-  "004020": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "196170": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "247540": {
-   "source": "validated local OHLCV cache (1917 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1917
-  },
-  "277810": {
-   "source": "validated local OHLCV cache (1441 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1441
-  },
-  "086520": {
-   "source": "validated local OHLCV cache (2660 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2660
-  },
-  "036930": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "000250": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "222800": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "058470": {
-   "source": "validated local OHLCV cache (2679 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2679
-  },
-  "108490": {
-   "source": "validated local OHLCV cache (2002 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2002
-  },
-  "310210": {
-   "source": "validated local OHLCV cache (1099 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1099
-  },
-  "039030": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "028300": {
-   "source": "validated local OHLCV cache (2689 bars; through 2026-12-21)",
-   "last": "2026-12-21",
+   "source": "FinanceDataReader NAVER:005930 (2689 bars)",
+   "last": "2026-12-23",
    "bars": 2689
   },
-  "240810": {
-   "source": "validated local OHLCV cache (2610 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2610
+  "000660": {
+   "source": "FinanceDataReader NAVER:000660 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "053800": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "402340": {
+   "source": "FinanceDataReader NAVER:402340 (1241 bars)",
+   "last": "2026-12-23",
+   "bars": 1241
   },
-  "403870": {
-   "source": "validated local OHLCV cache (1084 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1084
+  "373220": {
+   "source": "FinanceDataReader NAVER:373220 (1199 bars)",
+   "last": "2026-12-23",
+   "bars": 1199
   },
-  "031980": {
-   "source": "validated local OHLCV cache (2661 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2661
+  "009150": {
+   "source": "FinanceDataReader NAVER:009150 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "298380": {
-   "source": "validated local OHLCV cache (1964 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1964
+  "207940": {
+   "source": "FinanceDataReader NAVER:207940 (2482 bars)",
+   "last": "2026-12-23",
+   "bars": 2482
   },
-  "319660": {
-   "source": "validated local OHLCV cache (1871 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1871
+  "005380": {
+   "source": "FinanceDataReader NAVER:005380 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "226950": {
-   "source": "validated local OHLCV cache (2068 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2068
+  "032830": {
+   "source": "FinanceDataReader NAVER:032830 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "437730": {
-   "source": "validated local OHLCV cache (670 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 670
+  "028260": {
+   "source": "FinanceDataReader NAVER:028260 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "095340": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "105560": {
+   "source": "FinanceDataReader NAVER:105560 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "141080": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "068270": {
+   "source": "FinanceDataReader NAVER:068270 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "145020": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "000270": {
+   "source": "FinanceDataReader NAVER:000270 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "030530": {
-   "source": "validated local OHLCV cache (2667 bars; through 2026-12-21)",
-   "last": "2026-12-21",
+  "012330": {
+   "source": "FinanceDataReader NAVER:012330 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "055550": {
+   "source": "FinanceDataReader NAVER:055550 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "034730": {
+   "source": "FinanceDataReader NAVER:034730 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "012450": {
+   "source": "FinanceDataReader NAVER:012450 (2674 bars)",
+   "last": "2026-12-23",
+   "bars": 2674
+  },
+  "034020": {
+   "source": "FinanceDataReader NAVER:034020 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "006400": {
+   "source": "FinanceDataReader NAVER:006400 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "086790": {
+   "source": "FinanceDataReader NAVER:086790 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "329180": {
+   "source": "FinanceDataReader NAVER:329180 (1287 bars)",
+   "last": "2026-12-23",
+   "bars": 1287
+  },
+  "066570": {
+   "source": "FinanceDataReader NAVER:066570 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000810": {
+   "source": "FinanceDataReader NAVER:000810 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "035420": {
+   "source": "FinanceDataReader NAVER:035420 (2689 bars)",
+   "last": "2026-12-23",
+   "bars": 2689
+  },
+  "010120": {
+   "source": "FinanceDataReader NAVER:010120 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "010130": {
+   "source": "FinanceDataReader NAVER:010130 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "011200": {
+   "source": "FinanceDataReader NAVER:011200 (2668 bars)",
+   "last": "2026-12-23",
+   "bars": 2668
+  },
+  "138040": {
+   "source": "FinanceDataReader NAVER:138040 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "018260": {
+   "source": "FinanceDataReader NAVER:018260 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "005490": {
+   "source": "FinanceDataReader NAVER:005490 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "316140": {
+   "source": "FinanceDataReader NAVER:316140 (1932 bars)",
+   "last": "2026-12-23",
+   "bars": 1932
+  },
+  "298040": {
+   "source": "FinanceDataReader NAVER:298040 (2073 bars)",
+   "last": "2026-12-23",
+   "bars": 2073
+  },
+  "267260": {
+   "source": "FinanceDataReader NAVER:267260 (2361 bars)",
+   "last": "2026-12-23",
+   "bars": 2361
+  },
+  "009540": {
+   "source": "FinanceDataReader NAVER:009540 (2667 bars)",
+   "last": "2026-12-23",
    "bars": 2667
   },
+  "051910": {
+   "source": "FinanceDataReader NAVER:051910 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "015760": {
+   "source": "FinanceDataReader NAVER:015760 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "086280": {
+   "source": "FinanceDataReader NAVER:086280 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "033780": {
+   "source": "FinanceDataReader NAVER:033780 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "042660": {
+   "source": "FinanceDataReader NAVER:042660 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "003550": {
+   "source": "FinanceDataReader NAVER:003550 (2674 bars)",
+   "last": "2026-12-23",
+   "bars": 2674
+  },
+  "042700": {
+   "source": "FinanceDataReader NAVER:042700 (2672 bars)",
+   "last": "2026-12-23",
+   "bars": 2672
+  },
+  "096770": {
+   "source": "FinanceDataReader NAVER:096770 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "017670": {
+   "source": "FinanceDataReader NAVER:017670 (2668 bars)",
+   "last": "2026-12-23",
+   "bars": 2668
+  },
+  "003670": {
+   "source": "FinanceDataReader NAVER:003670 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "024110": {
+   "source": "FinanceDataReader NAVER:024110 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "010140": {
+   "source": "FinanceDataReader NAVER:010140 (2680 bars)",
+   "last": "2026-12-23",
+   "bars": 2680
+  },
+  "028050": {
+   "source": "FinanceDataReader NAVER:028050 (2682 bars)",
+   "last": "2026-12-23",
+   "bars": 2682
+  },
+  "006800": {
+   "source": "FinanceDataReader NAVER:006800 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "035720": {
+   "source": "FinanceDataReader NAVER:035720 (2689 bars)",
+   "last": "2026-12-23",
+   "bars": 2689
+  },
+  "272210": {
+   "source": "FinanceDataReader NAVER:272210 (1746 bars)",
+   "last": "2026-12-23",
+   "bars": 1746
+  },
+  "307950": {
+   "source": "FinanceDataReader NAVER:307950 (1902 bars)",
+   "last": "2026-12-23",
+   "bars": 1902
+  },
+  "267250": {
+   "source": "FinanceDataReader NAVER:267250 (2358 bars)",
+   "last": "2026-12-23",
+   "bars": 2358
+  },
+  "030200": {
+   "source": "FinanceDataReader NAVER:030200 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "005830": {
+   "source": "FinanceDataReader NAVER:005830 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "180640": {
+   "source": "FinanceDataReader NAVER:180640 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "278470": {
+   "source": "FinanceDataReader NAVER:278470 (679 bars)",
+   "last": "2026-12-23",
+   "bars": 679
+  },
+  "003490": {
+   "source": "FinanceDataReader NAVER:003490 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "010950": {
+   "source": "FinanceDataReader NAVER:010950 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "047810": {
+   "source": "FinanceDataReader NAVER:047810 (2686 bars)",
+   "last": "2026-12-23",
+   "bars": 2686
+  },
+  "323410": {
+   "source": "FinanceDataReader NAVER:323410 (1316 bars)",
+   "last": "2026-12-23",
+   "bars": 1316
+  },
+  "000720": {
+   "source": "FinanceDataReader NAVER:000720 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "047050": {
+   "source": "FinanceDataReader NAVER:047050 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "079550": {
+   "source": "FinanceDataReader NAVER:079550 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000150": {
+   "source": "FinanceDataReader NAVER:000150 (2679 bars)",
+   "last": "2026-12-23",
+   "bars": 2679
+  },
+  "064400": {
+   "source": "FinanceDataReader NAVER:064400 (462 bars)",
+   "last": "2026-12-23",
+   "bars": 462
+  },
+  "005940": {
+   "source": "FinanceDataReader NAVER:005940 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "443060": {
+   "source": "FinanceDataReader NAVER:443060 (641 bars)",
+   "last": "2026-12-23",
+   "bars": 641
+  },
+  "259960": {
+   "source": "FinanceDataReader NAVER:259960 (1314 bars)",
+   "last": "2026-12-23",
+   "bars": 1314
+  },
+  "003230": {
+   "source": "FinanceDataReader NAVER:003230 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "071050": {
+   "source": "FinanceDataReader NAVER:071050 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "011070": {
+   "source": "FinanceDataReader NAVER:011070 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "161390": {
+   "source": "FinanceDataReader NAVER:161390 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "090430": {
+   "source": "FinanceDataReader NAVER:090430 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "064350": {
+   "source": "FinanceDataReader NAVER:064350 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "352820": {
+   "source": "FinanceDataReader NAVER:352820 (1519 bars)",
+   "last": "2026-12-23",
+   "bars": 1519
+  },
+  "006260": {
+   "source": "FinanceDataReader NAVER:006260 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "016360": {
+   "source": "FinanceDataReader NAVER:016360 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "326030": {
+   "source": "FinanceDataReader NAVER:326030 (1589 bars)",
+   "last": "2026-12-23",
+   "bars": 1589
+  },
+  "078930": {
+   "source": "FinanceDataReader NAVER:078930 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000500": {
+   "source": "FinanceDataReader NAVER:000500 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "021240": {
+   "source": "FinanceDataReader NAVER:021240 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "039490": {
+   "source": "FinanceDataReader NAVER:039490 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "032640": {
+   "source": "FinanceDataReader NAVER:032640 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "128940": {
+   "source": "FinanceDataReader NAVER:128940 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000100": {
+   "source": "FinanceDataReader NAVER:000100 (2689 bars)",
+   "last": "2026-12-23",
+   "bars": 2689
+  },
+  "007660": {
+   "source": "FinanceDataReader NAVER:007660 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000880": {
+   "source": "FinanceDataReader NAVER:000880 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "029780": {
+   "source": "FinanceDataReader NAVER:029780 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "009830": {
+   "source": "FinanceDataReader NAVER:009830 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "047040": {
+   "source": "FinanceDataReader NAVER:047040 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "088980": {
+   "source": "FinanceDataReader NAVER:088980 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "241560": {
+   "source": "FinanceDataReader NAVER:241560 (2476 bars)",
+   "last": "2026-12-23",
+   "bars": 2476
+  },
+  "271560": {
+   "source": "FinanceDataReader NAVER:271560 (2320 bars)",
+   "last": "2026-12-23",
+   "bars": 2320
+  },
+  "377300": {
+   "source": "FinanceDataReader NAVER:377300 (1257 bars)",
+   "last": "2026-12-23",
+   "bars": 1257
+  },
+  "175330": {
+   "source": "FinanceDataReader NAVER:175330 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "267270": {
+   "source": "FinanceDataReader NAVER:267270 (2361 bars)",
+   "last": "2026-12-23",
+   "bars": 2361
+  },
+  "062040": {
+   "source": "FinanceDataReader NAVER:062040 (585 bars)",
+   "last": "2026-12-23",
+   "bars": 585
+  },
+  "004020": {
+   "source": "FinanceDataReader NAVER:004020 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "138930": {
+   "source": "FinanceDataReader NAVER:138930 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "001440": {
+   "source": "FinanceDataReader NAVER:001440 (2664 bars)",
+   "last": "2026-12-23",
+   "bars": 2664
+  },
+  "018880": {
+   "source": "FinanceDataReader NAVER:018880 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "196170": {
+   "source": "FinanceDataReader NAVER:196170 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "247540": {
+   "source": "FinanceDataReader NAVER:247540 (1919 bars)",
+   "last": "2026-12-23",
+   "bars": 1919
+  },
+  "277810": {
+   "source": "FinanceDataReader NAVER:277810 (1443 bars)",
+   "last": "2026-12-23",
+   "bars": 1443
+  },
+  "086520": {
+   "source": "FinanceDataReader NAVER:086520 (2662 bars)",
+   "last": "2026-12-23",
+   "bars": 2662
+  },
+  "036930": {
+   "source": "FinanceDataReader NAVER:036930 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "000250": {
+   "source": "FinanceDataReader NAVER:000250 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "222800": {
+   "source": "FinanceDataReader NAVER:222800 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "058470": {
+   "source": "FinanceDataReader NAVER:058470 (2681 bars)",
+   "last": "2026-12-23",
+   "bars": 2681
+  },
+  "310210": {
+   "source": "FinanceDataReader NAVER:310210 (1101 bars)",
+   "last": "2026-12-23",
+   "bars": 1101
+  },
+  "053800": {
+   "source": "FinanceDataReader NAVER:053800 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "108490": {
+   "source": "FinanceDataReader NAVER:108490 (2004 bars)",
+   "last": "2026-12-23",
+   "bars": 2004
+  },
+  "028300": {
+   "source": "FinanceDataReader NAVER:028300 (2691 bars)",
+   "last": "2026-12-23",
+   "bars": 2691
+  },
+  "039030": {
+   "source": "FinanceDataReader NAVER:039030 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "403870": {
+   "source": "FinanceDataReader NAVER:403870 (1086 bars)",
+   "last": "2026-12-23",
+   "bars": 1086
+  },
+  "240810": {
+   "source": "FinanceDataReader NAVER:240810 (2612 bars)",
+   "last": "2026-12-23",
+   "bars": 2612
+  },
+  "031980": {
+   "source": "FinanceDataReader NAVER:031980 (2663 bars)",
+   "last": "2026-12-23",
+   "bars": 2663
+  },
+  "298380": {
+   "source": "FinanceDataReader NAVER:298380 (1966 bars)",
+   "last": "2026-12-23",
+   "bars": 1966
+  },
+  "319660": {
+   "source": "FinanceDataReader NAVER:319660 (1873 bars)",
+   "last": "2026-12-23",
+   "bars": 1873
+  },
+  "437730": {
+   "source": "FinanceDataReader NAVER:437730 (672 bars)",
+   "last": "2026-12-23",
+   "bars": 672
+  },
+  "145020": {
+   "source": "FinanceDataReader NAVER:145020 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "226950": {
+   "source": "FinanceDataReader NAVER:226950 (2070 bars)",
+   "last": "2026-12-23",
+   "bars": 2070
+  },
+  "141080": {
+   "source": "FinanceDataReader NAVER:141080 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
   "214450": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:214450 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "058610": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "010170": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "218410": {
-   "source": "validated local OHLCV cache (2511 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2511
-  },
-  "319400": {
-   "source": "validated local OHLCV cache (1800 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1800
+  "095340": {
+   "source": "FinanceDataReader NAVER:095340 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "087010": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:087010 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "095610": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "058610": {
+   "source": "FinanceDataReader NAVER:058610 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "218410": {
+   "source": "FinanceDataReader NAVER:218410 (2513 bars)",
+   "last": "2026-12-23",
+   "bars": 2513
+  },
+  "030530": {
+   "source": "FinanceDataReader NAVER:030530 (2669 bars)",
+   "last": "2026-12-23",
+   "bars": 2669
   },
   "140410": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:140410 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "131290": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "010170": {
+   "source": "FinanceDataReader NAVER:010170 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "064760": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "319400": {
+   "source": "FinanceDataReader NAVER:319400 (1802 bars)",
+   "last": "2026-12-23",
+   "bars": 1802
   },
   "041510": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:041510 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "095610": {
+   "source": "FinanceDataReader NAVER:095610 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "064760": {
+   "source": "FinanceDataReader NAVER:064760 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "257720": {
-   "source": "validated local OHLCV cache (1279 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1279
-  },
-  "178320": {
-   "source": "validated local OHLCV cache (2383 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2383
-  },
-  "080220": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "357780": {
-   "source": "validated local OHLCV cache (1562 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1562
-  },
-  "347850": {
-   "source": "validated local OHLCV cache (642 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 642
-  },
-  "005290": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "084370": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "263750": {
-   "source": "validated local OHLCV cache (2267 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2267
+   "source": "FinanceDataReader NAVER:257720 (1281 bars)",
+   "last": "2026-12-23",
+   "bars": 1281
   },
   "068760": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:068760 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "098460": {
-   "source": "validated local OHLCV cache (2687 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2687
+  "347850": {
+   "source": "FinanceDataReader NAVER:347850 (644 bars)",
+   "last": "2026-12-23",
+   "bars": 644
   },
-  "440110": {
-   "source": "validated local OHLCV cache (792 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 792
+  "263750": {
+   "source": "FinanceDataReader NAVER:263750 (2269 bars)",
+   "last": "2026-12-23",
+   "bars": 2269
+  },
+  "357780": {
+   "source": "FinanceDataReader NAVER:357780 (1564 bars)",
+   "last": "2026-12-23",
+   "bars": 1564
+  },
+  "178320": {
+   "source": "FinanceDataReader NAVER:178320 (2385 bars)",
+   "last": "2026-12-23",
+   "bars": 2385
   },
   "237690": {
-   "source": "validated local OHLCV cache (2575 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2575
+   "source": "FinanceDataReader NAVER:237690 (2577 bars)",
+   "last": "2026-12-23",
+   "bars": 2577
+  },
+  "131290": {
+   "source": "FinanceDataReader NAVER:131290 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "214150": {
-   "source": "validated local OHLCV cache (2645 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2645
+   "source": "FinanceDataReader NAVER:214150 (2647 bars)",
+   "last": "2026-12-23",
+   "bars": 2647
   },
-  "078600": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "080220": {
+   "source": "FinanceDataReader NAVER:080220 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "067310": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "098460": {
+   "source": "FinanceDataReader NAVER:098460 (2689 bars)",
+   "last": "2026-12-23",
+   "bars": 2689
+  },
+  "005290": {
+   "source": "FinanceDataReader NAVER:005290 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "440110": {
+   "source": "FinanceDataReader NAVER:440110 (794 bars)",
+   "last": "2026-12-23",
+   "bars": 794
   },
   "035900": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:035900 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "036540": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+  "084370": {
+   "source": "FinanceDataReader NAVER:084370 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "078600": {
+   "source": "FinanceDataReader NAVER:078600 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "214370": {
-   "source": "validated local OHLCV cache (2403 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2403
+   "source": "FinanceDataReader NAVER:214370 (2405 bars)",
+   "last": "2026-12-23",
+   "bars": 2405
+  },
+  "067310": {
+   "source": "FinanceDataReader NAVER:067310 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "036540": {
+   "source": "FinanceDataReader NAVER:036540 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "083650": {
+   "source": "FinanceDataReader NAVER:083650 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "347700": {
+   "source": "FinanceDataReader NAVER:347700 (1411 bars)",
+   "last": "2026-12-23",
+   "bars": 1411
+  },
+  "032820": {
+   "source": "FinanceDataReader NAVER:032820 (2675 bars)",
+   "last": "2026-12-23",
+   "bars": 2675
   },
   "323280": {
-   "source": "validated local OHLCV cache (1791 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1791
+   "source": "FinanceDataReader NAVER:323280 (1793 bars)",
+   "last": "2026-12-23",
+   "bars": 1793
+  },
+  "204270": {
+   "source": "FinanceDataReader NAVER:204270 (1671 bars)",
+   "last": "2026-12-23",
+   "bars": 1671
+  },
+  "003380": {
+   "source": "FinanceDataReader NAVER:003380 (2325 bars)",
+   "last": "2026-12-23",
+   "bars": 2325
   },
   "043260": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
+   "source": "FinanceDataReader NAVER:043260 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "232140": {
+   "source": "FinanceDataReader NAVER:232140 (2638 bars)",
+   "last": "2026-12-23",
+   "bars": 2638
+  },
+  "293490": {
+   "source": "FinanceDataReader NAVER:293490 (1540 bars)",
+   "last": "2026-12-23",
+   "bars": 1540
+  },
+  "096530": {
+   "source": "FinanceDataReader NAVER:096530 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "060370": {
+   "source": "FinanceDataReader NAVER:060370 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "007390": {
+   "source": "FinanceDataReader NAVER:007390 (2690 bars)",
+   "last": "2026-12-23",
    "bars": 2690
   },
   "328130": {
-   "source": "validated local OHLCV cache (1080 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1080
-  },
-  "032820": {
-   "source": "validated local OHLCV cache (2673 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2673
-  },
-  "204270": {
-   "source": "validated local OHLCV cache (1669 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1669
-  },
-  "232140": {
-   "source": "validated local OHLCV cache (2636 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2636
-  },
-  "347700": {
-   "source": "validated local OHLCV cache (1409 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1409
-  },
-  "003380": {
-   "source": "validated local OHLCV cache (2323 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2323
+   "source": "FinanceDataReader NAVER:328130 (1082 bars)",
+   "last": "2026-12-23",
+   "bars": 1082
   },
   "131970": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "083650": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "007390": {
-   "source": "validated local OHLCV cache (2688 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2688
-  },
-  "060370": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "293490": {
-   "source": "validated local OHLCV cache (1538 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1538
-  },
-  "096530": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "039200": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "140860": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "089030": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:131970 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "241710": {
-   "source": "validated local OHLCV cache (2489 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2489
+   "source": "FinanceDataReader NAVER:241710 (2491 bars)",
+   "last": "2026-12-23",
+   "bars": 2491
   },
   "195940": {
-   "source": "validated local OHLCV cache (1313 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1313
+   "source": "FinanceDataReader NAVER:195940 (1315 bars)",
+   "last": "2026-12-23",
+   "bars": 1315
   },
-  "420770": {
-   "source": "validated local OHLCV cache (872 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 872
+  "089030": {
+   "source": "FinanceDataReader NAVER:089030 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
-  "290650": {
-   "source": "validated local OHLCV cache (1998 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1998
+  "140860": {
+   "source": "FinanceDataReader NAVER:140860 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "086450": {
-   "source": "validated local OHLCV cache (2677 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2677
-  },
-  "356860": {
-   "source": "validated local OHLCV cache (1475 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1475
-  },
-  "082920": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:086450 (2679 bars)",
+   "last": "2026-12-23",
+   "bars": 2679
   },
   "100790": {
-   "source": "validated local OHLCV cache (1909 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1909
+   "source": "FinanceDataReader NAVER:100790 (1911 bars)",
+   "last": "2026-12-23",
+   "bars": 1911
   },
-  "468530": {
-   "source": "validated local OHLCV cache (342 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 342
+  "039200": {
+   "source": "FinanceDataReader NAVER:039200 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "420770": {
+   "source": "FinanceDataReader NAVER:420770 (874 bars)",
+   "last": "2026-12-23",
+   "bars": 874
+  },
+  "290650": {
+   "source": "FinanceDataReader NAVER:290650 (2000 bars)",
+   "last": "2026-12-23",
+   "bars": 2000
+  },
+  "127120": {
+   "source": "FinanceDataReader NAVER:127120 (2690 bars)",
+   "last": "2026-12-23",
+   "bars": 2690
+  },
+  "082920": {
+   "source": "FinanceDataReader NAVER:082920 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "032500": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:032500 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "468530": {
+   "source": "FinanceDataReader NAVER:468530 (344 bars)",
+   "last": "2026-12-23",
+   "bars": 344
+  },
+  "356860": {
+   "source": "FinanceDataReader NAVER:356860 (1477 bars)",
+   "last": "2026-12-23",
+   "bars": 1477
   },
   "065350": {
-   "source": "validated local OHLCV cache (2688 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2688
+   "source": "FinanceDataReader NAVER:065350 (2690 bars)",
+   "last": "2026-12-23",
+   "bars": 2690
   },
   "099320": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
+   "source": "FinanceDataReader NAVER:099320 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "056190": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "089970": {
-   "source": "validated local OHLCV cache (2043 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2043
-  },
-  "121600": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "032190": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "035760": {
-   "source": "validated local OHLCV cache (2690 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2690
-  },
-  "456160": {
-   "source": "validated local OHLCV cache (329 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 329
+   "source": "FinanceDataReader NAVER:056190 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "445680": {
-   "source": "validated local OHLCV cache (816 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 816
+   "source": "FinanceDataReader NAVER:445680 (818 bars)",
+   "last": "2026-12-23",
+   "bars": 818
+  },
+  "121600": {
+   "source": "FinanceDataReader NAVER:121600 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "035760": {
+   "source": "FinanceDataReader NAVER:035760 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "295310": {
-   "source": "validated local OHLCV cache (604 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 604
+   "source": "FinanceDataReader NAVER:295310 (606 bars)",
+   "last": "2026-12-23",
+   "bars": 606
   },
-  "115180": {
-   "source": "validated local OHLCV cache (2653 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2653
-  },
-  "356680": {
-   "source": "validated local OHLCV cache (919 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 919
-  },
-  "950160": {
-   "source": "validated local OHLCV cache (1398 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1398
-  },
-  "183300": {
-   "source": "validated local OHLCV cache (2389 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2389
+  "089970": {
+   "source": "FinanceDataReader NAVER:089970 (2045 bars)",
+   "last": "2026-12-23",
+   "bars": 2045
   },
   "251970": {
-   "source": "validated local OHLCV cache (1833 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 1833
+   "source": "FinanceDataReader NAVER:251970 (1835 bars)",
+   "last": "2026-12-23",
+   "bars": 1835
   },
-  "281740": {
-   "source": "validated local OHLCV cache (2167 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2167
+  "950160": {
+   "source": "FinanceDataReader NAVER:950160 (1400 bars)",
+   "last": "2026-12-23",
+   "bars": 1400
+  },
+  "160190": {
+   "source": "FinanceDataReader NAVER:160190 (606 bars)",
+   "last": "2026-12-23",
+   "bars": 606
   },
   "253450": {
-   "source": "validated local OHLCV cache (2222 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 2222
+   "source": "FinanceDataReader NAVER:253450 (2227 bars)",
+   "last": "2026-12-23",
+   "bars": 2227
+  },
+  "122870": {
+   "source": "FinanceDataReader NAVER:122870 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "456160": {
+   "source": "FinanceDataReader NAVER:456160 (332 bars)",
+   "last": "2026-12-23",
+   "bars": 332
+  },
+  "032190": {
+   "source": "FinanceDataReader NAVER:032190 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
+  },
+  "281740": {
+   "source": "FinanceDataReader NAVER:281740 (2170 bars)",
+   "last": "2026-12-23",
+   "bars": 2170
+  },
+  "093320": {
+   "source": "FinanceDataReader NAVER:093320 (2692 bars)",
+   "last": "2026-12-23",
+   "bars": 2692
   },
   "472150": {
-   "source": "validated local OHLCV cache (736 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 736
+   "source": "FinanceDataReader NAVER:472150 (738 bars)",
+   "last": "2026-12-23",
+   "bars": 738
   },
   "0262B0": {
-   "source": "validated local OHLCV cache (30 bars; through 2026-12-21)",
-   "last": "2026-12-21",
-   "bars": 30
+   "source": "FinanceDataReader NAVER:0262B0 (32 bars)",
+   "last": "2026-12-23",
+   "bars": 32
   },
   "SOXL": {
-   "source": "validated local OHLCV cache (2758 bars; through 2026-12-18)",
-   "last": "2026-12-18",
-   "bars": 2758
+   "source": "Yahoo SOXL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ADBE": {
+   "source": "Yahoo ADBE (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AMD": {
+   "source": "Yahoo AMD (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ABNB": {
+   "source": "Yahoo ABNB (1515 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1515
+  },
+  "ALNY": {
+   "source": "Yahoo ALNY (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "GOOGL": {
+   "source": "Yahoo GOOGL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AMZN": {
+   "source": "Yahoo AMZN (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AEP": {
+   "source": "Yahoo AEP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AMGN": {
+   "source": "Yahoo AMGN (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ADI": {
+   "source": "Yahoo ADI (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AAPL": {
+   "source": "Yahoo AAPL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AMAT": {
+   "source": "Yahoo AMAT (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "APP": {
+   "source": "Yahoo APP (1430 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1430
+  },
+  "ARM": {
+   "source": "Yahoo ARM (822 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 822
+  },
+  "ASML": {
+   "source": "Yahoo ASML (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ALAB": {
+   "source": "Yahoo ALAB (693 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 693
+  },
+  "ADSK": {
+   "source": "Yahoo ADSK (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ADP": {
+   "source": "Yahoo ADP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AXON": {
+   "source": "Yahoo AXON (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "BKR": {
+   "source": "Yahoo BKR (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "BKNG": {
+   "source": "Yahoo BKNG (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "AVGO": {
+   "source": "Yahoo AVGO (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CDNS": {
+   "source": "Yahoo CDNS (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CTAS": {
+   "source": "Yahoo CTAS (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CSCO": {
+   "source": "Yahoo CSCO (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CCEP": {
+   "source": "Yahoo CCEP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CMCSA": {
+   "source": "Yahoo CMCSA (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CEG": {
+   "source": "Yahoo CEG (1237 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1237
+  },
+  "CPRT": {
+   "source": "Yahoo CPRT (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CRWV": {
+   "source": "Yahoo CRWV (437 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 437
+  },
+  "COST": {
+   "source": "Yahoo COST (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "CRWD": {
+   "source": "Yahoo CRWD (1894 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1894
+  },
+  "CSX": {
+   "source": "Yahoo CSX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "DDOG": {
+   "source": "Yahoo DDOG (1825 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1825
+  },
+  "DXCM": {
+   "source": "Yahoo DXCM (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "FANG": {
+   "source": "Yahoo FANG (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "DASH": {
+   "source": "Yahoo DASH (1516 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1516
+  },
+  "EXC": {
+   "source": "Yahoo EXC (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "FAST": {
+   "source": "Yahoo FAST (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "FER": {
+   "source": "Yahoo FER (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "FTNT": {
+   "source": "Yahoo FTNT (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "GEHC": {
+   "source": "Yahoo GEHC (1008 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1008
+  },
+  "GILD": {
+   "source": "Yahoo GILD (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "HON": {
+   "source": "Yahoo HON (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "IDXX": {
+   "source": "Yahoo IDXX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "INTC": {
+   "source": "Yahoo INTC (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "INTU": {
+   "source": "Yahoo INTU (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ISRG": {
+   "source": "Yahoo ISRG (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "KDP": {
+   "source": "Yahoo KDP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "KLAC": {
+   "source": "Yahoo KLAC (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "LRCX": {
+   "source": "Yahoo LRCX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "LIN": {
+   "source": "Yahoo LIN (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "LITE": {
+   "source": "Yahoo LITE (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MAR": {
+   "source": "Yahoo MAR (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MRVL": {
+   "source": "Yahoo MRVL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MELI": {
+   "source": "Yahoo MELI (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "META": {
+   "source": "Yahoo META (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MCHP": {
+   "source": "Yahoo MCHP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MU": {
+   "source": "Yahoo MU (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MSFT": {
+   "source": "Yahoo MSFT (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MSTR": {
+   "source": "Yahoo MSTR (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MDLZ": {
+   "source": "Yahoo MDLZ (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MPWR": {
+   "source": "Yahoo MPWR (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MNST": {
+   "source": "Yahoo MNST (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "NBIS": {
+   "source": "Yahoo NBIS (545 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 545
+  },
+  "NFLX": {
+   "source": "Yahoo NFLX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "NVDA": {
+   "source": "Yahoo NVDA (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "NXPI": {
+   "source": "Yahoo NXPI (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ORLY": {
+   "source": "Yahoo ORLY (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ODFL": {
+   "source": "Yahoo ODFL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "PCAR": {
+   "source": "Yahoo PCAR (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "PLTR": {
+   "source": "Yahoo PLTR (1565 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1565
+  },
+  "PANW": {
+   "source": "Yahoo PANW (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "PAYX": {
+   "source": "Yahoo PAYX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "PYPL": {
+   "source": "Yahoo PYPL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "PDD": {
+   "source": "Yahoo PDD (2114 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2114
+  },
+  "PEP": {
+   "source": "Yahoo PEP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "QCOM": {
+   "source": "Yahoo QCOM (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "REGN": {
+   "source": "Yahoo REGN (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "RKLB": {
+   "source": "Yahoo RKLB (1526 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 1526
+  },
+  "ROP": {
+   "source": "Yahoo ROP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "ROST": {
+   "source": "Yahoo ROST (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "SNDK": {
+   "source": "Yahoo SNDK (467 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 467
+  },
+  "STX": {
+   "source": "Yahoo STX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "SHOP": {
+   "source": "Yahoo SHOP (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "SBUX": {
+   "source": "Yahoo SBUX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "SNPS": {
+   "source": "Yahoo SNPS (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TMUS": {
+   "source": "Yahoo TMUS (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TTWO": {
+   "source": "Yahoo TTWO (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TER": {
+   "source": "Yahoo TER (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TSLA": {
+   "source": "Yahoo TSLA (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TXN": {
+   "source": "Yahoo TXN (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "TRI": {
+   "source": "Yahoo TRI (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "VRTX": {
+   "source": "Yahoo VRTX (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "WMT": {
+   "source": "Yahoo WMT (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "WDC": {
+   "source": "Yahoo WDC (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "WDAY": {
+   "source": "Yahoo WDAY (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "XEL": {
+   "source": "Yahoo XEL (2759 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2759
+  },
+  "MRNA": {
+   "source": "Yahoo MRNA (2021 bars) + same-session final regular quote (OHLCV verified)",
+   "last": "2026-12-22",
+   "bars": 2021
   }
  },
  "price_errors": {
-  "950260": "NAVER:950260 try 1: history too short: 86<250 | NAVER:950260 try 2: history too short: 86<250 | NAVER:950260 try 3: history too short: 86<250 | 950260 try 1: history too short: 86<250 | 950260 try 2: ",
-  "491000": "NAVER:491000 try 1: history too short: 242<250 | NAVER:491000 try 2: history too short: 242<250 | NAVER:491000 try 3: history too short: 242<250 | 491000 try 1: history too short: 242<250 | 491000 try",
-  "476830": "NAVER:476830 try 1: history too short: 246<250 | NAVER:476830 try 2: history too short: 246<250 | NAVER:476830 try 3: history too short: 246<250 | 476830 try 1: history too short: 246<250 | 476830 try"
+  "950260": "NAVER:950260 try 1: history too short: 88<250 | NAVER:950260 try 2: history too short: 88<250 | NAVER:950260 try 3: history too short: 88<250 | 950260 try 1: history too short: 88<250 | 950260 try 2: ",
+  "476830": "NAVER:476830 try 1: history too short: 248<250 | NAVER:476830 try 2: history too short: 248<250 | NAVER:476830 try 3: history too short: 248<250 | 476830 try 1: history too short: 248<250 | 476830 try",
+  "HONA": "STOOQ:HONA try 1: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 2: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 3: \"STOOQ:HONA\" is not implemented | HONA try 1: 최신 거래일 OHLCV 값이 비정상(NaN·음수·고가<저가",
+  "SPCX": "STOOQ:SPCX try 1: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 2: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 3: \"STOOQ:SPCX\" is not implemented | SPCX try 1: 최신 거래일 OHLCV 값이 비정상(NaN·음수·고가<저가"
  },
+ "expected_closed_sessions": {
+  "KOSPI": "2026-12-23",
+  "KOSDAQ": "2026-12-23",
+  "TIGER_ETF": "2026-12-23",
+  "SOXL": "2026-12-22",
+  "NASDAQ100": "2026-12-22"
+ },
+ "stale_market_index": {},
+ "price_retry_recovered": [],
  "disclosure": {
   "requested": 5,
   "available": 5,
   "scope": "신호 후보 종목만 조회"
  },
  "flow": {
-  "requested": 197,
-  "available": 197,
+  "requested": 198,
+  "available": 198,
   "window_days": 90,
-  "window_start": "2026-09-22",
-  "window_end": "2026-12-21",
+  "window_start": "2026-09-24",
+  "window_end": "2026-12-23",
   "source": "Naver mobile stock trend API",
   "not_applicable": {
    "SOXL": "미국 상장 종목이라 국내 외국인·기관 수급 원천이 없습니다.",
@@ -1114,7 +1619,7 @@
  "cohorts": {
   "KOSPI": {
    "symbols": 100,
-   "signal_bar_date": "2026-12-21",
+   "signal_bar_date": "2026-12-23",
    "selected_label": "B+D+E",
    "legacy_variant": "trend_breakout",
    "pattern_scope": "5패턴 합산",
@@ -1126,13 +1631,14 @@
     "momentum_reentry_balanced"
    ],
    "raw_signal_n": 0,
+   "quote_blocked_n": 0,
    "counts_by_stage": {
-    "A": 6,
-    "B": 2,
-    "B+D": 0,
+    "A": 4,
+    "B": 4,
+    "B+D": 3,
     "C": 0,
     "D": 0,
-    "B+D+E": 0
+    "B+D+E": 3
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
@@ -1160,14 +1666,14 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 18.72,
      "signal_volatility_20d_pct": 1.9937,
-     "relative_strength_60d_pct": 40.77,
-     "market_ma200_gap_pct": -13.94,
-     "market_regime": "RISK_OFF",
+     "relative_strength_60d_pct": 38.78,
+     "market_ma200_gap_pct": -11.43,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
-      "volume_ratio": 1.1849,
-      "inst_5d_to_turnover": 1.84e-07,
+      "volume_ratio": 1.1847,
+      "inst_5d_to_turnover": 1.839e-07,
       "rsi": 65.42,
       "near_high": true,
       "volume_strong": false,
@@ -1181,42 +1687,42 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 23.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "rev_yoy_pct": 53.11910717195201,
+     "op_yoy_pct": 74.27419126716914,
+     "ni_yoy_pct": -76.39368908878204,
+     "rev_qoq_pct": 13.048461517456067,
+     "op_qoq_pct": 16.266717027723175,
+     "opm_pct": 33.33971185779336,
+     "opm_yoy_delta_pp": 4.047096147361643,
+     "earnings_momentum": 80.30273859089401,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 28,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "셀트리온"
@@ -1242,9 +1748,9 @@
      "rr_planned": 2.0,
      "signal_trend_200_pct": 20.85,
      "signal_volatility_20d_pct": 2.3476,
-     "relative_strength_60d_pct": 26.13,
-     "market_ma200_gap_pct": -13.94,
-     "market_regime": "RISK_OFF",
+     "relative_strength_60d_pct": 24.14,
+     "market_ma200_gap_pct": -11.43,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
@@ -1263,42 +1769,42 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
+     "rev_yoy_pct": 21.44847103014753,
+     "op_yoy_pct": 121.63373576984702,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
+     "rev_qoq_pct": 1.2380187214014127,
      "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "opm_pct": 4.770372845095128,
+     "opm_yoy_delta_pp": 2.1563552350587116,
+     "earnings_momentum": -17.16475144215073,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 31,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "대한항공"
@@ -1328,8 +1834,8 @@
      "signal_trend_200_pct": 17.55,
      "signal_volatility_20d_pct": 2.2694,
      "relative_strength_60d_pct": 18.69,
-     "market_ma200_gap_pct": -11.06,
-     "market_regime": "RISK_OFF",
+     "market_ma200_gap_pct": -10.52,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -1.68,
@@ -1348,42 +1854,42 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
+     "rev_yoy_pct": 21.44847103014753,
+     "op_yoy_pct": 121.63373576984702,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
+     "rev_qoq_pct": 1.2380187214014127,
      "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "opm_pct": 4.770372845095128,
+     "opm_yoy_delta_pp": 2.1563552350587116,
+     "earnings_momentum": -17.16475144215073,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 28,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "대한항공"
@@ -1411,7 +1917,7 @@
      "signal_trend_200_pct": 16.04,
      "signal_volatility_20d_pct": 2.2517,
      "relative_strength_60d_pct": 16.98,
-     "market_ma200_gap_pct": -7.85,
+     "market_ma200_gap_pct": -7.29,
      "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
@@ -1431,18 +1937,18 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
+     "rev_yoy_pct": 21.44847103014753,
+     "op_yoy_pct": 121.63373576984702,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
+     "rev_qoq_pct": 1.2380187214014127,
      "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "opm_pct": 4.770372845095128,
+     "opm_yoy_delta_pp": 2.1563552350587116,
+     "earnings_momentum": -17.16475144215073,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 27,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
@@ -1470,191 +1976,25 @@
       }
      },
      "name": "대한항공"
-    },
-    {
-     "ticker": "003490",
-     "cohort": "KOSPI",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-07",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 32200.0,
-     "atr": 1342.45,
-     "atr_pct": 4.17,
-     "rsi": 59.64,
-     "adx": 20.07,
-     "ma200": 27177.25,
-     "stop": 29917.83,
-     "take": 36079.68,
-     "risk_pct": 7.09,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 18.48,
-     "signal_volatility_20d_pct": 3.3718,
-     "relative_strength_60d_pct": 15.02,
-     "market_ma200_gap_pct": -7.97,
-     "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -1.38,
-      "volume_ratio": 0.9996,
-      "inst_5d_to_turnover": -2.0926e-06,
-      "rsi": 59.64,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": false,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 16,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 30.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      }
-     },
-     "name": "대한항공"
-    },
-    {
-     "ticker": "028050",
-     "cohort": "KOSPI",
-     "strategy": "momentum_reentry",
-     "signal_date": "2026-12-04",
-     "patterns": [
-      "momentum_reentry",
-      "momentum_reentry_balanced"
-     ],
-     "pattern_label": "MACD 재상승형 · MACD 균형형",
-     "close": 67100.0,
-     "atr": 3891.91,
-     "atr_pct": 5.8,
-     "rsi": 62.03,
-     "adx": 22.03,
-     "ma200": 48272.5,
-     "stop": 60725.5,
-     "take": 78574.1,
-     "risk_pct": 9.5,
-     "rr_planned": 1.8,
-     "signal_trend_200_pct": 39.0,
-     "signal_volatility_20d_pct": 3.9489,
-     "relative_strength_60d_pct": 49.53,
-     "market_ma200_gap_pct": -9.26,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -3.31,
-      "volume_ratio": 1.2902,
-      "inst_5d_to_turnover": -7.995e-06,
-      "rsi": 62.03,
-      "near_high": false,
-      "volume_strong": false,
-      "inst_buy": false,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 14,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 38.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      }
-     },
-     "name": "삼성E&A"
     }
    ],
    "diagnostics": {
     "symbols_checked": 100,
     "market_regime": "NEUTRAL",
-    "flow_data_available_mean": 0.95,
-    "market_index_ma200_gap_pct": -18.43,
-    "market_volatility_ratio": 1.03,
-    "vix_expanding_percentile": 0.48,
-    "usdkrw_20d_change_pct": -0.79,
-    "cohort_proxy_ma200_gap_pct": -7.77,
+    "flow_data_available_mean": 1.0,
+    "market_index_ma200_gap_pct": -19.43,
+    "market_volatility_ratio": 0.85,
+    "vix_expanding_percentile": null,
+    "usdkrw_20d_change_pct": -0.3,
+    "cohort_proxy_ma200_gap_pct": -4.17,
     "condition_failures": {
-     "종가 > MA200": 82,
-     "PDI > MDI": 37,
+     "종가 > MA200": 79,
+     "PDI > MDI": 33,
      "MA200 20일 상승": 73,
-     "MA60 > MA200": 84,
+     "MA60 > MA200": 86,
      "ATR/가격 0.6~7.5%": 5,
-     "ADX >= 18": 51,
-     "종가 <= MA20×1.08": 22
+     "ADX >= 18": 52,
+     "종가 <= MA20×1.08": 21
     },
     "near_misses": []
    },
@@ -1664,8 +2004,8 @@
    }
   },
   "KOSDAQ": {
-   "symbols": 97,
-   "signal_bar_date": "2026-12-21",
+   "symbols": 98,
+   "signal_bar_date": "2026-12-23",
    "selected_label": "D",
    "legacy_variant": "trend_pullback_balanced",
    "pattern_scope": "5패턴 합산",
@@ -1676,19 +2016,371 @@
     "trend_pullback_balanced",
     "momentum_reentry_balanced"
    ],
-   "raw_signal_n": 0,
+   "raw_signal_n": 1,
+   "quote_blocked_n": 0,
    "counts_by_stage": {
-    "A": 4,
-    "B": 1,
-    "B+D": 0,
+    "A": 11,
+    "B": 11,
+    "B+D": 7,
     "C": 0,
     "D": 0,
-    "B+D+E": 0
+    "B+D+E": 7
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
-   "today_signals": [],
+   "today_signals": [
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-23",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 176500.0,
+     "atr": 2784.64,
+     "atr_pct": 1.58,
+     "rsi": 64.15,
+     "adx": 25.91,
+     "ma200": 133038.0,
+     "stop": 171766.11,
+     "take": 184547.61,
+     "risk_pct": 2.68,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 32.67,
+     "signal_volatility_20d_pct": 0.5301,
+     "relative_strength_60d_pct": 34.16,
+     "market_ma200_gap_pct": -8.58,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": 0.0,
+      "volume_ratio": 0.4696,
+      "inst_5d_to_turnover": 6.113e-06,
+      "rsi": 64.15,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 27,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 37,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "케이아이엔엑스",
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 176000.0,
+      "difference_pct": 0.2841
+     },
+     "quote_blocked": false
+    }
+   ],
    "recent_signals": [
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-23",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 176500.0,
+     "atr": 2784.64,
+     "atr_pct": 1.58,
+     "rsi": 64.15,
+     "adx": 25.91,
+     "ma200": 133038.0,
+     "stop": 171766.11,
+     "take": 184547.61,
+     "risk_pct": 2.68,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 32.67,
+     "signal_volatility_20d_pct": 0.5301,
+     "relative_strength_60d_pct": 34.16,
+     "market_ma200_gap_pct": -8.58,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": 0.0,
+      "volume_ratio": 0.4696,
+      "inst_5d_to_turnover": 6.113e-06,
+      "rsi": 64.15,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 27,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 37,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "케이아이엔엑스",
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 176000.0,
+      "difference_pct": 0.2841
+     },
+     "quote_blocked": false
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-22",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 175300.0,
+     "atr": 2821.92,
+     "atr_pct": 1.61,
+     "rsi": 61.37,
+     "adx": 26.66,
+     "ma200": 132654.5,
+     "stop": 170502.73,
+     "take": 183455.35,
+     "risk_pct": 2.74,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 32.15,
+     "signal_volatility_20d_pct": 0.5377,
+     "relative_strength_60d_pct": 37.39,
+     "market_ma200_gap_pct": -10.09,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -0.57,
+      "volume_ratio": 0.7923,
+      "inst_5d_to_turnover": 4.2472e-06,
+      "rsi": 61.37,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 26,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 36,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "케이아이엔엑스"
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-21",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 174500.0,
+     "atr": 2823.61,
+     "atr_pct": 1.62,
+     "rsi": 59.41,
+     "adx": 27.57,
+     "ma200": 132346.5,
+     "stop": 169699.87,
+     "take": 182660.22,
+     "risk_pct": 2.75,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 31.85,
+     "signal_volatility_20d_pct": 0.5719,
+     "relative_strength_60d_pct": 25.69,
+     "market_ma200_gap_pct": -9.56,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -1.02,
+      "volume_ratio": 0.4691,
+      "inst_5d_to_turnover": 2.8011e-06,
+      "rsi": 59.41,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 25,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 35,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "케이아이엔엑스"
+    },
     {
      "ticker": "241710",
      "cohort": "KOSDAQ",
@@ -1711,9 +2403,9 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 27.79,
      "signal_volatility_20d_pct": 4.3838,
-     "relative_strength_60d_pct": -6.41,
-     "market_ma200_gap_pct": -12.34,
-     "market_regime": "RISK_OFF",
+     "relative_strength_60d_pct": -8.1,
+     "market_ma200_gap_pct": -12.1,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -9.03,
@@ -1732,45 +2424,128 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "rev_yoy_pct": 35.73665876545758,
+     "op_yoy_pct": 0.11046611568421572,
+     "ni_yoy_pct": -53.542019890380274,
+     "rev_qoq_pct": 9.494164148077665,
+     "op_qoq_pct": -15.077948157299703,
+     "opm_pct": 10.997258744400433,
+     "opm_yoy_delta_pp": -3.9135814051117777,
+     "earnings_momentum": 19.693225911546865,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 34,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "코스메카코리아"
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-17",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 175000.0,
+     "atr": 2962.88,
+     "atr_pct": 1.69,
+     "rsi": 61.77,
+     "adx": 28.77,
+     "ma200": 131787.5,
+     "stop": 169963.1,
+     "take": 183562.73,
+     "risk_pct": 2.88,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 32.79,
+     "signal_volatility_20d_pct": 0.6201,
+     "relative_strength_60d_pct": 26.89,
+     "market_ma200_gap_pct": -12.1,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -0.74,
+      "volume_ratio": 0.3756,
+      "inst_5d_to_turnover": -5.9238e-06,
+      "rsi": 61.77,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": false,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 23,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 31,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "케이아이엔엑스"
     },
     {
      "ticker": "241710",
@@ -1794,9 +2569,9 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 25.94,
      "signal_volatility_20d_pct": 4.9522,
-     "relative_strength_60d_pct": -6.9,
-     "market_ma200_gap_pct": -14.67,
-     "market_regime": "RISK_OFF",
+     "relative_strength_60d_pct": -15.21,
+     "market_ma200_gap_pct": -8.59,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -12.37,
@@ -1815,42 +2590,42 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "rev_yoy_pct": 35.73665876545758,
+     "op_yoy_pct": 0.11046611568421572,
+     "ni_yoy_pct": -53.542019890380274,
+     "rev_qoq_pct": 9.494164148077665,
+     "op_qoq_pct": -15.077948157299703,
+     "opm_pct": 10.997258744400433,
+     "opm_yoy_delta_pp": -3.9135814051117777,
+     "earnings_momentum": 19.693225911546865,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 32,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "코스메카코리아"
@@ -1877,9 +2652,9 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 25.24,
      "signal_volatility_20d_pct": 4.9931,
-     "relative_strength_60d_pct": -6.43,
-     "market_ma200_gap_pct": -9.55,
-     "market_regime": "RISK_OFF",
+     "relative_strength_60d_pct": -6.58,
+     "market_ma200_gap_pct": -8.97,
+     "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -13.03,
@@ -1898,45 +2673,128 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "rev_yoy_pct": 35.73665876545758,
+     "op_yoy_pct": 0.11046611568421572,
+     "ni_yoy_pct": -53.542019890380274,
+     "rev_qoq_pct": 9.494164148077665,
+     "op_qoq_pct": -15.077948157299703,
+     "opm_pct": 10.997258744400433,
+     "opm_yoy_delta_pp": -3.9135814051117777,
+     "earnings_momentum": 19.693225911546865,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-13",
+     "earnings_days_since_rcept": 31,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
        "reason": null
       },
       "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "D": {
        "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "코스메카코리아"
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-11",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 175400.0,
+     "atr": 3233.46,
+     "atr_pct": 1.84,
+     "rsi": 64.76,
+     "adx": 30.09,
+     "ma200": 130807.5,
+     "stop": 169903.11,
+     "take": 184744.71,
+     "risk_pct": 3.13,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 34.09,
+     "signal_volatility_20d_pct": 0.6122,
+     "relative_strength_60d_pct": 26.73,
+     "market_ma200_gap_pct": -14.82,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -0.51,
+      "volume_ratio": 1.6538,
+      "inst_5d_to_turnover": -3.4526e-06,
+      "rsi": 64.76,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": false,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 19,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 25,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      }
+     },
+     "name": "케이아이엔엑스"
     },
     {
      "ticker": "251970",
@@ -1960,8 +2818,8 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 50.51,
      "signal_volatility_20d_pct": 3.1247,
-     "relative_strength_60d_pct": 52.52,
-     "market_ma200_gap_pct": -12.72,
+     "relative_strength_60d_pct": 49.51,
+     "market_ma200_gap_pct": -11.07,
      "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
@@ -1981,18 +2839,18 @@
      "disclosure_bad_60d": 0.0,
      "disclosure_positive_20d": 0.0,
      "disclosure_count_60d": 6.0,
-     "rev_yoy_pct": null,
-     "op_yoy_pct": null,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": null,
-     "op_qoq_pct": null,
-     "opm_pct": null,
-     "opm_yoy_delta_pp": null,
-     "earnings_momentum": null,
-     "earnings_data_available": 0,
-     "earnings_last_rcept_date": null,
-     "earnings_days_since_rcept": null,
-     "earnings_status": "abstain_no_api_key",
+     "rev_yoy_pct": 26.74998180119772,
+     "op_yoy_pct": 64.0077443767656,
+     "ni_yoy_pct": 38.90439999080899,
+     "rev_qoq_pct": 5.951816964094636,
+     "op_qoq_pct": 16.08656212841959,
+     "opm_pct": 20.30184125586653,
+     "opm_yoy_delta_pp": 4.611984539097779,
+     "earnings_momentum": 37.72475407568683,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 24,
+     "earnings_status": "ok",
      "stages": {
       "A": {
        "accepted": true,
@@ -2020,58 +2878,216 @@
       }
      },
      "name": "펌텍코리아"
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-09",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 175000.0,
+     "atr": 3332.89,
+     "atr_pct": 1.9,
+     "rsi": 66.15,
+     "adx": 29.48,
+     "ma200": 130314.0,
+     "stop": 169334.08,
+     "take": 184632.06,
+     "risk_pct": 3.24,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 34.29,
+     "signal_volatility_20d_pct": 0.5634,
+     "relative_strength_60d_pct": 30.99,
+     "market_ma200_gap_pct": -11.2,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -0.74,
+      "volume_ratio": 0.6253,
+      "inst_5d_to_turnover": 3.4058e-06,
+      "rsi": 66.15,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 17,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 23,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      }
+     },
+     "name": "케이아이엔엑스"
+    },
+    {
+     "ticker": "093320",
+     "cohort": "KOSDAQ",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-08",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 174100.0,
+     "atr": 3412.35,
+     "atr_pct": 1.96,
+     "rsi": 64.5,
+     "adx": 29.1,
+     "ma200": 130077.0,
+     "stop": 168299.01,
+     "take": 183961.68,
+     "risk_pct": 3.33,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 33.84,
+     "signal_volatility_20d_pct": 0.5519,
+     "relative_strength_60d_pct": 25.4,
+     "market_ma200_gap_pct": -11.02,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -1.25,
+      "volume_ratio": 0.3369,
+      "inst_5d_to_turnover": 4.0625e-06,
+      "rsi": 64.5,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": true,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 16,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
+     "rev_yoy_pct": 12.830295484181198,
+     "op_yoy_pct": 53.53752463987065,
+     "ni_yoy_pct": 17.44927955914275,
+     "rev_qoq_pct": 4.771354118926063,
+     "op_qoq_pct": 8.016237935137326,
+     "opm_pct": 21.38778918620197,
+     "opm_yoy_delta_pp": 5.6705202039593985,
+     "earnings_momentum": 52.34418360886039,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 22,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "B+D+E": {
+       "accepted": false,
+       "reason": "PERIODIC_REPORT_TOO_RECENT"
+      }
+     },
+     "name": "케이아이엔엑스"
     }
    ],
    "diagnostics": {
-    "symbols_checked": 97,
+    "symbols_checked": 98,
     "market_regime": "NEUTRAL",
-    "flow_data_available_mean": 0.95,
-    "market_index_ma200_gap_pct": -16.32,
-    "market_volatility_ratio": 0.94,
-    "vix_expanding_percentile": 0.48,
-    "usdkrw_20d_change_pct": -0.79,
-    "cohort_proxy_ma200_gap_pct": -9.57,
+    "flow_data_available_mean": 1.0,
+    "market_index_ma200_gap_pct": -18.09,
+    "market_volatility_ratio": 0.89,
+    "vix_expanding_percentile": null,
+    "usdkrw_20d_change_pct": -0.3,
+    "cohort_proxy_ma200_gap_pct": -8.58,
     "condition_failures": {
-     "종가 > MA200": 64,
-     "PDI > MDI": 22,
-     "MA200 20일 상승": 73,
-     "MA60 > MA200": 74,
-     "ATR/가격 0.6~7.5%": 49,
-     "ADX >= 18": 45,
-     "종가 <= MA20×1.08": 35
+     "종가 > MA200": 66,
+     "PDI > MDI": 29,
+     "MA200 20일 상승": 74,
+     "MA60 > MA200": 75,
+     "ATR/가격 0.6~7.5%": 48,
+     "ADX >= 18": 47,
+     "종가 <= MA20×1.08": 18
     },
     "near_misses": [
      {
-      "ticker": "010170",
-      "close": 14930.0,
-      "breakout_pct": -14.69,
-      "rsi": 52.0,
-      "adx": 24.1,
-      "volume_ratio": 0.61
+      "ticker": "093320",
+      "close": 176500.0,
+      "breakout_pct": 0.0,
+      "rsi": 64.2,
+      "adx": 25.9,
+      "volume_ratio": 0.47
      },
      {
       "ticker": "121600",
-      "close": 80600.0,
-      "breakout_pct": -6.6,
-      "rsi": 59.1,
-      "adx": 22.7,
-      "volume_ratio": 0.48
-     },
-     {
-      "ticker": "241710",
-      "close": 114200.0,
-      "breakout_pct": -15.72,
-      "rsi": 48.8,
-      "adx": 20.3,
-      "volume_ratio": 0.77
+      "close": 79300.0,
+      "breakout_pct": -8.11,
+      "rsi": 56.7,
+      "adx": 21.7,
+      "volume_ratio": 0.51
      },
      {
       "ticker": "251970",
-      "close": 73400.0,
-      "breakout_pct": -13.44,
-      "rsi": 44.9,
-      "adx": 32.4,
-      "volume_ratio": 0.97
+      "close": 75200.0,
+      "breakout_pct": -11.32,
+      "rsi": 49.5,
+      "adx": 31.4,
+      "volume_ratio": 0.47
      }
     ]
    },
@@ -2082,7 +3098,7 @@
   },
   "TIGER_ETF": {
    "symbols": 2,
-   "signal_bar_date": "2026-12-21",
+   "signal_bar_date": "2026-12-23",
    "selected_label": "A",
    "legacy_variant": null,
    "pattern_scope": "5패턴 합산",
@@ -2094,6 +3110,7 @@
     "momentum_reentry_balanced"
    ],
    "raw_signal_n": 0,
+   "quote_blocked_n": 0,
    "counts_by_stage": {
     "A": 0,
     "B": 0,
@@ -2110,11 +3127,11 @@
     "symbols_checked": 1,
     "market_regime": "NEUTRAL",
     "flow_data_available_mean": 0.0,
-    "market_index_ma200_gap_pct": -18.43,
-    "market_volatility_ratio": 1.03,
-    "vix_expanding_percentile": 0.48,
-    "usdkrw_20d_change_pct": -0.79,
-    "cohort_proxy_ma200_gap_pct": -32.55,
+    "market_index_ma200_gap_pct": -19.43,
+    "market_volatility_ratio": 0.85,
+    "vix_expanding_percentile": null,
+    "usdkrw_20d_change_pct": -0.3,
+    "cohort_proxy_ma200_gap_pct": -33.69,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 0,
@@ -2133,7 +3150,7 @@
   },
   "SOXL": {
    "symbols": 1,
-   "signal_bar_date": "2026-12-18",
+   "signal_bar_date": "2026-12-22",
    "selected_label": "A",
    "legacy_variant": null,
    "pattern_scope": "5패턴 합산",
@@ -2145,6 +3162,7 @@
     "momentum_reentry_balanced"
    ],
    "raw_signal_n": 0,
+   "quote_blocked_n": 0,
    "counts_by_stage": {
     "A": 0,
     "B": 0,
@@ -2159,13 +3177,13 @@
    "recent_signals": [],
    "diagnostics": {
     "symbols_checked": 1,
-    "market_regime": "RISK_OFF",
+    "market_regime": "NEUTRAL",
     "flow_data_available_mean": 0.0,
-    "market_index_ma200_gap_pct": -7.65,
-    "market_volatility_ratio": 1.31,
-    "vix_expanding_percentile": 0.77,
-    "usdkrw_20d_change_pct": 0.3,
-    "cohort_proxy_ma200_gap_pct": -62.66,
+    "market_index_ma200_gap_pct": null,
+    "market_volatility_ratio": null,
+    "vix_expanding_percentile": null,
+    "usdkrw_20d_change_pct": -0.71,
+    "cohort_proxy_ma200_gap_pct": -68.51,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 1,
@@ -2173,7 +3191,7 @@
      "MA60 > MA200": 1,
      "ATR/가격 0.6~7.5%": 1,
      "ADX >= 18": 0,
-     "종가 <= MA20×1.08": 1
+     "종가 <= MA20×1.08": 0
     },
     "near_misses": []
    },
@@ -2184,11 +3202,880 @@
   }
  },
  "notes": [
-  "OpenDART 키가 없어 E(실적) 단계는 판정 보류(ABSTAIN)입니다. 보류는 통과도 탈락도 아니며, B+D+E 판정을 확정하려면 키가 있는 환경에서 다시 실행해야 합니다.",
+  "나스닥100은 B+D+E 대신 연구 기준(DIP_deep_idxpb_band, 기대 승률 55% 안팎)으로 판정했습니다. TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)입니다.",
   "이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, 게이트 기준·기간 상수는 감사와 동일합니다. 감사 표본(63종목)과 달리 검사 대상만 앱 본화면과 같은 코스피 100·코스닥 100으로 넓혔습니다.",
   "원신호는 단일 전략이 아니라 5패턴 합산(고점 돌파형·눌림목 반등형·MACD 재상승형·눌림목 균형형·MACD 균형형) 중 하나라도 통과한 종목이며, 같은 종목·같은 날에 여러 패턴이 겹치면 한 줄로 합쳐 패턴 이름만 모두 적었습니다. B+D+E·S+ 4조건 판정 기준은 패턴과 무관하게 종목·신호일 단위로 동일합니다.",
   "공시·실적은 검사 200종목 중 원신호(진입 패턴)가 나온 5종목만 조회했습니다. 신호가 없는 종목은 게이트 입력이 필요하지 않아 조회하지 않았습니다.",
   "연구용입니다. 실전 매수 승인이 아니며 주문 기능은 없습니다."
  ],
- "signal_bar_date": "2026-12-21"
+ "signal_bar_date": "2026-12-23",
+ "screening_breakdown": {
+  "bar_date": "2026-12-23",
+  "generated_at_kst": "2026-12-23 21:37:49.581021+09:00",
+  "total_symbols": 203,
+  "data_unavailable": 3,
+  "valid_symbols": 200,
+  "regime_risk_off": 0,
+  "regime_blocked_raw_signal_n": 0,
+  "raw_signal_n": 1,
+  "no_signal": 199,
+  "watch_n": 1,
+  "conditions_not_met": 200,
+  "buy_n": 0,
+  "data_unavailable_reasons": {
+   "시세 조회 실패": 2,
+   "봉 부족(220봉 미만)": 1
+  },
+  "watch_breakdown": {
+   "B+D+E 미통과": 0,
+   "S+ 4조건 미달": 1,
+   "S+ 판정 자료 없음": 0
+  },
+  "watch_reasons_detail": {
+   "S+ 조건 미달(거래량 20일평균 2.0배)": 1
+  },
+  "by_cohort": {
+   "KOSPI": {
+    "cohort": "KOSPI",
+    "bar_date": "2026-12-23",
+    "market_regime": "NEUTRAL",
+    "total_symbols": 100,
+    "data_unavailable": 0,
+    "data_unavailable_reasons": {},
+    "valid_symbols": 100,
+    "regime_risk_off": 0,
+    "regime_blocked_raw_signal_n": 0,
+    "raw_signal_n": 0,
+    "no_signal": 100,
+    "watch_n": 0,
+    "watch_breakdown": {
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 0,
+     "S+ 판정 자료 없음": 0
+    },
+    "watch_reasons_detail": {},
+    "conditions_not_met": 100,
+    "buy_n": 0
+   },
+   "KOSDAQ": {
+    "cohort": "KOSDAQ",
+    "bar_date": "2026-12-23",
+    "market_regime": "NEUTRAL",
+    "total_symbols": 100,
+    "data_unavailable": 2,
+    "data_unavailable_reasons": {
+     "시세 조회 실패": 2
+    },
+    "valid_symbols": 98,
+    "regime_risk_off": 0,
+    "regime_blocked_raw_signal_n": 0,
+    "raw_signal_n": 1,
+    "no_signal": 97,
+    "watch_n": 1,
+    "watch_breakdown": {
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 1,
+     "S+ 판정 자료 없음": 0
+    },
+    "watch_reasons_detail": {
+     "S+ 조건 미달(거래량 20일평균 2.0배)": 1
+    },
+    "conditions_not_met": 98,
+    "buy_n": 0
+   },
+   "TIGER_ETF": {
+    "cohort": "TIGER_ETF",
+    "bar_date": "2026-12-23",
+    "market_regime": "NEUTRAL",
+    "total_symbols": 2,
+    "data_unavailable": 1,
+    "data_unavailable_reasons": {
+     "봉 부족(220봉 미만)": 1
+    },
+    "valid_symbols": 1,
+    "regime_risk_off": 0,
+    "regime_blocked_raw_signal_n": 0,
+    "raw_signal_n": 0,
+    "no_signal": 1,
+    "watch_n": 0,
+    "watch_breakdown": {
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 0,
+     "S+ 판정 자료 없음": 0
+    },
+    "watch_reasons_detail": {},
+    "conditions_not_met": 1,
+    "buy_n": 0
+   },
+   "SOXL": {
+    "cohort": "SOXL",
+    "bar_date": "2026-12-22",
+    "market_regime": "NEUTRAL",
+    "total_symbols": 1,
+    "data_unavailable": 0,
+    "data_unavailable_reasons": {},
+    "valid_symbols": 1,
+    "regime_risk_off": 0,
+    "regime_blocked_raw_signal_n": 0,
+    "raw_signal_n": 0,
+    "no_signal": 1,
+    "watch_n": 0,
+    "watch_breakdown": {
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 0,
+     "S+ 판정 자료 없음": 0
+    },
+    "watch_reasons_detail": {},
+    "conditions_not_met": 1,
+    "buy_n": 0
+   }
+  },
+  "note": "전체 = ① 데이터/시세 미확인 + ② RISK_OFF 보류 + ③ 진입·매수 조건 미달(원신호 없음 + 그중 🟡 관심) + ④ 🟢 매수. 게이트 기준은 감사와 같습니다."
+ },
+ "us_research": {
+  "status": "ok",
+  "cohort": "NASDAQ100",
+  "stage": "DIP_deep_idxpb_band",
+  "exit_spec": "swing2.0",
+  "index_ticker": "QQQ",
+  "index": {
+   "idx_gap200": -2.7113086282390175,
+   "idx_ret20": 2.7894213609068297,
+   "idx_ret60": -9.14287627364777,
+   "idx_ma200_rising": 1.0,
+   "bar_date": "2026-12-22"
+  },
+  "counts": {
+   "미통과": 98
+  },
+  "verdicts": [
+   {
+    "ticker": "AAPL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ABNB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ADBE",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ADI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ADP",
+    "state": "미통과",
+    "label": "미통과 · 정예 조건 미충족",
+    "signal_date": "2026-12-22",
+    "close": 312.36,
+    "rsi": 53.503154239405056,
+    "ma20_gap": -0.3706281700566971,
+    "volume_ratio": 0.9068598747200117,
+    "idx_gap200": -2.7113086282390175,
+    "idx_ret20": 2.7894213609068297
+   },
+   {
+    "ticker": "ADSK",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AEP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ALAB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ALNY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AMAT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AMD",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AMGN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AMZN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "APP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ARM",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ASML",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AVGO",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "AXON",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "BKNG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "BKR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CCEP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CDNS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CEG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CMCSA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "COST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CPRT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CRWD",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CRWV",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CSCO",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CSX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "CTAS",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "DASH",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "DDOG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "DXCM",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "EXC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "FANG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "FAST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "FER",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "FTNT",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "GEHC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "GILD",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "GOOGL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "HON",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "IDXX",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "INTC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "INTU",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ISRG",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "KDP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "KLAC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "LIN",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "LITE",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "LRCX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MAR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MCHP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MDLZ",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MELI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "META",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MNST",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MPWR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MRNA",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MRVL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MSFT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MSTR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "MU",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "NBIS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "NFLX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "NVDA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "NXPI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ODFL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ORLY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PANW",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PAYX",
+    "state": "미통과",
+    "label": "미통과 · 정예 조건 미충족",
+    "signal_date": "2026-12-22",
+    "close": 109.5,
+    "rsi": 44.190142746756905,
+    "ma20_gap": -2.957792958735672,
+    "volume_ratio": 2.190718547224898,
+    "idx_gap200": -2.7113086282390175,
+    "idx_ret20": 2.7894213609068297
+   },
+   {
+    "ticker": "PCAR",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PDD",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PEP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PLTR",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "PYPL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "QCOM",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "REGN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "RKLB",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ROP",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "ROST",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "SBUX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "SHOP",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "SNDK",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "SNPS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "STX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TER",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TMUS",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TRI",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TSLA",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TTWO",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "TXN",
+    "state": "미통과",
+    "label": "미통과 · 진입 트리거(dip20) 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "VRTX",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "WDAY",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "WDC",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "WMT",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   },
+   {
+    "ticker": "XEL",
+    "state": "미통과",
+    "label": "미통과 · 추세 조건 미충족",
+    "signal_date": "2026-12-22"
+   }
+  ],
+  "missing": [
+   {
+    "ticker": "HONA",
+    "reason": "STOOQ:HONA try 1: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 2: \"STOOQ:HONA\" is not implemented | STOOQ:HONA try 3"
+   },
+   {
+    "ticker": "SPCX",
+    "reason": "STOOQ:SPCX try 1: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 2: \"STOOQ:SPCX\" is not implemented | STOOQ:SPCX try 3"
+   }
+  ],
+  "note": "🟢 매수(연구)는 나스닥100 연구 기준(DIP_deep_idxpb_band · swing2.0) 통과 종목입니다. 기대 승률 55% 안팎입니다 — 개발 56.8%(74건) · 검증 54.5%(11건). 검증 표본이 30건 미만이라 계속 '연구'로만 표기합니다. 코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC, 70%대)과 다른 기준이며 승률 수치를 섞지 않습니다."
+ },
+ "live_signal_ledger": {
+  "path": "data/live-signal-ledger.json",
+  "updated_at_kst": "2026-12-23T21:44:25.357875+09:00",
+  "total_n": 1,
+  "buy_n": 0,
+  "watch_n": 1,
+  "note": "누적 실전 신호 기록부(방향 적중과 실제 매수 수익률은 분리 집계)."
+ },
+ "paper_portfolio": {
+  "schema": 1,
+  "experiment_start": "2026-12-24",
+  "intake_sessions": 30,
+  "hold_sessions": 10,
+  "assumed_cost_each_side": 0.00175,
+  "daily_budget_each": 50000000,
+  "accounts": {
+   "매수": {
+    "cash": 500000000.0,
+    "positions": [],
+    "trades": [],
+    "realized": 0.0
+   },
+   "관심": {
+    "cash": 500000000.0,
+    "positions": [],
+    "trades": [],
+    "realized": 0.0
+   }
+  },
+  "signals": {},
+  "scans": {},
+  "history": {
+   "2026-12-23": {
+    "매수": {
+     "cash": 500000000,
+     "market_value": 0,
+     "equity": 500000000,
+     "total_return_pct": 0.0,
+     "realized": 0,
+     "open_n": 0,
+     "closed_n": 0,
+     "wins": 0,
+     "stale_valuation_n": 0,
+     "signals_n": 0,
+     "skipped_n": 0,
+     "max_drawdown_pct": 0.0
+    },
+    "관심": {
+     "cash": 500000000,
+     "market_value": 0,
+     "equity": 500000000,
+     "total_return_pct": 0.0,
+     "realized": 0,
+     "open_n": 0,
+     "closed_n": 0,
+     "wins": 0,
+     "stale_valuation_n": 0,
+     "signals_n": 0,
+     "skipped_n": 0,
+     "max_drawdown_pct": 0.0
+    },
+    "total": {
+     "equity": 1000000000,
+     "profit": 0,
+     "return_pct": 0.0,
+     "max_drawdown_pct": 0.0
+    }
+   }
+  },
+  "updated_at_kst": "2026-12-23T21:44:25.363926+09:00",
+  "intake_count": 0,
+  "processed_through": {
+   "KOSPI": "2026-12-23",
+   "KOSDAQ": "2026-12-23",
+   "TIGER_ETF": "2026-12-23",
+   "SOXL": "2026-12-22",
+   "US": "2026-12-22"
+  },
+  "summary": {
+   "매수": {
+    "cash": 500000000,
+    "market_value": 0,
+    "equity": 500000000,
+    "total_return_pct": 0.0,
+    "realized": 0,
+    "open_n": 0,
+    "closed_n": 0,
+    "wins": 0,
+    "stale_valuation_n": 0,
+    "signals_n": 0,
+    "skipped_n": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "관심": {
+    "cash": 500000000,
+    "market_value": 0,
+    "equity": 500000000,
+    "total_return_pct": 0.0,
+    "realized": 0,
+    "open_n": 0,
+    "closed_n": 0,
+    "wins": 0,
+    "stale_valuation_n": 0,
+    "signals_n": 0,
+    "skipped_n": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "total": {
+    "equity": 1000000000,
+    "profit": 0,
+    "return_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   }
+  },
+  "finished": false
+ }
 }
