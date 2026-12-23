@@ -618,14 +618,6 @@ def ranking_page(mkt):
                         f"핵심 {len(core_cols)}개만 표시 · 상세 {len(detail_cols)}개는 접힘"))
         if badge_view.empty:
             st.info(f"{stage_pick} 신호에 해당하는 종목이 이 묶음에 없습니다. 필터를 '전체'로 바꾸면 전체 분석 결과를 볼 수 있습니다.")
-        if overlap_hits:
-            shared=badge_view.loc[badge_view[theme_radar_panel.OVERLAP_COLUMN]!=theme_radar_panel.NO_OVERLAP,
-                                   ["종목","코드",theme_radar_panel.OVERLAP_COLUMN]]
-            st.warning("🔀 기존 매수 판정과 🔥 테마·급등 레이더에 **둘 다** 걸린 종목 "
-                       + f"{overlap_hits}개 — "
-                       + " · ".join(f"{row['종목']}({row['코드']}) {row[theme_radar_panel.OVERLAP_COLUMN]}"
-                                    for _,row in shared.iterrows())
-                       + ". 표의 '교차 신호' 열과 이 탭 아래 '🔥 테마·급등 레이더'에서 함께 확인하세요.")
         shown_fmt={col:f for col,f in number_formats.items() if col in display_cols}
         view,finished=display_frame(badge_view[display_cols],shown_fmt)
         styled=view.style.format({c:f for c,f in shown_fmt.items() if c not in finished},na_rep="—")
@@ -654,14 +646,7 @@ def ranking_page(mkt):
                                    format_func=lambda p:f"{p}페이지 / {listing_pages}페이지")
         page_items=ordered[(listing_page-1)*50:listing_page*50]
         st.dataframe(pd.DataFrame([{"구분":(f"코스피 {market_rank[c]}위" if mkt=="KR" else f"코스닥 {market_rank[c]}위" if mkt=="KQ" else f"나스닥 {market_rank[c]}위") if c in market_rank else ("국내 ETF" if mkt=="KR" else "미국 ETF"),"코드":c,"종목":n,"업종":s} for c,n,_,s in page_items]),use_container_width=True,hide_index=True,height=360)
-    # ── 🔥 테마·급등 레이더 (매수 탭 통합) ──────────────────────────────────
-    # 사용자 요청(2026-12-21): 매수 탭 안에서 급등 레이더도 함께 본다. 기존 🟢 매수 전략과
-    # 섞이지 않게 구분선·안내 배너를 두고, 겹친 종목은 교차 라벨을 함께 보여 준다.
-    st.markdown("---")
-    st.info("여기부터는 **🔥 테마·급등 레이더**입니다 — 위의 **🟢 매수**(200종목 5패턴 + B+D+E + S+, "
-            "눌림목·돌파, 70%대는 연구값)와 기준이 다른 **별도 전략**(장전 뉴스·공시, 장중 수급·돌파 "
-            "A안·B안, 단기 모멘텀)입니다. 같은 종목이 양쪽에 걸리면 **'🟢 매수 + 🔥 급등 A안'처럼** "
-            "교차 라벨을 함께 표시하니 두 전략에서 각각 확인하세요.")
+    # 레이더 자체 설명과 교차 신호 안내는 패널에서 한 번만 표시한다.
     try:theme_radar_panel.render(st,key_prefix="buy_tab_",buy_badges=buy_badges)
     except Exception as exc:st.error(f"테마·급등 레이더 화면을 그리지 못했습니다({type(exc).__name__}).")
 
