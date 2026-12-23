@@ -209,6 +209,33 @@ def render_dashboard_hero(live):
     if watch and len(watched)==watch:
         watch_list="".join(f'<div style="margin-top:6px;line-height:1.4;"><b>{h(name)}</b><br><span style="font-size:.83rem;">{h(reason)}</span></div>' for name,reason in watched)
     elif watch:watch_list='<div style="margin-top:6px;">종목별 판정 세부 자료 미확인</div>'
+    general=live.get("general_watch")
+    general=general if isinstance(general,dict) else {}
+    combined=count(general.get("combined_watch_count"))
+    extra=count(general.get("general_only_count"))
+    general_checked=count(general.get("checked"))
+    general_total=count(general.get("total"))
+    general_groups=general.get("groups") or {}
+    general_fresh=False
+    try:
+        group_dates_ok=bool(general_groups) and all(
+            g.get("signal_date")==latest_closed_session("NASDAQ100" if c=="US" else c)
+            for c,g in general_groups.items())
+        general_fresh=bool(group_dates_ok and not live.get("_refresh_warning"))
+    except Exception:
+        general_fresh=False
+    general_usable=(general.get("status") in ("ok","partial") and combined is not None and
+                    extra is not None and general_checked is not None and general_total is not None)
+    if general_usable:
+        watch_label="관심 종목" if general.get("status")=="ok" else "확인된 관심 종목"
+        watch_value=combined
+        watch_note=f"정예 {value(watch,'')} · 일반 추가 {extra:,}"
+        watch_note+=f" · 일반 분석 {general_checked:,}/{general_total:,}"
+        if not general_fresh or stale:watch_note+=" · 이전 자료"
+    else:
+        watch_label="정예 관심 종목"
+        watch_value=watch
+        watch_note=f"{note} · 일반 관심 미확인"
     st.markdown(f"""<div class="sr-hero">
       <div class="sr-overline">투자 브리핑</div>
       <div class="sr-hero-title">시장 상황</div>
@@ -216,10 +243,29 @@ def render_dashboard_hero(live):
       <div class="sr-dates"><span class="sr-pill{cls}">{h(source)}</span><span>{h(dates)}</span><span>{h(nd_note)}</span></div>
       <div class="sr-kpis">
         <div class="sr-kpi buy"><div class="sr-kpi-label">매수 후보</div><strong>{h(value(buy,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div></div>
-        <div class="sr-kpi watch"><div class="sr-kpi-label">관심 종목</div><strong>{h(value(watch,"건"))}</strong><div class="sr-kpi-note">{h(note)}</div>{watch_list}</div>
+        <div class="sr-kpi watch"><div class="sr-kpi-label">{h(watch_label)}</div><strong>{h(value(watch_value,"건"))}</strong><div class="sr-kpi-note">{h(watch_note)}</div>{watch_list}</div>
         <div class="sr-kpi"><div class="sr-kpi-label">{h(coverage_label)}</div><strong>{h(value(coverage,"종목"))}</strong><div class="sr-kpi-note">{h(coverage_note)}</div><div class="sr-kpi-note">{h(coverage_detail)}</div></div>
       </div>
       </div>""",unsafe_allow_html=True)
+    if general_usable:
+        with st.expander("일반 관심 종목 자세히 보기",expanded=False):
+            st.caption("수동 분석표와 같은 엔진·배지 기준을 적용한 자동 종가 분석입니다. 시세·수급 원천이나 시점은 다를 수 있습니다. 정예 매수 전략 실전 기록과 별개입니다.")
+            if not general_fresh or stale:st.warning("이전 분석 자료입니다.")
+            if general.get("status")=="partial":st.caption(f"확인된 {general_checked:,}/{general_total:,}종목 기준입니다.")
+            if general.get("quote_budget_excluded"):
+                st.caption(f"추가 교차검증 시간 한도로 {general['quote_budget_excluded']:,}개 후보는 검증 보류했습니다. 가상투자에 편입하지 않습니다.")
+            detailed=[]
+            for c,g in general_groups.items():
+                for row in g.get("rows") or []:
+                    detailed.append({"시장":c,"종목":row.get("name") or row.get("ticker"),
+                        "코드":row.get("ticker"),"기준일":row.get("signal_date"),
+                        "구분":"기존 일반 관심" if row.get("general_kind")=="raw_watch" else "일반 매수→관심",
+                        "이유":row.get("reason"),
+                        "가상투자 검증":"통과(신호 검증 단계)" if row.get("paper_eligible") else "보류"})
+            if detailed:
+                st.dataframe(detailed,hide_index=True,use_container_width=True)
+                st.caption("가상투자는 정예 신호와 같은 날짜·종목이면 중복으로 편입하지 않습니다. 신호 검증 통과는 실제 가상 체결 완료가 아닙니다.")
+            else:st.caption("확인한 일반 관심 종목이 없습니다.")
     return stale
 
 market_data_stale=render_dashboard_hero(bde_live)
