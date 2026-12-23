@@ -18,7 +18,8 @@ def snap(day, *rows):
     return {"cohorts":{"KOSPI":{"signal_bar_date":day,"today_signals":rows}}}
 
 def test_cash_no_double_entry_and_close():
-    ds=pd.bdate_range(START, periods=12)
+    from market_sessions import _calendar
+    ds=_calendar("XKRX",2026).sessions_in_range(START,"2027-01-20")[:12]
     fmt=lambda i:str(ds[i].date())
     def run(s,i,snapshot):
         f=frame(ds[:i+1])
@@ -85,3 +86,24 @@ def test_same_close_retry_adds_recovered_symbols_without_rewriting():
     assert len(second["signals"])==2
     assert second["signals"][f"KOSPI:A:{START}"]==prior
     assert second["signals"][f"KOSPI:B:{START}"]["status"]=="PENDING"
+
+
+def test_gap_limit_and_same_day_verified_retry(monkeypatch):
+    import market_sessions
+    monkeypatch.setattr(market_sessions,"latest_closed_session",lambda cohort,now: START)
+    d=START; nextd="2026-12-28"
+    s=update(None,snap(d,row("A",d,quote_blocked=True)),{},{"KOSPI":frame([d])},d+" 19:30")
+    assert s["signals"][f"KOSPI:A:{d}"]["status"]=="SKIP_DATA"
+    s=update(s,snap(d,row("A",d)),{},{"KOSPI":frame([d])},d+" 21:00")
+    assert s["signals"][f"KOSPI:A:{d}"]["status"]=="PENDING"
+    for price,status in [(104,"OPEN"),(105,"SKIP_GAP"),(96,"OPEN"),(95,"SKIP_GAP")]:
+        f=frame([d,nextd],price=price,close=price)
+        result=update(s,snap(nextd),{"A":f},{"KOSPI":f},nextd+" 20:30")
+        assert result["signals"][f"KOSPI:A:{d}"]["status"]==status
+
+def test_latest_exchange_session_must_match_index(monkeypatch):
+    import market_sessions
+    monkeypatch.setattr(market_sessions,"latest_closed_session",lambda cohort,now: "2026-12-28")
+    d=START
+    result=update(None,snap(d,row("A",d)),{},{"KOSPI":frame([d])},d+" 20:30")
+    assert result["signals"]=={}
