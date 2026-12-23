@@ -48,6 +48,7 @@ import audit_63_fast as A
 import bde_dashboard as bd
 import us_research_badge
 import s_plus_pattern
+from live_signal_ledger import update_ledger as update_live_ledger
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
 from market_context import build_market_context
@@ -57,7 +58,26 @@ from strategy_lab import PARAMS, qualifying
 
 SUMMARY_PATH = Path("data/bde-latest.json")
 OUT_PATH = Path("data/live-candidates-latest.json")
+# 실전 신호 자동 기록부(Live Signal Ledger): 매일 갱신이 오늘의 🟢 매수·🟡 관심 신호를
+# 누적하고 5·10거래일 결과를 갱신하는 파일. `run(out_path=...)`을 테스트용 다른 경로로
+# 부를 때는 같은 폴더의 `live-signal-ledger.json`을 써서 저장소 데이터를 건드리지 않는다.
+LEDGER_PATH = Path("data/live-signal-ledger.json")
+LEDGER_FILENAME = "live-signal-ledger.json"
 MARKET = {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
+# 시세를 확인하지 못한 사유(분해 표의 ① 데이터/시세 미확인).
+DATA_ISSUE_LABELS = {
+    "price_error": "시세 조회 실패",
+    "no_price": "시세 없음",
+    "insufficient_bars": "봉 부족(220봉 미만)",
+    "stale_bar": "최신 봉 미반영",
+    "invalid_indicator": "종가·ATR 결측",
+}
+WATCH_REASON_BDE = "B+D+E 미통과"
+WATCH_REASON_S_PLUS = "S+ 4조건 미달"
+WATCH_REASON_S_PLUS_MISSING = "S+ 판정 자료 없음"
+BREAKDOWN_SUM_KEYS = ("total_symbols", "data_unavailable", "valid_symbols", "regime_risk_off",
+                      "regime_blocked_raw_signal_n", "raw_signal_n", "no_signal", "watch_n",
+                      "conditions_not_met", "buy_n")
 # 라이브 후보 생성 대상: 앱 본화면과 같은 코스피 100·코스닥 100.
 LIVE_UNIVERSE_COHORTS = ("KOSPI", "KOSDAQ")
 # 라이브 원신호 = 감사 pooled_family(5패턴 합산)와 같은 진입 패턴 합집합.
@@ -332,6 +352,110 @@ def _num(value):
     return round(value, 2) if np.isfinite(value) else None
 
 
+def _cohort_breakdown(cohort, *, total_symbols, data_issues, today, bar_date, market_regime):
+    """한 코호트가 왜 🟢 매수 0건(또는 N건)인지 단계별로 쪼갠다.
+
+    단계는 서로 겹치지 않고 합이 전체 스캔 종목 수와 같다.
+      전체 = ① 데이터/시세 미확인 + ② RISK_OFF 보류 + ③ 진입·매수 조건 미달 + ④ 🟢 매수
+      ③ = 5패턴 원신호 없음 + (그중 🟡 관심: 원신호는 났지만 B+D+E·S+를 못 넘음)
+    게이트 기준은 하나도 바꾸지 않고, 이미 내려진 판정(오늘 원신호 행의 stages·elite)을 그대로 센다.
+    """
+    issues = dict(data_issues or {})
+    reasons = {key: 0 for key in DATA_ISSUE_LABELS}
+    for reason in issues.values():
+        reasons[reason] = reasons.get(reason, 0) + 1
+    data_unavailable = len(issues)
+    total = int(total_symbols or 0)
+    valid = max(0, total - data_unavailable)
+    today = list(today or [])
+    risk_off = str(market_regime) == "RISK_OFF"
+    regime_blocked = valid if risk_off else 0
+    regime_blocked_raw = len(today) if risk_off else 0
+    raw_n = 0 if risk_off else len(today)
+    buy = watch = 0
+    watch_breakdown = {WATCH_REASON_BDE: 0, WATCH_REASON_S_PLUS: 0, WATCH_REASON_S_PLUS_MISSING: 0}
+    watch_detail = {}
+    for row in ([] if risk_off else today):
+        stages = row.get("stages") or {}
+        bde = stages.get("B+D+E") or {}
+        elite = row.get("elite")
+        if (bde.get("accepted") is True and isinstance(elite, dict)
+                and elite.get("s_plus") is True):
+            buy += 1
+            continue
+        watch += 1
+        if bde.get("accepted") is not True:
+            key = WATCH_REASON_BDE
+            detail = bde.get("reason") or "STAGE_NOT_EVALUATED"
+        elif not isinstance(elite, dict):
+            key = WATCH_REASON_S_PLUS_MISSING
+            detail = s_plus_pattern.MISSING_TEXT
+        else:
+            key = WATCH_REASON_S_PLUS
+            detail = s_plus_pattern.failed_text(elite) or "S+ 조건 미달"
+        watch_breakdown[key] = watch_breakdown.get(key, 0) + 1
+        watch_detail[detail] = watch_detail.get(detail, 0) + 1
+    no_signal = 0 if risk_off else max(0, valid - raw_n)
+    return {
+        "cohort": cohort,
+        "bar_date": bar_date,
+        "market_regime": market_regime,
+        "total_symbols": total,
+        "data_unavailable": data_unavailable,
+        "data_unavailable_reasons": {DATA_ISSUE_LABELS[key]: count
+                                     for key, count in reasons.items() if count},
+        "valid_symbols": valid,
+        "regime_risk_off": regime_blocked,
+        "regime_blocked_raw_signal_n": regime_blocked_raw,
+        "raw_signal_n": raw_n,
+        "no_signal": no_signal,
+        "watch_n": watch,
+        "watch_breakdown": watch_breakdown,
+        "watch_reasons_detail": watch_detail,
+        "conditions_not_met": no_signal + watch,
+        "buy_n": buy,
+    }
+
+
+def _screening_breakdown(cohort_blocks, bar_date, generated_at_kst=None):
+    """코호트별 분해를 합쳐 전체(코스피+코스닥+TIGER ETF+SOXL) 분해를 만든다."""
+    by_cohort = {}
+    for cohort, block in (cohort_blocks or {}).items():
+        if not isinstance(block, dict):
+            continue
+        if "rows" in block or "today_signals" in block:
+            cohort_bar = block.get("signal_bar_date") or block.get("bar_date")
+            today = block.get("today_signals")
+            if today is None:
+                today = [row for row in block.get("rows") or []
+                         if row.get("signal_date") == cohort_bar]
+            by_cohort[cohort] = _cohort_breakdown(
+                cohort,
+                total_symbols=block.get("total_symbols", block.get("symbols") or 0),
+                data_issues=block.get("data_issues") or {},
+                today=today,
+                bar_date=cohort_bar,
+                market_regime=(block.get("diagnostics") or {}).get("market_regime"))
+        else:
+            by_cohort[cohort] = _cohort_breakdown(
+                cohort, total_symbols=block.get("total_symbols", block.get("symbols") or 0),
+                data_issues=block.get("data_issues") or {}, today=[],
+                bar_date=None, market_regime=None)
+    overall = {"bar_date": bar_date, "generated_at_kst": generated_at_kst}
+    for key in BREAKDOWN_SUM_KEYS:
+        overall[key] = sum(int(entry.get(key) or 0) for entry in by_cohort.values())
+    for key in ("data_unavailable_reasons", "watch_breakdown", "watch_reasons_detail"):
+        merged = {}
+        for entry in by_cohort.values():
+            for name, count in (entry.get(key) or {}).items():
+                merged[name] = merged.get(name, 0) + int(count or 0)
+        overall[key] = merged
+    overall["by_cohort"] = by_cohort
+    overall["note"] = ("전체 = ① 데이터/시세 미확인 + ② RISK_OFF 보류 + ③ 진입·매수 조건 미달"
+                       "(원신호 없음 + 그중 🟡 관심) + ④ 🟢 매수. 게이트 기준은 감사와 같습니다.")
+    return overall
+
+
 def _earnings_block(tickers, signal_days):
     """OpenDART 키가 있을 때만 실적 피처를 붙인다. 없으면 전부 보류(ABSTAIN)로 기록."""
     from opendart import earnings_features_for_signal, get_company_financials
@@ -409,8 +533,16 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
             "missing": missing, "note": us_research_badge.rule_text()}
 
 
+def default_ledger_path(out_path=OUT_PATH):
+    """후보 파일 경로 옆의 기록부 파일 경로. 기본 경로일 때만 저장소의 `data/`를 쓴다."""
+    target = Path(out_path)
+    if target == OUT_PATH:
+        return LEDGER_PATH
+    return target.parent / LEDGER_FILENAME
+
+
 def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RECENT_BARS,
-        us_research=False):
+        us_research=False, ledger_path=None):
     config = load_config(summary_path)
     universe_source = apply_live_universe(config)
     _log("UNIVERSE " + json.dumps({c: len(config["cohorts"].get(c, {}).get("instruments") or [])
@@ -462,20 +594,39 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     cohort_candidates = {}
     for cohort, tickers in tickers_by_cohort.items():
         present = [t for t in tickers if t in frames]
+        data_issues = {}
+        for ticker in tickers:
+            if ticker not in frames:
+                data_issues[ticker] = "price_error" if ticker in price_errors else "no_price"
         if not present:
-            cohort_candidates[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0}
+            cohort_candidates[cohort] = {"status": "NO_PRICE_DATA", "symbols": 0,
+                                         "total_symbols": len(tickers),
+                                         "data_issues": data_issues}
             continue
         cframes = {t: frames[t] for t in present}
         variant = cohorts[cohort].get("legacy_variant")
         patterns = LIVE_PATTERNS or tuple(PARAMS)
         candidates = []
-        bar_dates = []
+        computed_frames = {}
+        last_dates = {}
         for ticker, frame in cframes.items():
             x = compute(frame)
             if len(x) < LOOKBACK + 2:
+                data_issues[ticker] = "insufficient_bars"
                 continue
+            computed_frames[ticker] = x
+            last_dates[ticker] = str(pd.Timestamp(x.index[len(x) - 1]).date())
+        bar_date = max(last_dates.values()) if last_dates else None
+        for ticker, x in computed_frames.items():
             last = len(x) - 1
-            bar_dates.append(str(pd.Timestamp(x.index[last]).date()))
+            if last_dates[ticker] != bar_date:
+                data_issues[ticker] = "stale_bar"
+                continue
+            last_row = x.iloc[last]
+            if not (np.isfinite(float(last_row.Close)) and np.isfinite(float(last_row.ATR))
+                    and float(last_row.ATR) > 0):
+                data_issues[ticker] = "invalid_indicator"
+                continue
             start = max(LOOKBACK, last - recent_bars + 1)
             days = [str(pd.Timestamp(x.index[i]).date()) for i in range(start, last + 1)]
             ticker_candidates = []
@@ -504,7 +655,9 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         cohort_candidates[cohort] = {"symbols": len(cframes), "cframes": cframes,
                                      "candidates": candidates, "variant": variant,
                                      "patterns": list(patterns),
-                                     "bar_date": max(bar_dates) if bar_dates else None}
+                                     "bar_date": bar_date,
+                                     "total_symbols": len(tickers),
+                                     "data_issues": data_issues}
 
     # 2단계: 신호 후보가 나온 국내 종목만 공시를 조회한다.
     disclosure_tickers = sorted({c["ticker"] for cohort in ("KOSPI", "KOSDAQ")
@@ -549,6 +702,8 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         cohort_rows[cohort] = {"symbols": block["symbols"], "rows": rows,
                                "bar_date": block["bar_date"], "variant": block["variant"],
                                "patterns": block.get("patterns"),
+                               "total_symbols": block.get("total_symbols", block["symbols"]),
+                               "data_issues": block.get("data_issues") or {},
                                "diagnostics": _cohort_diagnostics(cframes, context, gap,
                                                                  block["bar_date"])}
     earnings, earnings_diag = _earnings_block(
@@ -619,6 +774,10 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         }
     bar_dates = [b.get("signal_bar_date") for b in output["cohorts"].values() if b.get("signal_bar_date")]
     output["signal_bar_date"] = max(bar_dates) if bar_dates else None
+    # 🧮 매수 0건(또는 N건) 이유 분해: 전체 스캔 대상이 어느 단계에서 걸러졌는지 숫자로 남긴다.
+    output["screening_breakdown"] = _screening_breakdown(cohort_rows,
+                                                          output["signal_bar_date"],
+                                                          output["generated_at_kst"])
     if earnings_diag["mode"] == "abstain_no_api_key":
         output["notes"].append("OpenDART 키가 없어 E(실적) 단계는 판정 보류(ABSTAIN)입니다. "
                                "보류는 통과도 탈락도 아니며, B+D+E 판정을 확정하려면 키가 있는 환경에서 다시 실행해야 합니다.")
@@ -654,13 +813,32 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             f"외국인·기관 수급을 {flow_diag['available']}/{flow_diag['requested']}종목만 불러왔습니다. "
             "못 불러온 종목은 수급 피처를 결측으로 두었고(0으로 채우지 않음) 다른 피처는 그대로입니다.")
     output["notes"].append("연구용입니다. 실전 매수 승인이 아니며 주문 기능은 없습니다.")
+    # 📒 실전 신호 자동 기록부: 오늘 새 🟢 매수·🟡 관심 신호를 중복 없이 누적하고
+    # 기존 신호의 5·10거래일 결과를 갱신한다. 기록부 실패가 라이브 후보 저장을 막지 않게 격리한다.
+    ledger_target = Path(ledger_path) if ledger_path is not None else default_ledger_path(out_path)
+    try:
+        ledger = update_live_ledger(output, frames, macro=macro, ledger_path=ledger_target)
+        output["live_signal_ledger"] = {
+            "path": str(ledger_target),
+            "updated_at_kst": ledger.get("updated_at_kst"),
+            "total_n": (ledger.get("summary") or {}).get("total_n", 0),
+            "buy_n": (ledger.get("summary") or {}).get("buy_n", 0),
+            "watch_n": (ledger.get("summary") or {}).get("watch_n", 0),
+            "note": "누적 실전 신호 기록부(방향 적중과 실제 매수 수익률은 분리 집계)."}
+        _log("LEDGER " + json.dumps(output["live_signal_ledger"], ensure_ascii=False))
+    except Exception as exc:  # noqa: BLE001
+        _log(f"LEDGER_FAIL {type(exc).__name__}: {exc}")
+        output["live_signal_ledger"] = {"path": str(ledger_target), "error": f"{type(exc).__name__}: {exc}"}
+        output["notes"].append("실전 신호 기록부 갱신에 실패했습니다(후보 판정에는 영향 없음). 다음 갱신에서 다시 시도합니다.")
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(output, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     _log("WROTE " + str(out_path) + " " + json.dumps(
         {"bar": output["signal_bar_date"],
          "counts": {c: b.get("counts_by_stage") for c, b in output["cohorts"].items()},
-         "raw": {c: b.get("raw_signal_n") for c, b in output["cohorts"].items()}}, ensure_ascii=False))
+         "raw": {c: b.get("raw_signal_n") for c, b in output["cohorts"].items()},
+         "breakdown": {k: v for k, v in (output.get("screening_breakdown") or {}).items()
+                       if k in BREAKDOWN_SUM_KEYS}}, ensure_ascii=False))
     return output
 
 
@@ -673,6 +851,9 @@ def status(path=OUT_PATH):
                       "signal_bar_date": data.get("signal_bar_date"),
                       "counts": {c: b.get("counts_by_stage") for c, b in (data.get("cohorts") or {}).items()},
                       "raw_signal_n": {c: b.get("raw_signal_n") for c, b in (data.get("cohorts") or {}).items()},
+                      "breakdown": {k: v for k, v in (data.get("screening_breakdown") or {}).items()
+                                    if k in BREAKDOWN_SUM_KEYS},
+                      "ledger": data.get("live_signal_ledger"),
                       "research": {c: (b.get("research") or {}).get("status")
                                    for c, b in (data.get("cohorts") or {}).items()},
                       "us_research": {k: v for k, v in (data.get("us_research") or {}).items()
