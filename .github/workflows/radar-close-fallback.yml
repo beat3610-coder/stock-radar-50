@@ -41,6 +41,10 @@ jobs:
           except Exception:
               d={}
           failures=issues(d)
+          if (d.get('general_watch') or {}).get('status') not in ('ok', 'partial'):
+              failures.append('General watch count not calculated')
+          if not (d.get('price_sources',{}).get('SOXL') or {}).get('close'):
+              failures.append('Verified SOXL regular close not stored')
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               f.write("needed="+("true" if failures else "false")+"\n")
           print("Refresh required:", failures)
@@ -103,6 +107,10 @@ jobs:
           from refresh_health import issues
           d=json.load(open("data/live-candidates-latest.json"))
           remaining=issues(d)
+          if (d.get('general_watch') or {}).get('status') not in ('ok', 'partial'):
+              remaining.append('General watch count not calculated')
+          if not (d.get('price_sources',{}).get('SOXL') or {}).get('close'):
+              remaining.append('Verified SOXL regular close not stored')
           if remaining:
               raise SystemExit("Daily close remains incomplete: " + "; ".join(remaining))
           print("Latest session dates, market data and paper ledger verified.")
