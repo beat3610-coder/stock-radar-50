@@ -30,11 +30,108 @@ def _read_cached(path, min_bars, max_age_days, expected_last=None):
     except Exception:
         return None
 
-def _write_cached(path, frame):
+def _write_cached(path, frame, *, provider=None, symbol=None, full_date=None):
+    """Keep price data and provenance together; a missing/mismatched hash forces a full fetch."""
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
+    meta=path.with_suffix(".json")
     frame.to_csv(tmp,index_label="Date")
+    digest=hashlib.sha256(tmp.read_bytes()).hexdigest()
     tmp.replace(path)
+    if provider and symbol:
+        marker=meta.with_suffix(".meta.tmp")
+        marker.write_text(json.dumps({"schema":1,"provider":provider,"symbol":symbol,
+            "full_date":full_date or str(pd.Timestamp(frame.index[-1]).date()),"sha256":digest}),encoding="utf-8")
+        marker.replace(meta)
+    else:
+        meta.unlink(missing_ok=True)
+
+def _verified_price_cache(path, min_bars):
+    try:
+        meta=json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        if meta.get("schema")!=1 or meta.get("provider") not in ("fdr","yahoo"):
+            return None,None
+        if not meta.get("symbol") or hashlib.sha256(path.read_bytes()).hexdigest()!=meta.get("sha256"):
+            return None,None
+        frame=_read_cached(path,min_bars,14)
+        return (frame,meta) if frame is not None else (None,None)
+    except Exception:
+        return None,None
+
+def _date_index(frame):
+    out=frame.copy()
+    out.index=pd.DatetimeIndex([pd.Timestamp(v).date() for v in frame.index])
+    if out.index.has_duplicates:
+        raise ValueError("duplicate trading date")
+    return out.sort_index()
+
+def _merge_daily_increment(cached, updated, expected_last, market):
+    """Do not mix sources or append an unverified candle. The caller checks provider identity."""
+    import math
+    from market_sessions import _calendar
+    old,new=_date_index(cached),_date_index(updated)
+    last=old.index[-1]
+    target=pd.Timestamp(expected_last)
+    if new.empty or new.index[-1]!=target or target<=last or new.index[0]>last:
+        raise ValueError("missing expected candle or overlap")
+    old_overlap=old.loc[new.index[0]:last]
+    new_overlap=new.loc[:last]
+    if len(old_overlap)<5 or not old_overlap.index.equals(new_overlap.index):
+        raise ValueError("incomplete overlap")
+    for field in ("Open","High","Low","Close","Volume"):
+        for a,b in zip(old_overlap[field],new_overlap[field]):
+            if field=="Volume":
+                same=float(a)==float(b)
+            else:
+                same=math.isclose(float(a),float(b),rel_tol=1e-7,abs_tol=1e-5)
+            if not same:
+                raise ValueError("historical OHLCV revision or split")
+    name="XNYS" if market=="US" else "XKRX"
+    calendar=_calendar(name,target.year)
+    expected=pd.DatetimeIndex([pd.Timestamp(v).date() for v in calendar.sessions_in_range(str((last+pd.Timedelta(days=1)).date()),str(target.date()))])
+    if not new.loc[new.index>last].index.equals(expected):
+        raise ValueError("a newly closed trading session is missing")
+    merged=pd.concat([old.loc[old.index<new.index[0]],new])
+    return _normalize_for_session(merged,expected_last)
+
+def _incremental_prices(path,code,market,required,expected_last):
+    """Keep full existing history and download only a short overlap plus new closed sessions."""
+    if not expected_last:
+        return None
+    cached,meta=_verified_price_cache(path,required)
+    if cached is None:
+        return None
+    try:
+        last=str(pd.Timestamp(cached.index[-1]).date())
+        if last==expected_last:
+            return cached,f"validated same-session cache ({len(cached)} bars; through {last})"
+        if last>expected_last:
+            return None
+        target=pd.Timestamp(expected_last)
+        # Periodic, staggered full revisit catches earlier historical revisions outside overlap.
+        due_days=28+(int(hashlib.sha256(code.encode()).hexdigest()[:2],16)%28)
+        if (target-pd.Timestamp(meta["full_date"])).days>=due_days:
+            return None
+        overlap=(pd.Timestamp(last)-pd.Timedelta(days=20)).date().isoformat()
+        provider,symbol=meta["provider"],meta["symbol"]
+        if provider=="fdr":
+            import FinanceDataReader as fdr
+            updated=fdr.DataReader(symbol,overlap)
+        else:
+            import yfinance as yf
+            updated=yf.download(symbol,start=overlap,interval="1d",auto_adjust=False,
+                                progress=False,threads=False,timeout=20)
+            if market=="US":
+                updated,_=_recover_yahoo_close(updated,symbol,expected_last)
+        updated=_normalize_for_session(updated,expected_last)
+        merged=_merge_daily_increment(cached,updated,expected_last,market)
+        if len(merged)<required:
+            return None
+        _write_cached(path,merged,provider=provider,symbol=symbol,full_date=meta["full_date"])
+        return merged,f"{provider} {symbol} incremental ({len(merged)} bars; through {expected_last})"
+    except Exception:
+        # No unverified/stale data is returned to the live scanner; normal full retrieval follows.
+        return None
 
 def _normalize_for_session(data, expected_last=None):
     """For live close scans only, exclude unfinished market sessions by explicit reference date.
@@ -111,6 +208,8 @@ def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=No
     start=(dt.date.today()-dt.timedelta(days=850)).isoformat() if start_date is None else str(pd.Timestamp(start_date).date())
     required_bars=(250 if start_date is not None else 50) if min_bars is None else int(min_bars)
     cache_path=_cache_path(code,market,start)
+    increment=_incremental_prices(cache_path,code,market,required_bars,expected_last)
+    if increment is not None:return increment
     cached=_read_cached(cache_path,required_bars,14) if expected_last is None else None
     if cached is not None:
         return cached,f"validated local OHLCV cache ({len(cached)} bars; through {cached.index[-1].date()})"
@@ -136,7 +235,7 @@ def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=No
                 try:
                     frame=_normalize_for_session(fdr.DataReader(symbol,start),expected_last)
                     if len(frame)<required_bars:raise ValueError(f"history too short: {len(frame)}<{required_bars}")
-                    _write_cached(cache_path,frame)
+                    _write_cached(cache_path,frame,provider="fdr",symbol=symbol)
                     return frame,f"FinanceDataReader {symbol} ({len(frame)} bars)"
                 except Exception as e:
                     failures.append(f"{symbol} try {attempt}: {str(e)[:95]}")
@@ -158,7 +257,7 @@ def get_prices(code, market, *, start_date=None, min_bars=None, expected_last=No
                     data,repaired=_recover_yahoo_close(data,ticker,expected_last)
                 frame=_normalize_for_session(data,expected_last)
                 if len(frame)<required_bars:raise ValueError(f"history too short: {len(frame)}<{required_bars}")
-                _write_cached(cache_path,frame)
+                _write_cached(cache_path,frame,provider="yahoo",symbol=ticker)
                 note=" + same-session final regular quote (OHLCV verified)" if repaired else ""
                 return frame,f"Yahoo {ticker} ({len(frame)} bars){note}"
             except Exception as e:
