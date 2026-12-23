@@ -73,6 +73,7 @@ DATA_ISSUE_LABELS = {
     "no_price": "시세 없음",
     "insufficient_bars": "봉 부족(220봉 미만)",
     "stale_bar": "최신 봉 미반영",
+    "stale_market_index": "시장 지수 최신 종가 미확인",
     "invalid_indicator": "종가·ATR 결측",
     "quote_blocked": "시세 교차검증 불일치",
 }
@@ -451,7 +452,7 @@ def _cohort_breakdown(cohort, *, total_symbols, data_issues, today, bar_date, ma
         "market_regime": market_regime,
         "total_symbols": total,
         "data_unavailable": data_unavailable,
-        "data_unavailable_reasons": {DATA_ISSUE_LABELS[key]: count
+        "data_unavailable_reasons": {DATA_ISSUE_LABELS.get(key, f"기타 자료 미확인 ({key})"): count
                                      for key, count in reasons.items() if count},
         "valid_symbols": valid,
         "regime_risk_off": regime_blocked,
