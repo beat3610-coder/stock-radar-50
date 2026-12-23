@@ -325,154 +325,170 @@ def _recompute(st):
 
 
 # ── render ──────────────────────────────────────────────────────────────────
-def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
-    """🔥 테마·급등 레이더 화면.
+def _unified_watch_rows(live: dict | None) -> tuple[list[dict], bool]:
+    """One card per code. Do not silently interpret unavailable input as zero matches."""
+    if not isinstance(live, dict):
+        return [], False
+    complete = bool(live.get("scanned_at")) and live.get("session") == "장중" and not live.get("notes")
+    watched = live.get("watched")
+    complete = bool(complete and isinstance(watched, (int, float)) and watched > 0)
+    merged: dict[str, dict] = {}
+    for band in ("A", "B"):
+        rows = live.get(band)
+        if not isinstance(rows, list):
+            complete = False
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or not _code(row.get("code")):
+                complete = False
+                continue
+            code = _code(row["code"])
+            if code not in merged:
+                merged[code] = {**row, "code": code, "_bands": [], "_reasons": []}
+            item = merged[code]
+            if band not in item["_bands"]:
+                item["_bands"].append(band)
+            # Conflicting price fields from the same snapshot must not be guessed.
+            for field in ("price", "change_pct"):
+                if item.get(field) != row.get(field):
+                    item[field] = None
+                    complete = False
+            for reason in str(row.get("reason") or "").split(" · "):
+                if reason and reason not in item["_reasons"]:
+                    item["_reasons"].append(reason)
+    return list(merged.values()), complete
 
-    key_prefix: 같은 화면을 매수 탭과 🔥 테마 탭에 함께 그릴 때 Streamlit 위젯 key가
-        겹치지 않도록 붙이는 접두사(버튼·표 key에만 붙인다).
-    buy_badges: {종목코드: '🟢 매수'|'🟡 관심'} — 매수 탭의 기존 매수 판정 사본.
-        주어지면 급등 A/B·장전 재료와 겹치는 종목에 '🟢 매수 + 🔥 급등 A안' 같은
-        교차 라벨을 함께 표시한다(표시 전용).
-    """
+
+def _display_number(value, fmt: str, fallback: str = "미확인") -> str:
+    try:
+        n = float(value)
+        return format(n, fmt) if math.isfinite(n) else fallback
+    except (TypeError, ValueError):
+        return fallback
+
+
+def _watch_card_html(row: dict, buy_badges: dict | None) -> str:
+    code = str(row["code"])
+    label = "초기·강한 급등 모두" if len(row["_bands"]) == 2 else (
+        "급등 초기" if "A" in row["_bands"] else "강한 급등")
+    name = html.escape(str(row.get("name") or code))
+    pct = _display_number(row.get("change_pct"), "+.2f")
+    pct = pct + "%" if pct != "미확인" else pct
+    price = _display_number(row.get("price"), ",.0f")
+    price = price + "원" if price != "미확인" else price
+    reason = []
+    if row.get("high_break"):
+        reason.append("최근 20일 최고가 돌파")
+    if "B" in row["_bands"] and row.get("first_surge"):
+        reason.append("최근 5일 중 첫 급등")
+    if row.get("amount_eok") is not None:
+        amt = _display_number(row["amount_eok"], ",.0f")
+        if amt != "미확인":
+            reason.append(f"거래대금 {amt}억 원")
+    if row.get("vol_mult") is not None and "A" in row["_bands"]:
+        mult = _display_number(row["vol_mult"], ".1f")
+        if mult != "미확인":
+            reason.append(f"하루 환산 거래량 평균의 {mult}배")
+    why = " · ".join(reason) or " · ".join(row["_reasons"]) or "감지 이유 미확인"
+    stage = (buy_badges or {}).get(code)
+    stage_html = (f'<div style="margin-top:5px;font-size:.84rem;font-weight:650">기존 목록에도 있음: {html.escape(str(stage))}</div>'
+                  if stage else "")
+    return (
+        '<div style="border:1px solid #64748b40;border-radius:14px;padding:13px 15px;margin:8px 0;min-width:0">'
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline">'
+        f'<strong style="font-size:1.08rem;overflow-wrap:anywhere">{name}</strong>'
+        f'<strong style="font-size:1.12rem;font-variant-numeric:tabular-nums">{html.escape(pct)}</strong></div>'
+        '<div style="display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:.88rem;margin:5px 0">'
+        f'<span style="border:1px solid #64748b60;border-radius:6px;padding:2px 7px;font-weight:650">{html.escape(label)}</span>'
+        f'<span>포착가 {html.escape(price)}</span></div>'
+        f'<div style="font-size:.87rem;line-height:1.55;overflow-wrap:anywhere">{html.escape(why)}</div>'
+        f'{stage_html}</div>'
+    )
+
+
+def render(st, key_prefix: str = "", buy_badges: dict | None = None) -> None:
+    """Mobile-first watch list. Display only; the underlying A/B and trade rules are unchanged."""
     def _key(name: str) -> str:
         return f"{key_prefix}{name}"
 
-    st.subheader("🔥 테마·급등 레이더")
-    st.caption("장 시작 전 뉴스와 오전 9시 25분 급등 종목을 보여줍니다. 일반 매수 신호와는 별개이며 수익을 보장하지 않습니다." + (" 교차 신호는 매수·관심 목록에도 잡힌 종목입니다." if buy_badges is not None else ""))
-
     pre, pre_source = load_payload("premarket-news-latest.json")
     live, live_source = load_payload("theme-radar-latest.json")
+    if st.session_state.get("theme_radar_live"):
+        saved = st.session_state["theme_radar_live"]
+        if str(saved.get("scanned_at") or "") > str((live or {}).get("scanned_at") or ""):
+            live, live_source = saved, "방금 확인"
+
+    st.subheader("⚡ 급등 관찰 종목")
+    now = datetime.now(KST)
+    scanned = str((live or {}).get("scanned_at") or "")
+    scan_time = scanned[:16].replace("T", " ") if scanned else "미확인"
+    is_today = scanned[:10] == now.date().isoformat() if scanned else False
+    rows, complete = _unified_watch_rows(live)
+    historical = " · 이전 날짜" if scanned and not is_today else ""
+    if complete:
+        st.markdown(f"**{len(rows)}종목 포착** · {scan_time}{historical}")
+    else:
+        st.markdown(f"**{'일부 자료' if rows else '급등 자료'} 미확인** · {scan_time}{historical}")
+    st.caption("등락률과 가격은 당시 포착값이며 현재 가격이 아닙니다.")
+    st.info("매수 추천이 아닙니다. 다음 거래일 가격과 거래량 변화를 관찰하세요. 10억 가상투자의 매수·관심 신호와는 별개입니다.")
+    if rows:
+        for row in rows:
+            st.markdown(_watch_card_html(row, buy_badges), unsafe_allow_html=True)
+    elif complete:
+        st.caption("해당 스캔에서는 급등 조건을 충족한 종목이 없습니다.")
+    else:
+        st.caption("자료 미확인은 0종목이라는 뜻이 아닙니다. 다음 자동 확인 결과를 기다려 주세요.")
 
     pre_items = (pre or {}).get("items") or []
-    if st.session_state.get("theme_radar_live"):
-        live = st.session_state["theme_radar_live"]
-        live_source = "방금 스캔"
-    a_rows = (live or {}).get("A") or []
-    b_rows = (live or {}).get("B") or []
-    bands_map = radar_bands(live)
+    news_count = f"{len(pre_items)}건" if isinstance((pre or {}).get("items"), list) else "미확인"
+    with st.expander(f"📰 장 시작 전 주목할 뉴스 · {news_count}", expanded=False):
+        window = (pre or {}).get("window") or {}
+        pool = (pre or {}).get("pool") or {}
+        if window:
+            st.caption(f"수집 구간 {str(window.get('from',''))[:16].replace('T',' ')}부터 "
+                       f"{str(window.get('to',''))[:16].replace('T',' ')}까지 · 확인 대상 "
+                       f"{pool.get('pool_size','미확인')}종목 · 출처: 네이버 증권 공시·뉴스 · {pre_source}")
+        if pre_items:
+            st.dataframe(
+                _premarket_frame(pre_items, buy_badges=buy_badges), hide_index=True, use_container_width=True,
+                key=_key("theme_radar_premarket"),
+                column_config={
+                    "출처": st.column_config.LinkColumn("출처", display_text="열기", width="small"),
+                    "제목": st.column_config.TextColumn("제목", width="large"),
+                },
+            )
+        else:
+            st.caption("자료가 없거나 확인 대상에서 발견되지 않았습니다.")
+        sources = (pre or {}).get("sources") or {}
+        if sources.get("dart") and sources.get("dart") != "ok":
+            st.caption("전체 공시 조회가 연결되지 않아 확인 대상 종목의 뉴스·공시만 표시합니다.")
 
-    scanned = str((live or {}).get("scanned_at") or "")
-    scan_day=datetime.now(KST).date().isoformat()
-    scan_time=scanned[:16].replace("T"," ") if scanned else "미확인"
-    previous=" · 이전 날짜 자료" if scanned and scanned[:10]!=scan_day else ""
-    st.caption(f"급등 종목 기준 시각: {scan_time}{previous} · 장중 포착 당시 등락률")
-    head = st.columns(3)
-    head[0].metric("📰 장 시작 전 뉴스", f"{len(pre_items)}건" if pre else "미확인",
-                   help="전날 15:30 ~ 당일 08:45 창에서 잡은 호재성 공시·특징주 뉴스")
-    head[1].markdown(_radar_card_html("⚡ 급등 초기 (A안)", a_rows, bool(scanned) and isinstance((live or {}).get("A"),list)), unsafe_allow_html=True)
-    head[2].markdown(_radar_card_html("⚡ 강한 급등 (B안)", b_rows, bool(scanned) and isinstance((live or {}).get("B"),list)), unsafe_allow_html=True)
-
-    # 🔀 기존 매수 판정(🟢 매수·🟡 관심)과 급등 A/B 양쪽에 걸린 종목은 둘 다 놓치지 않게 모아 보여 준다.
-    shared = overlap_rows(buy_badges, live)
-    if shared:
-        st.warning("🔀 기존 매수 판정과 🔥 급등 레이더에 **둘 다** 걸린 종목 "
-                   + f"{len(shared)}개 — 같은 종목을 두 전략에서 각각 확인하세요. "
-                   + " · ".join(f"{row['종목']}({row['코드']}) {row[OVERLAP_COLUMN]}" for row in shared))
-        st.dataframe(pd.DataFrame(shared), hide_index=True, use_container_width=True,
-                     key=_key("theme_radar_shared"))
-
-    # ── 1) 장전 뉴스·공시 ─────────────────────────────────────────────────
-    st.markdown("---")
-    st.subheader("📰 장 시작 전 주목할 종목")
-    window = (pre or {}).get("window") or {}
-    pool = (pre or {}).get("pool") or {}
-    if window:
-        st.caption(f"수집 구간 {str(window.get('from',''))[5:16].replace('T',' ')} ~ "
-                   f"{str(window.get('to',''))[5:16].replace('T',' ')} · 감시 풀 {pool.get('pool_size','—')}종목"
-                   f"(전일 거래대금·급등 상위 + 뉴스 언급) · 출처: 네이버 증권 공시·뉴스 · {pre_source}")
-    if pre_items:
-        st.dataframe(
-            _premarket_frame(pre_items, buy_badges=buy_badges), hide_index=True, use_container_width=True,
-            key=_key("theme_radar_premarket"),
-            column_config={
-                "출처": st.column_config.LinkColumn("출처", display_text="열기", width="small"),
-                "제목": st.column_config.TextColumn("제목", width="large"),
-            },
-        )
-    else:
-        st.info("이 구간에 잡힌 호재성 공시·뉴스가 없습니다. "
-                "(공시·뉴스 원천이 비었거나, 감시 풀 밖 종목일 수 있습니다.)")
-    sources = (pre or {}).get("sources") or {}
-    if sources.get("dart") and sources.get("dart") != "ok":
-        st.caption("전체 공시 조회가 연결되지 않아 현재는 확인 대상 종목의 뉴스·공시만 보여줍니다.")
-
-    # ── 2) 장중 수급·돌파 ────────────────────────────────────────────────
-    st.markdown("---")
-    title_left, title_right = st.columns([3, 1])
-    title_left.subheader("⚡ 장중 급등 종목")
-    session = (live or {}).get("session") or "—"
-    title_left.caption(f"{session} · 확인 대상 {(live or {}).get('universe_count','—')}종목 · "
-                       f"검토 후보 {(live or {}).get('pool','—')}종목 · 종목 목록 기준일 "
-                       f"{(live or {}).get('universe_hist_through','—')}")
-    if title_right.button("🔄 지금 스캔", use_container_width=True, key=_key("theme_radar_scan_now"),
-                          help="장중에만 의미 있습니다(3~5초). 평일 09:25 자동 스캔이 기본입니다."):
-        try:
-            with st.spinner("현재 시세로 스캔 중…"):
-                import theme_radar
-                st.session_state["theme_radar_live"] = theme_radar.scan_now(write=False)
-            # 헤더 지표·표 머리글까지 새 스캔 기준으로 다시 그린다.
-            st.rerun()
-        except Exception as exc:  # noqa: BLE001 - 화면은 절대 멈추지 않는다
-            st.error(f"스캔 실패({type(exc).__name__}). 잠시 뒤 다시 시도하거나 09:25 자동 스캔 결과를 보세요.")
-    if st.session_state.get("theme_radar_live"):
-        live = st.session_state["theme_radar_live"]
-        scanned = str(live.get("scanned_at") or scanned)
-        a_rows = live.get("A") or []
-        b_rows = live.get("B") or []
-        bands_map = radar_bands(live)
-        live_source = "방금 스캔"
-
-    today = datetime.now(KST).date().isoformat()
-    if scanned and scanned[:10] != today:
-        st.warning(f"이 표는 {scanned[:10]} 스캔 결과입니다(오늘 스캔 없음). "
-                   "'지금 스캔'을 누르거나 09:25 자동 스캔을 기다리세요.")
-
-    st.markdown("**A안 · 급등 초기 종목** — 주가 +4~18%, 하루 환산 거래량이 최근 20일 평균의 5배 이상, 최근 20일 최고가 돌파, 거래대금 100억 원 이상")
-    if a_rows:
-        st.dataframe(
-            _intraday_frame(a_rows, buy_badges=buy_badges, bands=bands_map),
-            hide_index=True, use_container_width=True, key=_key("theme_radar_a"),
-            column_config={
-                "코드": st.column_config.TextColumn("코드", width="small"),
-                "등락률": st.column_config.NumberColumn("등락률", format="%+.1f%%"),
-                "현재가": st.column_config.NumberColumn("현재가", format="%d원"),
-                "거래대금(억)": st.column_config.NumberColumn("거래대금(억)", format="%d"),
-                "거래량 배수": st.column_config.NumberColumn("거래량 배수", format="%.1f배"),
-                "손절(−5%)": st.column_config.NumberColumn("손절(−5%)", format="%d원"),
-            },
-        )
-        st.caption("C안은 4~10% 오른 종목을 3~5거래일 지켜보는 연구용 기준입니다. 과거 140건의 5거래일 평균 수익률 +2.0%는 실제 미래 수익이 아닙니다.")
-    else:
-        st.caption("지금 조건에 맞는 A안 종목이 없습니다. (없는 날이 정상입니다.)")
-
-    st.markdown("**B안 · 강하게 오르는 종목** — 주가 +7~22%, 거래대금 상위 50위, 최근 5일 중 첫 급등")
-    if b_rows:
-        st.dataframe(
-            _intraday_frame(b_rows, show_rank=True, buy_badges=buy_badges, bands=bands_map),
-            hide_index=True, use_container_width=True, key=_key("theme_radar_b"),
-            column_config={
-                "코드": st.column_config.TextColumn("코드", width="small"),
-                "등락률": st.column_config.NumberColumn("등락률", format="%+.1f%%"),
-                "현재가": st.column_config.NumberColumn("현재가", format="%d원"),
-                "거래대금(억)": st.column_config.NumberColumn("거래대금(억)", format="%d"),
-                "거래대금 순위": st.column_config.NumberColumn("순위", format="%d위"),
-                "거래량 배수": st.column_config.NumberColumn("거래량 배수", format="%.1f배"),
-                "손절(−5%)": st.column_config.NumberColumn("손절(−5%)", format="%d원"),
-            },
-        )
-        st.caption("다음 거래일 움직임을 보는 참고용입니다. 과거 연구 승률은 50~56%, 5거래일 수익은 마이너스였습니다.")
-    else:
-        st.caption("지금 조건에 맞는 B안 종목이 없습니다.")
-
-    with st.expander("선정 기준과 주의사항", expanded=False):
+    with st.expander("선정 기준·연구 결과·갱신 내역", expanded=False):
         st.markdown(
-            "- 등락률은 **현재가 ÷ 직전 거래일 종가**로 직접 계산합니다. FDR 목록의 `전일대비` 값은 "
-            "일봉 종가 계산과 12.8% 종목에서 1%p 넘게 어긋나 쓰지 않습니다.\n"
-            "- **09:25 스캔이 결정적**입니다. 13:00 이후에는 이미 +20%를 넘겨 밴드 밖으로 나간 종목이 많고, "
-            "시초부터 +26~30%로 출발한 종목(시초 갭)은 이 레이더로 원리적으로 잡히지 않습니다.\n"
-            "- 거래량 배수는 09:25처럼 이른 시각에 **하루 환산 배수**(현재 거래량 × 390분/경과분)로 비교합니다.\n"
-            "- 2026-09-01~12-08 백테스트에서는 A안 추격(D+1 ~ D+5)이 마이너스, **C안(초입 4~10%)만 D+5 +2.0%**였습니다. "
-            "표본 140건·한 구간이라 매수 승률 보증이 아니며, 손절 −5%는 참고선입니다.\n"
-            "- 장전 공시·뉴스는 **감시 풀(전일 거래대금·급등 상위 + 뉴스 언급 종목)** 안에서만 찾습니다. "
-            "DART 시장 전체 공시는 이 서버에서 접속이 막혀(키 미연결) 제목 키워드로 분류한 참고 목록입니다."
+            "- **급등 초기(A안):** 주가 4%에서 18% 상승, 하루 환산 거래량이 최근 20일 평균의 5배 이상, 최근 20일 최고가 돌파, 거래대금 100억 원 이상.\n"
+            "- **강한 급등(B안):** 주가 7%에서 22% 상승, 거래대금 상위 50위, 최근 5일 중 첫 급등.\n"
+            "- **초기·강한 급등 모두:** 동일 종목이 A안과 B안에 함께 포착되었다는 뜻이며 더 높은 승률을 보장하지 않습니다.\n"
+            "- **연구(C안):** 급등 초기 중 상승률 4%에서 10% 구간을 3거래일부터 5거래일까지 관찰. 과거 140건의 5거래일 평균 +2.0%, 한 구간 연구값이며 미래 수익과 다릅니다.\n"
+            "- 과거 연구에서 A안 추격 및 B안 5거래일 수익은 마이너스였습니다. B안 연구 승률 50%에서 56%입니다. 손절 5%는 연구 참고 기준이지 주문이나 추천이 아닙니다.\n"
+            "- 하루 환산 거래량은 포착 때의 거래량을 하루 기준으로 환산하여 최근 20일 평균과 비교한 값이며 종일 확정 거래량과 다릅니다.\n"
+            "- 등락률은 포착가와 직전 거래일 종가로 계산합니다. 오전 9시 25분 자동 확인을 기본으로 합니다."
         )
+        st.caption(f"포착 당시 구분: {(live or {}).get('session') or '미확인'} · "
+                   f"확인 대상 {(live or {}).get('universe_count','미확인')}종목 · "
+                   f"검토 후보 {(live or {}).get('pool','미확인')}종목 · "
+                   f"종목 목록 기준일 {(live or {}).get('universe_hist_through','미확인')} · {live_source}")
+        # No out-of-session scan that would overwrite a useful morning watch list.
+        can_scan = now.weekday() < 5 and (9 * 60 <= now.hour * 60 + now.minute < 15 * 60 + 30)
+        if st.button("장중 다시 확인", use_container_width=True, key=_key("theme_radar_scan_now"),
+                     disabled=not can_scan, help="평일 장중에만 확인할 수 있습니다. 오전 9시 25분 자동 확인이 기본입니다."):
+            try:
+                with st.spinner("장중 시세 확인 중…"):
+                    import theme_radar
+                    candidate = theme_radar.scan_now(write=False)
+                    _, verified = _unified_watch_rows(candidate)
+                    if not verified:
+                        raise ValueError("시세 미확인")
+                    st.session_state["theme_radar_live"] = candidate
+                st.rerun()
+            except Exception as exc:
+                st.error(f"다시 확인하지 못했습니다({type(exc).__name__}). 기존 포착 목록을 유지합니다.")
