@@ -41,11 +41,14 @@ def dates(frame):
     return sorted(set(str(pd.Timestamp(i).date()) for i in frame.index))
 
 def _market_dates(macro, cohort, now):
-    local = now.tz_convert("America/New_York") if cohort in US else now
-    # Allow only actual *closed* sessions, not today's incomplete candle.
-    close = time(16, 15) if cohort in US else time(15, 40)
-    cutoff = local.date() if local.time() >= close else local.date()-timedelta(days=1)
-    return [d for d in dates(macro.get(INDEX.get(cohort))) if d <= str(cutoff)]
+    # Independent exchange close + settlement, including shortened sessions.
+    # The macro frame must never turn an unfinished candle into a closed session.
+    try:
+        from market_sessions import latest_closed_session
+        cutoff=latest_closed_session(cohort,now)
+    except Exception:
+        return []
+    return [d for d in dates(macro.get(INDEX.get(cohort))) if d <= cutoff]
 
 def _at(frame, day, field):
     if frame is None or field not in frame:

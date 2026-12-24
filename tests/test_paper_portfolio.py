@@ -90,9 +90,7 @@ def test_same_close_retry_adds_recovered_symbols_without_rewriting():
     assert second["signals"][f"KOSPI:B:{START}"]["status"]=="PENDING"
 
 
-def test_gap_limit_and_same_day_verified_retry(monkeypatch):
-    import market_sessions
-    monkeypatch.setattr(market_sessions,"latest_closed_session",lambda cohort,now: START)
+def test_gap_limit_and_same_day_verified_retry():
     d=START; nextd="2026-12-28"
     r=row("A",d,quote_blocked=True)
     r["quote_check"]={"status":"unverified"}
@@ -167,3 +165,11 @@ def test_previous_signal_not_retroactively_admitted_after_actual_open():
     f=frame([d])
     late=update(None,snap(d,row("A",d)),{},{"KOSPI":f},nxt+" 09:01")
     assert not late["signals"]
+
+def test_market_dates_uses_actual_closed_session(monkeypatch):
+    from paper_portfolio import _market_dates, _asof
+    import market_sessions
+    # Simulate the US shortened Christmas Eve close already settled before 16:15 local.
+    monkeypatch.setattr(market_sessions,"latest_closed_session",lambda cohort,now: "2026-12-24")
+    f=frame(["2026-12-23","2026-12-24","2026-12-25"])
+    assert _market_dates({"QQQ":f},"SOXL",_asof("2026-12-25 03:15"))==["2026-12-23","2026-12-24"]
