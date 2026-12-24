@@ -97,9 +97,11 @@ def test_health_retries_quote_pending_but_not_confirmed_short_history(monkeypatc
     cohorts={c:{"signal_bar_date":"2026-12-23","today_signals":[]} for c in ("KOSPI","KOSDAQ","TIGER_ETF","SOXL")}
     data={"cohorts":cohorts,"paper_portfolio":{"schema":2,"account":{}},
           "us_research":{"status":"ok","index":{"bar_date":"2026-12-23"},
-                         "verdicts":[{}],"missing":[{"ticker":"NEW","category":"insufficient_bars"}]},
+                         "verdicts":[{}],"missing":[{"ticker":"NEW","category":"insufficient_bars"}],
+                         "universe":{"fallback_asof":"2026-12-21","tickers":[f"T{i}" for i in range(100)]}},
           "general_watch":{"groups":{"KOSDAQ":{"rows":[]}}}}
     assert rh.issues(data)==[]
     cohorts["KOSDAQ"]["today_signals"]=[row]
     data["general_watch"]["groups"]["KOSDAQ"]["rows"]=[row]
     assert rh.issues(data)==["quote verification pending: 1"]
+    assert rh.issues(data,include_quote_pending=False)==[]

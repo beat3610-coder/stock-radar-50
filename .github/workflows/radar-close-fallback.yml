@@ -58,7 +58,7 @@ jobs:
         if: steps.needs.outputs.needed == 'true'
         run: |
           pip install pytest
-          python -m pytest -q tests/test_general_watch.py tests/test_paper_portfolio.py tests/test_refresh_provider_regressions.py
+          python -m pytest -q tests/test_general_watch.py tests/test_paper_portfolio.py tests/test_refresh_provider_regressions.py tests/test_nasdaq_reconstitution.py
           python - <<'PY'
           from live_screen import _cohort_breakdown
           d=_cohort_breakdown("SOXL", total_symbols=1, data_issues={"SOXL":"stale_market_index"}, today=[], bar_date=None, market_regime=None)
@@ -72,6 +72,7 @@ jobs:
           path: |
             .cache/stock-radar/prices
             .cache/stock-radar/indices
+            .cache/stock-radar/flows
           key: radar-price-history-v1-${{ github.run_id }}
           restore-keys: |
             radar-price-history-v1-
@@ -89,6 +90,7 @@ jobs:
           path: |
             .cache/stock-radar/prices
             .cache/stock-radar/indices
+            .cache/stock-radar/flows
           key: radar-price-history-v1-${{ github.run_id }}
       - name: Publish only checked output
         if: steps.needs.outputs.needed == 'true'
@@ -122,12 +124,16 @@ jobs:
           import json
           from refresh_health import issues
           d=json.load(open("data/live-candidates-latest.json"))
-          remaining=issues(d)
+          # Quote verification pending is a deliberate no-entry state, distinct
+          # from missing/stale primary prices or a broken account calculation.
+          remaining=issues(d,include_quote_pending=False)
+          pending=[x for x in issues(d) if x not in remaining]
+          print("Pending quote checks (no paper execution):",pending)
           if (d.get('general_watch') or {}).get('status') not in ('ok', 'partial'):
               remaining.append('General watch count not calculated')
           if not (d.get('price_sources',{}).get('SOXL') or {}).get('close'):
               remaining.append('Verified SOXL regular close not stored')
           if remaining:
               raise SystemExit("Daily close remains incomplete: " + "; ".join(remaining))
-          print("Latest session dates, market data and paper ledger verified.")
+          print("Latest session dates, primary market data and paper ledger verified; pending quote candidates remain blocked.")
           PY

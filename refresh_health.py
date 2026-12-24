@@ -1,7 +1,7 @@
 """Detect incomplete/stale close snapshots independently of the data provider."""
 from market_sessions import latest_closed_session
 
-def issues(data, now=None):
+def issues(data, now=None, *, include_quote_pending=True):
     issues=[]
     if not isinstance(data,dict):return ["snapshot missing"]
     cohorts=data.get("cohorts") or {}
@@ -19,6 +19,10 @@ def issues(data, now=None):
                if row.get("category")!="insufficient_bars"]
     if transient:issues.append(f"NASDAQ100: price/data failures {len(transient)}")
     if not us.get("verdicts"):issues.append("NASDAQ100: no evaluated tickers")
+    universe=us.get("universe") or {}
+    tickers=universe.get("tickers") or []
+    if len(tickers)!=100 or len(set(tickers))!=100 or universe.get("fallback_asof")!="2026-12-21":
+        issues.append("NASDAQ100: current 100-company universe unconfirmed")
     if data.get("price_errors"):issues.append(f"price failures: {len(data['price_errors'])}")
     pending=set()
     for c,b in cohorts.items():
@@ -32,8 +36,9 @@ def issues(data, now=None):
                 pending.add((c,r.get("ticker"),r.get("signal_date")))
     # A later run must retry verification even when the primary close dates
     # are already complete. Keep unverified results visible, never call clean.
-    if pending:issues.append(f"quote verification pending: {len(pending)}")
-    if general.get("quote_budget_excluded"):issues.append("quote verification time budget exhausted")
+    if include_quote_pending:
+        if pending:issues.append(f"quote verification pending: {len(pending)}")
+        if general.get("quote_budget_excluded"):issues.append("quote verification time budget exhausted")
     if data.get("paper_portfolio_error") or (data.get("live_signal_ledger") or {}).get("error"):
         issues.append("ledger update failure")
     paper=data.get("paper_portfolio") or {}

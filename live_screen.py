@@ -811,6 +811,10 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     # In production the exchange calendar, not the price feed itself, defines the required close.
     # Historical fixture/research exports keep their supplied dates.
     production = Path(out_path).resolve() == OUT_PATH.resolve() and limit is None
+    # The complete live dashboard always covers all three markets, including
+    # Nasdaq-100. Research exports may opt out as before.
+    us_research=bool(us_research or production)
+    nasdaq_symbols=[]
     if production:
         from market_sessions import latest_closed_session
         expected_dates = {c: latest_closed_session(c,scan_now) for c in cohorts}
@@ -1098,13 +1102,27 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
     for cohort, block in output["cohorts"].items():
         block["research"] = us_research_badge.cohort_status(cohort)
     if us_research:
-        from universe import NASDAQ_SNAPSHOT
+        from universe import NASDAQ_SNAPSHOT, NASDAQ_SNAPSHOT_ASOF, NASDAQ_SNAPSHOT_SOURCE, nasdaq_top100
         _log("US RESEARCH CLASSIFY")
+        if production:
+            us_rows,us_source=nasdaq_top100()
+            nasdaq_symbols=[t for t,_,_ in us_rows if t!="SOXL"]
+            names.update({t:n for t,n,_ in us_rows})
+        else:
+            nasdaq_symbols=[t for t in NASDAQ_SNAPSHOT if t!="SOXL"]
+            us_source=f"{NASDAQ_SNAPSHOT_ASOF} 공식 정기변경 반영 저장 목록"
+        if len(nasdaq_symbols)!=100 or len(set(nasdaq_symbols))!=100:
+            raise ValueError("나스닥100 100개사 검사 유니버스 확인 실패")
         index_row = us_research_badge.latest_index_row(macro)
         output["us_research"] = _us_research_block(
-            [t for t in NASDAQ_SNAPSHOT if t != "SOXL"], frames, sources, price_errors,
+            nasdaq_symbols, frames, sources, price_errors,
             index_row, limit=limit, start_date=config["sample_start"],
             expected_last=expected_dates.get("NASDAQ100"))
+        output["us_research"]["universe"]={"source":us_source,"fallback_asof":NASDAQ_SNAPSHOT_ASOF,
+            "official_change_source":NASDAQ_SNAPSHOT_SOURCE,"tickers":nasdaq_symbols,
+            "company_count":100,"share_class_policy":"Alphabet GOOGL only"}
+        output["basis"]["universe"]["symbols"]["US"]=len(nasdaq_symbols)
+        output["basis"]["universe"]["source"]["NASDAQ100"]=us_source
         _log("US_RESEARCH " + json.dumps(
             {k: v for k, v in output["us_research"].items() if k in ("status", "counts")},
             ensure_ascii=False))
@@ -1167,7 +1185,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                 try:
                     output["general_watch"],paper_input=_general_watch_and_paper(
                         output,frames,flow_frames,sources,expected_dates,
-                        tickers_by_cohort,names,macro,scan_now)
+                        tickers_by_cohort,names,macro,scan_now,nasdaq_tickers=nasdaq_symbols)
                     _log("GENERAL_WATCH " + json.dumps({k:v for k,v in output["general_watch"].items() if k!="groups"},ensure_ascii=False))
                 except Exception as exc:
                     output["general_watch"]={"status":"unavailable","count":None,"error":str(exc)[:160]}

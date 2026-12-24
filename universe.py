@@ -1,5 +1,5 @@
 """STOCK RADAR: 100 largest KOSPI ordinary shares + 100 Nasdaq companies, with 3 fixed ETFs.
-Nasdaq cached snapshot curated from index publications in November 2026.
+Nasdaq cached snapshot reflects the official 2026-12-21 annual reconstitution.
 Constituent feeds can fail: caller must show source/fallback and never silently label old data current.
 """
 import pandas as pd
@@ -29,9 +29,16 @@ AUDIT_63_BENCHMARK={
 }
 assert len(AUDIT_63_KOSPI)==len(set(AUDIT_63_KOSPI))==30
 assert len(AUDIT_63_KOSDAQ)==len(set(AUDIT_63_KOSDAQ))==30
-NASDAQ_SNAPSHOT="ADBE AMD ABNB ALNY GOOGL AMZN AEP AMGN ADI AAPL AMAT APP ARM ASML ALAB ADSK ADP AXON BKR BKNG AVGO CDNS CTAS CSCO CCEP CMCSA CEG CPRT CRWV COST CRWD CSX DDOG DXCM FANG DASH EXC FAST FER FTNT GEHC GILD HONA HON IDXX INTC INTU ISRG KDP KLAC LRCX LIN LITE MAR MRVL MELI META MCHP MU MSFT MSTR MDLZ MPWR MNST NBIS NFLX NVDA NXPI ORLY ODFL PCAR PLTR PANW PAYX PYPL PDD PEP QCOM REGN RKLB ROP ROST SNDK STX SHOP SPCX SBUX SNPS TMUS TTWO TER TSLA TXN TRI VRTX WMT WDC WDAY XEL MRNA".split()
+# Nasdaq official annual reconstitution announced 2026-12-11, effective 2026-12-21.
+# One representative ticker per company: keep existing GOOGL, not GOOG.
+NASDAQ_SNAPSHOT_ASOF="2026-12-21"
+NASDAQ_SNAPSHOT_SOURCE="https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+NASDAQ_RECONSTITUTION_ADDED={"ANT","GM","HLT","KMB","MDLN"}
+NASDAQ_RECONSTITUTION_REMOVED={"ALNY","CRWV","DXCM","MCHP","ODFL"}
+NASDAQ_SNAPSHOT="ADBE AMD ABNB ANT GOOGL AMZN AEP AMGN ADI AAPL AMAT APP ARM ASML ALAB ADSK ADP AXON BKR BKNG AVGO CDNS CTAS CSCO CCEP CMCSA CEG CPRT GM COST CRWD CSX DDOG HLT FANG DASH EXC FAST FER FTNT GEHC GILD HONA HON IDXX INTC INTU ISRG KDP KLAC LRCX LIN LITE MAR MRVL MELI META KMB MU MSFT MSTR MDLZ MPWR MNST NBIS NFLX NVDA NXPI ORLY MDLN PCAR PLTR PANW PAYX PYPL PDD PEP QCOM REGN RKLB ROP ROST SNDK STX SHOP SPCX SBUX SNPS TMUS TTWO TER TSLA TXN TRI VRTX WMT WDC WDAY XEL MRNA".split()
 assert len(NASDAQ_SNAPSHOT)==100 and len(set(NASDAQ_SNAPSHOT))==100
-SNAPSHOT_DATE="2026-11-13"
+assert NASDAQ_RECONSTITUTION_ADDED <= set(NASDAQ_SNAPSHOT) and not NASDAQ_RECONSTITUTION_REMOVED.intersection(NASDAQ_SNAPSHOT)
+SNAPSHOT_DATE=NASDAQ_SNAPSHOT_ASOF
 # Keep no stale old watchlist shortcuts - all included stocks have a provenance.
 def kospi_top100():
     import FinanceDataReader as fdr
@@ -272,11 +279,14 @@ def nasdaq_top100():
                     if code.isalnum() and len(code)<=6:
                         candidates.append((code,str(r[company]) if company else code,str(r[sector]) if sector else "Nasdaq-100"))
                 if len(candidates)==100 and len(set(x[0] for x in candidates))==100:
-                    return candidates,"Wikipedia Nasdaq-100 구성 목록 / 실시간 조회"
+                    codes={r[0] for r in candidates}
+                    if str(dt.date.today())>=NASDAQ_SNAPSHOT_ASOF and (not NASDAQ_RECONSTITUTION_ADDED<=codes or NASDAQ_RECONSTITUTION_REMOVED & codes):
+                        raise ValueError("2026-12-21 공식 정기변경 미반영")
+                    return candidates,f"Wikipedia Nasdaq-100 구성 목록 / 조회일 {dt.date.today()} (공식 12/21 정기변경 반영 대조)"
         raise ValueError(f"공개 표의 100기업 수 검증 실패: {len(candidates)}")
     except Exception as e:
         rows=[(code,code,"Nasdaq-100") for code in NASDAQ_SNAPSHOT]
-        return rows,f"2026-11-13 기준 Nasdaq-100 저장 목록 (구성 자동갱신 실패: {str(e)[:90]})"
+        return rows,f"{NASDAQ_SNAPSHOT_ASOF} 공식 정기변경 반영 Nasdaq-100 저장 목록 (100사, Alphabet GOOGL 1종; 구성 자동갱신 실패: {str(e)[:90]})"
 
 
 def sort_nasdaq_by_market_cap(rows):
