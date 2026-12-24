@@ -36,7 +36,8 @@ def test_breakdown_splits_total_into_disjoint_steps():
                              today=rows, bar_date="2026-12-18", market_regime="NEUTRAL")
     assert b["total_symbols"] == 10
     assert b["data_unavailable"] == 2
-    assert b["data_unavailable_reasons"] == {"시세 조회 실패": 1, "봉 부족(220봉 미만)": 1}
+    assert b["data_unavailable_reasons"] == {"시세 조회 실패": 1,
+                                             "가격 이력 부족(연구 최소 봉 미달)": 1}
     assert b["valid_symbols"] == 8
     assert b["regime_risk_off"] == 0
     assert b["raw_signal_n"] == 3

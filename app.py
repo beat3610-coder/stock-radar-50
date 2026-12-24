@@ -200,7 +200,11 @@ def render_dashboard_hero(live):
                 if elite.get("volume_strong") is False:
                     ratio=elite.get("volume_ratio")
                     failed.append(f"거래량 평균 {ratio:.2f}배(기준 2배)" if isinstance(ratio,(int,float)) and math.isfinite(ratio) else "거래량")
-                if elite.get("inst_buy") is False:failed.append("기관 순매수")
+                if elite.get("inst_buy") is False:
+                    fallback=elite.get("inst_buy_d1_fallback")
+                    fallback_note=(f"(D-1_FALLBACK: 당일 수급 미공표, 직전 확정치 {fallback:+.2e})"
+                                   if isinstance(fallback,(int,float)) and math.isfinite(fallback) else "")
+                    failed.append("기관 순매수"+fallback_note)
                 if elite.get("rsi_band") is False:failed.append("RSI")
                 details.append(" · ".join(failed)+" 미달" if failed else "추가 매수 기준 미충족")
             else:details.append("기본 매수 기준 미충족 또는 자료 부족")

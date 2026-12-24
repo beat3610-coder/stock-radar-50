@@ -51,6 +51,7 @@ import quote_gate
 import paper_portfolio
 import us_research_badge
 import s_plus_pattern
+import snapshot_guard
 import strict_json
 from live_signal_ledger import update_ledger as update_live_ledger
 from disclosures import disclosure_features_for_signal, get_company_disclosures
@@ -1091,6 +1092,21 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                                      reverse=True)[:20],
             "diagnostics": block.get("diagnostics"),
         }
+    # 🔎 수급 결측 투명 표기(관측 로그 전용): 신호일 기관 수급이 결측이라 직전 확정치(D-1)를
+    # 함께 남긴 행만 모은다. 🟢 매수 판정은 현행대로 결측=미달을 유지하며 이 값으로 올리지 않는다.
+    fallback_rows = []
+    for cohort, block in cohort_rows.items():
+        for row in block.get("rows") or []:
+            elite = row.get("elite") or {}
+            if isinstance(elite, dict) and elite.get("inst_buy_d1_fallback") is not None:
+                fallback_rows.append({"cohort": cohort, "ticker": row.get("ticker"),
+                                      "name": row.get("name"), "signal_date": row.get("signal_date"),
+                                      "inst_buy": elite.get("inst_buy"),
+                                      "inst_buy_d1_fallback": elite.get("inst_buy_d1_fallback"),
+                                      "inst_buy_d1_fallback_date": elite.get("inst_buy_d1_fallback_date"),
+                                      "reason": elite.get("inst_buy_d1_fallback_reason")})
+    output["supply_fallback_log"] = {"reason": s_plus_pattern.D1_FALLBACK_REASON,
+                                     "n": len(fallback_rows), "rows": fallback_rows}
     bar_dates = [b.get("signal_bar_date") for b in output["cohorts"].values() if b.get("signal_bar_date")]
     output["signal_bar_date"] = max(bar_dates) if bar_dates else None
     # 🧮 매수 0건(또는 N건) 이유 분해: 전체 스캔 대상이 어느 단계에서 걸러졌는지 숫자로 남긴다.
@@ -1198,6 +1214,17 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                 output["paper_portfolio"] = previous_paper
             output["paper_portfolio_error"] = f"{type(exc).__name__}: {exc}"
             _log("PAPER_FAIL " + output["paper_portfolio_error"])
+    # 🛡️ 나쁜 스냅샷 덮어쓰기 방지: 미국/SOXL 핵심 지표가 비었거나 직전 정상치보다
+    # 명백히 퇴화했으면 덮어쓰지 않고 직전 정상 필드를 보존한다(판정 규칙 변화 없음).
+    previous_snapshot = None
+    try:
+        if out_path.exists():
+            previous_snapshot = json.loads(out_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous_snapshot = None
+    guard_report = snapshot_guard.protect(output, previous_snapshot)
+    if guard_report.get("triggered"):
+        _log("SNAPSHOT_GUARD " + json.dumps(guard_report, ensure_ascii=False))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(strict_json.dumps(output), encoding="utf-8")
     _log("WROTE " + str(out_path) + " " + json.dumps(
