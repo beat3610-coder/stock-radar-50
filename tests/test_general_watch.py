@@ -73,12 +73,14 @@ def test_general_watch_union_preserves_research_and_excludes_unverified():
     assert base==original
     assert data["status"]=="partial" and (data["checked"],data["total"])==(10,11)
     assert (data["count"],data["combined_watch_count"],data["general_only_count"],data["paper_added_count"])==(7,6,5,2)
-    assert [r["ticker"] for r in paper["cohorts"]["KOSPI"]["today_signals"]]==kr[:3]
+    assert [r["ticker"] for r in paper["cohorts"]["KOSPI"]["today_signals"]]==kr[:4]
     assert not paper["cohorts"]["KOSDAQ"]["today_signals"]
-    assert [r["ticker"] for r in paper["cohorts"]["US"]["today_signals"]]==["U1"]
+    assert [r["ticker"] for r in paper["cohorts"]["US"]["today_signals"]]==["U1","U2"]
     rows={r["ticker"]:r for g in data["groups"].values() for r in g["rows"]}
     assert rows[kr[2]]["general_kind"]=="demoted_buy" and rows[kr[3]]["general_kind"]=="raw_watch"
     assert not rows[kr[3]]["paper_eligible"] and not rows[kr[6]]["paper_eligible"]
+    assert rows[kr[3]]["paper_pending_verify"] and rows["U2"]["paper_pending_verify"]
+    assert not rows[kr[6]]["paper_pending_verify"] and data["paper_pending_count"]==2
     assert rows["U1"]["paper_eligible"] and not rows["U2"]["paper_eligible"]
     assert "U3" not in rows and "U4" not in rows and kr[4] not in rows
     assert kr[0] not in calls and kr[1] not in calls and kr[4] not in calls and kr[5] not in calls

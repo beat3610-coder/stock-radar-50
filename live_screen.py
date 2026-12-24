@@ -71,7 +71,7 @@ MARKET = {"KOSPI": "KR", "KOSDAQ": "KQ", "TIGER_ETF": "KR", "SOXL": "US"}
 DATA_ISSUE_LABELS = {
     "price_error": "시세 조회 실패",
     "no_price": "시세 없음",
-    "insufficient_bars": "봉 부족(220봉 미만)",
+    "insufficient_bars": "가격 이력 부족(연구 최소 봉 미달)",
     "stale_bar": "최신 봉 미반영",
     "stale_market_index": "시장 지수 최신 종가 미확인",
     "invalid_indicator": "종가·ATR 결측",
@@ -543,10 +543,14 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
     종목은 `sources`·`price_errors`에 남긴다. 판정 함수는 `us_etf_elite_audit.classify_latest`
     하나뿐이며 여기서 기준을 다시 계산하지 않는다.
     """
-    if not index_row or (expected_last is not None and index_row.get("bar_date") != expected_last):
+    index_ok=bool(index_row and (expected_last is None or index_row.get("bar_date")==expected_last))
+    if not index_ok and expected_last is None:
         return {"status": "NO_INDEX", "index_ticker": us_research_badge.INDEX_KEY,
                 "note": "QQQ 지수 국면을 불러오지 못해 연구 판정을 잠갔습니다.", "verdicts": []}
+    # In the live exact-session path, still collect stock prices even if the
+    # market index is unavailable; never present these as evaluated verdicts.
     verdicts, missing, loaded = [], [], 0
+    price_checked=0
     for ticker in tickers:
         frame = frames.get(ticker)
         if frame is None:
@@ -555,7 +559,7 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
                 continue
             try:
                 frame, source = get_historical_prices(ticker, "US", start_date=start_date,
-                                                      min_bars=250, expected_last=expected_last)
+                                                      min_bars=1 if expected_last else 250, expected_last=expected_last)
                 frames[ticker] = frame
                 sources[ticker] = {"source": source, "last": str(frame.index[-1].date()),
                                    "bars": int(len(frame))}
@@ -568,7 +572,14 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
                 _log(f"PRICE_FAIL {us_research_badge.COHORT} {ticker} {exc}")
                 continue
         if expected_last is not None and str(pd.Timestamp(frame.index[-1]).date()) != expected_last:
-            missing.append({"ticker":ticker,"reason":"최신 확정 일봉 미확인"})
+            missing.append({"ticker":ticker,"reason":"최신 확정 일봉 미확인","category":"stale_bar"})
+            continue
+        price_checked+=1
+        if len(frame)<250:
+            missing.append({"ticker":ticker,"reason":f"최신 일봉 확인, 가격 이력 {len(frame)}/250봉",
+                            "category":"insufficient_bars"})
+            continue
+        if not index_ok:
             continue
         result = us_research_badge.classify(frame, index_row, ticker)
         verdicts.append({"ticker": ticker, "state": result["state"], "label": result["label"],
@@ -578,12 +589,13 @@ def _us_research_block(tickers, frames, sources, price_errors, index_row, limit=
     counts = {}
     for verdict in verdicts:
         counts[verdict["state"]] = counts.get(verdict["state"], 0) + 1
-    return {"status": "ok", "cohort": us_research_badge.COHORT,
+    return {"status": "ok" if index_ok else "NO_INDEX", "cohort": us_research_badge.COHORT,
+            "price_checked":price_checked,"price_target":len(tickers),
             "stage": us_research_badge.STAGE, "exit_spec": us_research_badge.EXIT_SPEC,
             "index_ticker": us_research_badge.INDEX_KEY,
-            "index": {k: v for k, v in index_row.items()},
+            "index": {k: v for k, v in (index_row or {}).items()} if index_ok else {},
             "counts": counts, "verdicts": sorted(verdicts, key=lambda v: v["ticker"]),
-            "missing": missing, "note": us_research_badge.rule_text()}
+            "missing": missing, "note": us_research_badge.rule_text() if index_ok else "QQQ 지수 최신 종가 미확인: 종목 가격만 수집, 연구 판정 보류"}
 
 
 def _general_flow_at(price_frame, flow_frame):
@@ -662,7 +674,8 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
             date_ok=bool(day and block.get("signal_bar_date")==day)
         group={"signal_date":day,"regime":regime,"total":len(tickers),"checked":0,"rows":[],
                "failed":[],"quote_excluded":0,"verification_requests":0,"quote_budget_excluded":0,
-               "status":"unavailable","count":None,"paper_eligible_count":None,"paper_added_count":0}
+               "status":"unavailable","count":None,"paper_eligible_count":None,"paper_added_count":0,
+               "paper_pending_count":0}
         groups[cohort]=group
         if not date_ok:
             group["reason"]="최신 판정 기준일 미확인"
@@ -711,6 +724,7 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
                                    quote_gate.classify(prior.get("quote_check")) not in (quote_gate.PASS,quote_gate.WARN)
                                    or prior.get("market_regime")=="RISK_OFF"))
                 allowed=bool(not prior_blocked and regime in ("NEUTRAL","RISK_ON") and gate in (quote_gate.PASS,quote_gate.WARN))
+                pending=bool(not prior and regime in ("NEUTRAL","RISK_ON") and gate==quote_gate.UNVERIFIED)
                 if gate not in (quote_gate.PASS,quote_gate.WARN):group["quote_excluded"]+=1
                 quote_gate.apply_to_result(result,qc)
                 item={"코드":ticker,"매매 판단":result.get("signal"),"종가 교차검증":quote_gate.label(qc),
@@ -722,7 +736,7 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
                      "general_kind":"raw_watch" if raw_stage==signal_badge.WATCH else "demoted_buy",
                      "flow_date":(flow or {}).get("date"),"flow_source":(flow or {}).get("source"),
                      "market_regime":regime,"quote_check":qc,"quote_blocked":gate not in (quote_gate.PASS,quote_gate.WARN),
-                     "paper_eligible":allowed,"paper_block_reason":"정예 원신호 검증 보류" if prior_blocked else None,"stages":{},"elite":{}}
+                     "paper_eligible":allowed,"paper_pending_verify":pending,"paper_block_reason":"정예 원신호 검증 보류" if prior_blocked else None,"stages":{},"elite":{}}
                 candidates.append((item,row))
             except Exception as exc:
                 group["failed"].append({"ticker":ticker,"reason":str(exc)[:120]})
@@ -738,7 +752,8 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
             group["paper_eligible_count"]=sum(r["paper_eligible"] for r in group["rows"])
             group["status"]="ok" if group["checked"]==group["total"] and not group["failed"] and not group["quote_budget_excluded"] else "partial"
         # The paper copy retains original elite rows (BUY or WATCH) and appends
-        # only distinct, strictly verified general WATCH. Never convert US
+        # distinct verified general WATCH and unverified rows for a pre-open
+        # retry. Pending rows cannot be executed until exact-day verification passes. Never convert US
         # research passes to fabricated B+D+E/S+ approvals.
         pb=paper["cohorts"].get(cohort)
         if pb is None:
@@ -748,10 +763,11 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
         keys={(r.get("ticker"),r.get("signal_date")) for r in rows}
         for r in group["rows"]:
             key=(r["ticker"],r["signal_date"])
-            if r["paper_eligible"] and key not in keys:
+            if (r["paper_eligible"] or r.get("paper_pending_verify")) and key not in keys:
                 rows.append(copy.deepcopy(r))
                 keys.add(key)
-                group["paper_added_count"]+=1
+                if r["paper_eligible"]:group["paper_added_count"]+=1
+                else:group["paper_pending_count"]+=1
         pb["today_signals"]=rows
 
     checked=sum(g["checked"] for g in groups.values())
@@ -765,6 +781,7 @@ def _general_watch_and_paper(output, frames, flow_frames, sources, expected_date
              "combined_watch_count":len(union) if checked else None,
              "checked":checked,"total":total,"groups":groups,
              "paper_added_count":sum(g["paper_added_count"] for g in groups.values()),
+             "paper_pending_count":sum(g["paper_pending_count"] for g in groups.values()),
              "quote_budget_excluded":sum(g["quote_budget_excluded"] for g in groups.values()),
              "elapsed_sec":round(time.monotonic()-started,2),
              "note":"일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."}
@@ -816,7 +833,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             try:
                 frame, source = get_historical_prices(ticker, MARKET[cohort],
                                                       start_date=config["sample_start"],
-                                                      min_bars=1 if ticker == "0262B0" else 250,
+                                                      min_bars=1 if production else (1 if ticker == "0262B0" else 250),
                                                       expected_last=expected_dates.get(cohort))
                 frames[ticker] = frame
                 sources[ticker] = {"source": source, "last": str(frame.index[-1].date()),
@@ -835,7 +852,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
                     continue
                 try:
                     frame, source = get_historical_prices(ticker, MARKET[cohort],
-                        start_date=config["sample_start"], min_bars=1 if ticker=="0262B0" else 250,
+                        start_date=config["sample_start"], min_bars=1,
                         expected_last=expected_dates[cohort])
                     frames[ticker]=frame
                     sources[ticker]={"source":source,"last":str(frame.index[-1].date()),"bars":int(len(frame))}
@@ -902,7 +919,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
         last_dates = {}
         for ticker, frame in cframes.items():
             x = compute(frame)
-            if len(x) < LOOKBACK + 2:
+            if len(x) < max(LOOKBACK + 2,250 if ticker!="0262B0" else 1):
                 data_issues[ticker] = "insufficient_bars"
                 continue
             computed_frames[ticker] = x
@@ -1139,7 +1156,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             # Retain prices for positions whose stocks dropped out of the current universe.
             for sig in (previous_paper or {}).get("signals", {}).values():
                 ticker = sig.get("ticker")
-                if sig.get("status") not in ("OPEN", "PENDING") or not ticker or ticker in frames:
+                if sig.get("status") not in ("OPEN", "PENDING", "PENDING_VERIFY") or not ticker or ticker in frames:
                     continue
                 try:
                     frames[ticker], _ = get_historical_prices(ticker, MARKET.get(sig.get("cohort"), "US"), start_date=config["sample_start"], min_bars=1, expected_last=(paper_portfolio._market_dates(macro,sig.get("cohort"),scan_now) or [None])[-1])

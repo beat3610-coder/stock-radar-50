@@ -104,7 +104,7 @@ def _incremental_prices(path,code,market,required,expected_last):
     try:
         last=str(pd.Timestamp(cached.index[-1]).date())
         if last==expected_last:
-            return cached,f"validated same-session cache ({len(cached)} bars; through {last})"
+            return cached,f"{meta['provider']} {meta['symbol']} validated same-session cache ({len(cached)} bars; through {last})"
         if last>expected_last:
             return None
         target=pd.Timestamp(expected_last)
@@ -316,8 +316,81 @@ def _market_target(frame, expected):
             raise ValueError(f"market close {expected} missing")
     return frame
 
+def _read_market_cache(path, start_date):
+    try:
+        meta=json.loads(path.with_suffix(".source.json").read_text(encoding="utf-8"))
+        if (meta.get("schema")!=2 or not meta.get("source")
+                or hashlib.sha256(path.read_bytes()).hexdigest()!=meta.get("sha256")):
+            return None,None
+        frame=_date_index(_normalize_market_close(pd.read_csv(path,index_col=0,parse_dates=True)))
+        # The request may begin on a holiday; allow a short interval until the
+        # first actual session, not a silently truncated ten-year series.
+        if frame.index[0]>pd.Timestamp(start_date)+pd.Timedelta(days=10):
+            return None,None
+        if (frame.index[-1]-pd.Timestamp(start_date)).days>400 and len(frame)<200:
+            return None,None
+        if str(frame.index[-1].date())!=meta.get("through"):
+            return None,None
+        return frame,meta
+    except Exception:
+        return None,None
+
+def _save_market_cache(path, frame, source, full_date):
+    tmp=path.with_suffix(".tmp")
+    frame.to_csv(tmp,index_label="Date")
+    digest=hashlib.sha256(tmp.read_bytes()).hexdigest()
+    tmp.replace(path)
+    meta=path.with_suffix(".source.json")
+    tmp=meta.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"schema":2,"source":source,"sha256":digest,
+        "through":str(pd.Timestamp(frame.index[-1]).date()),"full_date":full_date},
+        ensure_ascii=False),encoding="utf-8")
+    tmp.replace(meta)
+
+def _merge_market_increment(old, fresh, expected, key):
+    import math
+    from market_sessions import _calendar
+    old,new=_date_index(old),_date_index(fresh)
+    last=old.index[-1]
+    target=pd.Timestamp(expected)
+    if new.empty or new.index[-1]!=target or target<=last or new.index[0]>last:
+        raise ValueError("시장이력 증분 거래일/중첩 구간 누락")
+    previous,overlap=old.loc[new.index[0]:last],new.loc[:last]
+    if len(previous)<5 or not previous.index.equals(overlap.index):
+        raise ValueError("시장이력 중첩 구간 누락")
+    if not all(math.isclose(float(a),float(b),rel_tol=1e-7,abs_tol=1e-5)
+               for a,b in zip(previous.Close,overlap.Close)):
+        raise ValueError("시장이력 중첩값 변경")
+    name="XKRX" if key in ("KOSPI","KOSDAQ") else "XNYS"
+    calendar=_calendar(name,target.year)
+    sessions=pd.DatetimeIndex([pd.Timestamp(d).date() for d in calendar.sessions_in_range(
+        str((last+pd.Timedelta(days=1)).date()),str(target.date()))])
+    if not new.loc[new.index>last].index.equals(sessions):
+        raise ValueError("신규 마감 거래일 누락")
+    return _market_target(pd.concat([old.loc[old.index<new.index[0]],new]),expected)
+
+def _fetch_market_series(key, spec, provider, start_date, end, expected):
+    repaired=False
+    if provider=="fdr":
+        import FinanceDataReader as fdr
+        candidate=fdr.DataReader(spec["fdr"],start_date,end)
+        source=f"FinanceDataReader {spec['fdr']}"
+    else:
+        import yfinance as yf
+        candidate=yf.download(spec["yahoo"],start=start_date,end=end,interval="1d",
+                            auto_adjust=False,progress=False,threads=False,timeout=20)
+        if key in ("QQQ","SP500","SOX","VIX") and expected:
+            candidate,repaired=_recover_yahoo_close(candidate,spec["yahoo"],expected)
+        source=f"Yahoo {spec['yahoo']}" + (" + same-session final regular quote" if repaired else "")
+    return _date_index(_market_target(_normalize_market_close(candidate),expected)),source
+
 def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refresh=False,expected_sessions=None):
-    """Fetch/cache daily market series; report every source failure explicitly."""
+    """Fetch daily market series with source-identified, exact-session cache.
+
+    Live runs may reuse a checksum-verified close for the *same* settled
+    session. A later session requires a validated, same-provider overlap
+    append or a full fetch. Never substitute a prior day's index.
+    """
     end=(dt.date.today()+dt.timedelta(days=1)).isoformat() if end_date is None else str(pd.Timestamp(end_date).date())
     root=PRICE_CACHE.parent/"indices"
     root.mkdir(parents=True,exist_ok=True)
@@ -326,65 +399,51 @@ def get_market_series_bundle(*,start_date="2016-01-01",end_date=None,force_refre
     logger=logging.getLogger("stock_radar.market_series")
     for key,spec in MARKET_SERIES.items():
         expected=(expected_sessions or {}).get(key)
-        path=root/f"{key.lower()}_{start_date}_{end}.csv"
+        # Stable cache for a live index; fixed historical research remains
+        # keyed by requested end date.
+        path=root/f"{key.lower()}_{start_date}_{'live' if expected else end}.csv"
         attempts=[]
-        frame=None;source=None;loaded_cache=False
-        if path.exists() and not force_refresh:
+        frame=None;source=None;loaded_cache=False;full_date=None
+        cached,meta=_read_market_cache(path,start_date)
+        if cached is not None and meta is not None:
             try:
-                cached=_market_target(_normalize_market_close(pd.read_csv(path,index_col=0,parse_dates=True)),expected)
-                if not cached.empty and cached.index.min()<=pd.Timestamp(start_date) and cached.index.max()>=pd.Timestamp(end)-pd.Timedelta(days=12):
-                    metadata_path=path.with_suffix(".source.json")
-                    metadata=json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
-                    cached_source=metadata.get("source")
-                    if cached_source:
-                        frame=cached;source=cached_source;loaded_cache=True
-                    else:
-                        # Earlier caches did not persist provider provenance;
-                        # refresh once so the audit never labels a cached value
-                        # with a stale source from the prior loop iteration.
-                        attempts.append("cache source metadata missing; refreshing from declared providers")
+                last=str(cached.index[-1].date())
+                if expected and last==expected:
+                    frame=_market_target(cached,expected)
+                    source=meta["source"];loaded_cache=True
+                elif not expected and not force_refresh and cached.index[-1]>=pd.Timestamp(end)-pd.Timedelta(days=12):
+                    frame=cached;source=meta["source"];loaded_cache=True
+                elif expected and last<expected and (pd.Timestamp(expected)-pd.Timestamp(meta["full_date"])).days<28:
+                    # Recheck a 20-day overlap for revisions; never join
+                    # different vendors or invent a missing session.
+                    provider="fdr" if meta["source"]==f"FinanceDataReader {spec['fdr']}" else (
+                         "yahoo" if meta["source"].startswith(f"Yahoo {spec['yahoo']}") else None)
+                    if provider:
+                        overlap=str((cached.index[-1]-pd.Timedelta(days=20)).date())
+                        fresh,source=_fetch_market_series(key,spec,provider,overlap,end,expected)
+                        frame=_merge_market_increment(cached,fresh,expected,key)
+                        full_date=meta["full_date"]
             except Exception as exc:
-                attempts.append(f"cache: {type(exc).__name__}: {str(exc)[:120]}")
+                attempts.append(f"index cache/increment: {type(exc).__name__}: {str(exc)[:120]}")
+                frame=None;source=None
         if frame is None:
-            try:
-                import FinanceDataReader as fdr
+            for provider in ("fdr","yahoo"):
                 for attempt in range(1,4):
                     try:
-                        candidate=_market_target(_normalize_market_close(fdr.DataReader(spec["fdr"],start_date,end)),expected)
-                        frame=candidate
-                        source=f"FinanceDataReader {spec['fdr']}"
+                        frame,source=_fetch_market_series(key,spec,provider,start_date,end,expected)
+                        if (frame.index[0]>pd.Timestamp(start_date)+pd.Timedelta(days=10)
+                                or ((frame.index[-1]-pd.Timestamp(start_date)).days>400 and len(frame)<200)):
+                            raise ValueError("시장지수 장기 이력 누락")
+                        full_date=str(frame.index[-1].date())
                         break
                     except Exception as exc:
-                        attempts.append(f"FDR {spec['fdr']} try {attempt}: {type(exc).__name__}: {str(exc)[:120]}")
+                        frame=None;source=None
+                        attempts.append(f"{provider} try {attempt}: {type(exc).__name__}: {str(exc)[:120]}")
                         if attempt<3:time.sleep(RETRY_DELAYS[min(attempt-1,len(RETRY_DELAYS)-1)])
-            except Exception as exc:
-                attempts.append(f"FinanceDataReader unavailable: {type(exc).__name__}: {str(exc)[:120]}")
-        if frame is None:
-            try:
-                import yfinance as yf
-                for attempt in range(1,4):
-                    try:
-                        candidate=yf.download(spec["yahoo"],start=start_date,end=end,interval="1d",
-                            auto_adjust=False,progress=False,threads=False,timeout=20)
-                        repaired=False
-                        if key in ("QQQ","SP500","SOX","VIX") and expected:
-                            candidate,repaired=_recover_yahoo_close(candidate,spec["yahoo"],expected)
-                        if isinstance(candidate.columns,pd.MultiIndex):
-                            candidate.columns=candidate.columns.get_level_values(0)
-                        candidate=_market_target(_normalize_market_close(candidate),expected)
-                        frame=candidate
-                        source=f"Yahoo {spec['yahoo']}" + (" + same-session final regular quote" if repaired else "")
-                        break
-                    except Exception as exc:
-                        attempts.append(f"Yahoo {spec['yahoo']} try {attempt}: {type(exc).__name__}: {str(exc)[:120]}")
-                        if attempt<3:time.sleep(RETRY_DELAYS[min(attempt-1,len(RETRY_DELAYS)-1)])
-            except Exception as exc:
-                attempts.append(f"yfinance unavailable: {type(exc).__name__}: {str(exc)[:120]}")
+                if frame is not None:break
         if frame is not None:
-            frame=frame.sort_index()
             if not loaded_cache:
-                frame.to_csv(path,index_label="Date")
-                path.with_suffix(".source.json").write_text(json.dumps({"source":source},ensure_ascii=False),encoding="utf-8")
+                _save_market_cache(path,frame,source,full_date or str(frame.index[-1].date()))
             frames[key]=frame
             diagnostics[key]={"status":"cache" if loaded_cache else "ok","source":source,"requested_symbol":spec,
                 "first_date":str(frame.index.min().date()),"last_date":str(frame.index.max().date()),
@@ -551,44 +610,96 @@ def get_historical_investor_flows(code,*,start_date="2015-12-01",end_date=None,m
     return frame,"Naver mobile stock trend API (foreign/institution net-buy shares)"
 
 
+def _yahoo_final_regular_close(ticker, market, expected_day, quote):
+    """Use an actual regular-session closing quote, never a pre/post-market print."""
+    import math
+    from market_sessions import _calendar
+    us=market=="US"
+    currency="USD" if us else "KRW"
+    timezone="America/New_York" if us else "Asia/Seoul"
+    if (not isinstance(quote,dict) or quote.get("symbol")!=ticker
+            or quote.get("currency")!=currency
+            or quote.get("marketState") not in ("PRE","PREPRE","POST","POSTPOST","CLOSED")):
+        raise ValueError("확정 정규장 호가 아님")
+    stamp=pd.Timestamp(quote["regularMarketTime"],unit="s",tz="UTC")
+    expected=pd.Timestamp(expected_day).date()
+    if stamp.tz_convert(timezone).date()!=expected:
+        raise ValueError("보조 정규장 호가 거래일 불일치")
+    close_time=_calendar("XNYS" if us else "XKRX",expected.year).session_close(str(expected))
+    if stamp<close_time or stamp>close_time+pd.Timedelta(minutes=20):
+        raise ValueError("확정 장마감 호가 시각 불일치")
+    price,op,high,low,volume=[float(quote[k]) for k in (
+        "regularMarketPrice","regularMarketOpen","regularMarketDayHigh",
+        "regularMarketDayLow","regularMarketVolume")]
+    if not all(math.isfinite(x) for x in (price,op,high,low,volume)) or min(price,op,high,low)<=0 or volume<=0:
+        raise ValueError("보조 정규장 OHLCV 이상")
+    if not low<=min(op,price)<=max(op,price)<=high:
+        raise ValueError("보조 정규장 OHLC 불일치")
+    return price
+
 def verify_recent_close(code, market, primary_date, primary_price, primary_source,
                         tolerance_pct=0.5):
-    """Compare latest closing *date and price* against Yahoo as a secondary feed.
-
-    Agreement is never official KRX verification. Same-source comparisons are
-    explicitly classified as unverified rather than artificially corroborated.
+    """Exact-day independent Yahoo close; if daily publication lags, only a
+    timestamp-verified final regular-session quote is eligible. No stale or
+    same-provider comparison can pass the gate.
     """
+    import math
     note={"status":"unverified","secondary_source":"Yahoo Finance",
           "reason":"다른 공급처 확정 종가와 아직 대조되지 않음",
           "tolerance_pct":tolerance_pct,"secondary_close":None,"difference_pct":None}
-    if primary_source.startswith("Yahoo"):
+    source=str(primary_source or "").upper()
+    if "YAHOO" in source:
         note["reason"]="주 시세와 보조 시세가 같은 Yahoo 원천"
         return note
-    if market=="US" and "STOOQ:" not in primary_source.upper():
-        note["reason"]="미국 주 시세와 Yahoo의 데이터 원천 독립성이 확인되지 않음"
+    if market=="US":
+        independent="STOOQ:" in source
+    else:
+        # FDR's documented default for a plain domestic stock code is Naver.
+        parts=source.split()
+        independent="NAVER" in source or (len(parts)>=2 and parts[0] in ("FDR","FINANCEDATAREADER")
+                                           and parts[1]==str(code).upper())
+    if not independent:
+        note["reason"]="주 시세 원천 독립성 미확인"
         return note
     try:
-        import yfinance as yf
-        ticker=code if market=="US" else code+(".KQ" if market=="KQ" else ".KS")
-        result=yf.download(ticker,period="10d",interval="1d",
-                           auto_adjust=False,progress=False,
-                           threads=False,timeout=12)
-        candles=normalize(result)
-        date=pd.Timestamp(candles.index[-1]).date()
         expected=pd.Timestamp(primary_date).date()
-        if date!=expected:
-            note["reason"]=f"기준 거래일 불일치: 주 {expected}, 보조 {date}"
-            return note
-        other=float(candles.Close.iloc[-1])
         expected_price=float(primary_price)
-        if not 0<other or not 0<expected_price:
-            note["reason"]="비정상적 보조 종가"
-            return note
+        if not math.isfinite(expected_price) or expected_price<=0:
+            raise ValueError("주 종가 이상")
+        # The exact requested session, not a trailing latest day (which might
+        # be earlier due to lag or later due to an unfinished candle).
+        ticker=code if market=="US" else code+(".KQ" if market=="KQ" else ".KS")
+        import yfinance as yf
+        failure=None
+        other=None
+        try:
+            result=yf.download(ticker,start=str(expected-pd.Timedelta(days=7)),
+                           end=str(expected+pd.Timedelta(days=1)),interval="1d",
+                           auto_adjust=False,progress=False,threads=False,timeout=12)
+            if sum(pd.Timestamp(i).date()==expected for i in result.index)!=1:
+                raise ValueError("보조 일봉 기준일 누락 또는 중복")
+            candles=_normalize_for_session(result,str(expected))
+            other=float(candles.Close.iloc[-1])
+        except Exception as exc:
+            failure=str(exc)[:90]
+        if other is None:
+            # Daily data can be delayed while a valid final regular close
+            # already exists. Check symbol, currency, calendar close time,
+            # exact date, market state and OHLCV; never rely on a current quote.
+            try:
+                quote=yf.Ticker(ticker).get_info()
+                other=_yahoo_final_regular_close(ticker,market,expected,quote)
+                note["secondary_source"]="Yahoo Finance (same-session final regular quote)"
+            except Exception as exc:
+                note["reason"]=f"보조 확정 종가 확인 대기: {failure or ''}; {str(exc)[:90]}"
+                return note
+        if not math.isfinite(other) or other<=0:
+            raise ValueError("비정상적 보조 종가")
         diff=100*abs(expected_price/other-1)
         note.update(status=("agree" if diff<=tolerance_pct else "mismatch"),
                     reason=("동일 거래일 보조 종가 일치(거래소 공식 검증 아님)" if diff<=tolerance_pct
                             else "동일 거래일 종가 불일치 — 매매 판단 이용 금지"),
-                    secondary_close=other,difference_pct=round(diff,4))
+                    secondary_date=str(expected),secondary_close=other,difference_pct=round(diff,4))
     except Exception as exc:
         note["reason"]=f"보조 시세 조회 불가: {str(exc)[:90]}"
     return note
