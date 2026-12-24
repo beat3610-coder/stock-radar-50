@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "live_signal_ledger",
  "created_at_kst": "2026-12-20T18:12:07.088814+09:00",
- "updated_at_kst": "2026-12-24T12:32:07.955772+09:00",
+ "updated_at_kst": "2026-12-24T12:57:10.054458+09:00",
  "hold_days": 10,
  "horizons": [
   5,
@@ -40,7 +40,7 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배)",
    "recorded_at_kst": "2026-12-23T21:44:25.357875+09:00",
-   "last_updated_kst": "2026-12-24T12:32:07.955772+09:00",
+   "last_updated_kst": "2026-12-24T12:57:10.054458+09:00",
    "entry_date": null,
    "entry_open": null,
    "entry_gap_pct": null,
@@ -62,7 +62,7 @@
   }
  ],
  "summary": {
-  "updated_at_kst": "2026-12-24T12:32:07.955772+09:00",
+  "updated_at_kst": "2026-12-24T12:57:10.054458+09:00",
   "total_n": 1,
   "buy_n": 0,
   "watch_n": 1,
