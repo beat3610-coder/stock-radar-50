@@ -281,28 +281,33 @@ def render_signal_ledger(st, path=None, ledger=None):
 def render_paper_portfolio(st, live):
     """Research-only account; never mixes simulated cash with actual money."""
     st.subheader("🧪 10억 원 가상투자 실험")
-    st.caption("가상 원금 10억(매수 5억·관심 5억 분리) · 30거래일 신호 수집, 각 종목 10거래일 고정 보유 · 실거래 없음")
+    st.caption("단일 가상계좌 10억 · 30거래일 신호 수집 · 각 종목 10거래일 고정 보유 · 실거래 없음")
     if (live or {}).get("paper_portfolio_error"):
         st.warning("가상계좌 갱신 실패: 기존 기록을 보존했습니다. 다음 정상 갱신이 필요합니다.")
     p=(live or {}).get("paper_portfolio")
     if not isinstance(p,dict):
         st.info("아직 검증 가능한 장마감 스냅샷이 없습니다. 첫 정상 갱신 전에는 수익률을 표시하지 않습니다.")
         return
+    if p.get("schema")!=2:
+        st.info("통합계좌 형식 적용 전 스냅샷입니다. 다음 실제 갱신 후 표시합니다.")
+        return
     metrics=p.get("summary") or {}
     total=metrics.get("total") or {}
     c=st.columns(4)
     c[0].metric("가상 평가액",f'{total.get("equity",0):,}원')
-    c[1].metric("가상 누적 손익",f'{total.get("profit",0):+,}원')
+    c[1].metric("현금",f'{total.get("cash",0):,}원')
     c[2].metric("누적 수익률",f'{total.get("return_pct",0):+.3f}%')
     c[3].metric("신호 수집",f'{p.get("intake_count",0)}/30 거래일')
+    st.caption(f'가상 누적 손익 {total.get("profit",0):+,}원 · 최대낙폭 {total.get("max_drawdown_pct",0):.3f}% · 교차검증 대기 {total.get("pending_verify_n",0)}건')
     st.caption("마지막 기록 "+str(p.get("updated_at_kst") or "—")+" · "+("최종 종료" if p.get("finished") else "중간 결과"))
     rows=[]
     for g in ("매수","관심"):
         m=metrics.get(g) or {}
-        rows.append({"구분":g,"평가액(원)":m.get("equity"),"현금(원)":m.get("cash"),
-                     "실현손익(원)":m.get("realized"),"수익률(%)":m.get("total_return_pct"),
-                     "신호":m.get("signals_n"),"보유":m.get("open_n"),"청산":m.get("closed_n"),
-                     "수익 청산":m.get("wins"),"최대낙폭(%)":m.get("max_drawdown_pct"),"미체결":m.get("skipped_n"),"시세 결측 보유":m.get("stale_valuation_n")})
+        rows.append({"구분":g,"보유평가액(원)":m.get("market_value"),"누적투입금(원)":m.get("cumulative_entry_cost"),
+                     "실현손익(원)":m.get("realized"),"미실현손익(원)":m.get("unrealized"),
+                     "통합원금 대비 기여율(%)":m.get("contribution_pct"),
+                     "신호":m.get("signals_n"),"검증 대기":m.get("pending_verify_n"),"보유":m.get("open_n"),"청산":m.get("closed_n"),
+                     "수익 청산":m.get("wins"),"미체결":m.get("skipped_n"),"시세 결측 보유":m.get("stale_valuation_n")})
     st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
     records=list((p.get("signals") or {}).values())
     if records:
@@ -313,8 +318,8 @@ def render_paper_portfolio(st, live):
         st.dataframe(pd.DataFrame(display),hide_index=True,use_container_width=True)
     else:
         st.info("기록된 신규 신호 없음. 정상 스캔 여부와 데이터 결측은 별도로 확인하세요.")
-    st.caption("하루 등급별 최대 5천만원을 체결 가능 신호에 균등 배정. 같은 등급의 보유 종목은 중복 매수하지 않음. "
-               "다음 거래일 시초가·10번째 거래일 종가, 왕복 0.35% 비용 가정. 동일 시초가에 체결된다는 연구용 가정이며 실제 체결·세금·환율·유동성은 다릅니다. "
+    st.caption("하루 통합 최대 1억원, 종목당 평가액 2% 이하, 매수:관심 2:1 가중 배분. 등급과 무관하게 동일 종목 중복 매수 금지. "
+               "개장 전 시세 교차검증 완료 필요, 시초가 ±4% 이내·10번째 거래일 종가, 왕복 0.35% 비용 가정. 동일 시초가에 체결된다는 연구용 가정이며 실제 체결·세금·환율·유동성은 다릅니다. "
                "미국 종목은 직전 유효 일별 환율로 원화 평가, 결측은 미체결/평가 경고로 기록. 기존 전략의 목표/손절 성과와 별도입니다.")
 
 

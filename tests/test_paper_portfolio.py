@@ -26,10 +26,10 @@ def test_cash_no_double_entry_and_close():
         return update(s,snapshot,{"A":f,"B":f},{"KOSPI":f},fmt(i)+" 20:30")
     s=run(None,0,snap(fmt(0),row("A",fmt(0)),row("B",fmt(0),False)))
     assert len(s["signals"])==2
-    s=run(s,1,snap(fmt(1),row("A",fmt(1))))
+    s=run(s,1,snap(fmt(1),row("A",fmt(1),False)))
     assert s["summary"]["매수"]["open_n"]==1
     assert s["summary"]["관심"]["open_n"]==1
-    assert s["accounts"]["매수"]["cash"]>=INITIAL-DAILY_BUDGET
+    assert s["account"]["cash"]>=INITIAL-DAILY_BUDGET
     s=run(s,2,snap(fmt(2)))
     assert s["signals"][f"KOSPI:A:{fmt(1)}"]["status"]=="SKIP_DUPLICATE"
     unchanged=run(s,2,snap(fmt(2)))
@@ -38,10 +38,12 @@ def test_cash_no_double_entry_and_close():
     assert s["summary"]["매수"]["closed_n"]==1
     assert s["summary"]["관심"]["closed_n"]==1
     assert s["summary"]["total"]["profit"]>0
-    for account in s["accounts"].values():
-        t=account["trades"][0]
+    account=s["account"]
+    for t in account["trades"]:
         assert t["profit"]==pytest.approx(t["shares"]*(110*(1-FEE)-100*(1+FEE)))
-        assert account["cash"]>=0
+    assert account["cash"]>=0
+    assert "accounts" not in s
+    assert "cash" not in s["summary"]["매수"] and "equity" not in s["summary"]["관심"]
 
 def test_blocked_and_missing_do_not_trade():
     d=START;nextd="2026-12-28"
@@ -92,8 +94,10 @@ def test_gap_limit_and_same_day_verified_retry(monkeypatch):
     import market_sessions
     monkeypatch.setattr(market_sessions,"latest_closed_session",lambda cohort,now: START)
     d=START; nextd="2026-12-28"
-    s=update(None,snap(d,row("A",d,quote_blocked=True)),{},{"KOSPI":frame([d])},d+" 19:30")
-    assert s["signals"][f"KOSPI:A:{d}"]["status"]=="SKIP_DATA"
+    r=row("A",d,quote_blocked=True)
+    r["quote_check"]={"status":"unverified"}
+    s=update(None,snap(d,r),{},{"KOSPI":frame([d])},d+" 19:30")
+    assert s["signals"][f"KOSPI:A:{d}"]["status"]=="PENDING_VERIFY"
     s=update(s,snap(d,row("A",d)),{},{"KOSPI":frame([d])},d+" 21:00")
     assert s["signals"][f"KOSPI:A:{d}"]["status"]=="PENDING"
     for price,status in [(104,"OPEN"),(105,"SKIP_GAP"),(96,"OPEN"),(95,"SKIP_GAP")]:
@@ -107,3 +111,59 @@ def test_latest_exchange_session_must_match_index(monkeypatch):
     d=START
     result=update(None,snap(d,row("A",d)),{},{"KOSPI":frame([d])},d+" 20:30")
     assert result["signals"]=={}
+
+
+def test_unified_legacy_migration_and_grade_attribution():
+    from paper_portfolio import migrate, summary
+    old={"schema":1,"accounts":{g:{"cash":500_000_000,"positions":[],"trades":[],"realized":0} for g in ("매수","관심")},
+         "signals":{},"scans":{},"history":{"2026-12-23":{"매수":{"cash":500_000_000,"equity":500_000_000},"관심":{"cash":500_000_000,"equity":500_000_000},"total":{"equity":1_000_000_000,"profit":0,"return_pct":0}}}}
+    s=migrate(old)
+    assert s["account"]["cash"]==INITIAL
+    assert summary(s)["total"]["equity"]==INITIAL
+    assert s["history"]["2026-12-23"]["total"]["cash"]==INITIAL
+    assert "accounts" not in s
+    assert "cash" not in s["summary"]["매수"]
+    assert s["migration"]["legacy_history"]==old["history"]
+
+def test_unified_daily_budget_and_position_cap():
+    from paper_portfolio import MAX_POSITION_PCT
+    d=START; nxt="2026-12-28"
+    f=frame([d,nxt],price=100,close=100)
+    rr=[row("B"+str(i),d,True) for i in range(5)]+[row("W"+str(i),d,False) for i in range(5)]
+    s=update(None,snap(d,*rr),{},{"KOSPI":f.iloc[:1]},d+" 20:30")
+    s=update(s,snap(nxt),{r["ticker"]:f for r in rr},{"KOSPI":f},nxt+" 20:30")
+    p=s["account"]["positions"]
+    used=sum(r["cost"] for r in p)
+    assert 99_000_000<used<=DAILY_BUDGET
+    assert max(r["cost"] for r in p)<=INITIAL*MAX_POSITION_PCT
+    assert all(r["grade"]=="매수" for r in p[:5])
+    assert p[0]["cost"]/p[-1]["cost"]==pytest.approx(2,rel=1e-4)
+    assert s["account"]["cash"]==pytest.approx(INITIAL-used)
+    s2=update(s,snap(nxt),{r["ticker"]:f for r in rr},{"KOSPI":f},nxt+" 20:45")
+    assert s2["account"]==s["account"]
+
+def test_preopen_recovery_and_after_open_skip():
+    d=START; nxt="2026-12-28"
+    f=frame([d])
+    r=row("A",d,quote_blocked=True)
+    r["quote_check"]={"status":"unverified"}
+    s=update(None,snap(d,r),{},{"KOSPI":f},d+" 20:30")
+    sid=f"KOSPI:A:{d}"
+    assert s["signals"][sid]["status"]=="PENDING_VERIFY"
+    recovered=update(s,snap(d,row("A",d)),{},{"KOSPI":f},nxt+" 08:17")
+    assert recovered["signals"][sid]["status"]=="PENDING"
+    assert recovered["signals"][sid]["captured_at"]==s["signals"][sid]["captured_at"]
+    late=update(s,snap(d,row("A",d)),{},{"KOSPI":f},nxt+" 09:01")
+    assert late["signals"][sid]["status"]=="SKIP_DATA"
+    assert not late["account"]["positions"]
+    ff=frame([d,nxt],price=100,close=100)
+    late=update(late,snap(nxt),{"A":ff},{"KOSPI":ff},nxt+" 20:30")
+    assert not late["account"]["positions"]
+    recovered=update(recovered,snap(nxt),{"A":ff},{"KOSPI":ff},nxt+" 20:30")
+    assert recovered["signals"][sid]["status"]=="OPEN"
+
+def test_previous_signal_not_retroactively_admitted_after_actual_open():
+    d=START; nxt="2026-12-28"
+    f=frame([d])
+    late=update(None,snap(d,row("A",d)),{},{"KOSPI":f},nxt+" 09:01")
+    assert not late["signals"]
