@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "live_signal_ledger",
  "created_at_kst": "2026-12-20T18:12:07.088814+09:00",
- "updated_at_kst": "2026-12-24T20:10:18.314543+09:00",
+ "updated_at_kst": "2026-12-24T22:01:53.545807+09:00",
  "hold_days": 10,
  "horizons": [
   5,
@@ -40,7 +40,7 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배)",
    "recorded_at_kst": "2026-12-23T21:44:25.357875+09:00",
-   "last_updated_kst": "2026-12-24T20:10:18.314543+09:00",
+   "last_updated_kst": "2026-12-24T22:01:53.545807+09:00",
    "entry_date": "2026-12-24",
    "entry_open": 175500.0,
    "entry_gap_pct": -0.567,
@@ -84,7 +84,7 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)",
    "recorded_at_kst": "2026-12-24T20:10:18.314543+09:00",
-   "last_updated_kst": "2026-12-24T20:10:18.314543+09:00",
+   "last_updated_kst": "2026-12-24T22:01:53.545807+09:00",
    "entry_date": null,
    "entry_open": null,
    "entry_gap_pct": null,
@@ -106,7 +106,7 @@
   }
  ],
  "summary": {
-  "updated_at_kst": "2026-12-24T20:10:18.314543+09:00",
+  "updated_at_kst": "2026-12-24T22:01:53.545807+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -205,7 +205,5 @@
   "empty_buy_message": "아직 누적된 실전 🟢 매수 신호 0건 — 다음 신호 발생 시 자동 기록·추적됩니다",
   "note": "방향 적중 = 신호일 종가 → h거래일 뒤 종가 상승 여부. 실제 매수 수익률 = 다음 거래일 시초가 → h거래일 뒤 종가(왕복비용 0.35% 전·후 병기). 두 값을 섞어 하나의 승률로 읽지 않습니다."
  },
- "last_run_new_signal_ids": [
-  "KOSDAQ:093320:2026-12-24"
- ]
+ "last_run_new_signal_ids": []
 }
