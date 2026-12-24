@@ -36,6 +36,7 @@ import numpy as np
 import pandas as pd
 
 import s_plus_pattern
+import strict_json
 
 LEDGER_PATH = Path("data/live-signal-ledger.json")
 SCHEMA_VERSION = 1
@@ -152,7 +153,7 @@ def write_ledger(ledger, path=LEDGER_PATH):
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.name + ".tmp")
-    tmp.write_text(json.dumps(ledger, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    tmp.write_text(strict_json.dumps(ledger), encoding="utf-8")
     os.replace(tmp, target)
     return target
 

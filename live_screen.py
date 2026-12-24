@@ -51,6 +51,7 @@ import quote_gate
 import paper_portfolio
 import us_research_badge
 import s_plus_pattern
+import strict_json
 from live_signal_ledger import update_ledger as update_live_ledger
 from disclosures import disclosure_features_for_signal, get_company_disclosures
 from engine import compute
@@ -1198,7 +1199,7 @@ def run(limit=None, summary_path=SUMMARY_PATH, out_path=OUT_PATH, recent_bars=RE
             output["paper_portfolio_error"] = f"{type(exc).__name__}: {exc}"
             _log("PAPER_FAIL " + output["paper_portfolio_error"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(output, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    out_path.write_text(strict_json.dumps(output), encoding="utf-8")
     _log("WROTE " + str(out_path) + " " + json.dumps(
         {"bar": output["signal_bar_date"],
          "counts": {c: b.get("counts_by_stage") for c, b in output["cohorts"].items()},
