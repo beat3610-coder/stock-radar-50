@@ -309,10 +309,10 @@ def test_panels_render_empty_and_filled_ledger_without_error(tmp_path):
         "import live_panels\n"
         f"live_panels.render_signal_ledger(st, path={str(tmp_path / 'ledger.json')!r})\n",
         encoding="utf-8")
-    # 기록부 파일이 아직 없어도 정직한 0건 안내가 뜬다.
+    # 기록부 파일이 아직 없으면 '0건'으로 꾸며 내지 않고 읽기 실패 경고를 띄운다(2026-12-23 계약).
     at = AppTest.from_file(str(script), default_timeout=30).run()
     assert not at.exception, [str(x.message) for x in at.exception]
-    assert any(L.EMPTY_BUY_MESSAGE in str(x.value) for x in at.info)
+    assert any("기록부 읽기 실패" in str(x.value) for x in at.warning)
     assert not at.dataframe
 
     # 신호가 생기면 요약·목록 표가 그려진다.

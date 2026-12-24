@@ -32,6 +32,9 @@ CONDITIONS = (
 )
 RULE_TEXT = " · ".join(text for _key, text in CONDITIONS)
 MISSING_TEXT = "S+ 판정 자료 없음"
+# 신호일 기관 수급이 아직 공표되지 않았을 때 남기는 관측 로그 전용 사유.
+# 판정에는 쓰지 않는다(결측은 그대로 미달, 이 값으로 🟢 매수 승격 없음).
+D1_FALLBACK_REASON = "D-1_FALLBACK: 당일 수급 미공표"
 
 
 def _finite(value):
@@ -94,11 +97,28 @@ def flow_inst_5d(flow_frame, close, volume, signal_date):
     return total / turn
 
 
+def _d1_inst_fallback(flow_frame, close, volume, frame, index):
+    """신호일 수급이 결측일 때만 직전 거래일(D-1)까지의 5일 값을 잰다(관측 로그 전용).
+
+    직전 거래일 봉이 없거나 그날까지의 수급도 없으면 `(nan, None)`.
+    """
+    if index <= 0 or flow_frame is None or getattr(flow_frame, "empty", True):
+        return float("nan"), None
+    prev_day = pd.Timestamp(frame.index[index - 1]).normalize()
+    value = flow_inst_5d(flow_frame, close, volume, prev_day)
+    if not np.isfinite(value):
+        return float("nan"), None
+    return value, str(prev_day.date())
+
+
 def measure_frame(frame, index, flow_frame=None):
     """지표가 계산된 일봉(`engine.compute` 결과)의 한 행에서 S+ 4조건을 잰다.
 
     `frame`은 Close·Volume·RSI 열을 가진 일봉, `index`는 신호일 위치, `flow_frame`은
     네이버 외국인·기관 수급 시계열(없으면 기관 조건은 결측).
+
+    신호일 기관 수급이 결측이면 판정(`inst_buy`·`s_plus`)은 그대로 미달로 두고,
+    직전 확정치(`inst_buy_d1_fallback`)와 사유만 관측 로그용으로 함께 남긴다.
     """
     index = int(index)
     if index < 0:                      # 음수 위치도 받아 준다(과거 봉 확인용).
@@ -110,11 +130,31 @@ def measure_frame(frame, index, flow_frame=None):
     today = float(volume.iloc[index])
     vol20 = float(volume.iloc[max(0, index - 20):index].mean()) if index > 0 else float("nan")
     rsi = _finite(frame["RSI"].iloc[index]) if "RSI" in frame.columns else float("nan")
-    return measure(dist_from_60d_high_pct=(100 * (price / high60 - 1)) if high60 else float("nan"),
-                   volume_ratio=(today / vol20) if np.isfinite(vol20) and vol20 > 0 else float("nan"),
-                   inst_5d_to_turnover=flow_inst_5d(flow_frame, close, volume,
-                                                    pd.Timestamp(frame.index[index])),
-                   rsi=rsi)
+    inst = flow_inst_5d(flow_frame, close, volume, pd.Timestamp(frame.index[index]))
+    result = measure(dist_from_60d_high_pct=(100 * (price / high60 - 1)) if high60 else float("nan"),
+                     volume_ratio=(today / vol20) if np.isfinite(vol20) and vol20 > 0 else float("nan"),
+                     inst_5d_to_turnover=inst,
+                     rsi=rsi)
+    if not np.isfinite(inst):
+        d1_value, d1_date = _d1_inst_fallback(flow_frame, close, volume, frame, index)
+        if np.isfinite(d1_value):
+            result["inst_buy_d1_fallback"] = round(d1_value, 10)
+            result["inst_buy_d1_fallback_date"] = d1_date
+            result["inst_buy_d1_fallback_reason"] = D1_FALLBACK_REASON
+    return result
+
+
+def d1_fallback_text(elite):
+    """수급 결측으로 D-1 확정치를 남긴 경우의 표시 문장(없으면 빈 문자열)."""
+    if not isinstance(elite, dict) or elite.get("inst_buy") is not False:
+        return ""
+    value = _finite(elite.get("inst_buy_d1_fallback"))
+    if not np.isfinite(value):
+        return ""
+    reason = str(elite.get("inst_buy_d1_fallback_reason") or D1_FALLBACK_REASON)
+    when = elite.get("inst_buy_d1_fallback_date")
+    when_text = f" ({when} 기준)" if when else ""
+    return f"{reason}{when_text}, 직전 확정치 {value:+.2e}"
 
 
 def failed_text(elite):
@@ -126,4 +166,6 @@ def failed_text(elite):
               if elite.get(key) is False or key in missing]
     if not failed:
         return ""
-    return "S+ 조건 미달(" + " · ".join(failed) + ")"
+    text = "S+ 조건 미달(" + " · ".join(failed) + ")"
+    fallback = d1_fallback_text(elite)
+    return f"{text} — {fallback}" if fallback else text

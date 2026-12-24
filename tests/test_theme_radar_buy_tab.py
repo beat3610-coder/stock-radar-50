@@ -316,17 +316,22 @@ def test_render_uses_distinct_key_prefixes_and_shows_overlap(monkeypatch):
     assert "buy_tab_theme_radar_scan_now" in buy_tab.buttons
     assert "theme_tab_theme_radar_scan_now" in theme_tab.buttons
 
+    # 급등 관찰 목록은 종목별 카드(마크다운)로 그려지고, 기존 매수 배지가 같은 종목에 붙는다.
+    cards = [text for text in buy_tab.markdowns if "border-radius:14px" in text]
+    assert len(cards) == 2
+    assert any("현대모비스" in card and "기존 목록에도 있음: 🟢 매수" in card for card in cards)
+    assert any("우리넷" in card and "기존 목록에도 있음: 🟡 관심" in card for card in cards)
+    # 장전 재료 표는 교차 라벨 열을 유지한다.
     tables = {key: frame for key, frame in buy_tab.dataframes}
-    assert tables["buy_tab_theme_radar_a"].iloc[0][tr.OVERLAP_COLUMN] == "🟢 매수 + 🔥 급등 A안"
-    assert tables["buy_tab_theme_radar_b"].iloc[0][tr.OVERLAP_COLUMN] == "🟡 관심 + 🔥 급등 B안"
     assert tables["buy_tab_theme_radar_premarket"].iloc[0][tr.OVERLAP_COLUMN] == "🟢 매수 + 📰 장전 재료"
-    assert "buy_tab_theme_radar_shared" in tables
-    assert any("🟢 매수 + 🔥 급등 A안" in text for text in buy_tab.warnings)
     assert not buy_tab.errors and not theme_tab.errors
 
+    # 테마 탭은 넘긴 배지(012330만 🟢 매수)만 카드에 붙인다.
+    theme_cards = [text for text in theme_tab.markdowns if "border-radius:14px" in text]
+    assert any("현대모비스" in card and "기존 목록에도 있음: 🟢 매수" in card for card in theme_cards)
+    assert any("우리넷" in card and "기존 목록에도 있음" not in card for card in theme_cards)
     tables_theme = {key: frame for key, frame in theme_tab.dataframes}
-    assert tables_theme["theme_tab_theme_radar_a"].iloc[0][tr.OVERLAP_COLUMN] == "🟢 매수 + 🔥 급등 A안"
-    assert tables_theme["theme_tab_theme_radar_b"].iloc[0][tr.OVERLAP_COLUMN] == tr.NO_OVERLAP
+    assert tables_theme["theme_tab_theme_radar_premarket"].iloc[0][tr.OVERLAP_COLUMN] == "🟢 매수 + 📰 장전 재료"
 
 
 def test_render_without_buy_badges_keeps_original_tables(monkeypatch):
@@ -366,11 +371,15 @@ def test_two_tabs_render_in_streamlit_without_duplicate_widget_error(tmp_path):
         encoding="utf-8")
     at = AppTest.from_file(str(script), default_timeout=30).run()
     assert not at.exception, [str(x.message) for x in at.exception]
-    assert any("🟢 매수 + 🔥 급등 A안" in str(w.value) for w in at.warning)
+    # 두 탭 모두 카드에 기존 매수 배지를 붙이고, 위젯 key는 서로 겹치지 않는다.
+    card_texts = [str(m.value) for m in at.markdown if "border-radius:14px" in str(m.value)]
+    assert any("현대모비스" in text and "기존 목록에도 있음: 🟢 매수" in text for text in card_texts)
+    button_keys = [b.key for b in at.button]
+    assert "buy_tab_theme_radar_scan_now" in button_keys and "theme_tab_theme_radar_scan_now" in button_keys
     overlap_frames = [d.value for d in at.dataframe
                       if tr.OVERLAP_COLUMN in list(getattr(d.value, "columns", []))]
     assert overlap_frames
-    assert any("🟢 매수 + 🔥 급등 A안" in list(frame[tr.OVERLAP_COLUMN]) for frame in overlap_frames)
+    assert any("🟢 매수 + 📰 장전 재료" in list(frame[tr.OVERLAP_COLUMN]) for frame in overlap_frames)
 
 
 # --------------------------------------------------------------------------- #
@@ -381,10 +390,9 @@ def test_app_wires_theme_radar_into_buy_tab_with_distinct_prefixes():
     rank_start = source.index("def ranking_page(mkt):")
     rank_end = source.index("with ranking_tab:ranking_page(active)")
     rank_body = source[rank_start:rank_end]
-    # 매수 탭(ranking_page) 안: 기존 매수 표·전체 구성 종목 아래에 구분선과 함께 레이더를 그린다.
+    # 매수 탭(ranking_page) 안: 기존 매수 표·전체 구성 종목 아래에 레이더를 그린다.
     assert 'theme_radar_panel.render(st,key_prefix="buy_tab_",buy_badges=buy_badges)' in rank_body
-    assert rank_body.index("🔥 테마·급등 레이더 (매수 탭 통합)") > rank_body.index("전체 구성 종목")
-    assert 'st.markdown("---")' in rank_body
+    assert rank_body.index('theme_radar_panel.render(st,key_prefix="buy_tab_"') > rank_body.index("전체 구성 종목")
     # 교차 신호: 매수 표에 교차 라벨 열을 넣고, 판정 사본을 레이더에 넘긴다.
     assert "buy_table_overlap_labels" in rank_body
     assert "theme_radar_panel.OVERLAP_COLUMN" in rank_body

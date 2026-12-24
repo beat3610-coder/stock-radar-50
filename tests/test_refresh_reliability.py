@@ -45,8 +45,11 @@ class RefreshTests(unittest.TestCase):
         now="2026-12-23 20:30"
         block={"cohorts":{c:{"signal_bar_date":latest_closed_session(c,now)}
                           for c in ("KOSPI","KOSDAQ","TIGER_ETF","SOXL")},
-               "us_research":{"status":"ok","index":{"bar_date":"2026-12-22"},"verdicts":[{"ticker":"AMD"}]},
-               "paper_portfolio":{"schema":1}}
+               "us_research":{"status":"ok","index":{"bar_date":"2026-12-22"},
+                              "verdicts":[{"ticker":"AMD"}],
+                              "universe":{"tickers":[f"T{i:03d}" for i in range(100)],
+                                          "fallback_asof":"2026-12-21"}},
+               "paper_portfolio":{"schema":2,"account":{}}}
         self.assertEqual(issues(block,now),[])
         block["price_errors"]={"AMD":"NaN"}
         self.assertTrue(issues(block,now))

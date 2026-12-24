@@ -183,6 +183,10 @@ def new_record(row, cohort, now=None):
         "market_regime": row.get("market_regime"),
         "s_plus": bool(elite.get("s_plus") is True),
         "s_plus_failed": (s_plus_pattern.failed_text(elite) or None) if elite else s_plus_pattern.MISSING_TEXT,
+        # 관측 로그 전용: 신호일 기관 수급 결측 시 직전 확정치와 사유(판정에는 미사용).
+        "inst_buy_d1_fallback": elite.get("inst_buy_d1_fallback"),
+        "inst_buy_d1_fallback_date": elite.get("inst_buy_d1_fallback_date"),
+        "inst_buy_d1_fallback_reason": elite.get("inst_buy_d1_fallback_reason"),
         "recorded_at_kst": stamp,
         "last_updated_kst": stamp,
         "entry_date": None,
