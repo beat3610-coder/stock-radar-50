@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-25 12:34:30.784819+09:00",
+ "generated_at_kst": "2026-12-26 03:47:01.779123+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -8,7 +8,7 @@
    "source": {
     "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
     "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
-    "resolved_on": "2026-12-25",
+    "resolved_on": "2026-12-26",
     "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-25 (공식 12/21 정기변경 반영 대조)"
    },
    "symbols": {
@@ -3328,7 +3328,7 @@
  "signal_bar_date": "2026-12-24",
  "screening_breakdown": {
   "bar_date": "2026-12-24",
-  "generated_at_kst": "2026-12-25 12:34:30.784819+09:00",
+  "generated_at_kst": "2026-12-26 03:47:01.779123+09:00",
   "total_symbols": 203,
   "data_unavailable": 3,
   "valid_symbols": 200,
@@ -4186,7 +4186,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-25T12:34:35.094124+09:00",
+  "updated_at_kst": "2026-12-26T03:47:06.077209+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -5734,7 +5734,7 @@
   "paper_added_count": 29,
   "paper_pending_count": 16,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 12.65,
+  "elapsed_sec": 14.01,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -6875,7 +6875,7 @@
     "date": "2026-12-24",
     "cohort": "KOSPI",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T12:34:47.749412+09:00",
+    "last_checked_at": "2026-12-26T03:47:20.100125+09:00",
     "symbols": 100,
     "raw": 19,
     "regime": "NEUTRAL"
@@ -6884,7 +6884,7 @@
     "date": "2026-12-24",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T12:34:47.749412+09:00",
+    "last_checked_at": "2026-12-26T03:47:20.100125+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -6893,7 +6893,7 @@
     "date": "2026-12-24",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T12:34:47.749412+09:00",
+    "last_checked_at": "2026-12-26T03:47:20.100125+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6902,7 +6902,7 @@
     "date": "2026-12-24",
     "cohort": "SOXL",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-25T12:34:47.749412+09:00",
+    "last_checked_at": "2026-12-26T03:47:20.100125+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6911,7 +6911,7 @@
     "date": "2026-12-24",
     "cohort": "US",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-25T12:34:47.749412+09:00",
+    "last_checked_at": "2026-12-26T03:47:20.100125+09:00",
     "symbols": 100,
     "raw": 16,
     "regime": "NEUTRAL"
@@ -7054,9 +7054,59 @@
      "stale_valuation_n": 0,
      "max_drawdown_pct": 0.0
     }
+   },
+   "2026-12-26": {
+    "매수": {
+     "market_value": 0,
+     "open_cost": 0,
+     "cumulative_entry_cost": 0,
+     "realized": 0,
+     "unrealized": 0,
+     "profit": 0,
+     "contribution_pct": 0.0,
+     "open_n": 0,
+     "closed_n": 0,
+     "wins": 0,
+     "stale_valuation_n": 0,
+     "signals_n": 0,
+     "pending_verify_n": 0,
+     "skipped_n": 0
+    },
+    "관심": {
+     "market_value": 0,
+     "open_cost": 0,
+     "cumulative_entry_cost": 0,
+     "realized": 0,
+     "unrealized": 0,
+     "profit": 0,
+     "contribution_pct": 0.0,
+     "open_n": 0,
+     "closed_n": 0,
+     "wins": 0,
+     "stale_valuation_n": 0,
+     "signals_n": 47,
+     "pending_verify_n": 16,
+     "skipped_n": 0
+    },
+    "total": {
+     "cash": 1000000000,
+     "market_value": 0,
+     "equity": 1000000000,
+     "profit": 0,
+     "return_pct": 0.0,
+     "realized": 0,
+     "open_n": 0,
+     "closed_n": 0,
+     "wins": 0,
+     "signals_n": 47,
+     "skipped_n": 0,
+     "pending_verify_n": 16,
+     "stale_valuation_n": 0,
+     "max_drawdown_pct": 0.0
+    }
    }
   },
-  "updated_at_kst": "2026-12-25T12:34:47.749412+09:00",
+  "updated_at_kst": "2026-12-26T03:47:20.100125+09:00",
   "intake_count": 1,
   "processed_through": {
    "KOSPI": "2026-12-24",
