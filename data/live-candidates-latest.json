@@ -1,15 +1,15 @@
 {
- "generated_at_kst": "2026-12-25 05:06:23.600046+09:00",
+ "generated_at_kst": "2026-12-25 11:29:45.143036+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
   "source_report_created_utc": "2026-12-08T11:13:53.524689+00:00",
   "universe": {
    "source": {
-    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-24 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
-    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-24 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
+    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
+    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
     "resolved_on": "2026-12-25",
-    "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-24 (공식 12/21 정기변경 반영 대조)"
+    "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-25 (공식 12/21 정기변경 반영 대조)"
    },
    "symbols": {
     "KOSPI": 100,
@@ -82,7 +82,7 @@
   },
   "USDKRW": {
    "status": "ok",
-   "last_date": "2026-12-24",
+   "last_date": "2026-12-25",
    "source": "FinanceDataReader USD/KRW"
   }
  },
@@ -2086,7 +2086,7 @@
     "market_index_ma200_gap_pct": -19.02,
     "market_volatility_ratio": 0.85,
     "vix_expanding_percentile": 0.2,
-    "usdkrw_20d_change_pct": -0.71,
+    "usdkrw_20d_change_pct": -0.5,
     "cohort_proxy_ma200_gap_pct": -5.58,
     "condition_failures": {
      "종가 > MA200": 79,
@@ -2131,10 +2131,10 @@
    "counts_by_stage": {
     "A": 11,
     "B": 5,
-    "B+D": 0,
+    "B+D": 4,
     "C": 0,
     "D": 0,
-    "B+D+E": 0
+    "B+D+E": 4
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
@@ -2164,7 +2164,7 @@
      "relative_strength_60d_pct": 41.71,
      "market_ma200_gap_pct": -10.37,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.7861,
@@ -2177,11 +2177,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 28,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2204,8 +2204,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2216,14 +2216,14 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "케이아이엔엑스",
      "quote_check": {
       "status": "agree",
-      "secondary_source": "Yahoo Finance (same-session final regular quote)",
+      "secondary_source": "Yahoo Finance",
       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
       "tolerance_pct": 0.5,
       "secondary_close": 177300.0,
@@ -2259,7 +2259,7 @@
      "relative_strength_60d_pct": 41.71,
      "market_ma200_gap_pct": -10.37,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.7861,
@@ -2272,11 +2272,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 28,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2299,8 +2299,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2311,14 +2311,14 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "케이아이엔엑스",
      "quote_check": {
       "status": "agree",
-      "secondary_source": "Yahoo Finance (same-session final regular quote)",
+      "secondary_source": "Yahoo Finance",
       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
       "tolerance_pct": 0.5,
       "secondary_close": 177300.0,
@@ -2352,7 +2352,7 @@
      "relative_strength_60d_pct": 32.77,
      "market_ma200_gap_pct": -7.7,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.4696,
@@ -2365,11 +2365,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 27,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2392,8 +2392,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2404,8 +2404,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "케이아이엔엑스"
@@ -2435,7 +2435,7 @@
      "relative_strength_60d_pct": 37.49,
      "market_ma200_gap_pct": -11.07,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -0.57,
       "volume_ratio": 0.7923,
@@ -2448,11 +2448,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 26,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2475,8 +2475,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2487,8 +2487,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "케이아이엔엑스"
@@ -2518,7 +2518,7 @@
      "relative_strength_60d_pct": 25.81,
      "market_ma200_gap_pct": -9.86,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -1.02,
       "volume_ratio": 0.4691,
@@ -2531,11 +2531,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 25,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2558,8 +2558,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2570,8 +2570,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "케이아이엔엑스"
@@ -2684,7 +2684,7 @@
      "relative_strength_60d_pct": 28.1,
      "market_ma200_gap_pct": -12.87,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -0.74,
       "volume_ratio": 0.3756,
@@ -2697,11 +2697,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 23,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 11.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -2933,7 +2933,7 @@
      "relative_strength_60d_pct": 30.26,
      "market_ma200_gap_pct": -18.14,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -0.51,
       "volume_ratio": 1.6538,
@@ -2946,11 +2946,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 19,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -3099,7 +3099,7 @@
      "relative_strength_60d_pct": 32.1,
      "market_ma200_gap_pct": -11.96,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -0.74,
       "volume_ratio": 0.6253,
@@ -3112,11 +3112,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 17,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 10.0,
      "rev_yoy_pct": 12.830295484181198,
      "op_yoy_pct": 53.53752463987065,
      "ni_yoy_pct": 17.44927955914275,
@@ -3165,7 +3165,7 @@
     "market_index_ma200_gap_pct": -18.41,
     "market_volatility_ratio": 0.9,
     "vix_expanding_percentile": 0.2,
-    "usdkrw_20d_change_pct": -0.71,
+    "usdkrw_20d_change_pct": -0.5,
     "cohort_proxy_ma200_gap_pct": -10.37,
     "condition_failures": {
      "종가 > MA200": 67,
@@ -3242,7 +3242,7 @@
     "market_index_ma200_gap_pct": -19.02,
     "market_volatility_ratio": 0.85,
     "vix_expanding_percentile": 0.2,
-    "usdkrw_20d_change_pct": -0.71,
+    "usdkrw_20d_change_pct": -0.5,
     "cohort_proxy_ma200_gap_pct": -33.07,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3294,7 +3294,7 @@
     "market_index_ma200_gap_pct": -11.17,
     "market_volatility_ratio": 0.89,
     "vix_expanding_percentile": 0.2,
-    "usdkrw_20d_change_pct": -0.71,
+    "usdkrw_20d_change_pct": -0.5,
     "cohort_proxy_ma200_gap_pct": -67.95,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3328,7 +3328,7 @@
  "signal_bar_date": "2026-12-24",
  "screening_breakdown": {
   "bar_date": "2026-12-24",
-  "generated_at_kst": "2026-12-25 05:06:23.600046+09:00",
+  "generated_at_kst": "2026-12-25 11:29:45.143036+09:00",
   "total_symbols": 203,
   "data_unavailable": 3,
   "valid_symbols": 200,
@@ -3343,12 +3343,12 @@
    "가격 이력 부족(연구 최소 봉 미달)": 3
   },
   "watch_breakdown": {
-   "B+D+E 미통과": 1,
-   "S+ 4조건 미달": 0,
+   "B+D+E 미통과": 0,
+   "S+ 4조건 미달": 1,
    "S+ 판정 자료 없음": 0
   },
   "watch_reasons_detail": {
-   "MISSING_DISCLOSURE_FEATURES": 1
+   "S+ 조건 미달(거래량 20일평균 2.0배)": 1
   },
   "by_cohort": {
    "KOSPI": {
@@ -3389,12 +3389,12 @@
     "no_signal": 97,
     "watch_n": 1,
     "watch_breakdown": {
-     "B+D+E 미통과": 1,
-     "S+ 4조건 미달": 0,
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 1,
      "S+ 판정 자료 없음": 0
     },
     "watch_reasons_detail": {
-     "MISSING_DISCLOSURE_FEATURES": 1
+     "S+ 조건 미달(거래량 20일평균 2.0배)": 1
     },
     "conditions_not_met": 98,
     "buy_n": 0
@@ -4075,7 +4075,7 @@
   ],
   "note": "🟢 매수(연구)는 나스닥100 연구 기준(DIP_deep_idxpb_band · swing2.0) 통과 종목입니다. 기대 승률 55% 안팎입니다 — 개발 56.8%(74건) · 검증 54.5%(11건). 검증 표본이 30건 미만이라 계속 '연구'로만 표기합니다. 코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC, 70%대)과 다른 기준이며 승률 수치를 섞지 않습니다.",
   "universe": {
-   "source": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-24 (공식 12/21 정기변경 반영 대조)",
+   "source": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-25 (공식 12/21 정기변경 반영 대조)",
    "fallback_asof": "2026-12-21",
    "official_change_source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
    "tickers": [
@@ -4186,7 +4186,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-25T05:06:27.788201+09:00",
+  "updated_at_kst": "2026-12-25T11:29:49.855185+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -4222,7 +4222,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 177800.0,
@@ -4252,7 +4252,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 306000.0,
@@ -4282,7 +4282,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 23900.0,
@@ -4312,7 +4312,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 133500.0,
@@ -4342,7 +4342,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 2196000.0,
@@ -4372,7 +4372,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 235000.0,
@@ -4402,7 +4402,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 108100.0,
@@ -4432,7 +4432,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 26350.0,
@@ -4462,7 +4462,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 71100.0,
@@ -4492,7 +4492,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 500000.0,
@@ -4522,7 +4522,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 70800.0,
@@ -4552,7 +4552,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 155500.0,
@@ -4582,7 +4582,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 175000.0,
@@ -4612,7 +4612,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 104800.0,
@@ -4642,7 +4642,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 53300.0,
@@ -4672,7 +4672,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 204500.0,
@@ -4702,7 +4702,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 65400.0,
@@ -4732,7 +4732,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "mismatch",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
        "secondary_close": 254000.0,
@@ -4762,7 +4762,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 31600.0,
@@ -4809,7 +4809,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 358000.0,
@@ -4839,7 +4839,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 205000.0,
@@ -4869,7 +4869,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 158400.0,
@@ -4899,7 +4899,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 89700.0,
@@ -4929,7 +4929,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 24250.0,
@@ -4959,7 +4959,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 16540.0,
@@ -4989,7 +4989,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "mismatch",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
        "secondary_close": 23900.0,
@@ -5019,7 +5019,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "mismatch",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
        "secondary_close": 26000.0,
@@ -5049,7 +5049,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 95400.0,
@@ -5079,7 +5079,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 77100.0,
@@ -5109,7 +5109,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 23350.0,
@@ -5139,7 +5139,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "mismatch",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
        "secondary_close": 24050.0,
@@ -5169,7 +5169,7 @@
       "market_regime": "NEUTRAL",
       "quote_check": {
        "status": "agree",
-       "secondary_source": "Yahoo Finance (same-session final regular quote)",
+       "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 177300.0,
@@ -5734,7 +5734,7 @@
   "paper_added_count": 29,
   "paper_pending_count": 16,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 25.61,
+  "elapsed_sec": 14.94,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -6875,7 +6875,7 @@
     "date": "2026-12-24",
     "cohort": "KOSPI",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T05:06:53.409297+09:00",
+    "last_checked_at": "2026-12-25T11:30:04.807127+09:00",
     "symbols": 100,
     "raw": 19,
     "regime": "NEUTRAL"
@@ -6884,7 +6884,7 @@
     "date": "2026-12-24",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T05:06:53.409297+09:00",
+    "last_checked_at": "2026-12-25T11:30:04.807127+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -6893,7 +6893,7 @@
     "date": "2026-12-24",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-25T05:06:53.409297+09:00",
+    "last_checked_at": "2026-12-25T11:30:04.807127+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6902,7 +6902,7 @@
     "date": "2026-12-24",
     "cohort": "SOXL",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-25T05:06:53.409297+09:00",
+    "last_checked_at": "2026-12-25T11:30:04.807127+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6911,7 +6911,7 @@
     "date": "2026-12-24",
     "cohort": "US",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-25T05:06:53.409297+09:00",
+    "last_checked_at": "2026-12-25T11:30:04.807127+09:00",
     "symbols": 100,
     "raw": 16,
     "regime": "NEUTRAL"
@@ -7056,7 +7056,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-25T05:06:53.409297+09:00",
+  "updated_at_kst": "2026-12-25T11:30:04.807127+09:00",
   "intake_count": 1,
   "processed_through": {
    "KOSPI": "2026-12-24",
