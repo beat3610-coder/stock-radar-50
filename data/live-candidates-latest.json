@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-26 12:20:17.154631+09:00",
+ "generated_at_kst": "2026-12-26 12:55:11.721997+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -3328,7 +3328,7 @@
  "signal_bar_date": "2026-12-24",
  "screening_breakdown": {
   "bar_date": "2026-12-24",
-  "generated_at_kst": "2026-12-26 12:20:17.154631+09:00",
+  "generated_at_kst": "2026-12-26 12:55:11.721997+09:00",
   "total_symbols": 203,
   "data_unavailable": 3,
   "valid_symbols": 200,
@@ -4186,7 +4186,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-26T12:20:20.818174+09:00",
+  "updated_at_kst": "2026-12-26T12:55:15.368025+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -5734,7 +5734,7 @@
   "paper_added_count": 29,
   "paper_pending_count": 16,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 10.13,
+  "elapsed_sec": 10.28,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -6875,7 +6875,7 @@
     "date": "2026-12-24",
     "cohort": "KOSPI",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T12:20:30.957705+09:00",
+    "last_checked_at": "2026-12-26T12:55:25.657328+09:00",
     "symbols": 100,
     "raw": 19,
     "regime": "NEUTRAL"
@@ -6884,7 +6884,7 @@
     "date": "2026-12-24",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T12:20:30.957705+09:00",
+    "last_checked_at": "2026-12-26T12:55:25.657328+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -6893,7 +6893,7 @@
     "date": "2026-12-24",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T12:20:30.957705+09:00",
+    "last_checked_at": "2026-12-26T12:55:25.657328+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6902,7 +6902,7 @@
     "date": "2026-12-24",
     "cohort": "SOXL",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-26T12:20:30.957705+09:00",
+    "last_checked_at": "2026-12-26T12:55:25.657328+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6911,7 +6911,7 @@
     "date": "2026-12-24",
     "cohort": "US",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-26T12:20:30.957705+09:00",
+    "last_checked_at": "2026-12-26T12:55:25.657328+09:00",
     "symbols": 100,
     "raw": 16,
     "regime": "NEUTRAL"
@@ -7106,7 +7106,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-26T12:20:30.957705+09:00",
+  "updated_at_kst": "2026-12-26T12:55:25.657328+09:00",
   "intake_count": 1,
   "processed_through": {
    "KOSPI": "2026-12-24",
