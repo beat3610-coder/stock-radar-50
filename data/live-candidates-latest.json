@@ -1,15 +1,15 @@
 {
- "generated_at_kst": "2026-12-26 04:48:50.114755+09:00",
+ "generated_at_kst": "2026-12-26 11:44:44.445029+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
   "source_report_created_utc": "2026-12-08T11:13:53.524689+00:00",
   "universe": {
    "source": {
-    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
-    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-25 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
+    "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-26 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
+    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-26 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
     "resolved_on": "2026-12-26",
-    "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-25 (공식 12/21 정기변경 반영 대조)"
+    "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-26 (공식 12/21 정기변경 반영 대조)"
    },
    "symbols": {
     "KOSPI": 100,
@@ -44,7 +44,7 @@
   "earnings": {
    "key_present": true,
    "requested": 6,
-   "available": 6,
+   "available": 0,
    "errors": [],
    "mode": "opendart"
   }
@@ -82,7 +82,7 @@
   },
   "USDKRW": {
    "status": "ok",
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-24",
    "source": "FinanceDataReader USD/KRW"
   }
  },
@@ -1616,7 +1616,7 @@
  "price_retry_recovered": [],
  "disclosure": {
   "requested": 6,
-  "available": 6,
+  "available": 0,
   "scope": "신호 후보 종목만 조회"
  },
  "flow": {
@@ -1687,7 +1687,7 @@
      "relative_strength_60d_pct": 38.78,
      "market_ma200_gap_pct": -11.43,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 1.1847,
@@ -1700,23 +1700,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 20,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 23.0,
-     "rev_yoy_pct": 53.11910717195201,
-     "op_yoy_pct": 74.27419126716914,
-     "ni_yoy_pct": -76.39368908878204,
-     "rev_qoq_pct": 13.048461517456067,
-     "op_qoq_pct": 16.266717027723175,
-     "opm_pct": 33.33971185779336,
-     "opm_yoy_delta_pp": 4.047096147361643,
-     "earnings_momentum": 80.30273859089401,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 28,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -1769,7 +1769,7 @@
      "relative_strength_60d_pct": 24.14,
      "market_ma200_gap_pct": -11.43,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 2.7372,
@@ -1782,23 +1782,23 @@
       "s_plus": true,
       "missing": []
      },
-     "disclosure_periodic_days_since": 21,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": 21.44847103014753,
-     "op_yoy_pct": 121.63373576984702,
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": 1.2380187214014127,
+     "rev_qoq_pct": null,
      "op_qoq_pct": null,
-     "opm_pct": 4.770372845095128,
-     "opm_yoy_delta_pp": 2.1563552350587116,
-     "earnings_momentum": -17.16475144215073,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 31,
-     "earnings_status": "ok",
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -1854,7 +1854,7 @@
      "relative_strength_60d_pct": 18.69,
      "market_ma200_gap_pct": -10.52,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -1.68,
       "volume_ratio": 1.311,
@@ -1867,23 +1867,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 20,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": 21.44847103014753,
-     "op_yoy_pct": 121.63373576984702,
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": 1.2380187214014127,
+     "rev_qoq_pct": null,
      "op_qoq_pct": null,
-     "opm_pct": 4.770372845095128,
-     "opm_yoy_delta_pp": 2.1563552350587116,
-     "earnings_momentum": -17.16475144215073,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 28,
-     "earnings_status": "ok",
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -1937,7 +1937,7 @@
      "relative_strength_60d_pct": 16.98,
      "market_ma200_gap_pct": -7.29,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -3.06,
       "volume_ratio": 1.1108,
@@ -1950,23 +1950,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 19,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": 21.44847103014753,
-     "op_yoy_pct": 121.63373576984702,
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
      "ni_yoy_pct": null,
-     "rev_qoq_pct": 1.2380187214014127,
+     "rev_qoq_pct": null,
      "op_qoq_pct": null,
-     "opm_pct": 4.770372845095128,
-     "opm_yoy_delta_pp": 2.1563552350587116,
-     "earnings_momentum": -17.16475144215073,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 27,
-     "earnings_status": "ok",
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -1978,7 +1978,7 @@
       },
       "B+D": {
        "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -1990,7 +1990,7 @@
       },
       "B+D+E": {
        "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "대한항공"
@@ -2020,7 +2020,7 @@
      "relative_strength_60d_pct": 17.73,
      "market_ma200_gap_pct": -9.45,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -11.93,
       "volume_ratio": 0.9916,
@@ -2033,23 +2033,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 18,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 31.0,
-     "rev_yoy_pct": 5.945977427434612,
-     "op_yoy_pct": -51.27334347598591,
-     "ni_yoy_pct": -51.13734608831121,
-     "rev_qoq_pct": -1.3534390275193542,
-     "op_qoq_pct": -67.61743478093143,
-     "opm_pct": 5.277391673711371,
-     "opm_yoy_delta_pp": -6.197198602418172,
-     "earnings_momentum": 9.793188452434578,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 26,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2131,10 +2131,10 @@
    "counts_by_stage": {
     "A": 11,
     "B": 5,
-    "B+D": 4,
+    "B+D": 0,
     "C": 0,
     "D": 0,
-    "B+D+E": 4
+    "B+D+E": 0
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
@@ -2164,7 +2164,7 @@
      "relative_strength_60d_pct": 41.71,
      "market_ma200_gap_pct": -10.37,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.7861,
@@ -2177,23 +2177,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 28,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 38,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2204,8 +2204,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -2216,8 +2216,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "케이아이엔엑스",
@@ -2259,7 +2259,7 @@
      "relative_strength_60d_pct": 41.71,
      "market_ma200_gap_pct": -10.37,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.7861,
@@ -2272,23 +2272,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 28,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 38,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2299,8 +2299,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -2311,8 +2311,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "케이아이엔엑스",
@@ -2352,7 +2352,7 @@
      "relative_strength_60d_pct": 32.77,
      "market_ma200_gap_pct": -7.7,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 0.4696,
@@ -2365,23 +2365,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 27,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 37,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2392,8 +2392,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -2404,8 +2404,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "케이아이엔엑스"
@@ -2435,7 +2435,7 @@
      "relative_strength_60d_pct": 37.49,
      "market_ma200_gap_pct": -11.07,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -0.57,
       "volume_ratio": 0.7923,
@@ -2448,23 +2448,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 26,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 36,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2475,8 +2475,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -2487,8 +2487,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "케이아이엔엑스"
@@ -2518,7 +2518,7 @@
      "relative_strength_60d_pct": 25.81,
      "market_ma200_gap_pct": -9.86,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -1.02,
       "volume_ratio": 0.4691,
@@ -2531,23 +2531,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 25,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 35,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2558,8 +2558,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -2570,8 +2570,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": true,
-       "reason": null
+       "accepted": false,
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "케이아이엔엑스"
@@ -2601,7 +2601,7 @@
      "relative_strength_60d_pct": -6.9,
      "market_ma200_gap_pct": -12.87,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -9.03,
       "volume_ratio": 0.5992,
@@ -2614,23 +2614,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 24,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": 35.73665876545758,
-     "op_yoy_pct": 0.11046611568421572,
-     "ni_yoy_pct": -53.542019890380274,
-     "rev_qoq_pct": 9.494164148077665,
-     "op_qoq_pct": -15.077948157299703,
-     "opm_pct": 10.997258744400433,
-     "opm_yoy_delta_pp": -3.9135814051117777,
-     "earnings_momentum": 19.693225911546865,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 34,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2684,7 +2684,7 @@
      "relative_strength_60d_pct": 28.1,
      "market_ma200_gap_pct": -12.87,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -0.74,
       "volume_ratio": 0.3756,
@@ -2697,23 +2697,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 23,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 31,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2767,7 +2767,7 @@
      "relative_strength_60d_pct": -11.83,
      "market_ma200_gap_pct": -11.98,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -12.37,
       "volume_ratio": 0.6241,
@@ -2780,23 +2780,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 22,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": 35.73665876545758,
-     "op_yoy_pct": 0.11046611568421572,
-     "ni_yoy_pct": -53.542019890380274,
-     "rev_qoq_pct": 9.494164148077665,
-     "op_qoq_pct": -15.077948157299703,
-     "opm_pct": 10.997258744400433,
-     "opm_yoy_delta_pp": -3.9135814051117777,
-     "earnings_momentum": 19.693225911546865,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 32,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2850,7 +2850,7 @@
      "relative_strength_60d_pct": -7.9,
      "market_ma200_gap_pct": -10.17,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -13.03,
       "volume_ratio": 0.4417,
@@ -2863,23 +2863,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 21,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 20.0,
-     "rev_yoy_pct": 35.73665876545758,
-     "op_yoy_pct": 0.11046611568421572,
-     "ni_yoy_pct": -53.542019890380274,
-     "rev_qoq_pct": 9.494164148077665,
-     "op_qoq_pct": -15.077948157299703,
-     "opm_pct": 10.997258744400433,
-     "opm_yoy_delta_pp": -3.9135814051117777,
-     "earnings_momentum": 19.693225911546865,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 31,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -2933,7 +2933,7 @@
      "relative_strength_60d_pct": 30.26,
      "market_ma200_gap_pct": -18.14,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -0.51,
       "volume_ratio": 1.6538,
@@ -2946,23 +2946,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 19,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 25,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -3016,7 +3016,7 @@
      "relative_strength_60d_pct": 50.7,
      "market_ma200_gap_pct": -12.01,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -2.35,
       "volume_ratio": 1.2583,
@@ -3029,23 +3029,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 18,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 6.0,
-     "rev_yoy_pct": 26.74998180119772,
-     "op_yoy_pct": 64.0077443767656,
-     "ni_yoy_pct": 38.90439999080899,
-     "rev_qoq_pct": 5.951816964094636,
-     "op_qoq_pct": 16.08656212841959,
-     "opm_pct": 20.30184125586653,
-     "opm_yoy_delta_pp": 4.611984539097779,
-     "earnings_momentum": 37.72475407568683,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 24,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -3057,7 +3057,7 @@
       },
       "B+D": {
        "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       },
       "C": {
        "accepted": false,
@@ -3069,7 +3069,7 @@
       },
       "B+D+E": {
        "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
+       "reason": "MISSING_DISCLOSURE_FEATURES"
       }
      },
      "name": "펌텍코리아"
@@ -3099,7 +3099,7 @@
      "relative_strength_60d_pct": 32.1,
      "market_ma200_gap_pct": -11.96,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
+     "disclosure_data_available": false,
      "elite": {
       "dist_from_60d_high_pct": -0.74,
       "volume_ratio": 0.6253,
@@ -3112,23 +3112,23 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": 17,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 23,
-     "earnings_status": "ok",
+     "disclosure_periodic_days_since": null,
+     "disclosure_bad_20d": null,
+     "disclosure_bad_60d": null,
+     "disclosure_positive_20d": null,
+     "disclosure_count_60d": null,
+     "rev_yoy_pct": null,
+     "op_yoy_pct": null,
+     "ni_yoy_pct": null,
+     "rev_qoq_pct": null,
+     "op_qoq_pct": null,
+     "opm_pct": null,
+     "opm_yoy_delta_pp": null,
+     "earnings_momentum": null,
+     "earnings_data_available": 0,
+     "earnings_last_rcept_date": null,
+     "earnings_days_since_rcept": null,
+     "earnings_status": "not_applicable",
      "stages": {
       "A": {
        "accepted": true,
@@ -3328,7 +3328,7 @@
  "signal_bar_date": "2026-12-24",
  "screening_breakdown": {
   "bar_date": "2026-12-24",
-  "generated_at_kst": "2026-12-26 04:48:50.114755+09:00",
+  "generated_at_kst": "2026-12-26 11:44:44.445029+09:00",
   "total_symbols": 203,
   "data_unavailable": 3,
   "valid_symbols": 200,
@@ -3343,12 +3343,12 @@
    "가격 이력 부족(연구 최소 봉 미달)": 3
   },
   "watch_breakdown": {
-   "B+D+E 미통과": 0,
-   "S+ 4조건 미달": 1,
+   "B+D+E 미통과": 1,
+   "S+ 4조건 미달": 0,
    "S+ 판정 자료 없음": 0
   },
   "watch_reasons_detail": {
-   "S+ 조건 미달(거래량 20일평균 2.0배)": 1
+   "MISSING_DISCLOSURE_FEATURES": 1
   },
   "by_cohort": {
    "KOSPI": {
@@ -3389,12 +3389,12 @@
     "no_signal": 97,
     "watch_n": 1,
     "watch_breakdown": {
-     "B+D+E 미통과": 0,
-     "S+ 4조건 미달": 1,
+     "B+D+E 미통과": 1,
+     "S+ 4조건 미달": 0,
      "S+ 판정 자료 없음": 0
     },
     "watch_reasons_detail": {
-     "S+ 조건 미달(거래량 20일평균 2.0배)": 1
+     "MISSING_DISCLOSURE_FEATURES": 1
     },
     "conditions_not_met": 98,
     "buy_n": 0
@@ -4075,7 +4075,7 @@
   ],
   "note": "🟢 매수(연구)는 나스닥100 연구 기준(DIP_deep_idxpb_band · swing2.0) 통과 종목입니다. 기대 승률 55% 안팎입니다 — 개발 56.8%(74건) · 검증 54.5%(11건). 검증 표본이 30건 미만이라 계속 '연구'로만 표기합니다. 코스피·코스닥의 🟢 매수 기준(ELITE-S+UPC, 70%대)과 다른 기준이며 승률 수치를 섞지 않습니다.",
   "universe": {
-   "source": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-25 (공식 12/21 정기변경 반영 대조)",
+   "source": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-26 (공식 12/21 정기변경 반영 대조)",
    "fallback_asof": "2026-12-21",
    "official_change_source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
    "tickers": [
@@ -4186,7 +4186,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-26T04:48:53.656872+09:00",
+  "updated_at_kst": "2026-12-26T11:44:50.312032+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -5734,7 +5734,7 @@
   "paper_added_count": 29,
   "paper_pending_count": 16,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 14.46,
+  "elapsed_sec": 15.66,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -6875,7 +6875,7 @@
     "date": "2026-12-24",
     "cohort": "KOSPI",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T04:49:08.123832+09:00",
+    "last_checked_at": "2026-12-26T11:45:05.978560+09:00",
     "symbols": 100,
     "raw": 19,
     "regime": "NEUTRAL"
@@ -6884,7 +6884,7 @@
     "date": "2026-12-24",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T04:49:08.123832+09:00",
+    "last_checked_at": "2026-12-26T11:45:05.978560+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -6893,7 +6893,7 @@
     "date": "2026-12-24",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-24T20:10:26.309697+09:00",
-    "last_checked_at": "2026-12-26T04:49:08.123832+09:00",
+    "last_checked_at": "2026-12-26T11:45:05.978560+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6902,7 +6902,7 @@
     "date": "2026-12-24",
     "cohort": "SOXL",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-26T04:49:08.123832+09:00",
+    "last_checked_at": "2026-12-26T11:45:05.978560+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -6911,7 +6911,7 @@
     "date": "2026-12-24",
     "cohort": "US",
     "captured_at": "2026-12-25T04:18:09.705099+09:00",
-    "last_checked_at": "2026-12-26T04:49:08.123832+09:00",
+    "last_checked_at": "2026-12-26T11:45:05.978560+09:00",
     "symbols": 100,
     "raw": 16,
     "regime": "NEUTRAL"
@@ -7106,7 +7106,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-26T04:49:08.123832+09:00",
+  "updated_at_kst": "2026-12-26T11:45:05.978560+09:00",
   "intake_count": 1,
   "processed_through": {
    "KOSPI": "2026-12-24",
