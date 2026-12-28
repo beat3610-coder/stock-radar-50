@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "live_signal_ledger",
  "created_at_kst": "2026-12-20T18:12:07.088814+09:00",
- "updated_at_kst": "2026-12-26T12:55:15.368025+09:00",
+ "updated_at_kst": "2026-12-29T07:31:32.323769+09:00",
  "hold_days": 10,
  "horizons": [
   5,
@@ -40,12 +40,12 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배)",
    "recorded_at_kst": "2026-12-23T21:44:25.357875+09:00",
-   "last_updated_kst": "2026-12-26T12:55:15.368025+09:00",
+   "last_updated_kst": "2026-12-29T07:31:32.323769+09:00",
    "entry_date": "2026-12-24",
    "entry_open": 175500.0,
    "entry_gap_pct": -0.567,
    "tracking_status": "TRACKING",
-   "trading_days_tracked": 1,
+   "trading_days_tracked": 2,
    "first_event": null,
    "first_event_date": null,
    "first_event_day": null,
@@ -54,9 +54,9 @@
     "10d": null
    },
    "last_observed": {
-    "date": "2026-12-24",
-    "close": 176800.0,
-    "bars_after_signal": 1
+    "date": "2026-12-28",
+    "close": 176100.0,
+    "bars_after_signal": 2
    },
    "notes": []
   },
@@ -84,12 +84,12 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)",
    "recorded_at_kst": "2026-12-24T20:10:18.314543+09:00",
-   "last_updated_kst": "2026-12-26T12:55:15.368025+09:00",
-   "entry_date": null,
-   "entry_open": null,
-   "entry_gap_pct": null,
-   "tracking_status": "WAITING_ENTRY",
-   "trading_days_tracked": 0,
+   "last_updated_kst": "2026-12-29T07:31:32.323769+09:00",
+   "entry_date": "2026-12-28",
+   "entry_open": 176700.0,
+   "entry_gap_pct": -0.057,
+   "tracking_status": "TRACKING",
+   "trading_days_tracked": 1,
    "first_event": null,
    "first_event_date": null,
    "first_event_day": null,
@@ -98,21 +98,20 @@
     "10d": null
    },
    "last_observed": {
-    "date": "2026-12-24",
-    "close": 176800.0,
-    "bars_after_signal": 0
+    "date": "2026-12-28",
+    "close": 176100.0,
+    "bars_after_signal": 1
    },
    "notes": []
   }
  ],
  "summary": {
-  "updated_at_kst": "2026-12-26T12:55:15.368025+09:00",
+  "updated_at_kst": "2026-12-29T07:31:32.323769+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
   "status_counts": {
-   "TRACKING": 1,
-   "WAITING_ENTRY": 1
+   "TRACKING": 2
   },
   "by_grade": {
    "🟢 매수": {
@@ -160,9 +159,9 @@
    },
    "🟡 관심": {
     "n": 2,
-    "with_entry_n": 1,
-    "waiting_entry_n": 1,
-    "tracking_n": 1,
+    "with_entry_n": 2,
+    "waiting_entry_n": 0,
+    "tracking_n": 2,
     "closed_n": 0,
     "target_hit_n": 0,
     "stop_hit_n": 0,
