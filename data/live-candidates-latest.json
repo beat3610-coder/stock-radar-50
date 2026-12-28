@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-29 08:22:00.033521+09:00",
+ "generated_at_kst": "2026-12-29 08:46:08.744253+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -2003,7 +2003,7 @@
     "market_index_ma200_gap_pct": -20.69,
     "market_volatility_ratio": 0.82,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.4,
+    "usdkrw_20d_change_pct": -0.41,
     "cohort_proxy_ma200_gap_pct": -7.15,
     "condition_failures": {
      "종가 > MA200": 80,
@@ -2895,7 +2895,7 @@
     "market_index_ma200_gap_pct": -18.05,
     "market_volatility_ratio": 0.72,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.4,
+    "usdkrw_20d_change_pct": -0.41,
     "cohort_proxy_ma200_gap_pct": -13.06,
     "condition_failures": {
      "종가 > MA200": 65,
@@ -2964,7 +2964,7 @@
     "market_index_ma200_gap_pct": -20.69,
     "market_volatility_ratio": 0.82,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.4,
+    "usdkrw_20d_change_pct": -0.41,
     "cohort_proxy_ma200_gap_pct": -34.75,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3016,7 +3016,7 @@
     "market_index_ma200_gap_pct": -12.03,
     "market_volatility_ratio": 0.89,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.4,
+    "usdkrw_20d_change_pct": -0.41,
     "cohort_proxy_ma200_gap_pct": -67.22,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3050,7 +3050,7 @@
  "signal_bar_date": "2026-12-28",
  "screening_breakdown": {
   "bar_date": "2026-12-28",
-  "generated_at_kst": "2026-12-29 08:22:00.033521+09:00",
+  "generated_at_kst": "2026-12-29 08:46:08.744253+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
@@ -3904,7 +3904,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-29T08:22:04.583909+09:00",
+  "updated_at_kst": "2026-12-29T08:46:11.370101+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -5363,7 +5363,7 @@
   "paper_added_count": 26,
   "paper_pending_count": 15,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 14.42,
+  "elapsed_sec": 14.11,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -8654,7 +8654,7 @@
     "date": "2026-12-28",
     "cohort": "KOSPI",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
+    "last_checked_at": "2026-12-29T08:46:25.486016+09:00",
     "symbols": 100,
     "raw": 15,
     "regime": "NEUTRAL"
@@ -8663,7 +8663,7 @@
     "date": "2026-12-28",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
+    "last_checked_at": "2026-12-29T08:46:25.486016+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -8672,7 +8672,7 @@
     "date": "2026-12-28",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
+    "last_checked_at": "2026-12-29T08:46:25.486016+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8681,7 +8681,7 @@
     "date": "2026-12-28",
     "cohort": "SOXL",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
+    "last_checked_at": "2026-12-29T08:46:25.486016+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8690,7 +8690,7 @@
     "date": "2026-12-28",
     "cohort": "US",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
+    "last_checked_at": "2026-12-29T08:46:25.486016+09:00",
     "symbols": 100,
     "raw": 15,
     "regime": "NEUTRAL"
@@ -8935,7 +8935,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-29T08:22:19.014982+09:00",
+  "updated_at_kst": "2026-12-29T08:46:25.486016+09:00",
   "intake_count": 2,
   "processed_through": {
    "KOSPI": "2026-12-28",
