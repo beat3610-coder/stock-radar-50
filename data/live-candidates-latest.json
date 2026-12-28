@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-29 07:28:31.818522+09:00",
+ "generated_at_kst": "2026-12-29 08:22:00.033521+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -51,32 +51,32 @@
  },
  "market_series": {
   "KOSPI": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "FinanceDataReader KS11"
   },
   "KOSDAQ": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "FinanceDataReader KQ11"
   },
   "SP500": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "FinanceDataReader US500"
   },
   "SOX": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "FinanceDataReader ^SOX"
   },
   "QQQ": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "Yahoo QQQ"
   },
   "VIX": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-28",
    "source": "FinanceDataReader ^VIX"
   },
@@ -88,1518 +88,1518 @@
  },
  "price_sources": {
   "005930": {
-   "source": "FinanceDataReader NAVER:005930 (2691 bars)",
+   "source": "fdr NAVER:005930 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
   },
   "000660": {
-   "source": "fdr NAVER:000660 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000660 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "402340": {
-   "source": "fdr NAVER:402340 incremental (1243 bars; through 2026-12-28)",
+   "source": "fdr NAVER:402340 validated same-session cache (1243 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1243
   },
   "373220": {
-   "source": "fdr NAVER:373220 incremental (1201 bars; through 2026-12-28)",
+   "source": "fdr NAVER:373220 validated same-session cache (1201 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1201
   },
   "207940": {
-   "source": "fdr NAVER:207940 incremental (2484 bars; through 2026-12-28)",
+   "source": "fdr NAVER:207940 validated same-session cache (2484 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2484
   },
   "009150": {
-   "source": "fdr NAVER:009150 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:009150 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "005380": {
-   "source": "fdr NAVER:005380 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:005380 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "032830": {
-   "source": "fdr NAVER:032830 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:032830 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "105560": {
-   "source": "fdr NAVER:105560 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:105560 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "068270": {
-   "source": "fdr NAVER:068270 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:068270 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "028260": {
-   "source": "fdr NAVER:028260 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:028260 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000270": {
-   "source": "fdr NAVER:000270 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000270 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "055550": {
-   "source": "fdr NAVER:055550 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:055550 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "012330": {
-   "source": "fdr NAVER:012330 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:012330 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "012450": {
-   "source": "fdr NAVER:012450 incremental (2676 bars; through 2026-12-28)",
+   "source": "fdr NAVER:012450 validated same-session cache (2676 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2676
   },
   "034730": {
-   "source": "fdr NAVER:034730 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:034730 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "034020": {
-   "source": "fdr NAVER:034020 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:034020 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "006400": {
-   "source": "fdr NAVER:006400 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:006400 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "086790": {
-   "source": "fdr NAVER:086790 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:086790 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "329180": {
-   "source": "fdr NAVER:329180 incremental (1289 bars; through 2026-12-28)",
+   "source": "fdr NAVER:329180 validated same-session cache (1289 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1289
   },
   "066570": {
-   "source": "fdr NAVER:066570 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:066570 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000810": {
-   "source": "fdr NAVER:000810 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000810 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "035420": {
-   "source": "fdr NAVER:035420 incremental (2691 bars; through 2026-12-28)",
+   "source": "fdr NAVER:035420 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
   },
   "018260": {
-   "source": "FinanceDataReader NAVER:018260 (2694 bars)",
+   "source": "fdr NAVER:018260 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "010120": {
-   "source": "fdr NAVER:010120 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:010120 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "138040": {
-   "source": "fdr NAVER:138040 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:138040 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "011200": {
-   "source": "fdr NAVER:011200 incremental (2670 bars; through 2026-12-28)",
+   "source": "fdr NAVER:011200 validated same-session cache (2670 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2670
   },
   "316140": {
-   "source": "fdr NAVER:316140 incremental (1934 bars; through 2026-12-28)",
+   "source": "fdr NAVER:316140 validated same-session cache (1934 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1934
   },
   "005490": {
-   "source": "fdr NAVER:005490 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:005490 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "010130": {
-   "source": "fdr NAVER:010130 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:010130 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "298040": {
-   "source": "fdr NAVER:298040 incremental (2075 bars; through 2026-12-28)",
+   "source": "fdr NAVER:298040 validated same-session cache (2075 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2075
   },
   "267260": {
-   "source": "fdr NAVER:267260 incremental (2363 bars; through 2026-12-28)",
+   "source": "fdr NAVER:267260 validated same-session cache (2363 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2363
   },
   "009540": {
-   "source": "fdr NAVER:009540 incremental (2669 bars; through 2026-12-28)",
+   "source": "fdr NAVER:009540 validated same-session cache (2669 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2669
   },
   "051910": {
-   "source": "fdr NAVER:051910 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:051910 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "015760": {
-   "source": "fdr NAVER:015760 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:015760 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "086280": {
-   "source": "fdr NAVER:086280 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:086280 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "033780": {
-   "source": "fdr NAVER:033780 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:033780 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "003550": {
-   "source": "fdr NAVER:003550 incremental (2676 bars; through 2026-12-28)",
+   "source": "fdr NAVER:003550 validated same-session cache (2676 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2676
   },
   "017670": {
-   "source": "fdr NAVER:017670 incremental (2670 bars; through 2026-12-28)",
+   "source": "fdr NAVER:017670 validated same-session cache (2670 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2670
   },
   "096770": {
-   "source": "fdr NAVER:096770 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:096770 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "042660": {
-   "source": "fdr NAVER:042660 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:042660 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "042700": {
-   "source": "fdr NAVER:042700 incremental (2674 bars; through 2026-12-28)",
+   "source": "fdr NAVER:042700 validated same-session cache (2674 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2674
   },
   "003670": {
-   "source": "fdr NAVER:003670 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:003670 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "024110": {
-   "source": "fdr NAVER:024110 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:024110 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "006800": {
-   "source": "fdr NAVER:006800 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:006800 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "272210": {
-   "source": "fdr NAVER:272210 incremental (1748 bars; through 2026-12-28)",
+   "source": "fdr NAVER:272210 validated same-session cache (1748 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1748
   },
   "035720": {
-   "source": "fdr NAVER:035720 incremental (2691 bars; through 2026-12-28)",
+   "source": "fdr NAVER:035720 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
   },
   "028050": {
-   "source": "fdr NAVER:028050 incremental (2684 bars; through 2026-12-28)",
+   "source": "fdr NAVER:028050 validated same-session cache (2684 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2684
   },
   "010140": {
-   "source": "fdr NAVER:010140 incremental (2682 bars; through 2026-12-28)",
+   "source": "fdr NAVER:010140 validated same-session cache (2682 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2682
   },
   "307950": {
-   "source": "fdr NAVER:307950 incremental (1904 bars; through 2026-12-28)",
+   "source": "fdr NAVER:307950 validated same-session cache (1904 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1904
   },
   "267250": {
-   "source": "fdr NAVER:267250 incremental (2360 bars; through 2026-12-28)",
+   "source": "fdr NAVER:267250 validated same-session cache (2360 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2360
   },
   "030200": {
-   "source": "fdr NAVER:030200 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:030200 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "005830": {
-   "source": "fdr NAVER:005830 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:005830 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "010950": {
-   "source": "fdr NAVER:010950 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:010950 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "003490": {
-   "source": "fdr NAVER:003490 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:003490 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "180640": {
-   "source": "fdr NAVER:180640 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:180640 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "278470": {
-   "source": "fdr NAVER:278470 incremental (681 bars; through 2026-12-28)",
+   "source": "fdr NAVER:278470 validated same-session cache (681 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 681
   },
   "047810": {
-   "source": "fdr NAVER:047810 incremental (2688 bars; through 2026-12-28)",
+   "source": "fdr NAVER:047810 validated same-session cache (2688 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2688
   },
   "323410": {
-   "source": "fdr NAVER:323410 incremental (1318 bars; through 2026-12-28)",
+   "source": "fdr NAVER:323410 validated same-session cache (1318 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1318
   },
   "064400": {
-   "source": "fdr NAVER:064400 incremental (464 bars; through 2026-12-28)",
+   "source": "fdr NAVER:064400 validated same-session cache (464 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 464
   },
   "079550": {
-   "source": "FinanceDataReader NAVER:079550 (2694 bars)",
+   "source": "fdr NAVER:079550 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000720": {
-   "source": "fdr NAVER:000720 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000720 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "047050": {
-   "source": "fdr NAVER:047050 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:047050 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "005940": {
-   "source": "fdr NAVER:005940 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:005940 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "443060": {
-   "source": "fdr NAVER:443060 incremental (643 bars; through 2026-12-28)",
+   "source": "fdr NAVER:443060 validated same-session cache (643 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 643
   },
   "000150": {
-   "source": "fdr NAVER:000150 incremental (2681 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000150 validated same-session cache (2681 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2681
   },
   "259960": {
-   "source": "fdr NAVER:259960 incremental (1316 bars; through 2026-12-28)",
+   "source": "fdr NAVER:259960 validated same-session cache (1316 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1316
   },
   "003230": {
-   "source": "fdr NAVER:003230 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:003230 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "071050": {
-   "source": "fdr NAVER:071050 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:071050 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "011070": {
-   "source": "fdr NAVER:011070 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:011070 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "161390": {
-   "source": "fdr NAVER:161390 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:161390 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "064350": {
-   "source": "fdr NAVER:064350 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:064350 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "090430": {
-   "source": "fdr NAVER:090430 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:090430 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "352820": {
-   "source": "fdr NAVER:352820 incremental (1521 bars; through 2026-12-28)",
+   "source": "fdr NAVER:352820 validated same-session cache (1521 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1521
   },
   "016360": {
-   "source": "fdr NAVER:016360 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:016360 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "006260": {
-   "source": "fdr NAVER:006260 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:006260 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "326030": {
-   "source": "fdr NAVER:326030 incremental (1591 bars; through 2026-12-28)",
+   "source": "fdr NAVER:326030 validated same-session cache (1591 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1591
   },
   "021240": {
-   "source": "fdr NAVER:021240 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:021240 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000500": {
-   "source": "fdr NAVER:000500 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000500 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "039490": {
-   "source": "fdr NAVER:039490 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:039490 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "078930": {
-   "source": "fdr NAVER:078930 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:078930 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "032640": {
-   "source": "fdr NAVER:032640 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:032640 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "128940": {
-   "source": "fdr NAVER:128940 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:128940 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000100": {
-   "source": "fdr NAVER:000100 incremental (2691 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000100 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
   },
   "007660": {
-   "source": "fdr NAVER:007660 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:007660 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "029780": {
-   "source": "fdr NAVER:029780 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:029780 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "009830": {
-   "source": "fdr NAVER:009830 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:009830 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000880": {
-   "source": "fdr NAVER:000880 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000880 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "271560": {
-   "source": "FinanceDataReader NAVER:271560 (2322 bars)",
+   "source": "fdr NAVER:271560 validated same-session cache (2322 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2322
   },
   "241560": {
-   "source": "fdr NAVER:241560 incremental (2478 bars; through 2026-12-28)",
+   "source": "fdr NAVER:241560 validated same-session cache (2478 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2478
   },
   "047040": {
-   "source": "fdr NAVER:047040 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:047040 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "088980": {
-   "source": "fdr NAVER:088980 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:088980 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "175330": {
-   "source": "fdr NAVER:175330 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:175330 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "377300": {
-   "source": "fdr NAVER:377300 incremental (1259 bars; through 2026-12-28)",
+   "source": "fdr NAVER:377300 validated same-session cache (1259 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1259
   },
   "138930": {
-   "source": "fdr NAVER:138930 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:138930 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "004020": {
-   "source": "fdr NAVER:004020 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:004020 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "062040": {
-   "source": "fdr NAVER:062040 incremental (587 bars; through 2026-12-28)",
+   "source": "fdr NAVER:062040 validated same-session cache (587 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 587
   },
   "008930": {
-   "source": "fdr NAVER:008930 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:008930 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "001450": {
-   "source": "FinanceDataReader NAVER:001450 (2694 bars)",
+   "source": "fdr NAVER:001450 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "267270": {
-   "source": "fdr NAVER:267270 incremental (2363 bars; through 2026-12-28)",
+   "source": "fdr NAVER:267270 validated same-session cache (2363 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2363
   },
   "196170": {
-   "source": "fdr NAVER:196170 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:196170 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "277810": {
-   "source": "fdr NAVER:277810 incremental (1445 bars; through 2026-12-28)",
+   "source": "fdr NAVER:277810 validated same-session cache (1445 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1445
   },
   "247540": {
-   "source": "fdr NAVER:247540 incremental (1921 bars; through 2026-12-28)",
+   "source": "fdr NAVER:247540 validated same-session cache (1921 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1921
   },
   "086520": {
-   "source": "FinanceDataReader NAVER:086520 (2664 bars)",
+   "source": "fdr NAVER:086520 validated same-session cache (2664 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2664
   },
   "036930": {
-   "source": "fdr NAVER:036930 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:036930 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "053800": {
-   "source": "fdr NAVER:053800 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:053800 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "000250": {
-   "source": "fdr NAVER:000250 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:000250 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "108490": {
-   "source": "fdr NAVER:108490 incremental (2006 bars; through 2026-12-28)",
+   "source": "fdr NAVER:108490 validated same-session cache (2006 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2006
   },
   "058470": {
-   "source": "fdr NAVER:058470 incremental (2683 bars; through 2026-12-28)",
+   "source": "fdr NAVER:058470 validated same-session cache (2683 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2683
   },
   "222800": {
-   "source": "fdr NAVER:222800 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:222800 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "310210": {
-   "source": "fdr NAVER:310210 incremental (1103 bars; through 2026-12-28)",
+   "source": "fdr NAVER:310210 validated same-session cache (1103 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1103
   },
   "028300": {
-   "source": "fdr NAVER:028300 incremental (2693 bars; through 2026-12-28)",
+   "source": "fdr NAVER:028300 validated same-session cache (2693 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2693
   },
   "039030": {
-   "source": "fdr NAVER:039030 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:039030 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "240810": {
-   "source": "fdr NAVER:240810 incremental (2614 bars; through 2026-12-28)",
+   "source": "fdr NAVER:240810 validated same-session cache (2614 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2614
   },
   "403870": {
-   "source": "fdr NAVER:403870 incremental (1088 bars; through 2026-12-28)",
+   "source": "fdr NAVER:403870 validated same-session cache (1088 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1088
   },
   "031980": {
-   "source": "fdr NAVER:031980 incremental (2665 bars; through 2026-12-28)",
+   "source": "fdr NAVER:031980 validated same-session cache (2665 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2665
   },
   "298380": {
-   "source": "fdr NAVER:298380 incremental (1968 bars; through 2026-12-28)",
+   "source": "fdr NAVER:298380 validated same-session cache (1968 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1968
   },
   "437730": {
-   "source": "fdr NAVER:437730 incremental (674 bars; through 2026-12-28)",
+   "source": "fdr NAVER:437730 validated same-session cache (674 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 674
   },
   "141080": {
-   "source": "fdr NAVER:141080 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:141080 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "145020": {
-   "source": "fdr NAVER:145020 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:145020 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "226950": {
-   "source": "fdr NAVER:226950 incremental (2072 bars; through 2026-12-28)",
+   "source": "fdr NAVER:226950 validated same-session cache (2072 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2072
   },
   "218410": {
-   "source": "fdr NAVER:218410 incremental (2515 bars; through 2026-12-28)",
+   "source": "fdr NAVER:218410 validated same-session cache (2515 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2515
   },
   "319660": {
-   "source": "fdr NAVER:319660 incremental (1875 bars; through 2026-12-28)",
+   "source": "fdr NAVER:319660 validated same-session cache (1875 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1875
   },
   "058610": {
-   "source": "fdr NAVER:058610 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:058610 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "214450": {
-   "source": "FinanceDataReader NAVER:214450 (2694 bars)",
+   "source": "fdr NAVER:214450 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "095340": {
-   "source": "fdr NAVER:095340 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:095340 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "140410": {
-   "source": "fdr NAVER:140410 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:140410 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "087010": {
-   "source": "fdr NAVER:087010 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:087010 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "030530": {
-   "source": "fdr NAVER:030530 incremental (2671 bars; through 2026-12-28)",
+   "source": "fdr NAVER:030530 validated same-session cache (2671 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2671
   },
   "010170": {
-   "source": "fdr NAVER:010170 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:010170 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "041510": {
-   "source": "fdr NAVER:041510 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:041510 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "319400": {
-   "source": "fdr NAVER:319400 incremental (1804 bars; through 2026-12-28)",
+   "source": "fdr NAVER:319400 validated same-session cache (1804 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1804
   },
   "095610": {
-   "source": "fdr NAVER:095610 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:095610 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "064760": {
-   "source": "fdr NAVER:064760 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:064760 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "068760": {
-   "source": "fdr NAVER:068760 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:068760 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "263750": {
-   "source": "fdr NAVER:263750 incremental (2271 bars; through 2026-12-28)",
+   "source": "fdr NAVER:263750 validated same-session cache (2271 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2271
   },
   "237690": {
-   "source": "fdr NAVER:237690 incremental (2579 bars; through 2026-12-28)",
+   "source": "fdr NAVER:237690 validated same-session cache (2579 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2579
   },
   "257720": {
-   "source": "fdr NAVER:257720 incremental (1283 bars; through 2026-12-28)",
+   "source": "fdr NAVER:257720 validated same-session cache (1283 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1283
   },
   "357780": {
-   "source": "fdr NAVER:357780 incremental (1566 bars; through 2026-12-28)",
+   "source": "fdr NAVER:357780 validated same-session cache (1566 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1566
   },
   "178320": {
-   "source": "fdr NAVER:178320 incremental (2387 bars; through 2026-12-28)",
+   "source": "fdr NAVER:178320 validated same-session cache (2387 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2387
   },
   "035900": {
-   "source": "fdr NAVER:035900 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:035900 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "131290": {
-   "source": "fdr NAVER:131290 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:131290 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "214150": {
-   "source": "fdr NAVER:214150 incremental (2649 bars; through 2026-12-28)",
+   "source": "fdr NAVER:214150 validated same-session cache (2649 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2649
   },
   "005290": {
-   "source": "fdr NAVER:005290 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:005290 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "080220": {
-   "source": "fdr NAVER:080220 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:080220 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "440110": {
-   "source": "fdr NAVER:440110 incremental (796 bars; through 2026-12-28)",
+   "source": "fdr NAVER:440110 validated same-session cache (796 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 796
   },
   "078600": {
-   "source": "fdr NAVER:078600 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:078600 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "347850": {
-   "source": "fdr NAVER:347850 incremental (646 bars; through 2026-12-28)",
+   "source": "fdr NAVER:347850 validated same-session cache (646 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 646
   },
   "098460": {
-   "source": "fdr NAVER:098460 incremental (2691 bars; through 2026-12-28)",
+   "source": "fdr NAVER:098460 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
   },
   "214370": {
-   "source": "fdr NAVER:214370 incremental (2407 bars; through 2026-12-28)",
+   "source": "fdr NAVER:214370 validated same-session cache (2407 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2407
   },
   "084370": {
-   "source": "fdr NAVER:084370 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:084370 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "036540": {
-   "source": "fdr NAVER:036540 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:036540 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "067310": {
-   "source": "fdr NAVER:067310 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:067310 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "950260": {
-   "source": "FinanceDataReader NAVER:950260 (90 bars)",
+   "source": "fdr NAVER:950260 validated same-session cache (90 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 90
   },
   "032820": {
-   "source": "fdr NAVER:032820 incremental (2677 bars; through 2026-12-28)",
+   "source": "fdr NAVER:032820 validated same-session cache (2677 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2677
   },
   "323280": {
-   "source": "fdr NAVER:323280 incremental (1795 bars; through 2026-12-28)",
+   "source": "fdr NAVER:323280 validated same-session cache (1795 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1795
   },
   "204270": {
-   "source": "fdr NAVER:204270 incremental (1673 bars; through 2026-12-28)",
+   "source": "fdr NAVER:204270 validated same-session cache (1673 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1673
   },
   "083650": {
-   "source": "fdr NAVER:083650 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:083650 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "293490": {
-   "source": "fdr NAVER:293490 incremental (1542 bars; through 2026-12-28)",
+   "source": "fdr NAVER:293490 validated same-session cache (1542 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1542
   },
   "003380": {
-   "source": "fdr NAVER:003380 incremental (2327 bars; through 2026-12-28)",
+   "source": "fdr NAVER:003380 validated same-session cache (2327 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2327
   },
   "232140": {
-   "source": "fdr NAVER:232140 incremental (2640 bars; through 2026-12-28)",
+   "source": "fdr NAVER:232140 validated same-session cache (2640 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2640
   },
   "347700": {
-   "source": "fdr NAVER:347700 incremental (1413 bars; through 2026-12-28)",
+   "source": "fdr NAVER:347700 validated same-session cache (1413 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1413
   },
   "043260": {
-   "source": "fdr NAVER:043260 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:043260 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "007390": {
-   "source": "fdr NAVER:007390 incremental (2692 bars; through 2026-12-28)",
+   "source": "fdr NAVER:007390 validated same-session cache (2692 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2692
   },
   "100790": {
-   "source": "fdr NAVER:100790 incremental (1913 bars; through 2026-12-28)",
+   "source": "fdr NAVER:100790 validated same-session cache (1913 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1913
   },
   "096530": {
-   "source": "FinanceDataReader NAVER:096530 (2694 bars)",
+   "source": "fdr NAVER:096530 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "060370": {
-   "source": "fdr NAVER:060370 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:060370 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "195940": {
-   "source": "fdr NAVER:195940 incremental (1317 bars; through 2026-12-28)",
+   "source": "fdr NAVER:195940 validated same-session cache (1317 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1317
   },
   "468530": {
-   "source": "fdr NAVER:468530 incremental (346 bars; through 2026-12-28)",
+   "source": "fdr NAVER:468530 validated same-session cache (346 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 346
   },
   "140860": {
-   "source": "fdr NAVER:140860 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:140860 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "131970": {
-   "source": "fdr NAVER:131970 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:131970 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "241710": {
-   "source": "fdr NAVER:241710 incremental (2493 bars; through 2026-12-28)",
+   "source": "fdr NAVER:241710 validated same-session cache (2493 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2493
   },
   "328130": {
-   "source": "fdr NAVER:328130 incremental (1084 bars; through 2026-12-28)",
+   "source": "fdr NAVER:328130 validated same-session cache (1084 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1084
   },
   "089030": {
-   "source": "fdr NAVER:089030 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:089030 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "445680": {
-   "source": "fdr NAVER:445680 incremental (820 bars; through 2026-12-28)",
+   "source": "fdr NAVER:445680 validated same-session cache (820 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 820
   },
   "086450": {
-   "source": "fdr NAVER:086450 incremental (2681 bars; through 2026-12-28)",
+   "source": "fdr NAVER:086450 validated same-session cache (2681 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2681
   },
   "290650": {
-   "source": "fdr NAVER:290650 incremental (2002 bars; through 2026-12-28)",
+   "source": "fdr NAVER:290650 validated same-session cache (2002 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2002
   },
   "039200": {
-   "source": "fdr NAVER:039200 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:039200 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "032500": {
-   "source": "fdr NAVER:032500 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:032500 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "082920": {
-   "source": "fdr NAVER:082920 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:082920 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "121600": {
-   "source": "fdr NAVER:121600 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:121600 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "099320": {
-   "source": "fdr NAVER:099320 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:099320 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "420770": {
-   "source": "fdr NAVER:420770 incremental (876 bars; through 2026-12-28)",
+   "source": "fdr NAVER:420770 validated same-session cache (876 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 876
   },
   "056190": {
-   "source": "fdr NAVER:056190 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:056190 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "356860": {
-   "source": "fdr NAVER:356860 incremental (1479 bars; through 2026-12-28)",
+   "source": "fdr NAVER:356860 validated same-session cache (1479 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1479
   },
   "295310": {
-   "source": "fdr NAVER:295310 incremental (608 bars; through 2026-12-28)",
+   "source": "fdr NAVER:295310 validated same-session cache (608 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 608
   },
   "127120": {
-   "source": "FinanceDataReader NAVER:127120 (2692 bars)",
+   "source": "fdr NAVER:127120 validated same-session cache (2692 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2692
   },
   "065350": {
-   "source": "fdr NAVER:065350 incremental (2692 bars; through 2026-12-28)",
+   "source": "fdr NAVER:065350 validated same-session cache (2692 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2692
   },
   "089970": {
-   "source": "fdr NAVER:089970 incremental (2047 bars; through 2026-12-28)",
+   "source": "fdr NAVER:089970 validated same-session cache (2047 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2047
   },
   "032190": {
-   "source": "fdr NAVER:032190 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:032190 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "122870": {
-   "source": "fdr NAVER:122870 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:122870 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "251970": {
-   "source": "fdr NAVER:251970 incremental (1837 bars; through 2026-12-28)",
+   "source": "fdr NAVER:251970 validated same-session cache (1837 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1837
   },
   "035760": {
-   "source": "fdr NAVER:035760 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:035760 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "253450": {
-   "source": "fdr NAVER:253450 incremental (2229 bars; through 2026-12-28)",
+   "source": "fdr NAVER:253450 validated same-session cache (2229 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2229
   },
   "092870": {
-   "source": "fdr NAVER:092870 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:092870 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "160190": {
-   "source": "fdr NAVER:160190 incremental (608 bars; through 2026-12-28)",
+   "source": "fdr NAVER:160190 validated same-session cache (608 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 608
   },
   "950160": {
-   "source": "fdr NAVER:950160 incremental (1402 bars; through 2026-12-28)",
+   "source": "fdr NAVER:950160 validated same-session cache (1402 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1402
   },
   "093320": {
-   "source": "fdr NAVER:093320 incremental (2694 bars; through 2026-12-28)",
+   "source": "fdr NAVER:093320 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
   "476830": {
-   "source": "fdr NAVER:476830 incremental (250 bars; through 2026-12-28)",
+   "source": "fdr NAVER:476830 validated same-session cache (250 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 250
   },
   "281740": {
-   "source": "fdr NAVER:281740 incremental (2172 bars; through 2026-12-28)",
+   "source": "fdr NAVER:281740 validated same-session cache (2172 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2172
   },
   "472150": {
-   "source": "fdr NAVER:472150 incremental (740 bars; through 2026-12-28)",
+   "source": "fdr NAVER:472150 validated same-session cache (740 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 740
   },
   "0262B0": {
-   "source": "fdr NAVER:0262B0 incremental (34 bars; through 2026-12-28)",
+   "source": "fdr NAVER:0262B0 validated same-session cache (34 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 34
   },
   "SOXL": {
-   "source": "FinanceDataReader SOXL (2762 bars)",
+   "source": "fdr SOXL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762,
    "close": 39.63999938964844
   },
   "ADBE": {
-   "source": "FinanceDataReader ADBE (2762 bars)",
+   "source": "fdr ADBE validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AMD": {
-   "source": "FinanceDataReader AMD (2762 bars)",
+   "source": "fdr AMD validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ABNB": {
-   "source": "FinanceDataReader ABNB (1518 bars)",
+   "source": "fdr ABNB validated same-session cache (1518 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1518
   },
   "GOOGL": {
-   "source": "FinanceDataReader GOOGL (2762 bars)",
+   "source": "fdr GOOGL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AMZN": {
-   "source": "FinanceDataReader AMZN (2762 bars)",
+   "source": "fdr AMZN validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AEP": {
-   "source": "FinanceDataReader AEP (2762 bars)",
+   "source": "fdr AEP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AMGN": {
-   "source": "FinanceDataReader AMGN (2762 bars)",
+   "source": "fdr AMGN validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ADI": {
-   "source": "FinanceDataReader ADI (2762 bars)",
+   "source": "fdr ADI validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ANT": {
-   "source": "FinanceDataReader ANT (26 bars)",
+   "source": "fdr ANT validated same-session cache (26 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 26
   },
   "AAPL": {
-   "source": "FinanceDataReader AAPL (2762 bars)",
+   "source": "fdr AAPL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AMAT": {
-   "source": "FinanceDataReader AMAT (2762 bars)",
+   "source": "fdr AMAT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "APP": {
-   "source": "FinanceDataReader APP (1433 bars)",
+   "source": "fdr APP validated same-session cache (1433 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1433
   },
   "ARM": {
-   "source": "FinanceDataReader ARM (825 bars)",
+   "source": "fdr ARM validated same-session cache (825 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 825
   },
   "ASML": {
-   "source": "FinanceDataReader ASML (2762 bars)",
+   "source": "fdr ASML validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ALAB": {
-   "source": "FinanceDataReader ALAB (696 bars)",
+   "source": "fdr ALAB validated same-session cache (696 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 696
   },
   "ADSK": {
-   "source": "FinanceDataReader ADSK (2762 bars)",
+   "source": "fdr ADSK validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ADP": {
-   "source": "FinanceDataReader ADP (2762 bars)",
+   "source": "fdr ADP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AXON": {
-   "source": "FinanceDataReader AXON (2762 bars)",
+   "source": "fdr AXON validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "BKR": {
-   "source": "FinanceDataReader BKR (2762 bars)",
+   "source": "fdr BKR validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "BKNG": {
-   "source": "FinanceDataReader BKNG (2762 bars)",
+   "source": "fdr BKNG validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "AVGO": {
-   "source": "FinanceDataReader AVGO (2762 bars)",
+   "source": "fdr AVGO validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CDNS": {
-   "source": "FinanceDataReader CDNS (2762 bars)",
+   "source": "fdr CDNS validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CTAS": {
-   "source": "FinanceDataReader CTAS (2762 bars)",
+   "source": "fdr CTAS validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CSCO": {
-   "source": "FinanceDataReader CSCO (2762 bars)",
+   "source": "fdr CSCO validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CCEP": {
-   "source": "FinanceDataReader CCEP (2762 bars)",
+   "source": "fdr CCEP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CMCSA": {
-   "source": "FinanceDataReader CMCSA (2762 bars)",
+   "source": "fdr CMCSA validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CEG": {
-   "source": "FinanceDataReader CEG (1240 bars)",
+   "source": "fdr CEG validated same-session cache (1240 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1240
   },
   "CPRT": {
-   "source": "FinanceDataReader CPRT (2762 bars)",
+   "source": "fdr CPRT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "COST": {
-   "source": "FinanceDataReader COST (2762 bars)",
+   "source": "fdr COST validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "CRWD": {
-   "source": "FinanceDataReader CRWD (1897 bars)",
+   "source": "fdr CRWD validated same-session cache (1897 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1897
   },
   "CSX": {
-   "source": "FinanceDataReader CSX (2762 bars)",
+   "source": "fdr CSX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "DDOG": {
-   "source": "FinanceDataReader DDOG (1828 bars)",
+   "source": "fdr DDOG validated same-session cache (1828 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1828
   },
   "FANG": {
-   "source": "FinanceDataReader FANG (2762 bars)",
+   "source": "fdr FANG validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "DASH": {
-   "source": "FinanceDataReader DASH (1519 bars)",
+   "source": "fdr DASH validated same-session cache (1519 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1519
   },
   "EXC": {
-   "source": "FinanceDataReader EXC (2762 bars)",
+   "source": "fdr EXC validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "FAST": {
-   "source": "FinanceDataReader FAST (2762 bars)",
+   "source": "fdr FAST validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "FER": {
-   "source": "FinanceDataReader FER (2762 bars)",
+   "source": "fdr FER validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "FTNT": {
-   "source": "FinanceDataReader FTNT (2762 bars)",
+   "source": "fdr FTNT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "GEHC": {
-   "source": "FinanceDataReader GEHC (1011 bars)",
+   "source": "fdr GEHC validated same-session cache (1011 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1011
   },
   "GM": {
-   "source": "FinanceDataReader GM (2762 bars)",
+   "source": "fdr GM validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "GILD": {
-   "source": "FinanceDataReader GILD (2762 bars)",
+   "source": "fdr GILD validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "HLT": {
-   "source": "FinanceDataReader HLT (2762 bars)",
+   "source": "fdr HLT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "HONA": {
-   "source": "FinanceDataReader HONA (136 bars)",
+   "source": "fdr HONA validated same-session cache (136 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 136
   },
   "HON": {
-   "source": "FinanceDataReader HON (2762 bars)",
+   "source": "fdr HON validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "IDXX": {
-   "source": "FinanceDataReader IDXX (2762 bars)",
+   "source": "fdr IDXX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "INTC": {
-   "source": "FinanceDataReader INTC (2762 bars)",
+   "source": "fdr INTC validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "INTU": {
-   "source": "FinanceDataReader INTU (2762 bars)",
+   "source": "fdr INTU validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ISRG": {
-   "source": "FinanceDataReader ISRG (2762 bars)",
+   "source": "fdr ISRG validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "KDP": {
-   "source": "FinanceDataReader KDP (2762 bars)",
+   "source": "fdr KDP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "KMB": {
-   "source": "FinanceDataReader KMB (2762 bars)",
+   "source": "fdr KMB validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "KLAC": {
-   "source": "FinanceDataReader KLAC (2762 bars)",
+   "source": "fdr KLAC validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "LRCX": {
-   "source": "FinanceDataReader LRCX (2762 bars)",
+   "source": "fdr LRCX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "LIN": {
-   "source": "FinanceDataReader LIN (2762 bars)",
+   "source": "fdr LIN validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "LITE": {
-   "source": "FinanceDataReader LITE (2762 bars)",
+   "source": "fdr LITE validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MAR": {
-   "source": "FinanceDataReader MAR (2762 bars)",
+   "source": "fdr MAR validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MRVL": {
-   "source": "FinanceDataReader MRVL (2762 bars)",
+   "source": "fdr MRVL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MDLN": {
-   "source": "FinanceDataReader MDLN (258 bars)",
+   "source": "fdr MDLN validated same-session cache (258 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 258
   },
   "MELI": {
-   "source": "FinanceDataReader MELI (2762 bars)",
+   "source": "fdr MELI validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "META": {
-   "source": "FinanceDataReader META (2762 bars)",
+   "source": "fdr META validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MU": {
-   "source": "FinanceDataReader MU (2762 bars)",
+   "source": "fdr MU validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MSFT": {
-   "source": "FinanceDataReader MSFT (2762 bars)",
+   "source": "fdr MSFT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MSTR": {
-   "source": "FinanceDataReader MSTR (2762 bars)",
+   "source": "fdr MSTR validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MRNA": {
-   "source": "FinanceDataReader MRNA (2024 bars)",
+   "source": "fdr MRNA validated same-session cache (2024 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2024
   },
   "MDLZ": {
-   "source": "FinanceDataReader MDLZ (2762 bars)",
+   "source": "fdr MDLZ validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MPWR": {
-   "source": "FinanceDataReader MPWR (2762 bars)",
+   "source": "fdr MPWR validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "MNST": {
-   "source": "FinanceDataReader MNST (2762 bars)",
+   "source": "fdr MNST validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "NBIS": {
-   "source": "FinanceDataReader NBIS (548 bars)",
+   "source": "fdr NBIS validated same-session cache (548 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 548
   },
   "NFLX": {
-   "source": "FinanceDataReader NFLX (2762 bars)",
+   "source": "fdr NFLX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "NVDA": {
-   "source": "FinanceDataReader NVDA (2762 bars)",
+   "source": "fdr NVDA validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "NXPI": {
-   "source": "FinanceDataReader NXPI (2762 bars)",
+   "source": "fdr NXPI validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ORLY": {
-   "source": "FinanceDataReader ORLY (2762 bars)",
+   "source": "fdr ORLY validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "PCAR": {
-   "source": "FinanceDataReader PCAR (2762 bars)",
+   "source": "fdr PCAR validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "PLTR": {
-   "source": "FinanceDataReader PLTR (1568 bars)",
+   "source": "fdr PLTR validated same-session cache (1568 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1568
   },
   "PANW": {
-   "source": "FinanceDataReader PANW (2762 bars)",
+   "source": "fdr PANW validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "PAYX": {
-   "source": "FinanceDataReader PAYX (2762 bars)",
+   "source": "fdr PAYX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "PYPL": {
-   "source": "FinanceDataReader PYPL (2762 bars)",
+   "source": "fdr PYPL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "PDD": {
-   "source": "FinanceDataReader PDD (2117 bars)",
+   "source": "fdr PDD validated same-session cache (2117 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2117
   },
   "PEP": {
-   "source": "FinanceDataReader PEP (2762 bars)",
+   "source": "fdr PEP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "QCOM": {
-   "source": "FinanceDataReader QCOM (2762 bars)",
+   "source": "fdr QCOM validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "REGN": {
-   "source": "FinanceDataReader REGN (2762 bars)",
+   "source": "fdr REGN validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "RKLB": {
-   "source": "FinanceDataReader RKLB (1529 bars)",
+   "source": "fdr RKLB validated same-session cache (1529 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1529
   },
   "ROP": {
-   "source": "FinanceDataReader ROP (2762 bars)",
+   "source": "fdr ROP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "ROST": {
-   "source": "FinanceDataReader ROST (2762 bars)",
+   "source": "fdr ROST validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "SNDK": {
-   "source": "FinanceDataReader SNDK (470 bars)",
+   "source": "fdr SNDK validated same-session cache (470 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 470
   },
   "STX": {
-   "source": "FinanceDataReader STX (2762 bars)",
+   "source": "fdr STX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "SHOP": {
-   "source": "FinanceDataReader SHOP (2762 bars)",
+   "source": "fdr SHOP validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "SPCX": {
-   "source": "FinanceDataReader SPCX (137 bars)",
+   "source": "fdr SPCX validated same-session cache (137 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 137
   },
   "SBUX": {
-   "source": "FinanceDataReader SBUX (2762 bars)",
+   "source": "fdr SBUX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "SNPS": {
-   "source": "FinanceDataReader SNPS (2762 bars)",
+   "source": "fdr SNPS validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TMUS": {
-   "source": "FinanceDataReader TMUS (2762 bars)",
+   "source": "fdr TMUS validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TTWO": {
-   "source": "FinanceDataReader TTWO (2762 bars)",
+   "source": "fdr TTWO validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TER": {
-   "source": "FinanceDataReader TER (2762 bars)",
+   "source": "fdr TER validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TSLA": {
-   "source": "FinanceDataReader TSLA (2762 bars)",
+   "source": "fdr TSLA validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TXN": {
-   "source": "FinanceDataReader TXN (2762 bars)",
+   "source": "fdr TXN validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "TRI": {
-   "source": "FinanceDataReader TRI (2762 bars)",
+   "source": "fdr TRI validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "VRTX": {
-   "source": "FinanceDataReader VRTX (2762 bars)",
+   "source": "fdr VRTX validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "WMT": {
-   "source": "FinanceDataReader WMT (2762 bars)",
+   "source": "fdr WMT validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "WDC": {
-   "source": "FinanceDataReader WDC (2762 bars)",
+   "source": "fdr WDC validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "WDAY": {
-   "source": "FinanceDataReader WDAY (2762 bars)",
+   "source": "fdr WDAY validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   },
   "XEL": {
-   "source": "FinanceDataReader XEL (2762 bars)",
+   "source": "fdr XEL validated same-session cache (2762 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2762
   }
@@ -2003,7 +2003,7 @@
     "market_index_ma200_gap_pct": -20.69,
     "market_volatility_ratio": 0.82,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.37,
+    "usdkrw_20d_change_pct": -0.4,
     "cohort_proxy_ma200_gap_pct": -7.15,
     "condition_failures": {
      "종가 > MA200": 80,
@@ -2895,7 +2895,7 @@
     "market_index_ma200_gap_pct": -18.05,
     "market_volatility_ratio": 0.72,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.37,
+    "usdkrw_20d_change_pct": -0.4,
     "cohort_proxy_ma200_gap_pct": -13.06,
     "condition_failures": {
      "종가 > MA200": 65,
@@ -2964,7 +2964,7 @@
     "market_index_ma200_gap_pct": -20.69,
     "market_volatility_ratio": 0.82,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.37,
+    "usdkrw_20d_change_pct": -0.4,
     "cohort_proxy_ma200_gap_pct": -34.75,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3016,7 +3016,7 @@
     "market_index_ma200_gap_pct": -12.03,
     "market_volatility_ratio": 0.89,
     "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.37,
+    "usdkrw_20d_change_pct": -0.4,
     "cohort_proxy_ma200_gap_pct": -67.22,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -3050,7 +3050,7 @@
  "signal_bar_date": "2026-12-28",
  "screening_breakdown": {
   "bar_date": "2026-12-28",
-  "generated_at_kst": "2026-12-29 07:28:31.818522+09:00",
+  "generated_at_kst": "2026-12-29 08:22:00.033521+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
@@ -3329,7 +3329,7 @@
     "label": "미통과 · 정예 조건 미충족",
     "signal_date": "2026-12-28",
     "close": 1053.0799560546875,
-    "rsi": 49.88836281909084,
+    "rsi": 49.88836281909083,
     "ma20_gap": -0.553106514314694,
     "volume_ratio": 0.4601502550948379,
     "idx_gap200": -1.4935151362970078,
@@ -3904,7 +3904,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-29T07:31:32.323769+09:00",
+  "updated_at_kst": "2026-12-29T08:22:04.583909+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -5108,7 +5108,7 @@
       "cohort": "US",
       "name": "General Motors",
       "signal_date": "2026-12-28",
-      "close": 90.83000183105469,
+      "close": 90.83000183105467,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
@@ -5363,7 +5363,7 @@
   "paper_added_count": 26,
   "paper_pending_count": 15,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 11.95,
+  "elapsed_sec": 14.42,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -8430,7 +8430,7 @@
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
     "verified_at": null,
     "first_signal_close": 90.83000183105469,
-    "signal_close": 90.83000183105469,
+    "signal_close": 90.83000183105467,
     "status": "PENDING_VERIFY",
     "reason": "개장 전 시세 교차검증 대기",
     "quote_check": {
@@ -8654,7 +8654,7 @@
     "date": "2026-12-28",
     "cohort": "KOSPI",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T07:31:44.280131+09:00",
+    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
     "symbols": 100,
     "raw": 15,
     "regime": "NEUTRAL"
@@ -8663,7 +8663,7 @@
     "date": "2026-12-28",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T07:31:44.280131+09:00",
+    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
     "symbols": 100,
     "raw": 11,
     "regime": "NEUTRAL"
@@ -8672,7 +8672,7 @@
     "date": "2026-12-28",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T07:31:44.280131+09:00",
+    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8681,7 +8681,7 @@
     "date": "2026-12-28",
     "cohort": "SOXL",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T07:31:44.280131+09:00",
+    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8690,7 +8690,7 @@
     "date": "2026-12-28",
     "cohort": "US",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T07:31:44.280131+09:00",
+    "last_checked_at": "2026-12-29T08:22:19.014982+09:00",
     "symbols": 100,
     "raw": 15,
     "regime": "NEUTRAL"
@@ -8935,7 +8935,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-29T07:31:44.280131+09:00",
+  "updated_at_kst": "2026-12-29T08:22:19.014982+09:00",
   "intake_count": 2,
   "processed_through": {
    "KOSPI": "2026-12-28",
