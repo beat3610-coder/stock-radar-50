@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-30 04:59:47.066571+09:00",
+ "generated_at_kst": "2026-12-30 05:45:15.565809+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -2105,7 +2105,7 @@
     "market_index_ma200_gap_pct": -19.15,
     "market_volatility_ratio": 0.72,
     "vix_expanding_percentile": 0.16,
-    "usdkrw_20d_change_pct": 0.05,
+    "usdkrw_20d_change_pct": 0.08,
     "cohort_proxy_ma200_gap_pct": -4.52,
     "condition_failures": {
      "종가 > MA200": 78,
@@ -2424,7 +2424,7 @@
     "market_index_ma200_gap_pct": -15.21,
     "market_volatility_ratio": 0.71,
     "vix_expanding_percentile": 0.16,
-    "usdkrw_20d_change_pct": 0.05,
+    "usdkrw_20d_change_pct": 0.08,
     "cohort_proxy_ma200_gap_pct": -8.64,
     "condition_failures": {
      "종가 > MA200": 64,
@@ -2493,7 +2493,7 @@
     "market_index_ma200_gap_pct": -19.15,
     "market_volatility_ratio": 0.72,
     "vix_expanding_percentile": 0.16,
-    "usdkrw_20d_change_pct": 0.05,
+    "usdkrw_20d_change_pct": 0.08,
     "cohort_proxy_ma200_gap_pct": -32.37,
     "condition_failures": {
      "종가 > MA200": 1,
@@ -2579,7 +2579,7 @@
  "signal_bar_date": "2026-12-29",
  "screening_breakdown": {
   "bar_date": "2026-12-29",
-  "generated_at_kst": "2026-12-30 04:59:47.066571+09:00",
+  "generated_at_kst": "2026-12-30 05:45:15.565809+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
@@ -3437,7 +3437,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-30T04:59:52.844548+09:00",
+  "updated_at_kst": "2026-12-30T05:45:20.128831+09:00",
   "total_n": 3,
   "buy_n": 0,
   "watch_n": 3,
@@ -5098,7 +5098,7 @@
   "paper_added_count": 0,
   "paper_pending_count": 53,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 36.07,
+  "elapsed_sec": 42.08,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -9662,7 +9662,7 @@
     "date": "2026-12-29",
     "cohort": "KOSPI",
     "captured_at": "2026-12-29T21:40:39.559174+09:00",
-    "last_checked_at": "2026-12-30T05:00:28.949776+09:00",
+    "last_checked_at": "2026-12-30T05:46:02.233830+09:00",
     "symbols": 100,
     "raw": 18,
     "regime": "NEUTRAL"
@@ -9671,7 +9671,7 @@
     "date": "2026-12-29",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-29T21:40:39.559174+09:00",
-    "last_checked_at": "2026-12-30T05:00:28.949776+09:00",
+    "last_checked_at": "2026-12-30T05:46:02.233830+09:00",
     "symbols": 100,
     "raw": 21,
     "regime": "NEUTRAL"
@@ -9680,7 +9680,7 @@
     "date": "2026-12-29",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-29T21:40:39.559174+09:00",
-    "last_checked_at": "2026-12-30T05:00:28.949776+09:00",
+    "last_checked_at": "2026-12-30T05:46:02.233830+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -9975,7 +9975,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-30T05:00:28.949776+09:00",
+  "updated_at_kst": "2026-12-30T05:46:02.233830+09:00",
   "intake_count": 3,
   "processed_through": {
    "KOSPI": "2026-12-29",
