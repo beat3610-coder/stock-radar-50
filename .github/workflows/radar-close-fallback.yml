@@ -6,7 +6,10 @@ on:
     paths:
       - '.github/workflows/radar-close-fallback.yml'
   schedule:
-    # Spread away from the busiest hour boundaries; KST 21:13, 21:45, 22:37.
+    # First passes after KRX close: KST 16:47 and 18:23. Existing health checks skip complete sessions.
+    - cron: '47 7 * * 1-5'
+    - cron: '23 9 * * 1-5'
+    # Evening recovery passes: KST 21:13, 21:45, 22:37.
     - cron: '13 12 * * 1-5'
     - cron: '45 12 * * 1-5'
     - cron: '37 13 * * 1-5'
