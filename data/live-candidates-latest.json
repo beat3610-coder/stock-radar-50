@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-29 13:54:21.694670+09:00",
+ "generated_at_kst": "2026-12-29 14:13:14.804138+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -7,7 +7,7 @@
   "universe": {
    "source": {
     "KOSPI": "Naver stock API KOSPI marketSum current ranking / 2026-12-29 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 3)",
-    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-29 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 7)",
+    "KOSDAQ": "Naver stock API KOSDAQ marketSum current ranking / 2026-12-29 / research-only snapshot (not PIT) / 업종 네이버 증권 100/100 확인 (실시간 8)",
     "resolved_on": "2026-12-29",
     "NASDAQ100": "Wikipedia Nasdaq-100 구성 목록 / 조회일 2026-12-29 (공식 12/21 정기변경 반영 대조)"
    },
@@ -43,8 +43,8 @@
   "recent_bars": 12,
   "earnings": {
    "key_present": true,
-   "requested": 5,
-   "available": 5,
+   "requested": 4,
+   "available": 4,
    "errors": [],
    "mode": "opendart"
   }
@@ -167,13 +167,13 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "034020": {
-   "source": "fdr NAVER:034020 validated same-session cache (2694 bars; through 2026-12-28)",
+  "006400": {
+   "source": "fdr NAVER:006400 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "006400": {
-   "source": "fdr NAVER:006400 validated same-session cache (2694 bars; through 2026-12-28)",
+  "034020": {
+   "source": "fdr NAVER:034020 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -207,13 +207,13 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "138040": {
-   "source": "fdr NAVER:138040 validated same-session cache (2694 bars; through 2026-12-28)",
+  "018260": {
+   "source": "fdr NAVER:018260 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "018260": {
-   "source": "fdr NAVER:018260 validated same-session cache (2694 bars; through 2026-12-28)",
+  "138040": {
+   "source": "fdr NAVER:138040 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -222,15 +222,15 @@
    "last": "2026-12-28",
    "bars": 2670
   },
-  "316140": {
-   "source": "fdr NAVER:316140 validated same-session cache (1934 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1934
-  },
   "005490": {
    "source": "fdr NAVER:005490 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "316140": {
+   "source": "fdr NAVER:316140 validated same-session cache (1934 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 1934
   },
   "298040": {
    "source": "fdr NAVER:298040 validated same-session cache (2075 bars; through 2026-12-28)",
@@ -272,13 +272,13 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "042660": {
-   "source": "fdr NAVER:042660 validated same-session cache (2694 bars; through 2026-12-28)",
+  "096770": {
+   "source": "fdr NAVER:096770 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "096770": {
-   "source": "fdr NAVER:096770 validated same-session cache (2694 bars; through 2026-12-28)",
+  "042660": {
+   "source": "fdr NAVER:042660 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -287,15 +287,15 @@
    "last": "2026-12-28",
    "bars": 2670
   },
-  "003550": {
-   "source": "fdr NAVER:003550 validated same-session cache (2676 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2676
-  },
   "003670": {
    "source": "fdr NAVER:003670 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "003550": {
+   "source": "fdr NAVER:003550 validated same-session cache (2676 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2676
   },
   "042700": {
    "source": "fdr NAVER:042700 validated same-session cache (2674 bars; through 2026-12-28)",
@@ -412,15 +412,15 @@
    "last": "2026-12-28",
    "bars": 1316
   },
-  "443060": {
-   "source": "fdr NAVER:443060 validated same-session cache (643 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 643
-  },
   "005940": {
    "source": "fdr NAVER:005940 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "443060": {
+   "source": "fdr NAVER:443060 validated same-session cache (643 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 643
   },
   "071050": {
    "source": "fdr NAVER:071050 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -432,13 +432,13 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "064350": {
-   "source": "fdr NAVER:064350 validated same-session cache (2694 bars; through 2026-12-28)",
+  "011070": {
+   "source": "fdr NAVER:011070 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "011070": {
-   "source": "fdr NAVER:011070 validated same-session cache (2694 bars; through 2026-12-28)",
+  "064350": {
+   "source": "fdr NAVER:064350 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -502,15 +502,15 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "000100": {
-   "source": "fdr NAVER:000100 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
-  },
   "128940": {
    "source": "fdr NAVER:128940 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "000100": {
+   "source": "fdr NAVER:000100 validated same-session cache (2691 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2691
   },
   "007660": {
    "source": "fdr NAVER:007660 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -577,15 +577,15 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "138930": {
-   "source": "fdr NAVER:138930 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
   "001440": {
    "source": "fdr NAVER:001440 validated same-session cache (2666 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2666
+  },
+  "138930": {
+   "source": "fdr NAVER:138930 validated same-session cache (2694 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2694
   },
   "196170": {
    "source": "fdr NAVER:196170 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -617,30 +617,30 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "310210": {
-   "source": "fdr NAVER:310210 validated same-session cache (1103 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1103
-  },
   "053800": {
    "source": "fdr NAVER:053800 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "310210": {
+   "source": "fdr NAVER:310210 validated same-session cache (1103 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 1103
   },
   "108490": {
    "source": "fdr NAVER:108490 validated same-session cache (2006 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2006
   },
-  "222800": {
-   "source": "fdr NAVER:222800 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
   "058470": {
    "source": "fdr NAVER:058470 validated same-session cache (2683 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2683
+  },
+  "222800": {
+   "source": "fdr NAVER:222800 validated same-session cache (2694 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2694
   },
   "028300": {
    "source": "fdr NAVER:028300 validated same-session cache (2693 bars; through 2026-12-28)",
@@ -672,23 +672,23 @@
    "last": "2026-12-28",
    "bars": 1968
   },
-  "437730": {
-   "source": "fdr NAVER:437730 validated same-session cache (674 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 674
-  },
   "226950": {
    "source": "fdr NAVER:226950 validated same-session cache (2072 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2072
   },
-  "141080": {
-   "source": "fdr NAVER:141080 validated same-session cache (2694 bars; through 2026-12-28)",
+  "087010": {
+   "source": "fdr NAVER:087010 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "087010": {
-   "source": "fdr NAVER:087010 validated same-session cache (2694 bars; through 2026-12-28)",
+  "437730": {
+   "source": "fdr NAVER:437730 validated same-session cache (674 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 674
+  },
+  "141080": {
+   "source": "fdr NAVER:141080 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -782,28 +782,18 @@
    "last": "2026-12-28",
    "bars": 2271
   },
-  "357780": {
-   "source": "fdr NAVER:357780 validated same-session cache (1566 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1566
-  },
   "237690": {
    "source": "fdr NAVER:237690 validated same-session cache (2579 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2579
   },
+  "357780": {
+   "source": "fdr NAVER:357780 validated same-session cache (1566 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 1566
+  },
   "078600": {
    "source": "fdr NAVER:078600 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "440110": {
-   "source": "fdr NAVER:440110 validated same-session cache (796 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 796
-  },
-  "035900": {
-   "source": "fdr NAVER:035900 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -812,10 +802,25 @@
    "last": "2026-12-28",
    "bars": 2407
   },
+  "035900": {
+   "source": "fdr NAVER:035900 validated same-session cache (2694 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2694
+  },
+  "347850": {
+   "source": "fdr NAVER:347850 validated same-session cache (646 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 646
+  },
   "214150": {
    "source": "fdr NAVER:214150 validated same-session cache (2649 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2649
+  },
+  "440110": {
+   "source": "fdr NAVER:440110 validated same-session cache (796 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 796
   },
   "080220": {
    "source": "fdr NAVER:080220 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -826,11 +831,6 @@
    "source": "fdr NAVER:098460 validated same-session cache (2691 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2691
-  },
-  "347850": {
-   "source": "fdr NAVER:347850 validated same-session cache (646 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 646
   },
   "005290": {
    "source": "fdr NAVER:005290 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -872,25 +872,25 @@
    "last": "2026-12-28",
    "bars": 2694
   },
-  "204270": {
-   "source": "fdr NAVER:204270 validated same-session cache (1673 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1673
-  },
   "950260": {
    "source": "fdr NAVER:950260 validated same-session cache (90 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 90
   },
-  "003380": {
-   "source": "fdr NAVER:003380 validated same-session cache (2327 bars; through 2026-12-28)",
+  "204270": {
+   "source": "fdr NAVER:204270 validated same-session cache (1673 bars; through 2026-12-28)",
    "last": "2026-12-28",
-   "bars": 2327
+   "bars": 1673
   },
   "293490": {
    "source": "fdr NAVER:293490 validated same-session cache (1542 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1542
+  },
+  "003380": {
+   "source": "fdr NAVER:003380 validated same-session cache (2327 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2327
   },
   "007390": {
    "source": "fdr NAVER:007390 validated same-session cache (2692 bars; through 2026-12-28)",
@@ -907,15 +907,15 @@
    "last": "2026-12-28",
    "bars": 2640
   },
-  "060370": {
-   "source": "fdr NAVER:060370 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
   "100790": {
    "source": "fdr NAVER:100790 validated same-session cache (1913 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 1913
+  },
+  "060370": {
+   "source": "fdr NAVER:060370 validated same-session cache (2694 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2694
   },
   "096530": {
    "source": "fdr NAVER:096530 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -932,30 +932,25 @@
    "last": "2026-12-28",
    "bars": 820
   },
-  "468530": {
-   "source": "fdr NAVER:468530 validated same-session cache (346 bars; through 2026-12-28)",
+  "131970": {
+   "source": "fdr NAVER:131970 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
-   "bars": 346
+   "bars": 2694
   },
   "140860": {
    "source": "fdr NAVER:140860 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "131970": {
-   "source": "fdr NAVER:131970 validated same-session cache (2694 bars; through 2026-12-28)",
+  "468530": {
+   "source": "fdr NAVER:468530 validated same-session cache (346 bars; through 2026-12-28)",
    "last": "2026-12-28",
-   "bars": 2694
+   "bars": 346
   },
   "089030": {
    "source": "fdr NAVER:089030 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
-  },
-  "328130": {
-   "source": "fdr NAVER:328130 validated same-session cache (1084 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1084
   },
   "099320": {
    "source": "fdr NAVER:099320 validated same-session cache (2694 bars; through 2026-12-28)",
@@ -977,6 +972,11 @@
    "last": "2026-12-28",
    "bars": 2694
   },
+  "328130": {
+   "source": "fdr NAVER:328130 validated same-session cache (1084 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 1084
+  },
   "295310": {
    "source": "fdr NAVER:295310 validated same-session cache (608 bars; through 2026-12-28)",
    "last": "2026-12-28",
@@ -987,20 +987,20 @@
    "last": "2026-12-28",
    "bars": 2681
   },
-  "420770": {
-   "source": "fdr NAVER:420770 validated same-session cache (876 bars; through 2026-12-28)",
+  "082920": {
+   "source": "fdr NAVER:082920 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
-   "bars": 876
+   "bars": 2694
   },
   "121600": {
    "source": "fdr NAVER:121600 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
-  "082920": {
-   "source": "fdr NAVER:082920 validated same-session cache (2694 bars; through 2026-12-28)",
+  "420770": {
+   "source": "fdr NAVER:420770 validated same-session cache (876 bars; through 2026-12-28)",
    "last": "2026-12-28",
-   "bars": 2694
+   "bars": 876
   },
   "356860": {
    "source": "fdr NAVER:356860 validated same-session cache (1479 bars; through 2026-12-28)",
@@ -1022,15 +1022,15 @@
    "last": "2026-12-28",
    "bars": 2692
   },
-  "089970": {
-   "source": "fdr NAVER:089970 validated same-session cache (2047 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2047
-  },
   "127120": {
    "source": "fdr NAVER:127120 validated same-session cache (2692 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2692
+  },
+  "089970": {
+   "source": "fdr NAVER:089970 validated same-session cache (2047 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2047
   },
   "160190": {
    "source": "fdr NAVER:160190 validated same-session cache (608 bars; through 2026-12-28)",
@@ -1047,11 +1047,6 @@
    "last": "2026-12-28",
    "bars": 1837
   },
-  "122870": {
-   "source": "fdr NAVER:122870 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
   "253450": {
    "source": "fdr NAVER:253450 validated same-session cache (2229 bars; through 2026-12-28)",
    "last": "2026-12-28",
@@ -1061,6 +1056,16 @@
    "source": "fdr NAVER:035760 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
+  },
+  "122870": {
+   "source": "fdr NAVER:122870 validated same-session cache (2694 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 2694
+  },
+  "466100": {
+   "source": "fdr NAVER:466100 validated same-session cache (529 bars; through 2026-12-28)",
+   "last": "2026-12-28",
+   "bars": 529
   },
   "476830": {
    "source": "fdr NAVER:476830 validated same-session cache (250 bars; through 2026-12-28)",
@@ -1072,18 +1077,13 @@
    "last": "2026-12-28",
    "bars": 1402
   },
-  "466100": {
-   "source": "FinanceDataReader NAVER:466100 (529 bars)",
-   "last": "2026-12-28",
-   "bars": 529
-  },
   "281740": {
    "source": "fdr NAVER:281740 validated same-session cache (2172 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2172
   },
-  "093320": {
-   "source": "fdr NAVER:093320 validated same-session cache (2694 bars; through 2026-12-28)",
+  "032190": {
+   "source": "fdr NAVER:032190 validated same-session cache (2694 bars; through 2026-12-28)",
    "last": "2026-12-28",
    "bars": 2694
   },
@@ -1615,8 +1615,8 @@
  "stale_market_index": {},
  "price_retry_recovered": [],
  "disclosure": {
-  "requested": 5,
-  "available": 5,
+  "requested": 4,
+  "available": 4,
   "scope": "신호 후보 종목만 조회"
  },
  "flow": {
@@ -2046,349 +2046,17 @@
    "raw_signal_n": 0,
    "quote_blocked_n": 0,
    "counts_by_stage": {
-    "A": 10,
-    "B": 5,
-    "B+D": 4,
+    "A": 4,
+    "B": 1,
+    "B+D": 0,
     "C": 0,
     "D": 0,
-    "B+D+E": 4
+    "B+D+E": 0
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
    "today_signals": [],
    "recent_signals": [
-    {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-24",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 176800.0,
-     "atr": 2728.59,
-     "atr_pct": 1.54,
-     "rsi": 64.84,
-     "adx": 25.65,
-     "ma200": 133371.0,
-     "stop": 172161.39,
-     "take": 184685.64,
-     "risk_pct": 2.62,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 32.56,
-     "signal_volatility_20d_pct": 0.4754,
-     "relative_strength_60d_pct": 41.71,
-     "market_ma200_gap_pct": -10.37,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": 0.0,
-      "volume_ratio": 0.7861,
-      "inst_5d_to_turnover": 7.745e-06,
-      "rsi": 64.84,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": true,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 28,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 38,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": true,
-       "reason": null
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": true,
-       "reason": null
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
-    {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-23",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 176500.0,
-     "atr": 2784.64,
-     "atr_pct": 1.58,
-     "rsi": 64.15,
-     "adx": 25.91,
-     "ma200": 133038.0,
-     "stop": 171766.11,
-     "take": 184547.61,
-     "risk_pct": 2.68,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 32.67,
-     "signal_volatility_20d_pct": 0.5301,
-     "relative_strength_60d_pct": 32.77,
-     "market_ma200_gap_pct": -7.7,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": 0.0,
-      "volume_ratio": 0.4696,
-      "inst_5d_to_turnover": 6.113e-06,
-      "rsi": 64.15,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": true,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 27,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 37,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": true,
-       "reason": null
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": true,
-       "reason": null
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
-    {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-22",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 175300.0,
-     "atr": 2821.92,
-     "atr_pct": 1.61,
-     "rsi": 61.37,
-     "adx": 26.66,
-     "ma200": 132654.5,
-     "stop": 170502.73,
-     "take": 183455.35,
-     "risk_pct": 2.74,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 32.15,
-     "signal_volatility_20d_pct": 0.5377,
-     "relative_strength_60d_pct": 37.49,
-     "market_ma200_gap_pct": -11.07,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -0.57,
-      "volume_ratio": 0.7923,
-      "inst_5d_to_turnover": 4.2472e-06,
-      "rsi": 61.37,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": true,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 26,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 36,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": true,
-       "reason": null
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": true,
-       "reason": null
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
-    {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-21",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 174500.0,
-     "atr": 2823.61,
-     "atr_pct": 1.62,
-     "rsi": 59.41,
-     "adx": 27.57,
-     "ma200": 132346.5,
-     "stop": 169699.87,
-     "take": 182660.22,
-     "risk_pct": 2.75,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 31.85,
-     "signal_volatility_20d_pct": 0.5719,
-     "relative_strength_60d_pct": 25.81,
-     "market_ma200_gap_pct": -9.86,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -1.02,
-      "volume_ratio": 0.4691,
-      "inst_5d_to_turnover": 2.8011e-06,
-      "rsi": 59.41,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": true,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 25,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 35,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": true,
-       "reason": null
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": true,
-       "reason": null
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
     {
      "ticker": "241710",
      "cohort": "KOSDAQ",
@@ -2411,8 +2079,8 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 27.79,
      "signal_volatility_20d_pct": 4.3838,
-     "relative_strength_60d_pct": -6.9,
-     "market_ma200_gap_pct": -12.88,
+     "relative_strength_60d_pct": -3.68,
+     "market_ma200_gap_pct": -14.5,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2473,89 +2141,6 @@
      "name": "코스메카코리아"
     },
     {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-17",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 175000.0,
-     "atr": 2962.88,
-     "atr_pct": 1.69,
-     "rsi": 61.77,
-     "adx": 28.77,
-     "ma200": 131787.5,
-     "stop": 169963.1,
-     "take": 183562.73,
-     "risk_pct": 2.88,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 32.79,
-     "signal_volatility_20d_pct": 0.6201,
-     "relative_strength_60d_pct": 28.1,
-     "market_ma200_gap_pct": -12.88,
-     "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -0.74,
-      "volume_ratio": 0.3756,
-      "inst_5d_to_turnover": -5.9238e-06,
-      "rsi": 61.77,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": false,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 23,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 11.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 31,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
-    {
      "ticker": "241710",
      "cohort": "KOSDAQ",
      "strategy": "trend_pullback",
@@ -2577,8 +2162,8 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 25.94,
      "signal_volatility_20d_pct": 4.9522,
-     "relative_strength_60d_pct": -11.83,
-     "market_ma200_gap_pct": -11.99,
+     "relative_strength_60d_pct": -8.83,
+     "market_ma200_gap_pct": -14.44,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2660,8 +2245,8 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 25.24,
      "signal_volatility_20d_pct": 4.9931,
-     "relative_strength_60d_pct": -7.9,
-     "market_ma200_gap_pct": -10.19,
+     "relative_strength_60d_pct": -6.55,
+     "market_ma200_gap_pct": -11.33,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2722,89 +2307,6 @@
      "name": "코스메카코리아"
     },
     {
-     "ticker": "093320",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-11",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 175400.0,
-     "atr": 3233.46,
-     "atr_pct": 1.84,
-     "rsi": 64.76,
-     "adx": 30.09,
-     "ma200": 130807.5,
-     "stop": 169903.11,
-     "take": 184744.71,
-     "risk_pct": 3.13,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 34.09,
-     "signal_volatility_20d_pct": 0.6122,
-     "relative_strength_60d_pct": 30.26,
-     "market_ma200_gap_pct": -18.16,
-     "market_regime": "RISK_OFF",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -0.51,
-      "volume_ratio": 1.6538,
-      "inst_5d_to_turnover": -3.4526e-06,
-      "rsi": 64.76,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": false,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 19,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 10.0,
-     "rev_yoy_pct": 12.830295484181198,
-     "op_yoy_pct": 53.53752463987065,
-     "ni_yoy_pct": 17.44927955914275,
-     "rev_qoq_pct": 4.771354118926063,
-     "op_qoq_pct": 8.016237935137326,
-     "opm_pct": 21.38778918620197,
-     "opm_yoy_delta_pp": 5.6705202039593985,
-     "earnings_momentum": 52.34418360886039,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 25,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "MARKET_REGIME_RISK_OFF"
-      }
-     },
-     "name": "케이아이엔엑스"
-    },
-    {
      "ticker": "251970",
      "cohort": "KOSDAQ",
      "strategy": "trend_pullback",
@@ -2826,8 +2328,8 @@
      "rr_planned": 1.7,
      "signal_trend_200_pct": 50.51,
      "signal_volatility_20d_pct": 3.1247,
-     "relative_strength_60d_pct": 50.7,
-     "market_ma200_gap_pct": -12.03,
+     "relative_strength_60d_pct": 49.79,
+     "market_ma200_gap_pct": -12.38,
      "market_regime": "NEUTRAL",
      "disclosure_data_available": true,
      "elite": {
@@ -2896,25 +2398,17 @@
     "market_volatility_ratio": 0.72,
     "vix_expanding_percentile": 0.05,
     "usdkrw_20d_change_pct": -0.77,
-    "cohort_proxy_ma200_gap_pct": -13.06,
+    "cohort_proxy_ma200_gap_pct": -14.07,
     "condition_failures": {
      "종가 > MA200": 66,
      "PDI > MDI": 40,
-     "MA200 20일 상승": 72,
-     "MA60 > MA200": 76,
+     "MA200 20일 상승": 73,
+     "MA60 > MA200": 77,
      "ATR/가격 0.6~7.5%": 43,
      "ADX >= 18": 48,
-     "종가 <= MA20×1.08": 14
+     "종가 <= MA20×1.08": 15
     },
     "near_misses": [
-     {
-      "ticker": "093320",
-      "close": 176100.0,
-      "breakout_pct": -0.79,
-      "rsi": 61.9,
-      "adx": 26.1,
-      "volume_ratio": 0.9
-     },
      {
       "ticker": "251970",
       "close": 72000.0,
@@ -3039,7 +2533,7 @@
   "나스닥100은 B+D+E 대신 연구 기준(DIP_deep_idxpb_band, 기대 승률 55% 안팎)으로 판정했습니다. TIGER 커버드콜 2종과 SOXL은 표본 부족(기준 없음)입니다.",
   "이 화면은 오늘 종가의 원신호에 감사 게이트를 그대로 적용한 결과이며, 게이트 기준·기간 상수는 감사와 동일합니다. 감사 표본(63종목)과 달리 검사 대상만 앱 본화면과 같은 코스피 100·코스닥 100으로 넓혔습니다.",
   "원신호는 단일 전략이 아니라 5패턴 합산(고점 돌파형·눌림목 반등형·MACD 재상승형·눌림목 균형형·MACD 균형형) 중 하나라도 통과한 종목이며, 같은 종목·같은 날에 여러 패턴이 겹치면 한 줄로 합쳐 패턴 이름만 모두 적었습니다. B+D+E·S+ 4조건 판정 기준은 패턴과 무관하게 종목·신호일 단위로 동일합니다.",
-  "공시·실적은 검사 200종목 중 원신호(진입 패턴)가 나온 5종목만 조회했습니다. 신호가 없는 종목은 게이트 입력이 필요하지 않아 조회하지 않았습니다.",
+  "공시·실적은 검사 200종목 중 원신호(진입 패턴)가 나온 4종목만 조회했습니다. 신호가 없는 종목은 게이트 입력이 필요하지 않아 조회하지 않았습니다.",
   "연구용입니다. 실전 매수 승인이 아니며 주문 기능은 없습니다."
  ],
  "supply_fallback_log": {
@@ -3050,7 +2544,7 @@
  "signal_bar_date": "2026-12-28",
  "screening_breakdown": {
   "bar_date": "2026-12-28",
-  "generated_at_kst": "2026-12-29 13:54:21.694670+09:00",
+  "generated_at_kst": "2026-12-29 14:13:14.804138+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
@@ -3904,7 +3398,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-29T13:54:26.998139+09:00",
+  "updated_at_kst": "2026-12-29T14:13:17.813034+09:00",
   "total_n": 2,
   "buy_n": 0,
   "watch_n": 2,
@@ -3912,9 +3406,9 @@
  },
  "general_watch": {
   "status": "partial",
-  "count": 45,
-  "general_only_count": 45,
-  "combined_watch_count": 45,
+  "count": 44,
+  "general_only_count": 44,
+  "combined_watch_count": 44,
   "checked": 298,
   "total": 303,
   "groups": {
@@ -3955,36 +3449,6 @@
       "elite": {}
      },
      {
-      "ticker": "138040",
-      "cohort": "KOSPI",
-      "name": "메리츠금융지주",
-      "signal_date": "2026-12-28",
-      "close": 133600.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 134300.0,
-       "difference_pct": 0.5212,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": false,
-      "paper_eligible": true,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
       "ticker": "018260",
       "cohort": "KOSPI",
       "name": "삼성에스디에스",
@@ -4005,6 +3469,36 @@
        "tolerance_pct": 0.5,
        "secondary_close": 303500.0,
        "difference_pct": 1.4827,
+       "secondary_date": "2026-12-28"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "138040",
+      "cohort": "KOSPI",
+      "name": "메리츠금융지주",
+      "signal_date": "2026-12-28",
+      "close": 133600.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-28",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "mismatch",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "tolerance_pct": 0.5,
+       "secondary_close": 134300.0,
+       "difference_pct": 0.5212,
        "secondary_date": "2026-12-28"
       },
       "quote_blocked": false,
@@ -4810,36 +4304,6 @@
       "paper_block_reason": null,
       "stages": {},
       "elite": {}
-     },
-     {
-      "ticker": "093320",
-      "cohort": "KOSDAQ",
-      "name": "케이아이엔엑스",
-      "signal_date": "2026-12-28",
-      "close": 176100.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 178300.0,
-       "difference_pct": 1.2339,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": false,
-      "paper_eligible": true,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
      }
     ],
     "failed": [
@@ -4849,12 +4313,12 @@
      }
     ],
     "quote_excluded": 3,
-    "verification_requests": 14,
+    "verification_requests": 13,
     "quote_budget_excluded": 0,
     "status": "partial",
-    "count": 14,
-    "paper_eligible_count": 11,
-    "paper_added_count": 11,
+    "count": 13,
+    "paper_eligible_count": 10,
+    "paper_added_count": 10,
     "paper_pending_count": 0
    },
    "TIGER_ETF": {
@@ -5360,10 +4824,10 @@
     "paper_pending_count": 15
    }
   },
-  "paper_added_count": 26,
+  "paper_added_count": 25,
   "paper_pending_count": 15,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 15.91,
+  "elapsed_sec": 11.69,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -8681,7 +8145,7 @@
     "date": "2026-12-28",
     "cohort": "SOXL",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T13:54:42.927761+09:00",
+    "last_checked_at": "2026-12-29T14:13:29.514713+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8690,7 +8154,7 @@
     "date": "2026-12-28",
     "cohort": "US",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T13:54:42.927761+09:00",
+    "last_checked_at": "2026-12-29T14:13:29.514713+09:00",
     "symbols": 100,
     "raw": 15,
     "regime": "NEUTRAL"
@@ -8935,7 +8399,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-29T13:54:42.927761+09:00",
+  "updated_at_kst": "2026-12-29T14:13:29.514713+09:00",
   "intake_count": 2,
   "processed_through": {
    "KOSPI": "2026-12-28",
