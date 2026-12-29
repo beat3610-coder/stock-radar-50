@@ -2,7 +2,7 @@
  "schema_version": 1,
  "kind": "live_signal_ledger",
  "created_at_kst": "2026-12-20T18:12:07.088814+09:00",
- "updated_at_kst": "2026-12-29T14:13:17.813034+09:00",
+ "updated_at_kst": "2026-12-29T21:40:22.469513+09:00",
  "hold_days": 10,
  "horizons": [
   5,
@@ -40,7 +40,7 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배)",
    "recorded_at_kst": "2026-12-23T21:44:25.357875+09:00",
-   "last_updated_kst": "2026-12-29T14:13:17.813034+09:00",
+   "last_updated_kst": "2026-12-29T21:40:22.469513+09:00",
    "entry_date": "2026-12-24",
    "entry_open": 175500.0,
    "entry_gap_pct": -0.567,
@@ -86,7 +86,7 @@
    "s_plus": false,
    "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)",
    "recorded_at_kst": "2026-12-24T20:10:18.314543+09:00",
-   "last_updated_kst": "2026-12-29T14:13:17.813034+09:00",
+   "last_updated_kst": "2026-12-29T21:40:22.469513+09:00",
    "entry_date": "2026-12-28",
    "entry_open": 176700.0,
    "entry_gap_pct": -0.057,
@@ -107,15 +107,63 @@
    "notes": [
     "price_history_unavailable"
    ]
+  },
+  {
+   "id": "KOSPI:028050:2026-12-29",
+   "cohort": "KOSPI",
+   "ticker": "028050",
+   "name": "삼성E&A",
+   "grade": "🟡 관심",
+   "grade_reason": "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)",
+   "grade_history": [],
+   "signal_date": "2026-12-29",
+   "strategy": "trend_pullback",
+   "patterns": [
+    "trend_pullback",
+    "trend_pullback_balanced"
+   ],
+   "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+   "signal_close": 71600.0,
+   "stop": 66150.51,
+   "take": 80864.13,
+   "risk_pct": 7.61,
+   "rr_planned": 1.7,
+   "market_regime": "NEUTRAL",
+   "s_plus": false,
+   "s_plus_failed": "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)",
+   "inst_buy_d1_fallback": null,
+   "inst_buy_d1_fallback_date": null,
+   "inst_buy_d1_fallback_reason": null,
+   "recorded_at_kst": "2026-12-29T21:40:22.469513+09:00",
+   "last_updated_kst": "2026-12-29T21:40:22.469513+09:00",
+   "entry_date": null,
+   "entry_open": null,
+   "entry_gap_pct": null,
+   "tracking_status": "WAITING_ENTRY",
+   "trading_days_tracked": 0,
+   "first_event": null,
+   "first_event_date": null,
+   "first_event_day": null,
+   "outcomes": {
+    "5d": null,
+    "10d": null
+   },
+   "last_observed": {
+    "date": "2026-12-29",
+    "close": 71600.0,
+    "bars_after_signal": 0
+   },
+   "notes": []
   }
  ],
  "summary": {
-  "updated_at_kst": "2026-12-29T14:13:17.813034+09:00",
-  "total_n": 2,
+  "updated_at_kst": "2026-12-29T21:40:22.469513+09:00",
+  "total_n": 3,
   "buy_n": 0,
-  "watch_n": 2,
+  "watch_n": 3,
   "status_counts": {
-   "TRACKING": 2
+   "TRACKING": 2,
+   "WAITING_ENTRY": 1
   },
   "by_grade": {
    "🟢 매수": {
@@ -162,9 +210,9 @@
     }
    },
    "🟡 관심": {
-    "n": 2,
+    "n": 3,
     "with_entry_n": 2,
-    "waiting_entry_n": 0,
+    "waiting_entry_n": 1,
     "tracking_n": 2,
     "closed_n": 0,
     "target_hit_n": 0,
@@ -208,5 +256,7 @@
   "empty_buy_message": "아직 누적된 실전 🟢 매수 신호 0건 — 다음 신호 발생 시 자동 기록·추적됩니다",
   "note": "방향 적중 = 신호일 종가 → h거래일 뒤 종가 상승 여부. 실제 매수 수익률 = 다음 거래일 시초가 → h거래일 뒤 종가(왕복비용 0.35% 전·후 병기). 두 값을 섞어 하나의 승률로 읽지 않습니다."
  },
- "last_run_new_signal_ids": []
+ "last_run_new_signal_ids": [
+  "KOSPI:028050:2026-12-29"
+ ]
 }

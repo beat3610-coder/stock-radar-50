@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-29 14:13:14.804138+09:00",
+ "generated_at_kst": "2026-12-29 21:40:18.050652+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -51,13 +51,13 @@
  },
  "market_series": {
   "KOSPI": {
-   "status": "cache",
-   "last_date": "2026-12-28",
+   "status": "ok",
+   "last_date": "2026-12-29",
    "source": "FinanceDataReader KS11"
   },
   "KOSDAQ": {
-   "status": "cache",
-   "last_date": "2026-12-28",
+   "status": "ok",
+   "last_date": "2026-12-29",
    "source": "FinanceDataReader KQ11"
   },
   "SP500": {
@@ -88,1014 +88,1014 @@
  },
  "price_sources": {
   "005930": {
-   "source": "fdr NAVER:005930 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
+   "source": "FinanceDataReader NAVER:005930 (2692 bars)",
+   "last": "2026-12-29",
+   "bars": 2692
   },
   "000660": {
-   "source": "fdr NAVER:000660 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:000660 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "402340": {
-   "source": "fdr NAVER:402340 validated same-session cache (1243 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1243
+   "source": "fdr NAVER:402340 incremental (1244 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1244
   },
   "373220": {
-   "source": "fdr NAVER:373220 validated same-session cache (1201 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1201
+   "source": "fdr NAVER:373220 incremental (1202 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1202
   },
   "207940": {
-   "source": "fdr NAVER:207940 validated same-session cache (2484 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2484
+   "source": "fdr NAVER:207940 incremental (2485 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2485
   },
   "009150": {
-   "source": "fdr NAVER:009150 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:009150 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "005380": {
-   "source": "fdr NAVER:005380 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:005380 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "032830": {
-   "source": "fdr NAVER:032830 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:032830 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "068270": {
-   "source": "fdr NAVER:068270 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:068270 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "105560": {
-   "source": "fdr NAVER:105560 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:105560 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "028260": {
-   "source": "fdr NAVER:028260 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:028260 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "000270": {
-   "source": "fdr NAVER:000270 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:000270 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "012330": {
-   "source": "fdr NAVER:012330 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "012450": {
-   "source": "fdr NAVER:012450 validated same-session cache (2676 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2676
+   "source": "fdr NAVER:012330 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "055550": {
-   "source": "fdr NAVER:055550 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "034730": {
-   "source": "fdr NAVER:034730 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "006400": {
-   "source": "fdr NAVER:006400 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "034020": {
-   "source": "fdr NAVER:034020 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "086790": {
-   "source": "fdr NAVER:086790 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "329180": {
-   "source": "fdr NAVER:329180 validated same-session cache (1289 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1289
-  },
-  "066570": {
-   "source": "fdr NAVER:066570 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "000810": {
-   "source": "fdr NAVER:000810 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "035420": {
-   "source": "fdr NAVER:035420 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
-  },
-  "010120": {
-   "source": "fdr NAVER:010120 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "018260": {
-   "source": "fdr NAVER:018260 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "138040": {
-   "source": "fdr NAVER:138040 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "011200": {
-   "source": "fdr NAVER:011200 validated same-session cache (2670 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2670
-  },
-  "005490": {
-   "source": "fdr NAVER:005490 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "316140": {
-   "source": "fdr NAVER:316140 validated same-session cache (1934 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1934
-  },
-  "298040": {
-   "source": "fdr NAVER:298040 validated same-session cache (2075 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2075
-  },
-  "267260": {
-   "source": "fdr NAVER:267260 validated same-session cache (2363 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2363
-  },
-  "010130": {
-   "source": "fdr NAVER:010130 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "051910": {
-   "source": "fdr NAVER:051910 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "009540": {
-   "source": "fdr NAVER:009540 validated same-session cache (2669 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2669
-  },
-  "015760": {
-   "source": "fdr NAVER:015760 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "086280": {
-   "source": "fdr NAVER:086280 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "033780": {
-   "source": "fdr NAVER:033780 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "096770": {
-   "source": "fdr NAVER:096770 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "042660": {
-   "source": "fdr NAVER:042660 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "017670": {
-   "source": "fdr NAVER:017670 validated same-session cache (2670 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2670
-  },
-  "003670": {
-   "source": "fdr NAVER:003670 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "003550": {
-   "source": "fdr NAVER:003550 validated same-session cache (2676 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2676
-  },
-  "042700": {
-   "source": "fdr NAVER:042700 validated same-session cache (2674 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2674
-  },
-  "272210": {
-   "source": "fdr NAVER:272210 validated same-session cache (1748 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1748
-  },
-  "024110": {
-   "source": "fdr NAVER:024110 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "006800": {
-   "source": "fdr NAVER:006800 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "028050": {
-   "source": "fdr NAVER:028050 validated same-session cache (2684 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2684
-  },
-  "035720": {
-   "source": "fdr NAVER:035720 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
-  },
-  "010140": {
-   "source": "fdr NAVER:010140 validated same-session cache (2682 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2682
-  },
-  "307950": {
-   "source": "fdr NAVER:307950 validated same-session cache (1904 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1904
-  },
-  "267250": {
-   "source": "fdr NAVER:267250 validated same-session cache (2360 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2360
-  },
-  "030200": {
-   "source": "fdr NAVER:030200 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "005830": {
-   "source": "fdr NAVER:005830 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "047810": {
-   "source": "fdr NAVER:047810 validated same-session cache (2688 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2688
-  },
-  "180640": {
-   "source": "fdr NAVER:180640 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "010950": {
-   "source": "fdr NAVER:010950 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "278470": {
-   "source": "fdr NAVER:278470 validated same-session cache (681 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 681
-  },
-  "003490": {
-   "source": "fdr NAVER:003490 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "323410": {
-   "source": "fdr NAVER:323410 validated same-session cache (1318 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1318
-  },
-  "000720": {
-   "source": "fdr NAVER:000720 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "079550": {
-   "source": "fdr NAVER:079550 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "064400": {
-   "source": "fdr NAVER:064400 validated same-session cache (464 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 464
-  },
-  "000150": {
-   "source": "fdr NAVER:000150 validated same-session cache (2681 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2681
-  },
-  "047050": {
-   "source": "fdr NAVER:047050 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "259960": {
-   "source": "fdr NAVER:259960 validated same-session cache (1316 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1316
-  },
-  "005940": {
-   "source": "fdr NAVER:005940 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "443060": {
-   "source": "fdr NAVER:443060 validated same-session cache (643 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 643
-  },
-  "071050": {
-   "source": "fdr NAVER:071050 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "003230": {
-   "source": "fdr NAVER:003230 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "011070": {
-   "source": "fdr NAVER:011070 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "064350": {
-   "source": "fdr NAVER:064350 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "161390": {
-   "source": "fdr NAVER:161390 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "090430": {
-   "source": "fdr NAVER:090430 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "352820": {
-   "source": "fdr NAVER:352820 validated same-session cache (1521 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1521
-  },
-  "006260": {
-   "source": "fdr NAVER:006260 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "016360": {
-   "source": "fdr NAVER:016360 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "326030": {
-   "source": "fdr NAVER:326030 validated same-session cache (1591 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1591
-  },
-  "000500": {
-   "source": "fdr NAVER:000500 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "078930": {
-   "source": "fdr NAVER:078930 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "021240": {
-   "source": "fdr NAVER:021240 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "032640": {
-   "source": "fdr NAVER:032640 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "039490": {
-   "source": "fdr NAVER:039490 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "009830": {
-   "source": "fdr NAVER:009830 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "128940": {
-   "source": "fdr NAVER:128940 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "000100": {
-   "source": "fdr NAVER:000100 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
-  },
-  "007660": {
-   "source": "fdr NAVER:007660 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "000880": {
-   "source": "fdr NAVER:000880 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "029780": {
-   "source": "fdr NAVER:029780 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "047040": {
-   "source": "fdr NAVER:047040 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "241560": {
-   "source": "fdr NAVER:241560 validated same-session cache (2478 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2478
-  },
-  "271560": {
-   "source": "fdr NAVER:271560 validated same-session cache (2322 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2322
-  },
-  "088980": {
-   "source": "fdr NAVER:088980 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "377300": {
-   "source": "fdr NAVER:377300 validated same-session cache (1259 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1259
-  },
-  "062040": {
-   "source": "fdr NAVER:062040 validated same-session cache (587 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 587
-  },
-  "175330": {
-   "source": "fdr NAVER:175330 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "267270": {
-   "source": "fdr NAVER:267270 validated same-session cache (2363 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2363
-  },
-  "010060": {
-   "source": "fdr NAVER:010060 validated same-session cache (2674 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2674
-  },
-  "004020": {
-   "source": "fdr NAVER:004020 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "001440": {
-   "source": "fdr NAVER:001440 validated same-session cache (2666 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2666
-  },
-  "138930": {
-   "source": "fdr NAVER:138930 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "196170": {
-   "source": "fdr NAVER:196170 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "247540": {
-   "source": "fdr NAVER:247540 validated same-session cache (1921 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1921
-  },
-  "277810": {
-   "source": "fdr NAVER:277810 validated same-session cache (1445 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1445
-  },
-  "086520": {
-   "source": "fdr NAVER:086520 validated same-session cache (2664 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2664
-  },
-  "036930": {
-   "source": "fdr NAVER:036930 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "000250": {
-   "source": "fdr NAVER:000250 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "053800": {
-   "source": "fdr NAVER:053800 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "310210": {
-   "source": "fdr NAVER:310210 validated same-session cache (1103 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1103
-  },
-  "108490": {
-   "source": "fdr NAVER:108490 validated same-session cache (2006 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2006
-  },
-  "058470": {
-   "source": "fdr NAVER:058470 validated same-session cache (2683 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2683
-  },
-  "222800": {
-   "source": "fdr NAVER:222800 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "028300": {
-   "source": "fdr NAVER:028300 validated same-session cache (2693 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2693
-  },
-  "039030": {
-   "source": "fdr NAVER:039030 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "240810": {
-   "source": "fdr NAVER:240810 validated same-session cache (2614 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2614
-  },
-  "403870": {
-   "source": "fdr NAVER:403870 validated same-session cache (1088 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1088
-  },
-  "031980": {
-   "source": "fdr NAVER:031980 validated same-session cache (2665 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2665
-  },
-  "298380": {
-   "source": "fdr NAVER:298380 validated same-session cache (1968 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1968
-  },
-  "226950": {
-   "source": "fdr NAVER:226950 validated same-session cache (2072 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2072
-  },
-  "087010": {
-   "source": "fdr NAVER:087010 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "437730": {
-   "source": "fdr NAVER:437730 validated same-session cache (674 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 674
-  },
-  "141080": {
-   "source": "fdr NAVER:141080 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "140410": {
-   "source": "fdr NAVER:140410 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "145020": {
-   "source": "fdr NAVER:145020 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "058610": {
-   "source": "fdr NAVER:058610 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "218410": {
-   "source": "fdr NAVER:218410 validated same-session cache (2515 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2515
-  },
-  "319660": {
-   "source": "fdr NAVER:319660 validated same-session cache (1875 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1875
-  },
-  "214450": {
-   "source": "fdr NAVER:214450 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "095340": {
-   "source": "fdr NAVER:095340 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "030530": {
-   "source": "fdr NAVER:030530 validated same-session cache (2671 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2671
-  },
-  "178320": {
-   "source": "fdr NAVER:178320 validated same-session cache (2387 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2387
-  },
-  "319400": {
-   "source": "fdr NAVER:319400 validated same-session cache (1804 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1804
-  },
-  "010170": {
-   "source": "fdr NAVER:010170 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "041510": {
-   "source": "fdr NAVER:041510 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "095610": {
-   "source": "fdr NAVER:095610 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "064760": {
-   "source": "fdr NAVER:064760 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "068760": {
-   "source": "fdr NAVER:068760 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "131290": {
-   "source": "fdr NAVER:131290 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "257720": {
-   "source": "fdr NAVER:257720 validated same-session cache (1283 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1283
-  },
-  "263750": {
-   "source": "fdr NAVER:263750 validated same-session cache (2271 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2271
-  },
-  "237690": {
-   "source": "fdr NAVER:237690 validated same-session cache (2579 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2579
-  },
-  "357780": {
-   "source": "fdr NAVER:357780 validated same-session cache (1566 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1566
-  },
-  "078600": {
-   "source": "fdr NAVER:078600 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "214370": {
-   "source": "fdr NAVER:214370 validated same-session cache (2407 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2407
-  },
-  "035900": {
-   "source": "fdr NAVER:035900 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "347850": {
-   "source": "fdr NAVER:347850 validated same-session cache (646 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 646
-  },
-  "214150": {
-   "source": "fdr NAVER:214150 validated same-session cache (2649 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2649
-  },
-  "440110": {
-   "source": "fdr NAVER:440110 validated same-session cache (796 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 796
-  },
-  "080220": {
-   "source": "fdr NAVER:080220 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "098460": {
-   "source": "fdr NAVER:098460 validated same-session cache (2691 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2691
-  },
-  "005290": {
-   "source": "fdr NAVER:005290 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "347700": {
-   "source": "fdr NAVER:347700 validated same-session cache (1413 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1413
-  },
-  "036540": {
-   "source": "fdr NAVER:036540 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "084370": {
-   "source": "fdr NAVER:084370 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "067310": {
-   "source": "fdr NAVER:067310 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "032820": {
-   "source": "fdr NAVER:032820 validated same-session cache (2677 bars; through 2026-12-28)",
-   "last": "2026-12-28",
+   "source": "fdr NAVER:055550 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "012450": {
+   "source": "fdr NAVER:012450 incremental (2677 bars; through 2026-12-29)",
+   "last": "2026-12-29",
    "bars": 2677
   },
-  "323280": {
-   "source": "fdr NAVER:323280 validated same-session cache (1795 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1795
+  "034730": {
+   "source": "fdr NAVER:034730 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "083650": {
-   "source": "fdr NAVER:083650 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+  "006400": {
+   "source": "fdr NAVER:006400 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "950260": {
-   "source": "fdr NAVER:950260 validated same-session cache (90 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 90
+  "034020": {
+   "source": "fdr NAVER:034020 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "204270": {
-   "source": "fdr NAVER:204270 validated same-session cache (1673 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1673
+  "086790": {
+   "source": "FinanceDataReader NAVER:086790 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "293490": {
-   "source": "fdr NAVER:293490 validated same-session cache (1542 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1542
+  "329180": {
+   "source": "fdr NAVER:329180 incremental (1290 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1290
   },
-  "003380": {
-   "source": "fdr NAVER:003380 validated same-session cache (2327 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2327
+  "066570": {
+   "source": "fdr NAVER:066570 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "007390": {
-   "source": "fdr NAVER:007390 validated same-session cache (2692 bars; through 2026-12-28)",
-   "last": "2026-12-28",
+  "000810": {
+   "source": "FinanceDataReader NAVER:000810 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "035420": {
+   "source": "fdr NAVER:035420 incremental (2692 bars; through 2026-12-29)",
+   "last": "2026-12-29",
    "bars": 2692
   },
-  "043260": {
-   "source": "fdr NAVER:043260 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+  "010120": {
+   "source": "fdr NAVER:010120 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "232140": {
-   "source": "fdr NAVER:232140 validated same-session cache (2640 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2640
+  "138040": {
+   "source": "fdr NAVER:138040 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "100790": {
-   "source": "fdr NAVER:100790 validated same-session cache (1913 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1913
+  "018260": {
+   "source": "fdr NAVER:018260 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "060370": {
-   "source": "fdr NAVER:060370 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+  "316140": {
+   "source": "fdr NAVER:316140 incremental (1935 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1935
   },
-  "096530": {
-   "source": "fdr NAVER:096530 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+  "005490": {
+   "source": "fdr NAVER:005490 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
-  "195940": {
-   "source": "fdr NAVER:195940 validated same-session cache (1317 bars; through 2026-12-28)",
-   "last": "2026-12-28",
+  "011200": {
+   "source": "fdr NAVER:011200 incremental (2671 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2671
+  },
+  "298040": {
+   "source": "fdr NAVER:298040 incremental (2076 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2076
+  },
+  "267260": {
+   "source": "fdr NAVER:267260 incremental (2364 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2364
+  },
+  "010130": {
+   "source": "fdr NAVER:010130 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "051910": {
+   "source": "fdr NAVER:051910 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "009540": {
+   "source": "fdr NAVER:009540 incremental (2670 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2670
+  },
+  "015760": {
+   "source": "fdr NAVER:015760 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "086280": {
+   "source": "fdr NAVER:086280 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "033780": {
+   "source": "fdr NAVER:033780 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "096770": {
+   "source": "fdr NAVER:096770 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "042660": {
+   "source": "fdr NAVER:042660 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "017670": {
+   "source": "fdr NAVER:017670 incremental (2671 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2671
+  },
+  "003550": {
+   "source": "fdr NAVER:003550 incremental (2677 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2677
+  },
+  "003670": {
+   "source": "fdr NAVER:003670 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "042700": {
+   "source": "fdr NAVER:042700 incremental (2675 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2675
+  },
+  "272210": {
+   "source": "fdr NAVER:272210 incremental (1749 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1749
+  },
+  "024110": {
+   "source": "fdr NAVER:024110 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "006800": {
+   "source": "fdr NAVER:006800 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "028050": {
+   "source": "fdr NAVER:028050 incremental (2685 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2685
+  },
+  "035720": {
+   "source": "fdr NAVER:035720 incremental (2692 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2692
+  },
+  "010140": {
+   "source": "fdr NAVER:010140 incremental (2683 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2683
+  },
+  "307950": {
+   "source": "fdr NAVER:307950 incremental (1905 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1905
+  },
+  "267250": {
+   "source": "FinanceDataReader NAVER:267250 (2361 bars)",
+   "last": "2026-12-29",
+   "bars": 2361
+  },
+  "030200": {
+   "source": "fdr NAVER:030200 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "005830": {
+   "source": "fdr NAVER:005830 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "180640": {
+   "source": "FinanceDataReader NAVER:180640 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "010950": {
+   "source": "fdr NAVER:010950 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "047810": {
+   "source": "fdr NAVER:047810 incremental (2689 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2689
+  },
+  "003490": {
+   "source": "fdr NAVER:003490 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "278470": {
+   "source": "fdr NAVER:278470 incremental (682 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 682
+  },
+  "323410": {
+   "source": "fdr NAVER:323410 incremental (1319 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1319
+  },
+  "000720": {
+   "source": "fdr NAVER:000720 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "064400": {
+   "source": "fdr NAVER:064400 incremental (465 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 465
+  },
+  "079550": {
+   "source": "FinanceDataReader NAVER:079550 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "000150": {
+   "source": "fdr NAVER:000150 incremental (2682 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2682
+  },
+  "047050": {
+   "source": "fdr NAVER:047050 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "005940": {
+   "source": "fdr NAVER:005940 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "259960": {
+   "source": "FinanceDataReader NAVER:259960 (1317 bars)",
+   "last": "2026-12-29",
    "bars": 1317
   },
+  "443060": {
+   "source": "fdr NAVER:443060 incremental (644 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 644
+  },
+  "071050": {
+   "source": "fdr NAVER:071050 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "011070": {
+   "source": "fdr NAVER:011070 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "003230": {
+   "source": "FinanceDataReader NAVER:003230 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "064350": {
+   "source": "fdr NAVER:064350 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "161390": {
+   "source": "fdr NAVER:161390 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "090430": {
+   "source": "fdr NAVER:090430 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "352820": {
+   "source": "fdr NAVER:352820 incremental (1522 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1522
+  },
+  "006260": {
+   "source": "fdr NAVER:006260 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "016360": {
+   "source": "fdr NAVER:016360 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "326030": {
+   "source": "fdr NAVER:326030 incremental (1592 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1592
+  },
+  "000500": {
+   "source": "fdr NAVER:000500 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "078930": {
+   "source": "fdr NAVER:078930 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "021240": {
+   "source": "fdr NAVER:021240 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "032640": {
+   "source": "fdr NAVER:032640 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "039490": {
+   "source": "fdr NAVER:039490 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "009830": {
+   "source": "fdr NAVER:009830 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "128940": {
+   "source": "fdr NAVER:128940 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "000100": {
+   "source": "fdr NAVER:000100 incremental (2692 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2692
+  },
+  "007660": {
+   "source": "fdr NAVER:007660 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "000880": {
+   "source": "fdr NAVER:000880 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "029780": {
+   "source": "FinanceDataReader NAVER:029780 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "047040": {
+   "source": "fdr NAVER:047040 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "271560": {
+   "source": "fdr NAVER:271560 incremental (2323 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2323
+  },
+  "241560": {
+   "source": "fdr NAVER:241560 incremental (2479 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2479
+  },
+  "088980": {
+   "source": "fdr NAVER:088980 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "377300": {
+   "source": "fdr NAVER:377300 incremental (1260 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1260
+  },
+  "175330": {
+   "source": "fdr NAVER:175330 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "010060": {
+   "source": "fdr NAVER:010060 incremental (2675 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2675
+  },
+  "062040": {
+   "source": "fdr NAVER:062040 incremental (588 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 588
+  },
+  "267270": {
+   "source": "FinanceDataReader NAVER:267270 (2364 bars)",
+   "last": "2026-12-29",
+   "bars": 2364
+  },
+  "004020": {
+   "source": "fdr NAVER:004020 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "001440": {
+   "source": "fdr NAVER:001440 incremental (2667 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2667
+  },
+  "138930": {
+   "source": "fdr NAVER:138930 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "196170": {
+   "source": "fdr NAVER:196170 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "247540": {
+   "source": "fdr NAVER:247540 incremental (1922 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1922
+  },
+  "277810": {
+   "source": "fdr NAVER:277810 incremental (1446 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1446
+  },
+  "086520": {
+   "source": "fdr NAVER:086520 incremental (2665 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2665
+  },
+  "036930": {
+   "source": "fdr NAVER:036930 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "000250": {
+   "source": "fdr NAVER:000250 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "310210": {
+   "source": "fdr NAVER:310210 incremental (1104 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1104
+  },
+  "108490": {
+   "source": "fdr NAVER:108490 incremental (2007 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2007
+  },
+  "053800": {
+   "source": "fdr NAVER:053800 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "058470": {
+   "source": "fdr NAVER:058470 incremental (2684 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2684
+  },
+  "222800": {
+   "source": "fdr NAVER:222800 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "028300": {
+   "source": "fdr NAVER:028300 incremental (2694 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2694
+  },
+  "039030": {
+   "source": "fdr NAVER:039030 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "240810": {
+   "source": "fdr NAVER:240810 incremental (2615 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2615
+  },
+  "403870": {
+   "source": "fdr NAVER:403870 incremental (1089 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1089
+  },
+  "031980": {
+   "source": "fdr NAVER:031980 incremental (2666 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2666
+  },
+  "298380": {
+   "source": "fdr NAVER:298380 incremental (1969 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1969
+  },
+  "226950": {
+   "source": "FinanceDataReader NAVER:226950 (2073 bars)",
+   "last": "2026-12-29",
+   "bars": 2073
+  },
+  "087010": {
+   "source": "fdr NAVER:087010 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "437730": {
+   "source": "fdr NAVER:437730 incremental (675 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 675
+  },
+  "141080": {
+   "source": "fdr NAVER:141080 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "140410": {
+   "source": "fdr NAVER:140410 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "145020": {
+   "source": "fdr NAVER:145020 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "058610": {
+   "source": "fdr NAVER:058610 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "218410": {
+   "source": "fdr NAVER:218410 incremental (2516 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2516
+  },
+  "319660": {
+   "source": "fdr NAVER:319660 incremental (1876 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1876
+  },
+  "214450": {
+   "source": "fdr NAVER:214450 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "030530": {
+   "source": "fdr NAVER:030530 incremental (2672 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2672
+  },
+  "095340": {
+   "source": "fdr NAVER:095340 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "178320": {
+   "source": "fdr NAVER:178320 incremental (2388 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2388
+  },
+  "010170": {
+   "source": "fdr NAVER:010170 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "319400": {
+   "source": "fdr NAVER:319400 incremental (1805 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1805
+  },
+  "041510": {
+   "source": "fdr NAVER:041510 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "095610": {
+   "source": "fdr NAVER:095610 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "064760": {
+   "source": "FinanceDataReader NAVER:064760 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "068760": {
+   "source": "fdr NAVER:068760 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "257720": {
+   "source": "fdr NAVER:257720 incremental (1284 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1284
+  },
+  "131290": {
+   "source": "fdr NAVER:131290 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "263750": {
+   "source": "fdr NAVER:263750 incremental (2272 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2272
+  },
+  "357780": {
+   "source": "fdr NAVER:357780 incremental (1567 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1567
+  },
+  "237690": {
+   "source": "fdr NAVER:237690 incremental (2580 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2580
+  },
+  "078600": {
+   "source": "fdr NAVER:078600 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "214370": {
+   "source": "fdr NAVER:214370 incremental (2408 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2408
+  },
+  "214150": {
+   "source": "fdr NAVER:214150 incremental (2650 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2650
+  },
+  "035900": {
+   "source": "fdr NAVER:035900 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "347850": {
+   "source": "fdr NAVER:347850 incremental (647 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 647
+  },
+  "080220": {
+   "source": "fdr NAVER:080220 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "098460": {
+   "source": "fdr NAVER:098460 incremental (2692 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2692
+  },
+  "440110": {
+   "source": "FinanceDataReader NAVER:440110 (797 bars)",
+   "last": "2026-12-29",
+   "bars": 797
+  },
+  "005290": {
+   "source": "fdr NAVER:005290 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "347700": {
+   "source": "fdr NAVER:347700 incremental (1414 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1414
+  },
+  "036540": {
+   "source": "fdr NAVER:036540 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "084370": {
+   "source": "fdr NAVER:084370 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "067310": {
+   "source": "fdr NAVER:067310 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "032820": {
+   "source": "fdr NAVER:032820 incremental (2678 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2678
+  },
+  "323280": {
+   "source": "fdr NAVER:323280 incremental (1796 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1796
+  },
+  "083650": {
+   "source": "fdr NAVER:083650 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "204270": {
+   "source": "fdr NAVER:204270 incremental (1674 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1674
+  },
+  "950260": {
+   "source": "fdr NAVER:950260 incremental (91 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 91
+  },
+  "293490": {
+   "source": "fdr NAVER:293490 incremental (1543 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1543
+  },
+  "007390": {
+   "source": "fdr NAVER:007390 incremental (2693 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2693
+  },
+  "043260": {
+   "source": "fdr NAVER:043260 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "003380": {
+   "source": "fdr NAVER:003380 incremental (2328 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2328
+  },
+  "232140": {
+   "source": "FinanceDataReader NAVER:232140 (2641 bars)",
+   "last": "2026-12-29",
+   "bars": 2641
+  },
+  "100790": {
+   "source": "fdr NAVER:100790 incremental (1914 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1914
+  },
+  "060370": {
+   "source": "fdr NAVER:060370 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "096530": {
+   "source": "FinanceDataReader NAVER:096530 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "195940": {
+   "source": "fdr NAVER:195940 incremental (1318 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1318
+  },
   "445680": {
-   "source": "fdr NAVER:445680 validated same-session cache (820 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 820
+   "source": "fdr NAVER:445680 incremental (821 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 821
   },
   "131970": {
-   "source": "fdr NAVER:131970 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "140860": {
-   "source": "fdr NAVER:140860 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:131970 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "468530": {
-   "source": "fdr NAVER:468530 validated same-session cache (346 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 346
+   "source": "fdr NAVER:468530 incremental (347 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 347
+  },
+  "140860": {
+   "source": "FinanceDataReader NAVER:140860 (2695 bars)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "089030": {
-   "source": "fdr NAVER:089030 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "099320": {
-   "source": "fdr NAVER:099320 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "241710": {
-   "source": "fdr NAVER:241710 validated same-session cache (2493 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2493
+   "source": "fdr NAVER:089030 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "290650": {
-   "source": "fdr NAVER:290650 validated same-session cache (2002 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2002
+   "source": "fdr NAVER:290650 incremental (2003 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2003
   },
-  "039200": {
-   "source": "fdr NAVER:039200 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+  "099320": {
+   "source": "fdr NAVER:099320 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "241710": {
+   "source": "fdr NAVER:241710 incremental (2494 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2494
   },
   "328130": {
-   "source": "fdr NAVER:328130 validated same-session cache (1084 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1084
+   "source": "fdr NAVER:328130 incremental (1085 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1085
   },
   "295310": {
-   "source": "fdr NAVER:295310 validated same-session cache (608 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 608
+   "source": "fdr NAVER:295310 incremental (609 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 609
+  },
+  "039200": {
+   "source": "fdr NAVER:039200 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "086450": {
-   "source": "fdr NAVER:086450 validated same-session cache (2681 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2681
+   "source": "fdr NAVER:086450 incremental (2682 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2682
   },
   "082920": {
-   "source": "fdr NAVER:082920 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "121600": {
-   "source": "fdr NAVER:121600 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:082920 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "420770": {
-   "source": "fdr NAVER:420770 validated same-session cache (876 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 876
+   "source": "fdr NAVER:420770 incremental (877 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 877
   },
-  "356860": {
-   "source": "fdr NAVER:356860 validated same-session cache (1479 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1479
+  "121600": {
+   "source": "fdr NAVER:121600 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "032500": {
-   "source": "fdr NAVER:032500 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:032500 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "356860": {
+   "source": "fdr NAVER:356860 incremental (1480 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1480
   },
   "056190": {
-   "source": "fdr NAVER:056190 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:056190 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
   },
   "065350": {
-   "source": "fdr NAVER:065350 validated same-session cache (2692 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2692
+   "source": "fdr NAVER:065350 incremental (2693 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2693
   },
   "127120": {
-   "source": "fdr NAVER:127120 validated same-session cache (2692 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2692
+   "source": "fdr NAVER:127120 incremental (2693 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2693
   },
   "089970": {
-   "source": "fdr NAVER:089970 validated same-session cache (2047 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2047
+   "source": "fdr NAVER:089970 incremental (2048 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2048
   },
   "160190": {
-   "source": "fdr NAVER:160190 validated same-session cache (608 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 608
-  },
-  "092870": {
-   "source": "fdr NAVER:092870 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "251970": {
-   "source": "fdr NAVER:251970 validated same-session cache (1837 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1837
-  },
-  "253450": {
-   "source": "fdr NAVER:253450 validated same-session cache (2229 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2229
-  },
-  "035760": {
-   "source": "fdr NAVER:035760 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
-  },
-  "122870": {
-   "source": "fdr NAVER:122870 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:160190 incremental (609 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 609
   },
   "466100": {
-   "source": "fdr NAVER:466100 validated same-session cache (529 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 529
+   "source": "fdr NAVER:466100 incremental (530 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 530
   },
   "476830": {
-   "source": "fdr NAVER:476830 validated same-session cache (250 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 250
+   "source": "fdr NAVER:476830 incremental (251 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 251
+  },
+  "092870": {
+   "source": "fdr NAVER:092870 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "251970": {
+   "source": "fdr NAVER:251970 incremental (1838 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1838
+  },
+  "035760": {
+   "source": "fdr NAVER:035760 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "122870": {
+   "source": "fdr NAVER:122870 incremental (2695 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2695
+  },
+  "253450": {
+   "source": "fdr NAVER:253450 incremental (2230 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2230
   },
   "950160": {
-   "source": "fdr NAVER:950160 validated same-session cache (1402 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 1402
+   "source": "fdr NAVER:950160 incremental (1403 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 1403
+  },
+  "458870": {
+   "source": "FinanceDataReader NAVER:458870 (616 bars)",
+   "last": "2026-12-29",
+   "bars": 616
   },
   "281740": {
-   "source": "fdr NAVER:281740 validated same-session cache (2172 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2172
-  },
-  "032190": {
-   "source": "fdr NAVER:032190 validated same-session cache (2694 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 2694
+   "source": "fdr NAVER:281740 incremental (2173 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 2173
   },
   "472150": {
-   "source": "fdr NAVER:472150 validated same-session cache (740 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 740
+   "source": "FinanceDataReader NAVER:472150 (741 bars)",
+   "last": "2026-12-29",
+   "bars": 741
   },
   "0262B0": {
-   "source": "fdr NAVER:0262B0 validated same-session cache (34 bars; through 2026-12-28)",
-   "last": "2026-12-28",
-   "bars": 34
+   "source": "fdr NAVER:0262B0 incremental (35 bars; through 2026-12-29)",
+   "last": "2026-12-29",
+   "bars": 35
   },
   "SOXL": {
    "source": "fdr SOXL validated same-session cache (2762 bars; through 2026-12-28)",
@@ -1606,9 +1606,9 @@
  },
  "price_errors": {},
  "expected_closed_sessions": {
-  "KOSPI": "2026-12-28",
-  "KOSDAQ": "2026-12-28",
-  "TIGER_ETF": "2026-12-28",
+  "KOSPI": "2026-12-29",
+  "KOSDAQ": "2026-12-29",
+  "TIGER_ETF": "2026-12-29",
   "SOXL": "2026-12-28",
   "NASDAQ100": "2026-12-28"
  },
@@ -1623,8 +1623,8 @@
   "requested": 200,
   "available": 200,
   "window_days": 90,
-  "window_start": "2026-09-29",
-  "window_end": "2026-12-28",
+  "window_start": "2026-09-30",
+  "window_end": "2026-12-29",
   "source": "Naver mobile stock trend API",
   "not_applicable": {
    "SOXL": "미국 상장 종목이라 국내 외국인·기관 수급 원천이 없습니다.",
@@ -1637,7 +1637,7 @@
  "cohorts": {
   "KOSPI": {
    "symbols": 100,
-   "signal_bar_date": "2026-12-28",
+   "signal_bar_date": "2026-12-29",
    "selected_label": "B+D+E",
    "legacy_variant": "trend_breakout",
    "pattern_scope": "5패턴 합산",
@@ -1648,20 +1648,207 @@
     "trend_pullback_balanced",
     "momentum_reentry_balanced"
    ],
-   "raw_signal_n": 0,
+   "raw_signal_n": 1,
    "quote_blocked_n": 0,
    "counts_by_stage": {
     "A": 4,
     "B": 1,
-    "B+D": 0,
+    "B+D": 1,
     "C": 0,
-    "D": 1,
-    "B+D+E": 0
+    "D": 0,
+    "B+D+E": 1
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
-   "today_signals": [],
+   "today_signals": [
+    {
+     "ticker": "028050",
+     "cohort": "KOSPI",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-29",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 71600.0,
+     "atr": 3205.58,
+     "atr_pct": 4.48,
+     "rsi": 61.36,
+     "adx": 19.77,
+     "ma200": 50987.0,
+     "stop": 66150.51,
+     "take": 80864.13,
+     "risk_pct": 7.61,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 40.43,
+     "signal_volatility_20d_pct": 2.8342,
+     "relative_strength_60d_pct": 55.1,
+     "market_ma200_gap_pct": -4.52,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -1.24,
+      "volume_ratio": 0.6106,
+      "inst_5d_to_turnover": -1.15241e-05,
+      "rsi": 61.36,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": false,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 30,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 34.0,
+     "rev_yoy_pct": 45.8437006039403,
+     "op_yoy_pct": 183.55257709336388,
+     "ni_yoy_pct": 37.69579200806792,
+     "rev_qoq_pct": 11.540861926887258,
+     "op_qoq_pct": 83.31233740068038,
+     "opm_pct": 17.200079202430082,
+     "opm_yoy_delta_pp": 8.35331354338511,
+     "earnings_momentum": 117.27463704715525,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 43,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "VOLATILITY_ABOVE_CAP"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "삼성E&A",
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 71600.0,
+      "difference_pct": 0.0,
+      "secondary_date": "2026-12-29"
+     },
+     "quote_blocked": false
+    }
+   ],
    "recent_signals": [
+    {
+     "ticker": "028050",
+     "cohort": "KOSPI",
+     "strategy": "trend_pullback",
+     "signal_date": "2026-12-29",
+     "patterns": [
+      "trend_pullback",
+      "trend_pullback_balanced"
+     ],
+     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
+     "close": 71600.0,
+     "atr": 3205.58,
+     "atr_pct": 4.48,
+     "rsi": 61.36,
+     "adx": 19.77,
+     "ma200": 50987.0,
+     "stop": 66150.51,
+     "take": 80864.13,
+     "risk_pct": 7.61,
+     "rr_planned": 1.7,
+     "signal_trend_200_pct": 40.43,
+     "signal_volatility_20d_pct": 2.8342,
+     "relative_strength_60d_pct": 55.1,
+     "market_ma200_gap_pct": -4.52,
+     "market_regime": "NEUTRAL",
+     "disclosure_data_available": true,
+     "elite": {
+      "dist_from_60d_high_pct": -1.24,
+      "volume_ratio": 0.6106,
+      "inst_5d_to_turnover": -1.15241e-05,
+      "rsi": 61.36,
+      "near_high": true,
+      "volume_strong": false,
+      "inst_buy": false,
+      "rsi_band": true,
+      "s_plus": false,
+      "missing": []
+     },
+     "disclosure_periodic_days_since": 30,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 34.0,
+     "rev_yoy_pct": 45.8437006039403,
+     "op_yoy_pct": 183.55257709336388,
+     "ni_yoy_pct": 37.69579200806792,
+     "rev_qoq_pct": 11.540861926887258,
+     "op_qoq_pct": 83.31233740068038,
+     "opm_pct": 17.200079202430082,
+     "opm_yoy_delta_pp": 8.35331354338511,
+     "earnings_momentum": 117.27463704715525,
+     "earnings_data_available": 1,
+     "earnings_last_rcept_date": "2026-11-16",
+     "earnings_days_since_rcept": 43,
+     "earnings_status": "ok",
+     "stages": {
+      "A": {
+       "accepted": true,
+       "reason": null
+      },
+      "B": {
+       "accepted": true,
+       "reason": null
+      },
+      "B+D": {
+       "accepted": true,
+       "reason": null
+      },
+      "C": {
+       "accepted": false,
+       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
+      },
+      "D": {
+       "accepted": false,
+       "reason": "VOLATILITY_ABOVE_CAP"
+      },
+      "B+D+E": {
+       "accepted": true,
+       "reason": null
+      }
+     },
+     "name": "삼성E&A",
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 71600.0,
+      "difference_pct": 0.0,
+      "secondary_date": "2026-12-29"
+     },
+     "quote_blocked": false
+    },
     {
      "ticker": "068270",
      "cohort": "KOSPI",
@@ -1911,117 +2098,42 @@
       }
      },
      "name": "대한항공"
-    },
-    {
-     "ticker": "003490",
-     "cohort": "KOSPI",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-10",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 31650.0,
-     "atr": 1277.13,
-     "atr_pct": 4.04,
-     "rsi": 55.48,
-     "adx": 20.66,
-     "ma200": 27274.0,
-     "stop": 29478.88,
-     "take": 35340.9,
-     "risk_pct": 6.86,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 16.04,
-     "signal_volatility_20d_pct": 2.2517,
-     "relative_strength_60d_pct": 13.46,
-     "market_ma200_gap_pct": -4.21,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -3.06,
-      "volume_ratio": 1.1108,
-      "inst_5d_to_turnover": 1.8918e-06,
-      "rsi": 55.48,
-      "near_high": false,
-      "volume_strong": false,
-      "inst_buy": true,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 19,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 28.0,
-     "rev_yoy_pct": 21.44847103014753,
-     "op_yoy_pct": 121.63373576984702,
-     "ni_yoy_pct": null,
-     "rev_qoq_pct": 1.2380187214014127,
-     "op_qoq_pct": null,
-     "opm_pct": 4.770372845095128,
-     "opm_yoy_delta_pp": 2.1563552350587116,
-     "earnings_momentum": -17.16475144215073,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-13",
-     "earnings_days_since_rcept": 27,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      }
-     },
-     "name": "대한항공"
     }
    ],
    "diagnostics": {
     "symbols_checked": 100,
     "market_regime": "NEUTRAL",
     "flow_data_available_mean": 1.0,
-    "market_index_ma200_gap_pct": -20.69,
-    "market_volatility_ratio": 0.82,
-    "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.77,
-    "cohort_proxy_ma200_gap_pct": -9.47,
+    "market_index_ma200_gap_pct": -19.15,
+    "market_volatility_ratio": 0.72,
+    "vix_expanding_percentile": 0.16,
+    "usdkrw_20d_change_pct": 0.0,
+    "cohort_proxy_ma200_gap_pct": -4.52,
     "condition_failures": {
-     "종가 > MA200": 82,
-     "PDI > MDI": 34,
-     "MA200 20일 상승": 73,
+     "종가 > MA200": 78,
+     "PDI > MDI": 33,
+     "MA200 20일 상승": 74,
      "MA60 > MA200": 87,
      "ATR/가격 0.6~7.5%": 3,
-     "ADX >= 18": 51,
-     "종가 <= MA20×1.08": 5
+     "ADX >= 18": 54,
+     "종가 <= MA20×1.08": 13
     },
     "near_misses": [
      {
+      "ticker": "018260",
+      "close": 295500.0,
+      "breakout_pct": -5.74,
+      "rsi": 62.8,
+      "adx": 36.4,
+      "volume_ratio": 0.84
+     },
+     {
       "ticker": "028050",
-      "close": 68300.0,
-      "breakout_pct": -7.45,
-      "rsi": 55.0,
+      "close": 71600.0,
+      "breakout_pct": -2.98,
+      "rsi": 61.4,
       "adx": 19.8,
-      "volume_ratio": 0.59
+      "volume_ratio": 0.61
      }
     ]
    },
@@ -2032,7 +2144,7 @@
   },
   "KOSDAQ": {
    "symbols": 100,
-   "signal_bar_date": "2026-12-28",
+   "signal_bar_date": "2026-12-29",
    "selected_label": "D",
    "legacy_variant": "trend_pullback_balanced",
    "pattern_scope": "5패턴 합산",
@@ -2046,8 +2158,8 @@
    "raw_signal_n": 0,
    "quote_blocked_n": 0,
    "counts_by_stage": {
-    "A": 4,
-    "B": 1,
+    "A": 3,
+    "B": 0,
     "B+D": 0,
     "C": 0,
     "D": 0,
@@ -2080,7 +2192,7 @@
      "signal_trend_200_pct": 27.79,
      "signal_volatility_20d_pct": 4.3838,
      "relative_strength_60d_pct": -3.68,
-     "market_ma200_gap_pct": -14.5,
+     "market_ma200_gap_pct": -14.51,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2163,7 +2275,7 @@
      "signal_trend_200_pct": 25.94,
      "signal_volatility_20d_pct": 4.9522,
      "relative_strength_60d_pct": -8.83,
-     "market_ma200_gap_pct": -14.44,
+     "market_ma200_gap_pct": -14.45,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2246,7 +2358,7 @@
      "signal_trend_200_pct": 25.24,
      "signal_volatility_20d_pct": 4.9931,
      "relative_strength_60d_pct": -6.55,
-     "market_ma200_gap_pct": -11.33,
+     "market_ma200_gap_pct": -11.35,
      "market_regime": "RISK_OFF",
      "disclosure_data_available": true,
      "elite": {
@@ -2305,117 +2417,42 @@
       }
      },
      "name": "코스메카코리아"
-    },
-    {
-     "ticker": "251970",
-     "cohort": "KOSDAQ",
-     "strategy": "trend_pullback",
-     "signal_date": "2026-12-10",
-     "patterns": [
-      "trend_pullback",
-      "trend_pullback_balanced"
-     ],
-     "pattern_label": "눌림목 반등형 · 눌림목 균형형",
-     "close": 79000.0,
-     "atr": 4884.0,
-     "atr_pct": 6.18,
-     "rsi": 57.4,
-     "adx": 30.71,
-     "ma200": 52488.25,
-     "stop": 71495.0,
-     "take": 91758.5,
-     "risk_pct": 9.5,
-     "rr_planned": 1.7,
-     "signal_trend_200_pct": 50.51,
-     "signal_volatility_20d_pct": 3.1247,
-     "relative_strength_60d_pct": 49.79,
-     "market_ma200_gap_pct": -12.38,
-     "market_regime": "NEUTRAL",
-     "disclosure_data_available": true,
-     "elite": {
-      "dist_from_60d_high_pct": -2.35,
-      "volume_ratio": 1.2583,
-      "inst_5d_to_turnover": -9.6401e-06,
-      "rsi": 57.4,
-      "near_high": true,
-      "volume_strong": false,
-      "inst_buy": false,
-      "rsi_band": true,
-      "s_plus": false,
-      "missing": []
-     },
-     "disclosure_periodic_days_since": 18,
-     "disclosure_bad_20d": 0.0,
-     "disclosure_bad_60d": 0.0,
-     "disclosure_positive_20d": 0.0,
-     "disclosure_count_60d": 6.0,
-     "rev_yoy_pct": 26.74998180119772,
-     "op_yoy_pct": 64.0077443767656,
-     "ni_yoy_pct": 38.90439999080899,
-     "rev_qoq_pct": 5.951816964094636,
-     "op_qoq_pct": 16.08656212841959,
-     "opm_pct": 20.30184125586653,
-     "opm_yoy_delta_pp": 4.611984539097779,
-     "earnings_momentum": 37.72475407568683,
-     "earnings_data_available": 1,
-     "earnings_last_rcept_date": "2026-11-16",
-     "earnings_days_since_rcept": 24,
-     "earnings_status": "ok",
-     "stages": {
-      "A": {
-       "accepted": true,
-       "reason": null
-      },
-      "B": {
-       "accepted": true,
-       "reason": null
-      },
-      "B+D": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      },
-      "C": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "D": {
-       "accepted": false,
-       "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
-      },
-      "B+D+E": {
-       "accepted": false,
-       "reason": "PERIODIC_REPORT_TOO_RECENT"
-      }
-     },
-     "name": "펌텍코리아"
     }
    ],
    "diagnostics": {
     "symbols_checked": 99,
     "market_regime": "NEUTRAL",
     "flow_data_available_mean": 1.0,
-    "market_index_ma200_gap_pct": -18.05,
-    "market_volatility_ratio": 0.72,
-    "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.77,
-    "cohort_proxy_ma200_gap_pct": -14.07,
+    "market_index_ma200_gap_pct": -15.21,
+    "market_volatility_ratio": 0.71,
+    "vix_expanding_percentile": 0.16,
+    "usdkrw_20d_change_pct": 0.0,
+    "cohort_proxy_ma200_gap_pct": -8.64,
     "condition_failures": {
-     "종가 > MA200": 66,
-     "PDI > MDI": 40,
-     "MA200 20일 상승": 73,
+     "종가 > MA200": 64,
+     "PDI > MDI": 31,
+     "MA200 20일 상승": 72,
      "MA60 > MA200": 77,
-     "ATR/가격 0.6~7.5%": 43,
-     "ADX >= 18": 48,
-     "종가 <= MA20×1.08": 15
+     "ATR/가격 0.6~7.5%": 38,
+     "ADX >= 18": 49,
+     "종가 <= MA20×1.08": 25
     },
     "near_misses": [
      {
       "ticker": "251970",
-      "close": 72000.0,
-      "breakout_pct": -15.09,
-      "rsi": 43.0,
-      "adx": 28.1,
-      "volume_ratio": 1.23
+      "close": 73600.0,
+      "breakout_pct": -13.21,
+      "rsi": 47.1,
+      "adx": 26.8,
+      "volume_ratio": 0.75
+     },
+     {
+      "ticker": "437730",
+      "close": 81200.0,
+      "breakout_pct": -11.26,
+      "rsi": 63.7,
+      "adx": 42.8,
+      "volume_ratio": 0.43
      }
     ]
    },
@@ -2426,7 +2463,7 @@
   },
   "TIGER_ETF": {
    "symbols": 2,
-   "signal_bar_date": "2026-12-28",
+   "signal_bar_date": "2026-12-29",
    "selected_label": "A",
    "legacy_variant": null,
    "pattern_scope": "5패턴 합산",
@@ -2455,11 +2492,11 @@
     "symbols_checked": 1,
     "market_regime": "NEUTRAL",
     "flow_data_available_mean": 0.0,
-    "market_index_ma200_gap_pct": -20.69,
-    "market_volatility_ratio": 0.82,
-    "vix_expanding_percentile": 0.05,
-    "usdkrw_20d_change_pct": -0.77,
-    "cohort_proxy_ma200_gap_pct": -34.75,
+    "market_index_ma200_gap_pct": -19.15,
+    "market_volatility_ratio": 0.72,
+    "vix_expanding_percentile": 0.16,
+    "usdkrw_20d_change_pct": 0.0,
+    "cohort_proxy_ma200_gap_pct": -32.37,
     "condition_failures": {
      "종가 > MA200": 1,
      "PDI > MDI": 1,
@@ -2541,18 +2578,18 @@
   "n": 0,
   "rows": []
  },
- "signal_bar_date": "2026-12-28",
+ "signal_bar_date": "2026-12-29",
  "screening_breakdown": {
-  "bar_date": "2026-12-28",
-  "generated_at_kst": "2026-12-29 14:13:14.804138+09:00",
+  "bar_date": "2026-12-29",
+  "generated_at_kst": "2026-12-29 21:40:18.050652+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
   "regime_risk_off": 0,
   "regime_blocked_raw_signal_n": 0,
-  "raw_signal_n": 0,
-  "no_signal": 201,
-  "watch_n": 0,
+  "raw_signal_n": 1,
+  "no_signal": 200,
+  "watch_n": 1,
   "conditions_not_met": 201,
   "buy_n": 0,
   "data_unavailable_reasons": {
@@ -2560,14 +2597,16 @@
   },
   "watch_breakdown": {
    "B+D+E 미통과": 0,
-   "S+ 4조건 미달": 0,
+   "S+ 4조건 미달": 1,
    "S+ 판정 자료 없음": 0
   },
-  "watch_reasons_detail": {},
+  "watch_reasons_detail": {
+   "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)": 1
+  },
   "by_cohort": {
    "KOSPI": {
     "cohort": "KOSPI",
-    "bar_date": "2026-12-28",
+    "bar_date": "2026-12-29",
     "market_regime": "NEUTRAL",
     "total_symbols": 100,
     "data_unavailable": 0,
@@ -2575,21 +2614,23 @@
     "valid_symbols": 100,
     "regime_risk_off": 0,
     "regime_blocked_raw_signal_n": 0,
-    "raw_signal_n": 0,
-    "no_signal": 100,
-    "watch_n": 0,
+    "raw_signal_n": 1,
+    "no_signal": 99,
+    "watch_n": 1,
     "watch_breakdown": {
      "B+D+E 미통과": 0,
-     "S+ 4조건 미달": 0,
+     "S+ 4조건 미달": 1,
      "S+ 판정 자료 없음": 0
     },
-    "watch_reasons_detail": {},
+    "watch_reasons_detail": {
+     "S+ 조건 미달(거래량 20일평균 2.0배 · 기관 5일 순매수>0)": 1
+    },
     "conditions_not_met": 100,
     "buy_n": 0
    },
    "KOSDAQ": {
     "cohort": "KOSDAQ",
-    "bar_date": "2026-12-28",
+    "bar_date": "2026-12-29",
     "market_regime": "NEUTRAL",
     "total_symbols": 100,
     "data_unavailable": 1,
@@ -2613,7 +2654,7 @@
    },
    "TIGER_ETF": {
     "cohort": "TIGER_ETF",
-    "bar_date": "2026-12-28",
+    "bar_date": "2026-12-29",
     "market_regime": "NEUTRAL",
     "total_symbols": 2,
     "data_unavailable": 1,
@@ -3398,48 +3439,48 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-29T14:13:17.813034+09:00",
-  "total_n": 2,
+  "updated_at_kst": "2026-12-29T21:40:22.469513+09:00",
+  "total_n": 3,
   "buy_n": 0,
-  "watch_n": 2,
+  "watch_n": 3,
   "note": "누적 실전 신호 기록부(방향 적중과 실제 매수 수익률은 분리 집계)."
  },
  "general_watch": {
   "status": "partial",
-  "count": 44,
-  "general_only_count": 44,
-  "combined_watch_count": 44,
+  "count": 53,
+  "general_only_count": 53,
+  "combined_watch_count": 54,
   "checked": 298,
   "total": 303,
   "groups": {
    "KOSPI": {
-    "signal_date": "2026-12-28",
+    "signal_date": "2026-12-29",
     "regime": "NEUTRAL",
     "total": 100,
     "checked": 100,
     "rows": [
      {
-      "ticker": "066570",
+      "ticker": "207940",
       "cohort": "KOSPI",
-      "name": "LG전자",
-      "signal_date": "2026-12-28",
-      "close": 168700.0,
+      "name": "삼성바이오로직스",
+      "signal_date": "2026-12-29",
+      "close": 1465000.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.44R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 170000.0,
-       "difference_pct": 0.7647,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 1467000.0,
+       "difference_pct": 0.1363,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3449,27 +3490,57 @@
       "elite": {}
      },
      {
-      "ticker": "018260",
+      "ticker": "066570",
       "cohort": "KOSPI",
-      "name": "삼성에스디에스",
-      "signal_date": "2026-12-28",
-      "close": 299000.0,
+      "name": "LG전자",
+      "signal_date": "2026-12-29",
+      "close": 170300.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 1.12R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 13.08% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 303500.0,
-       "difference_pct": 1.4827,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 170200.0,
+       "difference_pct": 0.0588,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "010120",
+      "cohort": "KOSPI",
+      "name": "LS ELECTRIC",
+      "signal_date": "2026-12-29",
+      "close": 160900.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 161600.0,
+       "difference_pct": 0.4332,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3482,44 +3553,14 @@
       "ticker": "138040",
       "cohort": "KOSPI",
       "name": "메리츠금융지주",
-      "signal_date": "2026-12-28",
-      "close": 133600.0,
+      "signal_date": "2026-12-29",
+      "close": 138300.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 134300.0,
-       "difference_pct": 0.5212,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": false,
-      "paper_eligible": true,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
-      "ticker": "011200",
-      "cohort": "KOSPI",
-      "name": "HMM",
-      "signal_date": "2026-12-28",
-      "close": 23600.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.83R < 1.2R",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3527,9 +3568,9 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 23650.0,
-       "difference_pct": 0.2114,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 138700.0,
+       "difference_pct": 0.2884,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3539,17 +3580,47 @@
       "elite": {}
      },
      {
-      "ticker": "009540",
+      "ticker": "018260",
       "cohort": "KOSPI",
-      "name": "HD한국조선해양",
-      "signal_date": "2026-12-28",
-      "close": 269000.0,
+      "name": "삼성에스디에스",
+      "signal_date": "2026-12-29",
+      "close": 295500.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "역사적 상승여력·손절가 산정에 필요한 경로 부족 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 1.11R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 13.33% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 295500.0,
+       "difference_pct": 0.0,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "298040",
+      "cohort": "KOSPI",
+      "name": "효성중공업",
+      "signal_date": "2026-12-29",
+      "close": 2290000.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3557,9 +3628,39 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 267000.0,
-       "difference_pct": 0.7491,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 2303000.0,
+       "difference_pct": 0.5645,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "267260",
+      "cohort": "KOSPI",
+      "name": "HD현대일렉트릭",
+      "signal_date": "2026-12-29",
+      "close": 580000.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "경험 기반 기대손익비 1.20R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 12.66% > 12.0%",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 578000.0,
+       "difference_pct": 0.346,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3572,24 +3673,24 @@
       "ticker": "086280",
       "cohort": "KOSPI",
       "name": "현대글로비스",
-      "signal_date": "2026-12-28",
-      "close": 221500.0,
+      "signal_date": "2026-12-29",
+      "close": 226500.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 1.09R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 1.14R < 1.2R",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 223500.0,
-       "difference_pct": 0.8949,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 226500.0,
+       "difference_pct": 0.0,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3602,24 +3703,24 @@
       "ticker": "003550",
       "cohort": "KOSPI",
       "name": "LG",
-      "signal_date": "2026-12-28",
-      "close": 105700.0,
+      "signal_date": "2026-12-29",
+      "close": 104700.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 106400.0,
-       "difference_pct": 0.6579,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 105100.0,
+       "difference_pct": 0.3806,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3632,74 +3733,14 @@
       "ticker": "272210",
       "cohort": "KOSPI",
       "name": "한화시스템",
-      "signal_date": "2026-12-28",
-      "close": 71700.0,
+      "signal_date": "2026-12-29",
+      "close": 79100.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 13.99% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 70100.0,
-       "difference_pct": 2.2825,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": true,
-      "paper_eligible": false,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
-      "ticker": "307950",
-      "cohort": "KOSPI",
-      "name": "현대오토에버",
-      "signal_date": "2026-12-28",
-      "close": 474500.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 1.02R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 14.18% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 480000.0,
-       "difference_pct": 1.1458,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": false,
-      "paper_eligible": true,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
-      "ticker": "267250",
-      "cohort": "KOSPI",
-      "name": "HD현대",
-      "signal_date": "2026-12-28",
-      "close": 151800.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3707,39 +3748,9 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 152300.0,
-       "difference_pct": 0.3283,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": false,
-      "paper_eligible": true,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
-      "ticker": "005830",
-      "cohort": "KOSPI",
-      "name": "DB손해보험",
-      "signal_date": "2026-12-28",
-      "close": 177900.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.63R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "agree",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
-       "tolerance_pct": 0.5,
-       "secondary_close": 178300.0,
-       "difference_pct": 0.2243,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 79300.0,
+       "difference_pct": 0.2522,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3752,24 +3763,24 @@
       "ticker": "064400",
       "cohort": "KOSPI",
       "name": "LG씨엔에스",
-      "signal_date": "2026-12-28",
-      "close": 104100.0,
+      "signal_date": "2026-12-29",
+      "close": 103200.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.65R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 12.15% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.61R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 12.93% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 106100.0,
-       "difference_pct": 1.885,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 102800.0,
+       "difference_pct": 0.3891,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3782,24 +3793,24 @@
       "ticker": "047050",
       "cohort": "KOSPI",
       "name": "포스코인터내셔널",
-      "signal_date": "2026-12-28",
-      "close": 53300.0,
+      "signal_date": "2026-12-29",
+      "close": 54600.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "agree",
+       "status": "mismatch",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 53300.0,
-       "difference_pct": 0.0,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 54900.0,
+       "difference_pct": 0.5464,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3812,24 +3823,54 @@
       "ticker": "443060",
       "cohort": "KOSPI",
       "name": "HD현대마린솔루션",
-      "signal_date": "2026-12-28",
-      "close": 206000.0,
+      "signal_date": "2026-12-29",
+      "close": 207500.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 207500.0,
-       "difference_pct": 0.7229,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 208000.0,
+       "difference_pct": 0.2404,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "161390",
+      "cohort": "KOSPI",
+      "name": "한국타이어앤테크놀로지",
+      "signal_date": "2026-12-29",
+      "close": 65500.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 65700.0,
+       "difference_pct": 0.3044,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3842,14 +3883,14 @@
       "ticker": "006260",
       "cohort": "KOSPI",
       "name": "LS",
-      "signal_date": "2026-12-28",
-      "close": 223000.0,
+      "signal_date": "2026-12-29",
+      "close": 235000.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 12.43% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3857,9 +3898,39 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 225500.0,
-       "difference_pct": 1.1086,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 236500.0,
+       "difference_pct": 0.6342,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "000880",
+      "cohort": "KOSPI",
+      "name": "한화",
+      "signal_date": "2026-12-29",
+      "close": 99000.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "경험 기반 기대손익비 1.17R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 99300.0,
+       "difference_pct": 0.3021,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3872,24 +3943,24 @@
       "ticker": "004020",
       "cohort": "KOSPI",
       "name": "현대제철",
-      "signal_date": "2026-12-28",
-      "close": 31200.0,
+      "signal_date": "2026-12-29",
+      "close": 31700.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 31600.0,
-       "difference_pct": 1.2658,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 31750.0,
+       "difference_pct": 0.1575,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3900,33 +3971,33 @@
      }
     ],
     "failed": [],
-    "quote_excluded": 1,
-    "verification_requests": 16,
+    "quote_excluded": 0,
+    "verification_requests": 17,
     "quote_budget_excluded": 0,
     "status": "ok",
-    "count": 16,
-    "paper_eligible_count": 15,
-    "paper_added_count": 15,
+    "count": 17,
+    "paper_eligible_count": 17,
+    "paper_added_count": 17,
     "paper_pending_count": 0
    },
    "KOSDAQ": {
-    "signal_date": "2026-12-28",
+    "signal_date": "2026-12-29",
     "regime": "NEUTRAL",
     "total": 100,
     "checked": 99,
     "rows": [
      {
-      "ticker": "053800",
+      "ticker": "000250",
       "cohort": "KOSDAQ",
-      "name": "안랩",
-      "signal_date": "2026-12-28",
-      "close": 410000.0,
+      "name": "삼천당제약",
+      "signal_date": "2026-12-29",
+      "close": 233000.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
-      "general_signal": "과열·추격 주의",
-      "reason": "기술적 추세·위험 경고 우선",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 15.91% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3934,9 +4005,69 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 410000.0,
+       "secondary_close": 233000.0,
        "difference_pct": 0.0,
-       "secondary_date": "2026-12-28"
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "310210",
+      "cohort": "KOSDAQ",
+      "name": "보로노이",
+      "signal_date": "2026-12-29",
+      "close": 235000.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "과열·추격 주의",
+      "reason": "기술적 추세·위험 경고 우선",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 234500.0,
+       "difference_pct": 0.2132,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "053800",
+      "cohort": "KOSDAQ",
+      "name": "안랩",
+      "signal_date": "2026-12-29",
+      "close": 379500.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "과열·추격 주의",
+      "reason": "기술적 추세·위험 경고 우선",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 379500.0,
+       "difference_pct": 0.0,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -3949,14 +4080,14 @@
       "ticker": "218410",
       "cohort": "KOSDAQ",
       "name": "RFHIC",
-      "signal_date": "2026-12-28",
+      "signal_date": "2026-12-29",
       "close": 92200.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 17.23% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 16.17% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -3964,39 +4095,39 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 94100.0,
-       "difference_pct": 2.0191,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 91600.0,
+       "difference_pct": 0.655,
+       "secondary_date": "2026-12-29"
       },
-      "quote_blocked": true,
-      "paper_eligible": false,
+      "quote_blocked": false,
+      "paper_eligible": true,
       "paper_pending_verify": false,
       "paper_block_reason": null,
       "stages": {},
       "elite": {}
      },
      {
-      "ticker": "068760",
+      "ticker": "078600",
       "cohort": "KOSDAQ",
-      "name": "셀트리온제약",
-      "signal_date": "2026-12-28",
-      "close": 42600.0,
+      "name": "대주전자재료",
+      "signal_date": "2026-12-29",
+      "close": 114200.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.90R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "reason": "경험 기반 기대손익비 0.86R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 14.96% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "agree",
+       "status": "mismatch",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 42800.0,
-       "difference_pct": 0.4673,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 115000.0,
+       "difference_pct": 0.6957,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4009,14 +4140,44 @@
       "ticker": "035900",
       "cohort": "KOSDAQ",
       "name": "JYP Ent.",
-      "signal_date": "2026-12-28",
-      "close": 47950.0,
+      "signal_date": "2026-12-29",
+      "close": 48550.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.45R < 1.2R / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.46R < 1.2R",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 48600.0,
+       "difference_pct": 0.1029,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "347700",
+      "cohort": "KOSDAQ",
+      "name": "스피어",
+      "signal_date": "2026-12-29",
+      "close": 31550.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 18.69% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -4024,9 +4185,39 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 48350.0,
-       "difference_pct": 0.8273,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 31250.0,
+       "difference_pct": 0.96,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "036540",
+      "cohort": "KOSDAQ",
+      "name": "SFA반도체",
+      "signal_date": "2026-12-29",
+      "close": 9570.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "경험 기반 기대손익비 0.91R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 15.56% > 12.0%",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 9550.0,
+       "difference_pct": 0.2094,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4039,27 +4230,57 @@
       "ticker": "204270",
       "cohort": "KOSDAQ",
       "name": "제이앤티씨",
-      "signal_date": "2026-12-28",
-      "close": 23600.0,
+      "signal_date": "2026-12-29",
+      "close": 24550.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.56R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 16.64% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.51R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 18.36% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 24250.0,
-       "difference_pct": 2.6804,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 24500.0,
+       "difference_pct": 0.2041,
+       "secondary_date": "2026-12-29"
       },
-      "quote_blocked": true,
-      "paper_eligible": false,
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "293490",
+      "cohort": "KOSDAQ",
+      "name": "카카오게임즈",
+      "signal_date": "2026-12-29",
+      "close": 12850.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 12870.0,
+       "difference_pct": 0.1554,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
       "paper_pending_verify": false,
       "paper_block_reason": null,
       "stages": {},
@@ -4069,24 +4290,24 @@
       "ticker": "232140",
       "cohort": "KOSDAQ",
       "name": "와이씨",
-      "signal_date": "2026-12-28",
-      "close": 16100.0,
+      "signal_date": "2026-12-29",
+      "close": 16140.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.65R < 1.2R · 손절폭 14.92% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.67R < 1.2R · 손절폭 14.38% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 16420.0,
-       "difference_pct": 1.9488,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 16150.0,
+       "difference_pct": 0.0619,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4099,24 +4320,54 @@
       "ticker": "100790",
       "cohort": "KOSDAQ",
       "name": "미래에셋벤처투자",
-      "signal_date": "2026-12-28",
-      "close": 23950.0,
+      "signal_date": "2026-12-29",
+      "close": 24550.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 18.07% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 17.82% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 24400.0,
-       "difference_pct": 1.8443,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 24450.0,
+       "difference_pct": 0.409,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "195940",
+      "cohort": "KOSDAQ",
+      "name": "HK이노엔",
+      "signal_date": "2026-12-29",
+      "close": 43850.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "경험 기반 기대손익비 0.66R < 1.2R",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 43900.0,
+       "difference_pct": 0.1139,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4129,24 +4380,24 @@
       "ticker": "468530",
       "cohort": "KOSDAQ",
       "name": "프로티나",
-      "signal_date": "2026-12-28",
-      "close": 106800.0,
+      "signal_date": "2026-12-29",
+      "close": 108000.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "역사적 상승여력·손절가 산정에 필요한 경로 부족 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "general_signal": "과열·추격 주의",
+      "reason": "기술적 추세·위험 경고 우선",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
        "secondary_close": 108000.0,
-       "difference_pct": 1.1111,
-       "secondary_date": "2026-12-28"
+       "difference_pct": 0.0,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4159,24 +4410,24 @@
       "ticker": "295310",
       "cohort": "KOSDAQ",
       "name": "에이치브이엠",
-      "signal_date": "2026-12-28",
-      "close": 74600.0,
+      "signal_date": "2026-12-29",
+      "close": 88800.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 16.24% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 20.67% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 75000.0,
-       "difference_pct": 0.5333,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 88400.0,
+       "difference_pct": 0.4525,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4189,14 +4440,14 @@
       "ticker": "121600",
       "cohort": "KOSDAQ",
       "name": "나노신소재",
-      "signal_date": "2026-12-28",
-      "close": 87500.0,
+      "signal_date": "2026-12-29",
+      "close": 90100.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.97R < 1.2R · 손절폭 13.69% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 1.04R < 1.2R · 손절폭 13.08% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -4204,39 +4455,9 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
        "tolerance_pct": 0.5,
-       "secondary_close": 89300.0,
-       "difference_pct": 2.0157,
-       "secondary_date": "2026-12-28"
-      },
-      "quote_blocked": true,
-      "paper_eligible": false,
-      "paper_pending_verify": false,
-      "paper_block_reason": null,
-      "stages": {},
-      "elite": {}
-     },
-     {
-      "ticker": "032500",
-      "cohort": "KOSDAQ",
-      "name": "케이엠더블유",
-      "signal_date": "2026-12-28",
-      "close": 25800.0,
-      "strategy": "general_watch",
-      "signal_origin": "general_watch",
-      "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.94R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 14.35% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-      "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
-      "flow_source": "NAVER daily flow, aligned 20 sessions",
-      "market_regime": "NEUTRAL",
-      "quote_check": {
-       "status": "mismatch",
-       "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
-       "tolerance_pct": 0.5,
-       "secondary_close": 26050.0,
-       "difference_pct": 0.9597,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 91000.0,
+       "difference_pct": 0.989,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4249,24 +4470,24 @@
       "ticker": "127120",
       "cohort": "KOSDAQ",
       "name": "제이에스링크",
-      "signal_date": "2026-12-28",
-      "close": 25650.0,
+      "signal_date": "2026-12-29",
+      "close": 25600.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "경험 기반 기대손익비 0.82R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 22.96% > 12.0% / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "reason": "경험 기반 기대손익비 0.82R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 22.95% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
-       "status": "mismatch",
+       "status": "agree",
        "secondary_source": "Yahoo Finance",
-       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 26000.0,
-       "difference_pct": 1.3462,
-       "secondary_date": "2026-12-28"
+       "secondary_close": 25500.0,
+       "difference_pct": 0.3922,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4276,17 +4497,17 @@
       "elite": {}
      },
      {
-      "ticker": "092870",
+      "ticker": "160190",
       "cohort": "KOSDAQ",
-      "name": "엑시콘",
-      "signal_date": "2026-12-28",
-      "close": 67500.0,
+      "name": "하이젠알앤엠",
+      "signal_date": "2026-12-29",
+      "close": 30100.0,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
-      "reason": "손절폭 19.26% > 12.0%",
+      "reason": "경험 기반 기대손익비 0.54R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하 · 손절폭 17.85% > 12.0%",
       "general_kind": "raw_watch",
-      "flow_date": "2026-12-28",
+      "flow_date": "2026-12-29",
       "flow_source": "NAVER daily flow, aligned 20 sessions",
       "market_regime": "NEUTRAL",
       "quote_check": {
@@ -4294,9 +4515,99 @@
        "secondary_source": "Yahoo Finance",
        "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
        "tolerance_pct": 0.5,
-       "secondary_close": 67500.0,
+       "secondary_close": 30050.0,
+       "difference_pct": 0.1664,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "466100",
+      "cohort": "KOSDAQ",
+      "name": "클로봇",
+      "signal_date": "2026-12-29",
+      "close": 29750.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "역사적 상승여력·손절가 산정에 필요한 경로 부족 / 동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "mismatch",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+       "tolerance_pct": 0.5,
+       "secondary_close": 28700.0,
+       "difference_pct": 3.6585,
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": true,
+      "paper_eligible": false,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "092870",
+      "cohort": "KOSDAQ",
+      "name": "엑시콘",
+      "signal_date": "2026-12-29",
+      "close": 70000.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "손절폭 18.53% > 12.0%",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 70000.0,
        "difference_pct": 0.0,
-       "secondary_date": "2026-12-28"
+       "secondary_date": "2026-12-29"
+      },
+      "quote_blocked": false,
+      "paper_eligible": true,
+      "paper_pending_verify": false,
+      "paper_block_reason": null,
+      "stages": {},
+      "elite": {}
+     },
+     {
+      "ticker": "122870",
+      "cohort": "KOSDAQ",
+      "name": "와이지엔터테인먼트",
+      "signal_date": "2026-12-29",
+      "close": 48550.0,
+      "strategy": "general_watch",
+      "signal_origin": "general_watch",
+      "general_signal": "상승 신호·매수 유보",
+      "reason": "경험 기반 기대손익비 0.52R < 1.2R · 완료된 과거 경로의 손절 선행·왕복비용 반영 평균 손익이 0% 이하",
+      "general_kind": "raw_watch",
+      "flow_date": "2026-12-29",
+      "flow_source": "NAVER daily flow, aligned 20 sessions",
+      "market_regime": "NEUTRAL",
+      "quote_check": {
+       "status": "agree",
+       "secondary_source": "Yahoo Finance",
+       "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+       "tolerance_pct": 0.5,
+       "secondary_close": 48700.0,
+       "difference_pct": 0.308,
+       "secondary_date": "2026-12-29"
       },
       "quote_blocked": false,
       "paper_eligible": true,
@@ -4312,17 +4623,17 @@
       "reason": "가격 이력 부족"
      }
     ],
-    "quote_excluded": 3,
-    "verification_requests": 13,
+    "quote_excluded": 1,
+    "verification_requests": 21,
     "quote_budget_excluded": 0,
     "status": "partial",
-    "count": 13,
-    "paper_eligible_count": 10,
-    "paper_added_count": 10,
+    "count": 21,
+    "paper_eligible_count": 20,
+    "paper_added_count": 20,
     "paper_pending_count": 0
    },
    "TIGER_ETF": {
-    "signal_date": "2026-12-28",
+    "signal_date": "2026-12-29",
     "regime": "NEUTRAL",
     "total": 2,
     "checked": 1,
@@ -4824,10 +5135,10 @@
     "paper_pending_count": 15
    }
   },
-  "paper_added_count": 25,
+  "paper_added_count": 37,
   "paper_pending_count": 15,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 11.69,
+  "elapsed_sec": 13.96,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -4844,7 +5155,7 @@
    "관심": 1
   },
   "account": {
-   "cash": 903486917.16,
+   "cash": 803878206.435,
    "positions": [
     {
      "id": "KOSDAQ:003380:2026-12-24",
@@ -4875,8 +5186,8 @@
      "entry_fx": 1.0,
      "shares": 275,
      "cost": 3440760.8124999995,
-     "last_value": 3283500.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3294500.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -4908,8 +5219,8 @@
      "entry_fx": 1.0,
      "shares": 147,
      "cost": 3438456.7874999996,
-     "last_value": 3564750.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3344250.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -4942,7 +5253,7 @@
      "shares": 133,
      "cost": 3444066.5875,
      "last_value": 3431400.0,
-     "last_mark_date": "2026-12-28",
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -4974,8 +5285,8 @@
      "entry_fx": 1.0,
      "shares": 9,
      "cost": 3187067.6249999995,
-     "last_value": 3690000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3415500.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5007,8 +5318,8 @@
      "entry_fx": 1.0,
      "shares": 19,
      "cost": 3363175.275,
-     "last_value": 3345900.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3359200.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5040,8 +5351,8 @@
      "entry_fx": 1.0,
      "shares": 143,
      "cost": 3445168.5124999997,
-     "last_value": 3374800.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3510650.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5074,7 +5385,7 @@
      "shares": 38,
      "cost": 3391725.15,
      "last_value": 3503600.0,
-     "last_mark_date": "2026-12-28",
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5106,8 +5417,8 @@
      "entry_fx": 1.0,
      "shares": 209,
      "cost": 3437785.6149999998,
-     "last_value": 3364900.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3373260.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5139,8 +5450,8 @@
      "entry_fx": 1.0,
      "shares": 45,
      "cost": 3425984.9999999995,
-     "last_value": 3357000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3996000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5172,8 +5483,8 @@
      "entry_fx": 1.0,
      "shares": 16,
      "cost": 3309781.9999999995,
-     "last_value": 3312000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3760000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5205,8 +5516,8 @@
      "entry_fx": 1.0,
      "shares": 32,
      "cost": 3420375.1999999997,
-     "last_value": 3382400.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3350400.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5238,8 +5549,8 @@
      "entry_fx": 1.0,
      "shares": 109,
      "cost": 3417670.4749999996,
-     "last_value": 3400800.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3455300.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5271,8 +5582,8 @@
      "entry_fx": 1.0,
      "shares": 19,
      "cost": 3321302.1249999995,
-     "last_value": 3380100.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3378200.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5304,8 +5615,8 @@
      "entry_fx": 1.0,
      "shares": 132,
      "cost": 3444617.55,
-     "last_value": 3319800.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3550800.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5338,7 +5649,7 @@
      "shares": 144,
      "cost": 3447622.8,
      "last_value": 3398400.0,
-     "last_mark_date": "2026-12-28",
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5370,8 +5681,8 @@
      "entry_fx": 1.0,
      "shares": 11,
      "cost": 3327813.4999999995,
-     "last_value": 3289000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3250500.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5403,8 +5714,8 @@
      "entry_fx": 1.0,
      "shares": 48,
      "cost": 3385113.5999999996,
-     "last_value": 3278400.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3436800.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5436,8 +5747,8 @@
      "entry_fx": 1.0,
      "shares": 13,
      "cost": 3320801.2499999995,
-     "last_value": 3256500.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3094000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5469,8 +5780,8 @@
      "entry_fx": 1.0,
      "shares": 63,
      "cost": 3439508.6249999995,
-     "last_value": 3357900.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3439800.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5502,8 +5813,8 @@
      "entry_fx": 1.0,
      "shares": 33,
      "cost": 3428088.675,
-     "last_value": 3435300.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3405600.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5535,8 +5846,8 @@
      "entry_fx": 1.0,
      "shares": 19,
      "cost": 3355561.9749999996,
-     "last_value": 3205300.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3235700.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5568,8 +5879,8 @@
      "entry_fx": 1.0,
      "shares": 14,
      "cost": 3267708.4999999995,
-     "last_value": 3101000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3171000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5601,8 +5912,8 @@
      "entry_fx": 1.0,
      "shares": 26,
      "cost": 3445819.65,
-     "last_value": 3473600.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3595800.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5634,8 +5945,8 @@
      "entry_fx": 1.0,
      "shares": 53,
      "cost": 3419173.0999999996,
-     "last_value": 3434400.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3471500.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5667,8 +5978,8 @@
      "entry_fx": 1.0,
      "shares": 22,
      "cost": 3393928.9999999995,
-     "last_value": 3339600.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3460600.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5700,8 +6011,8 @@
      "entry_fx": 1.0,
      "shares": 48,
      "cost": 3404347.1999999997,
-     "last_value": 3441600.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3796800.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5733,8 +6044,8 @@
      "entry_fx": 1.0,
      "shares": 1,
      "cost": 2165783.5,
-     "last_value": 2138000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 2290000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5766,8 +6077,8 @@
      "entry_fx": 1.0,
      "shares": 6,
      "cost": 2978202.7499999995,
-     "last_value": 2847000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 2904000.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     },
     {
@@ -5799,8 +6110,239 @@
      "entry_fx": 1.0,
      "shares": 16,
      "cost": 3245669.9999999995,
-     "last_value": 3296000.0,
-     "last_mark_date": "2026-12-28",
+     "last_value": 3320000.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSDAQ:035900:2026-12-28",
+     "cohort": "KOSDAQ",
+     "ticker": "035900",
+     "name": "JYP Ent.",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 47950.0,
+     "signal_close": 47950.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "mismatch",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "tolerance_pct": 0.5,
+      "secondary_close": 48350.0,
+      "difference_pct": 0.8273,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 0.1043,
+     "entry_price": 48000.0,
+     "entry_fx": 1.0,
+     "shares": 297,
+     "cost": 14280947.999999998,
+     "last_value": 14419350.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSDAQ:068760:2026-12-28",
+     "cohort": "KOSDAQ",
+     "ticker": "068760",
+     "name": "셀트리온제약",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 42600.0,
+     "signal_close": 42600.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 42800.0,
+      "difference_pct": 0.4673,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 0.0,
+     "entry_price": 42600.0,
+     "entry_fx": 1.0,
+     "shares": 334,
+     "cost": 14253299.7,
+     "last_value": 14428800.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSDAQ:092870:2026-12-28",
+     "cohort": "KOSDAQ",
+     "ticker": "092870",
+     "name": "엑시콘",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 67500.0,
+     "signal_close": 67500.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "agree",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+      "tolerance_pct": 0.5,
+      "secondary_close": 67500.0,
+      "difference_pct": 0.0,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 2.2222,
+     "entry_price": 69000.0,
+     "entry_fx": 1.0,
+     "shares": 206,
+     "cost": 14238874.499999998,
+     "last_value": 14420000.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSDAQ:100790:2026-12-28",
+     "cohort": "KOSDAQ",
+     "ticker": "100790",
+     "name": "미래에셋벤처투자",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 23950.0,
+     "signal_close": 23950.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "mismatch",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "tolerance_pct": 0.5,
+      "secondary_close": 24400.0,
+      "difference_pct": 1.8443,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 1.8789,
+     "entry_price": 24400.0,
+     "entry_fx": 1.0,
+     "shares": 584,
+     "cost": 14274536.799999999,
+     "last_value": 14337200.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSDAQ:468530:2026-12-28",
+     "cohort": "KOSDAQ",
+     "ticker": "468530",
+     "name": "프로티나",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 106800.0,
+     "signal_close": 106800.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "mismatch",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "tolerance_pct": 0.5,
+      "secondary_close": 108000.0,
+      "difference_pct": 1.1111,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 3.839,
+     "entry_price": 110900.0,
+     "entry_fx": 1.0,
+     "shares": 128,
+     "cost": 14220041.6,
+     "last_value": 13824000.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSPI:006260:2026-12-28",
+     "cohort": "KOSPI",
+     "ticker": "006260",
+     "name": "LS",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 223000.0,
+     "signal_close": 223000.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "mismatch",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "tolerance_pct": 0.5,
+      "secondary_close": 225500.0,
+      "difference_pct": 1.1086,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": 2.4664,
+     "entry_price": 228500.0,
+     "entry_fx": 1.0,
+     "shares": 62,
+     "cost": 14191792.249999998,
+     "last_value": 14570000.0,
+     "last_mark_date": "2026-12-29",
+     "valuation_warning": null
+    },
+    {
+     "id": "KOSPI:009540:2026-12-28",
+     "cohort": "KOSPI",
+     "ticker": "009540",
+     "name": "HD한국조선해양",
+     "grade": "관심",
+     "signal_origin": "general_watch",
+     "signal_date": "2026-12-28",
+     "captured_at": "2026-12-29T07:31:44.280131+09:00",
+     "verified_at": "2026-12-29T07:31:44.280131+09:00",
+     "first_signal_close": 269000.0,
+     "signal_close": 269000.0,
+     "status": "OPEN",
+     "reason": null,
+     "quote_check": {
+      "status": "mismatch",
+      "secondary_source": "Yahoo Finance",
+      "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+      "tolerance_pct": 0.5,
+      "secondary_close": 267000.0,
+      "difference_pct": 0.7491,
+      "secondary_date": "2026-12-28"
+     },
+     "entry_date": "2026-12-29",
+     "entry_gap_pct": -0.9294,
+     "entry_price": 266500.0,
+     "entry_fx": 1.0,
+     "shares": 53,
+     "cost": 14149217.874999998,
+     "last_value": 14442500.0,
+     "last_mark_date": "2026-12-29",
      "valuation_warning": null
     }
    ],
@@ -7110,8 +7652,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 168700.0,
     "signal_close": 168700.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7120,7 +7662,8 @@
      "secondary_close": 170000.0,
      "difference_pct": 0.7647,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:018260:2026-12-28": {
     "id": "KOSPI:018260:2026-12-28",
@@ -7134,8 +7677,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 299000.0,
     "signal_close": 299000.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7144,7 +7687,8 @@
      "secondary_close": 303500.0,
      "difference_pct": 1.4827,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:138040:2026-12-28": {
     "id": "KOSPI:138040:2026-12-28",
@@ -7158,8 +7702,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 133600.0,
     "signal_close": 133600.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7168,7 +7712,8 @@
      "secondary_close": 134300.0,
      "difference_pct": 0.5212,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:011200:2026-12-28": {
     "id": "KOSPI:011200:2026-12-28",
@@ -7182,8 +7727,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 23600.0,
     "signal_close": 23600.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "agree",
      "secondary_source": "Yahoo Finance",
@@ -7192,7 +7737,8 @@
      "secondary_close": 23650.0,
      "difference_pct": 0.2114,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:009540:2026-12-28": {
     "id": "KOSPI:009540:2026-12-28",
@@ -7206,7 +7752,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 269000.0,
     "signal_close": 269000.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "mismatch",
@@ -7216,7 +7762,13 @@
      "secondary_close": 267000.0,
      "difference_pct": 0.7491,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": -0.9294,
+    "entry_price": 266500.0,
+    "entry_fx": 1.0,
+    "shares": 53,
+    "cost": 14149217.874999998
    },
    "KOSPI:086280:2026-12-28": {
     "id": "KOSPI:086280:2026-12-28",
@@ -7230,8 +7782,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 221500.0,
     "signal_close": 221500.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7240,7 +7792,8 @@
      "secondary_close": 223500.0,
      "difference_pct": 0.8949,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:003550:2026-12-28": {
     "id": "KOSPI:003550:2026-12-28",
@@ -7254,8 +7807,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 105700.0,
     "signal_close": 105700.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7264,7 +7817,8 @@
      "secondary_close": 106400.0,
      "difference_pct": 0.6579,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:307950:2026-12-28": {
     "id": "KOSPI:307950:2026-12-28",
@@ -7278,8 +7832,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 474500.0,
     "signal_close": 474500.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7288,7 +7842,8 @@
      "secondary_close": 480000.0,
      "difference_pct": 1.1458,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:267250:2026-12-28": {
     "id": "KOSPI:267250:2026-12-28",
@@ -7302,8 +7857,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 151800.0,
     "signal_close": 151800.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "agree",
      "secondary_source": "Yahoo Finance",
@@ -7312,7 +7867,8 @@
      "secondary_close": 152300.0,
      "difference_pct": 0.3283,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:005830:2026-12-28": {
     "id": "KOSPI:005830:2026-12-28",
@@ -7326,8 +7882,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 177900.0,
     "signal_close": 177900.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "agree",
      "secondary_source": "Yahoo Finance",
@@ -7336,7 +7892,8 @@
      "secondary_close": 178300.0,
      "difference_pct": 0.2243,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:064400:2026-12-28": {
     "id": "KOSPI:064400:2026-12-28",
@@ -7350,8 +7907,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 104100.0,
     "signal_close": 104100.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7360,7 +7917,8 @@
      "secondary_close": 106100.0,
      "difference_pct": 1.885,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:047050:2026-12-28": {
     "id": "KOSPI:047050:2026-12-28",
@@ -7374,8 +7932,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 53300.0,
     "signal_close": 53300.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "agree",
      "secondary_source": "Yahoo Finance",
@@ -7384,7 +7942,8 @@
      "secondary_close": 53300.0,
      "difference_pct": 0.0,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:443060:2026-12-28": {
     "id": "KOSPI:443060:2026-12-28",
@@ -7398,8 +7957,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 206000.0,
     "signal_close": 206000.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7408,7 +7967,8 @@
      "secondary_close": 207500.0,
      "difference_pct": 0.7229,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSPI:006260:2026-12-28": {
     "id": "KOSPI:006260:2026-12-28",
@@ -7422,7 +7982,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 223000.0,
     "signal_close": 223000.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "mismatch",
@@ -7432,7 +7992,13 @@
      "secondary_close": 225500.0,
      "difference_pct": 1.1086,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 2.4664,
+    "entry_price": 228500.0,
+    "entry_fx": 1.0,
+    "shares": 62,
+    "cost": 14191792.249999998
    },
    "KOSPI:004020:2026-12-28": {
     "id": "KOSPI:004020:2026-12-28",
@@ -7446,8 +8012,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 31200.0,
     "signal_close": 31200.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7456,7 +8022,8 @@
      "secondary_close": 31600.0,
      "difference_pct": 1.2658,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSDAQ:053800:2026-12-28": {
     "id": "KOSDAQ:053800:2026-12-28",
@@ -7470,8 +8037,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 410000.0,
     "signal_close": 410000.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "agree",
      "secondary_source": "Yahoo Finance",
@@ -7480,7 +8047,8 @@
      "secondary_close": 410000.0,
      "difference_pct": 0.0,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSDAQ:068760:2026-12-28": {
     "id": "KOSDAQ:068760:2026-12-28",
@@ -7494,7 +8062,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 42600.0,
     "signal_close": 42600.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "agree",
@@ -7504,7 +8072,13 @@
      "secondary_close": 42800.0,
      "difference_pct": 0.4673,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 0.0,
+    "entry_price": 42600.0,
+    "entry_fx": 1.0,
+    "shares": 334,
+    "cost": 14253299.7
    },
    "KOSDAQ:035900:2026-12-28": {
     "id": "KOSDAQ:035900:2026-12-28",
@@ -7518,7 +8092,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 47950.0,
     "signal_close": 47950.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "mismatch",
@@ -7528,7 +8102,13 @@
      "secondary_close": 48350.0,
      "difference_pct": 0.8273,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 0.1043,
+    "entry_price": 48000.0,
+    "entry_fx": 1.0,
+    "shares": 297,
+    "cost": 14280947.999999998
    },
    "KOSDAQ:232140:2026-12-28": {
     "id": "KOSDAQ:232140:2026-12-28",
@@ -7542,8 +8122,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 16100.0,
     "signal_close": 16100.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7552,7 +8132,8 @@
      "secondary_close": 16420.0,
      "difference_pct": 1.9488,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSDAQ:100790:2026-12-28": {
     "id": "KOSDAQ:100790:2026-12-28",
@@ -7566,7 +8147,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 23950.0,
     "signal_close": 23950.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "mismatch",
@@ -7576,7 +8157,13 @@
      "secondary_close": 24400.0,
      "difference_pct": 1.8443,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 1.8789,
+    "entry_price": 24400.0,
+    "entry_fx": 1.0,
+    "shares": 584,
+    "cost": 14274536.799999999
    },
    "KOSDAQ:468530:2026-12-28": {
     "id": "KOSDAQ:468530:2026-12-28",
@@ -7590,7 +8177,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 106800.0,
     "signal_close": 106800.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "mismatch",
@@ -7600,7 +8187,13 @@
      "secondary_close": 108000.0,
      "difference_pct": 1.1111,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 3.839,
+    "entry_price": 110900.0,
+    "entry_fx": 1.0,
+    "shares": 128,
+    "cost": 14220041.6
    },
    "KOSDAQ:032500:2026-12-28": {
     "id": "KOSDAQ:032500:2026-12-28",
@@ -7614,8 +8207,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 25800.0,
     "signal_close": 25800.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7624,7 +8217,8 @@
      "secondary_close": 26050.0,
      "difference_pct": 0.9597,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSDAQ:295310:2026-12-28": {
     "id": "KOSDAQ:295310:2026-12-28",
@@ -7638,8 +8232,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 74600.0,
     "signal_close": 74600.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7648,7 +8242,8 @@
      "secondary_close": 75000.0,
      "difference_pct": 0.5333,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "KOSDAQ:127120:2026-12-28": {
     "id": "KOSDAQ:127120:2026-12-28",
@@ -7662,8 +8257,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 25650.0,
     "signal_close": 25650.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_GAP",
+    "reason": "예정 시초가가 신호 종가 대비 ±4% 초과",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7672,7 +8267,9 @@
      "secondary_close": 26000.0,
      "difference_pct": 1.3462,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 4.8733
    },
    "KOSDAQ:092870:2026-12-28": {
     "id": "KOSDAQ:092870:2026-12-28",
@@ -7686,7 +8283,7 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 67500.0,
     "signal_close": 67500.0,
-    "status": "PENDING",
+    "status": "OPEN",
     "reason": null,
     "quote_check": {
      "status": "agree",
@@ -7696,7 +8293,13 @@
      "secondary_close": 67500.0,
      "difference_pct": 0.0,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29",
+    "entry_gap_pct": 2.2222,
+    "entry_price": 69000.0,
+    "entry_fx": 1.0,
+    "shares": 206,
+    "cost": 14238874.499999998
    },
    "KOSDAQ:093320:2026-12-28": {
     "id": "KOSDAQ:093320:2026-12-28",
@@ -7710,8 +8313,8 @@
     "verified_at": "2026-12-29T07:31:44.280131+09:00",
     "first_signal_close": 176100.0,
     "signal_close": 176100.0,
-    "status": "PENDING",
-    "reason": null,
+    "status": "SKIP_DUPLICATE",
+    "reason": "통합계좌 동일 종목 보유·신호 중복",
     "quote_check": {
      "status": "mismatch",
      "secondary_source": "Yahoo Finance",
@@ -7720,7 +8323,8 @@
      "secondary_close": 178300.0,
      "difference_pct": 1.2339,
      "secondary_date": "2026-12-28"
-    }
+    },
+    "entry_date": "2026-12-29"
    },
    "US:AMZN:2026-12-28": {
     "id": "US:AMZN:2026-12-28",
@@ -8066,6 +8670,918 @@
      "secondary_close": null,
      "difference_pct": null
     }
+   },
+   "KOSPI:028050:2026-12-29": {
+    "id": "KOSPI:028050:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "028050",
+    "name": "삼성E&A",
+    "grade": "관심",
+    "signal_origin": "elite_pattern",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 71600.0,
+    "signal_close": 71600.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 71600.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:207940:2026-12-29": {
+    "id": "KOSPI:207940:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "207940",
+    "name": "삼성바이오로직스",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 1465000.0,
+    "signal_close": 1465000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 1467000.0,
+     "difference_pct": 0.1363,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:066570:2026-12-29": {
+    "id": "KOSPI:066570:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "066570",
+    "name": "LG전자",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 170300.0,
+    "signal_close": 170300.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 170200.0,
+     "difference_pct": 0.0588,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:010120:2026-12-29": {
+    "id": "KOSPI:010120:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "010120",
+    "name": "LS ELECTRIC",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 160900.0,
+    "signal_close": 160900.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 161600.0,
+     "difference_pct": 0.4332,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:138040:2026-12-29": {
+    "id": "KOSPI:138040:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "138040",
+    "name": "메리츠금융지주",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 138300.0,
+    "signal_close": 138300.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 138700.0,
+     "difference_pct": 0.2884,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:018260:2026-12-29": {
+    "id": "KOSPI:018260:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "018260",
+    "name": "삼성에스디에스",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 295500.0,
+    "signal_close": 295500.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 295500.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:298040:2026-12-29": {
+    "id": "KOSPI:298040:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "298040",
+    "name": "효성중공업",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 2290000.0,
+    "signal_close": 2290000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 2303000.0,
+     "difference_pct": 0.5645,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:267260:2026-12-29": {
+    "id": "KOSPI:267260:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "267260",
+    "name": "HD현대일렉트릭",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 580000.0,
+    "signal_close": 580000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 578000.0,
+     "difference_pct": 0.346,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:086280:2026-12-29": {
+    "id": "KOSPI:086280:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "086280",
+    "name": "현대글로비스",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 226500.0,
+    "signal_close": 226500.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 226500.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:003550:2026-12-29": {
+    "id": "KOSPI:003550:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "003550",
+    "name": "LG",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 104700.0,
+    "signal_close": 104700.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 105100.0,
+     "difference_pct": 0.3806,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:272210:2026-12-29": {
+    "id": "KOSPI:272210:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "272210",
+    "name": "한화시스템",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 79100.0,
+    "signal_close": 79100.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 79300.0,
+     "difference_pct": 0.2522,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:064400:2026-12-29": {
+    "id": "KOSPI:064400:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "064400",
+    "name": "LG씨엔에스",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 103200.0,
+    "signal_close": 103200.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 102800.0,
+     "difference_pct": 0.3891,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:047050:2026-12-29": {
+    "id": "KOSPI:047050:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "047050",
+    "name": "포스코인터내셔널",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 54600.0,
+    "signal_close": 54600.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 54900.0,
+     "difference_pct": 0.5464,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:443060:2026-12-29": {
+    "id": "KOSPI:443060:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "443060",
+    "name": "HD현대마린솔루션",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 207500.0,
+    "signal_close": 207500.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 208000.0,
+     "difference_pct": 0.2404,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:161390:2026-12-29": {
+    "id": "KOSPI:161390:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "161390",
+    "name": "한국타이어앤테크놀로지",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 65500.0,
+    "signal_close": 65500.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 65700.0,
+     "difference_pct": 0.3044,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:006260:2026-12-29": {
+    "id": "KOSPI:006260:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "006260",
+    "name": "LS",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 235000.0,
+    "signal_close": 235000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 236500.0,
+     "difference_pct": 0.6342,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:000880:2026-12-29": {
+    "id": "KOSPI:000880:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "000880",
+    "name": "한화",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 99000.0,
+    "signal_close": 99000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 99300.0,
+     "difference_pct": 0.3021,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSPI:004020:2026-12-29": {
+    "id": "KOSPI:004020:2026-12-29",
+    "cohort": "KOSPI",
+    "ticker": "004020",
+    "name": "현대제철",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 31700.0,
+    "signal_close": 31700.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 31750.0,
+     "difference_pct": 0.1575,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:000250:2026-12-29": {
+    "id": "KOSDAQ:000250:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "000250",
+    "name": "삼천당제약",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 233000.0,
+    "signal_close": 233000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 233000.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:310210:2026-12-29": {
+    "id": "KOSDAQ:310210:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "310210",
+    "name": "보로노이",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 235000.0,
+    "signal_close": 235000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 234500.0,
+     "difference_pct": 0.2132,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:053800:2026-12-29": {
+    "id": "KOSDAQ:053800:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "053800",
+    "name": "안랩",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 379500.0,
+    "signal_close": 379500.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 379500.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:218410:2026-12-29": {
+    "id": "KOSDAQ:218410:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "218410",
+    "name": "RFHIC",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 92200.0,
+    "signal_close": 92200.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 91600.0,
+     "difference_pct": 0.655,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:078600:2026-12-29": {
+    "id": "KOSDAQ:078600:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "078600",
+    "name": "대주전자재료",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 114200.0,
+    "signal_close": 114200.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 115000.0,
+     "difference_pct": 0.6957,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:035900:2026-12-29": {
+    "id": "KOSDAQ:035900:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "035900",
+    "name": "JYP Ent.",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 48550.0,
+    "signal_close": 48550.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 48600.0,
+     "difference_pct": 0.1029,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:347700:2026-12-29": {
+    "id": "KOSDAQ:347700:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "347700",
+    "name": "스피어",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 31550.0,
+    "signal_close": 31550.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 31250.0,
+     "difference_pct": 0.96,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:036540:2026-12-29": {
+    "id": "KOSDAQ:036540:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "036540",
+    "name": "SFA반도체",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 9570.0,
+    "signal_close": 9570.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 9550.0,
+     "difference_pct": 0.2094,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:204270:2026-12-29": {
+    "id": "KOSDAQ:204270:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "204270",
+    "name": "제이앤티씨",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 24550.0,
+    "signal_close": 24550.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 24500.0,
+     "difference_pct": 0.2041,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:293490:2026-12-29": {
+    "id": "KOSDAQ:293490:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "293490",
+    "name": "카카오게임즈",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 12850.0,
+    "signal_close": 12850.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 12870.0,
+     "difference_pct": 0.1554,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:232140:2026-12-29": {
+    "id": "KOSDAQ:232140:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "232140",
+    "name": "와이씨",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 16140.0,
+    "signal_close": 16140.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 16150.0,
+     "difference_pct": 0.0619,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:100790:2026-12-29": {
+    "id": "KOSDAQ:100790:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "100790",
+    "name": "미래에셋벤처투자",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 24550.0,
+    "signal_close": 24550.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 24450.0,
+     "difference_pct": 0.409,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:195940:2026-12-29": {
+    "id": "KOSDAQ:195940:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "195940",
+    "name": "HK이노엔",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 43850.0,
+    "signal_close": 43850.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 43900.0,
+     "difference_pct": 0.1139,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:468530:2026-12-29": {
+    "id": "KOSDAQ:468530:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "468530",
+    "name": "프로티나",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 108000.0,
+    "signal_close": 108000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 108000.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:295310:2026-12-29": {
+    "id": "KOSDAQ:295310:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "295310",
+    "name": "에이치브이엠",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 88800.0,
+    "signal_close": 88800.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 88400.0,
+     "difference_pct": 0.4525,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:121600:2026-12-29": {
+    "id": "KOSDAQ:121600:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "121600",
+    "name": "나노신소재",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 90100.0,
+    "signal_close": 90100.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "mismatch",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 종가 불일치 — 매매 판단 이용 금지",
+     "tolerance_pct": 0.5,
+     "secondary_close": 91000.0,
+     "difference_pct": 0.989,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:127120:2026-12-29": {
+    "id": "KOSDAQ:127120:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "127120",
+    "name": "제이에스링크",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 25600.0,
+    "signal_close": 25600.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 25500.0,
+     "difference_pct": 0.3922,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:160190:2026-12-29": {
+    "id": "KOSDAQ:160190:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "160190",
+    "name": "하이젠알앤엠",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 30100.0,
+    "signal_close": 30100.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 30050.0,
+     "difference_pct": 0.1664,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:092870:2026-12-29": {
+    "id": "KOSDAQ:092870:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "092870",
+    "name": "엑시콘",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 70000.0,
+    "signal_close": 70000.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 70000.0,
+     "difference_pct": 0.0,
+     "secondary_date": "2026-12-29"
+    }
+   },
+   "KOSDAQ:122870:2026-12-29": {
+    "id": "KOSDAQ:122870:2026-12-29",
+    "cohort": "KOSDAQ",
+    "ticker": "122870",
+    "name": "와이지엔터테인먼트",
+    "grade": "관심",
+    "signal_origin": "general_watch",
+    "signal_date": "2026-12-29",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "verified_at": "2026-12-29T21:40:39.559174+09:00",
+    "first_signal_close": 48550.0,
+    "signal_close": 48550.0,
+    "status": "PENDING",
+    "reason": null,
+    "quote_check": {
+     "status": "agree",
+     "secondary_source": "Yahoo Finance",
+     "reason": "동일 거래일 보조 종가 일치(거래소 공식 검증 아님)",
+     "tolerance_pct": 0.5,
+     "secondary_close": 48700.0,
+     "difference_pct": 0.308,
+     "secondary_date": "2026-12-29"
+    }
    }
   },
   "scans": {
@@ -8145,7 +9661,7 @@
     "date": "2026-12-28",
     "cohort": "SOXL",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T14:13:29.514713+09:00",
+    "last_checked_at": "2026-12-29T21:40:39.559174+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -8154,9 +9670,36 @@
     "date": "2026-12-28",
     "cohort": "US",
     "captured_at": "2026-12-29T07:31:44.280131+09:00",
-    "last_checked_at": "2026-12-29T14:13:29.514713+09:00",
+    "last_checked_at": "2026-12-29T21:40:39.559174+09:00",
     "symbols": 100,
     "raw": 15,
+    "regime": "NEUTRAL"
+   },
+   "KOSPI:2026-12-29": {
+    "date": "2026-12-29",
+    "cohort": "KOSPI",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "last_checked_at": "2026-12-29T21:40:39.559174+09:00",
+    "symbols": 100,
+    "raw": 18,
+    "regime": "NEUTRAL"
+   },
+   "KOSDAQ:2026-12-29": {
+    "date": "2026-12-29",
+    "cohort": "KOSDAQ",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "last_checked_at": "2026-12-29T21:40:39.559174+09:00",
+    "symbols": 100,
+    "raw": 20,
+    "regime": "NEUTRAL"
+   },
+   "TIGER_ETF:2026-12-29": {
+    "date": "2026-12-29",
+    "cohort": "TIGER_ETF",
+    "captured_at": "2026-12-29T21:40:39.559174+09:00",
+    "last_checked_at": "2026-12-29T21:40:39.559174+09:00",
+    "symbols": 2,
+    "raw": 0,
     "regime": "NEUTRAL"
    }
   },
@@ -8366,45 +9909,45 @@
      "skipped_n": 0
     },
     "관심": {
-     "market_value": 96002950,
-     "open_cost": 96513083,
-     "cumulative_entry_cost": 96513083,
+     "market_value": 198435410,
+     "open_cost": 196121794,
+     "cumulative_entry_cost": 196121794,
      "realized": 0,
-     "unrealized": -510133,
-     "profit": -510133,
-     "contribution_pct": -0.051,
-     "open_n": 29,
+     "unrealized": 2313616,
+     "profit": 2313616,
+     "contribution_pct": 0.231,
+     "open_n": 36,
      "closed_n": 0,
      "wins": 0,
      "stale_valuation_n": 0,
-     "signals_n": 88,
+     "signals_n": 126,
      "pending_verify_n": 15,
-     "skipped_n": 18
+     "skipped_n": 37
     },
     "total": {
-     "cash": 903486917,
-     "market_value": 96002950,
-     "equity": 999489867,
-     "profit": -510133,
-     "return_pct": -0.051,
+     "cash": 803878206,
+     "market_value": 198435410,
+     "equity": 1002313616,
+     "profit": 2313616,
+     "return_pct": 0.231,
      "realized": 0,
-     "open_n": 29,
+     "open_n": 36,
      "closed_n": 0,
      "wins": 0,
-     "signals_n": 88,
-     "skipped_n": 18,
+     "signals_n": 126,
+     "skipped_n": 37,
      "pending_verify_n": 15,
      "stale_valuation_n": 0,
-     "max_drawdown_pct": 0.051
+     "max_drawdown_pct": 0.0
     }
    }
   },
-  "updated_at_kst": "2026-12-29T14:13:29.514713+09:00",
-  "intake_count": 2,
+  "updated_at_kst": "2026-12-29T21:40:39.559174+09:00",
+  "intake_count": 3,
   "processed_through": {
-   "KOSPI": "2026-12-28",
-   "KOSDAQ": "2026-12-28",
-   "TIGER_ETF": "2026-12-28",
+   "KOSPI": "2026-12-29",
+   "KOSDAQ": "2026-12-29",
+   "TIGER_ETF": "2026-12-29",
    "SOXL": "2026-12-28",
    "US": "2026-12-28"
   },
@@ -8504,36 +10047,36 @@
     "skipped_n": 0
    },
    "관심": {
-    "market_value": 96002950,
-    "open_cost": 96513083,
-    "cumulative_entry_cost": 96513083,
+    "market_value": 198435410,
+    "open_cost": 196121794,
+    "cumulative_entry_cost": 196121794,
     "realized": 0,
-    "unrealized": -510133,
-    "profit": -510133,
-    "contribution_pct": -0.051,
-    "open_n": 29,
+    "unrealized": 2313616,
+    "profit": 2313616,
+    "contribution_pct": 0.231,
+    "open_n": 36,
     "closed_n": 0,
     "wins": 0,
     "stale_valuation_n": 0,
-    "signals_n": 88,
+    "signals_n": 126,
     "pending_verify_n": 15,
-    "skipped_n": 18
+    "skipped_n": 37
    },
    "total": {
-    "cash": 903486917,
-    "market_value": 96002950,
-    "equity": 999489867,
-    "profit": -510133,
-    "return_pct": -0.051,
+    "cash": 803878206,
+    "market_value": 198435410,
+    "equity": 1002313616,
+    "profit": 2313616,
+    "return_pct": 0.231,
     "realized": 0,
-    "open_n": 29,
+    "open_n": 36,
     "closed_n": 0,
     "wins": 0,
-    "signals_n": 88,
-    "skipped_n": 18,
+    "signals_n": 126,
+    "skipped_n": 37,
     "pending_verify_n": 15,
     "stale_valuation_n": 0,
-    "max_drawdown_pct": 0.051
+    "max_drawdown_pct": 0.0
    }
   }
  },
