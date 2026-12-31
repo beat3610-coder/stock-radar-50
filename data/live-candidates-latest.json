@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-31 12:07:03.190790+09:00",
+ "generated_at_kst": "2026-12-31 12:15:12.250593+09:00",
  "status": "RESEARCH_ONLY_NOT_LIVE_APPROVED",
  "basis": {
   "source_summary": "data/bde-latest.json",
@@ -61,22 +61,22 @@
    "source": "FinanceDataReader KQ11"
   },
   "SP500": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-30",
    "source": "FinanceDataReader US500"
   },
   "SOX": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-30",
    "source": "FinanceDataReader ^SOX"
   },
   "QQQ": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-30",
    "source": "Yahoo QQQ + same-session final regular quote"
   },
   "VIX": {
-   "status": "ok",
+   "status": "cache",
    "last_date": "2026-12-30",
    "source": "FinanceDataReader ^VIX"
   },
@@ -1098,508 +1098,508 @@
    "bars": 36
   },
   "SOXL": {
-   "source": "Yahoo SOXL (2764 bars) + same-session final regular quote (OHLCV verified)",
+   "source": "yahoo SOXL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764,
    "close": 35.42
   },
   "ADBE": {
-   "source": "fdr ADBE incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ADBE validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AMD": {
-   "source": "FinanceDataReader AMD (2764 bars)",
+   "source": "fdr AMD validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ABNB": {
-   "source": "fdr ABNB incremental (1520 bars; through 2026-12-30)",
+   "source": "fdr ABNB validated same-session cache (1520 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1520
   },
   "GOOGL": {
-   "source": "FinanceDataReader GOOGL (2764 bars)",
+   "source": "fdr GOOGL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AMZN": {
-   "source": "FinanceDataReader AMZN (2764 bars)",
+   "source": "fdr AMZN validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AEP": {
-   "source": "fdr AEP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr AEP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AMGN": {
-   "source": "fdr AMGN incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr AMGN validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ADI": {
-   "source": "fdr ADI incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ADI validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ANT": {
-   "source": "FinanceDataReader ANT (28 bars)",
+   "source": "fdr ANT validated same-session cache (28 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 28
   },
   "AAPL": {
-   "source": "FinanceDataReader AAPL (2764 bars)",
+   "source": "fdr AAPL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AMAT": {
-   "source": "fdr AMAT incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr AMAT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "APP": {
-   "source": "fdr APP incremental (1435 bars; through 2026-12-30)",
+   "source": "fdr APP validated same-session cache (1435 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1435
   },
   "ARM": {
-   "source": "fdr ARM incremental (827 bars; through 2026-12-30)",
+   "source": "fdr ARM validated same-session cache (827 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 827
   },
   "ASML": {
-   "source": "fdr ASML incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ASML validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ALAB": {
-   "source": "fdr ALAB incremental (698 bars; through 2026-12-30)",
+   "source": "fdr ALAB validated same-session cache (698 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 698
   },
   "ADSK": {
-   "source": "fdr ADSK incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ADSK validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ADP": {
-   "source": "fdr ADP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ADP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AXON": {
-   "source": "fdr AXON incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr AXON validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "BKR": {
-   "source": "fdr BKR incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr BKR validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "BKNG": {
-   "source": "fdr BKNG incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr BKNG validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "AVGO": {
-   "source": "FinanceDataReader AVGO (2764 bars)",
+   "source": "fdr AVGO validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CDNS": {
-   "source": "fdr CDNS incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CDNS validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CTAS": {
-   "source": "fdr CTAS incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CTAS validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CSCO": {
-   "source": "FinanceDataReader CSCO (2764 bars)",
+   "source": "fdr CSCO validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CCEP": {
-   "source": "fdr CCEP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CCEP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CMCSA": {
-   "source": "fdr CMCSA incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CMCSA validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CEG": {
-   "source": "fdr CEG incremental (1242 bars; through 2026-12-30)",
+   "source": "fdr CEG validated same-session cache (1242 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1242
   },
   "CPRT": {
-   "source": "fdr CPRT incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CPRT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "COST": {
-   "source": "fdr COST incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr COST validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "CRWD": {
-   "source": "fdr CRWD incremental (1899 bars; through 2026-12-30)",
+   "source": "fdr CRWD validated same-session cache (1899 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1899
   },
   "CSX": {
-   "source": "fdr CSX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr CSX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "DDOG": {
-   "source": "fdr DDOG incremental (1830 bars; through 2026-12-30)",
+   "source": "fdr DDOG validated same-session cache (1830 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1830
   },
   "FANG": {
-   "source": "fdr FANG incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr FANG validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "DASH": {
-   "source": "fdr DASH incremental (1521 bars; through 2026-12-30)",
+   "source": "fdr DASH validated same-session cache (1521 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1521
   },
   "EXC": {
-   "source": "fdr EXC incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr EXC validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "FAST": {
-   "source": "fdr FAST incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr FAST validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "FER": {
-   "source": "fdr FER incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr FER validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "FTNT": {
-   "source": "fdr FTNT incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr FTNT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "GEHC": {
-   "source": "fdr GEHC incremental (1013 bars; through 2026-12-30)",
+   "source": "fdr GEHC validated same-session cache (1013 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1013
   },
   "GM": {
-   "source": "fdr GM incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr GM validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "GILD": {
-   "source": "fdr GILD incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr GILD validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "HLT": {
-   "source": "fdr HLT incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr HLT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "HONA": {
-   "source": "fdr HONA incremental (138 bars; through 2026-12-30)",
+   "source": "fdr HONA validated same-session cache (138 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 138
   },
   "HON": {
-   "source": "fdr HON incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr HON validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "IDXX": {
-   "source": "fdr IDXX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr IDXX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "INTC": {
-   "source": "FinanceDataReader INTC (2764 bars)",
+   "source": "fdr INTC validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "INTU": {
-   "source": "fdr INTU incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr INTU validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ISRG": {
-   "source": "fdr ISRG incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ISRG validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "KDP": {
-   "source": "fdr KDP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr KDP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "KMB": {
-   "source": "fdr KMB incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr KMB validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "KLAC": {
-   "source": "fdr KLAC incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr KLAC validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "LRCX": {
-   "source": "fdr LRCX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr LRCX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "LIN": {
-   "source": "fdr LIN incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr LIN validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "LITE": {
-   "source": "fdr LITE incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr LITE validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MAR": {
-   "source": "fdr MAR incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr MAR validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MRVL": {
-   "source": "FinanceDataReader MRVL (2764 bars)",
+   "source": "fdr MRVL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MDLN": {
-   "source": "fdr MDLN incremental (260 bars; through 2026-12-30)",
+   "source": "fdr MDLN validated same-session cache (260 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 260
   },
   "MELI": {
-   "source": "fdr MELI incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr MELI validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "META": {
-   "source": "FinanceDataReader META (2764 bars)",
+   "source": "fdr META validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MU": {
-   "source": "FinanceDataReader MU (2764 bars)",
+   "source": "fdr MU validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MSFT": {
-   "source": "FinanceDataReader MSFT (2764 bars)",
+   "source": "fdr MSFT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MSTR": {
-   "source": "FinanceDataReader MSTR (2764 bars)",
+   "source": "fdr MSTR validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MRNA": {
-   "source": "FinanceDataReader MRNA (2026 bars)",
+   "source": "fdr MRNA validated same-session cache (2026 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2026
   },
   "MDLZ": {
-   "source": "fdr MDLZ incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr MDLZ validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MPWR": {
-   "source": "fdr MPWR incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr MPWR validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "MNST": {
-   "source": "fdr MNST incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr MNST validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "NBIS": {
-   "source": "FinanceDataReader NBIS (550 bars)",
+   "source": "fdr NBIS validated same-session cache (550 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 550
   },
   "NFLX": {
-   "source": "FinanceDataReader NFLX (2764 bars)",
+   "source": "fdr NFLX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "NVDA": {
-   "source": "FinanceDataReader NVDA (2764 bars)",
+   "source": "fdr NVDA validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "NXPI": {
-   "source": "fdr NXPI incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr NXPI validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ORLY": {
-   "source": "fdr ORLY incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ORLY validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "PCAR": {
-   "source": "fdr PCAR incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr PCAR validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "PLTR": {
-   "source": "FinanceDataReader PLTR (1570 bars)",
+   "source": "fdr PLTR validated same-session cache (1570 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1570
   },
   "PANW": {
-   "source": "FinanceDataReader PANW (2764 bars)",
+   "source": "fdr PANW validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "PAYX": {
-   "source": "fdr PAYX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr PAYX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "PYPL": {
-   "source": "fdr PYPL incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr PYPL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "PDD": {
-   "source": "fdr PDD incremental (2119 bars; through 2026-12-30)",
+   "source": "fdr PDD validated same-session cache (2119 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2119
   },
   "PEP": {
-   "source": "fdr PEP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr PEP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "QCOM": {
-   "source": "fdr QCOM incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr QCOM validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "REGN": {
-   "source": "fdr REGN incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr REGN validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "RKLB": {
-   "source": "FinanceDataReader RKLB (1531 bars)",
+   "source": "fdr RKLB validated same-session cache (1531 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 1531
   },
   "ROP": {
-   "source": "fdr ROP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ROP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "ROST": {
-   "source": "fdr ROST incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr ROST validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "SNDK": {
-   "source": "FinanceDataReader SNDK (472 bars)",
+   "source": "fdr SNDK validated same-session cache (472 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 472
   },
   "STX": {
-   "source": "fdr STX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr STX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "SHOP": {
-   "source": "fdr SHOP incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr SHOP validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "SPCX": {
-   "source": "FinanceDataReader SPCX (139 bars)",
+   "source": "fdr SPCX validated same-session cache (139 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 139
   },
   "SBUX": {
-   "source": "fdr SBUX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr SBUX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "SNPS": {
-   "source": "fdr SNPS incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr SNPS validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TMUS": {
-   "source": "fdr TMUS incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr TMUS validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TTWO": {
-   "source": "fdr TTWO incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr TTWO validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TER": {
-   "source": "fdr TER incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr TER validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TSLA": {
-   "source": "FinanceDataReader TSLA (2764 bars)",
+   "source": "fdr TSLA validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TXN": {
-   "source": "fdr TXN incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr TXN validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "TRI": {
-   "source": "fdr TRI incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr TRI validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "VRTX": {
-   "source": "fdr VRTX incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr VRTX validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "WMT": {
-   "source": "FinanceDataReader WMT (2764 bars)",
+   "source": "fdr WMT validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "WDC": {
-   "source": "fdr WDC incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr WDC validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "WDAY": {
-   "source": "fdr WDAY incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr WDAY validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   },
   "XEL": {
-   "source": "fdr XEL incremental (2764 bars; through 2026-12-30)",
+   "source": "fdr XEL validated same-session cache (2764 bars; through 2026-12-30)",
    "last": "2026-12-30",
    "bars": 2764
   }
@@ -1616,7 +1616,7 @@
  "price_retry_recovered": [],
  "disclosure": {
   "requested": 5,
-  "available": 0,
+  "available": 5,
   "scope": "신호 후보 종목만 조회"
  },
  "flow": {
@@ -1653,10 +1653,10 @@
    "counts_by_stage": {
     "A": 3,
     "B": 1,
-    "B+D": 0,
+    "B+D": 1,
     "C": 0,
     "D": 0,
-    "B+D+E": 0
+    "B+D+E": 1
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
@@ -1687,7 +1687,7 @@
      "relative_strength_60d_pct": 55.1,
      "market_ma200_gap_pct": -4.52,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -1.24,
       "volume_ratio": 0.6106,
@@ -1700,11 +1700,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 30,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 34.0,
      "rev_yoy_pct": 45.8437006039403,
      "op_yoy_pct": 183.55257709336388,
      "ni_yoy_pct": 37.69579200806792,
@@ -1727,8 +1727,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -1739,8 +1739,8 @@
        "reason": "VOLATILITY_ABOVE_CAP"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "삼성E&A"
@@ -1770,7 +1770,7 @@
      "relative_strength_60d_pct": 33.84,
      "market_ma200_gap_pct": -7.66,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 1.1847,
@@ -1783,11 +1783,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 20,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 23.0,
      "rev_yoy_pct": 53.11910717195201,
      "op_yoy_pct": 74.27419126716914,
      "ni_yoy_pct": -76.39368908878204,
@@ -1852,7 +1852,7 @@
      "relative_strength_60d_pct": 19.2,
      "market_ma200_gap_pct": -7.66,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": 0.0,
       "volume_ratio": 2.7372,
@@ -1865,11 +1865,11 @@
       "s_plus": true,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 21,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 28.0,
      "rev_yoy_pct": 21.44847103014753,
      "op_yoy_pct": 121.63373576984702,
      "ni_yoy_pct": null,
@@ -1971,10 +1971,10 @@
    "counts_by_stage": {
     "A": 4,
     "B": 1,
-    "B+D": 0,
+    "B+D": 1,
     "C": 0,
     "D": 0,
-    "B+D+E": 0
+    "B+D+E": 1
    },
    "s_plus_n": 0,
    "s_plus_bde_n": 0,
@@ -2004,7 +2004,7 @@
      "relative_strength_60d_pct": 38.89,
      "market_ma200_gap_pct": -7.47,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -4.33,
       "volume_ratio": 1.0995,
@@ -2017,11 +2017,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 31,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 8.0,
      "rev_yoy_pct": 26.74998180119772,
      "op_yoy_pct": 64.0077443767656,
      "ni_yoy_pct": 38.90439999080899,
@@ -2044,8 +2044,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2056,8 +2056,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "펌텍코리아",
@@ -2099,7 +2099,7 @@
      "relative_strength_60d_pct": 38.89,
      "market_ma200_gap_pct": -7.47,
      "market_regime": "NEUTRAL",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -4.33,
       "volume_ratio": 1.0995,
@@ -2112,11 +2112,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 31,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 8.0,
      "rev_yoy_pct": 26.74998180119772,
      "op_yoy_pct": 64.0077443767656,
      "ni_yoy_pct": 38.90439999080899,
@@ -2139,8 +2139,8 @@
        "reason": null
       },
       "B+D": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       },
       "C": {
        "accepted": false,
@@ -2151,8 +2151,8 @@
        "reason": "MARKET_MA200_GAP_BELOW_FLOOR"
       },
       "B+D+E": {
-       "accepted": false,
-       "reason": "MISSING_DISCLOSURE_FEATURES"
+       "accepted": true,
+       "reason": null
       }
      },
      "name": "펌텍코리아",
@@ -2192,7 +2192,7 @@
      "relative_strength_60d_pct": -3.68,
      "market_ma200_gap_pct": -14.51,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -9.03,
       "volume_ratio": 0.5992,
@@ -2205,11 +2205,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 24,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 20.0,
      "rev_yoy_pct": 35.73665876545758,
      "op_yoy_pct": 0.11046611568421572,
      "ni_yoy_pct": -53.542019890380274,
@@ -2275,7 +2275,7 @@
      "relative_strength_60d_pct": -8.83,
      "market_ma200_gap_pct": -14.45,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -12.37,
       "volume_ratio": 0.6241,
@@ -2288,11 +2288,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 22,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 20.0,
      "rev_yoy_pct": 35.73665876545758,
      "op_yoy_pct": 0.11046611568421572,
      "ni_yoy_pct": -53.542019890380274,
@@ -2358,7 +2358,7 @@
      "relative_strength_60d_pct": -6.55,
      "market_ma200_gap_pct": -11.35,
      "market_regime": "RISK_OFF",
-     "disclosure_data_available": false,
+     "disclosure_data_available": true,
      "elite": {
       "dist_from_60d_high_pct": -13.03,
       "volume_ratio": 0.4417,
@@ -2371,11 +2371,11 @@
       "s_plus": false,
       "missing": []
      },
-     "disclosure_periodic_days_since": null,
-     "disclosure_bad_20d": null,
-     "disclosure_bad_60d": null,
-     "disclosure_positive_20d": null,
-     "disclosure_count_60d": null,
+     "disclosure_periodic_days_since": 21,
+     "disclosure_bad_20d": 0.0,
+     "disclosure_bad_60d": 0.0,
+     "disclosure_positive_20d": 0.0,
+     "disclosure_count_60d": 20.0,
      "rev_yoy_pct": 35.73665876545758,
      "op_yoy_pct": 0.11046611568421572,
      "ni_yoy_pct": -53.542019890380274,
@@ -2579,7 +2579,7 @@
  "signal_bar_date": "2026-12-30",
  "screening_breakdown": {
   "bar_date": "2026-12-30",
-  "generated_at_kst": "2026-12-31 12:07:03.190790+09:00",
+  "generated_at_kst": "2026-12-31 12:15:12.250593+09:00",
   "total_symbols": 203,
   "data_unavailable": 2,
   "valid_symbols": 201,
@@ -2594,12 +2594,12 @@
    "가격 이력 부족(연구 최소 봉 미달)": 2
   },
   "watch_breakdown": {
-   "B+D+E 미통과": 1,
-   "S+ 4조건 미달": 0,
+   "B+D+E 미통과": 0,
+   "S+ 4조건 미달": 1,
    "S+ 판정 자료 없음": 0
   },
   "watch_reasons_detail": {
-   "MISSING_DISCLOSURE_FEATURES": 1
+   "S+ 조건 미달(60일 고점 -3% 이내 · 거래량 20일평균 2.0배)": 1
   },
   "by_cohort": {
    "KOSPI": {
@@ -2640,12 +2640,12 @@
     "no_signal": 98,
     "watch_n": 1,
     "watch_breakdown": {
-     "B+D+E 미통과": 1,
-     "S+ 4조건 미달": 0,
+     "B+D+E 미통과": 0,
+     "S+ 4조건 미달": 1,
      "S+ 판정 자료 없음": 0
     },
     "watch_reasons_detail": {
-     "MISSING_DISCLOSURE_FEATURES": 1
+     "S+ 조건 미달(60일 고점 -3% 이내 · 거래량 20일평균 2.0배)": 1
     },
     "conditions_not_met": 99,
     "buy_n": 0
@@ -3431,7 +3431,7 @@
  },
  "live_signal_ledger": {
   "path": "data/live-signal-ledger.json",
-  "updated_at_kst": "2026-12-31T12:07:56.228929+09:00",
+  "updated_at_kst": "2026-12-31T12:15:17.256357+09:00",
   "total_n": 4,
   "buy_n": 0,
   "watch_n": 4,
@@ -4998,7 +4998,7 @@
       "cohort": "US",
       "name": "General Motors",
       "signal_date": "2026-12-30",
-      "close": 90.62999725341797,
+      "close": 90.62999725341795,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
@@ -5201,7 +5201,7 @@
       "cohort": "US",
       "name": "Starbucks",
       "signal_date": "2026-12-30",
-      "close": 107.37000274658203,
+      "close": 107.37000274658205,
       "strategy": "general_watch",
       "signal_origin": "general_watch",
       "general_signal": "상승 신호·매수 유보",
@@ -5253,7 +5253,7 @@
   "paper_added_count": 44,
   "paper_pending_count": 12,
   "quote_budget_excluded": 0,
-  "elapsed_sec": 13.09,
+  "elapsed_sec": 14.7,
   "note": "일반 표의 엔진·배지 기준을 자동 배치 자료에 적용한 별도 관심 결과입니다. 시세 및 수급 원천·시각은 수동 분석과 다를 수 있습니다. 정예 연구와 실전 신호 기록부에는 합산하지 않습니다."
  },
  "paper_portfolio": {
@@ -11796,7 +11796,7 @@
     "captured_at": "2026-12-31T12:08:09.338650+09:00",
     "verified_at": null,
     "first_signal_close": 90.62999725341797,
-    "signal_close": 90.62999725341797,
+    "signal_close": 90.62999725341795,
     "status": "PENDING_VERIFY",
     "reason": "개장 전 시세 교차검증 대기",
     "quote_check": {
@@ -11957,7 +11957,7 @@
     "captured_at": "2026-12-31T12:08:09.338650+09:00",
     "verified_at": null,
     "first_signal_close": 107.37000274658203,
-    "signal_close": 107.37000274658203,
+    "signal_close": 107.37000274658205,
     "status": "PENDING_VERIFY",
     "reason": "개장 전 시세 교차검증 대기",
     "quote_check": {
@@ -12110,7 +12110,7 @@
     "date": "2026-12-30",
     "cohort": "KOSPI",
     "captured_at": "2026-12-30T22:10:35.331026+09:00",
-    "last_checked_at": "2026-12-31T12:08:09.338650+09:00",
+    "last_checked_at": "2026-12-31T12:15:31.982225+09:00",
     "symbols": 100,
     "raw": 18,
     "regime": "NEUTRAL"
@@ -12119,7 +12119,7 @@
     "date": "2026-12-30",
     "cohort": "KOSDAQ",
     "captured_at": "2026-12-30T22:10:35.331026+09:00",
-    "last_checked_at": "2026-12-31T12:08:09.338650+09:00",
+    "last_checked_at": "2026-12-31T12:15:31.982225+09:00",
     "symbols": 100,
     "raw": 27,
     "regime": "NEUTRAL"
@@ -12128,7 +12128,7 @@
     "date": "2026-12-30",
     "cohort": "TIGER_ETF",
     "captured_at": "2026-12-30T22:10:35.331026+09:00",
-    "last_checked_at": "2026-12-31T12:08:09.338650+09:00",
+    "last_checked_at": "2026-12-31T12:15:31.982225+09:00",
     "symbols": 2,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -12137,7 +12137,7 @@
     "date": "2026-12-30",
     "cohort": "SOXL",
     "captured_at": "2026-12-31T12:08:09.338650+09:00",
-    "last_checked_at": "2026-12-31T12:08:09.338650+09:00",
+    "last_checked_at": "2026-12-31T12:15:31.982225+09:00",
     "symbols": 1,
     "raw": 0,
     "regime": "NEUTRAL"
@@ -12146,7 +12146,7 @@
     "date": "2026-12-30",
     "cohort": "US",
     "captured_at": "2026-12-31T12:08:09.338650+09:00",
-    "last_checked_at": "2026-12-31T12:08:09.338650+09:00",
+    "last_checked_at": "2026-12-31T12:15:31.982225+09:00",
     "symbols": 100,
     "raw": 12,
     "regime": "NEUTRAL"
@@ -12491,7 +12491,7 @@
     }
    }
   },
-  "updated_at_kst": "2026-12-31T12:08:09.338650+09:00",
+  "updated_at_kst": "2026-12-31T12:15:31.982225+09:00",
   "intake_count": 4,
   "processed_through": {
    "KOSPI": "2026-12-30",
